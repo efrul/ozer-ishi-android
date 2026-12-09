@@ -1,5 +1,6 @@
 package il.ozer.assistant.core;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
@@ -164,6 +165,10 @@ final class DeviceSkills {
 
     Reply controls(String t, String raw) {
         Reply r;
+        // ניווט ומפה קודם: הם מעוגנים לפועל בתחילת המשפט, ובשם היעד יכולה להופיע כל מילה ("נווט לרחוב הפנס")
+        if ((r = navDefault(t)) != null) return r;
+        if ((r = navigate(t)) != null) return r;
+        if ((r = mapSearch(t)) != null) return r;
         if (t.matches(".*(סוללה|בטריה|בטרייה|כמה טעינה|מצב הטעינה).*") && !t.matches(".*(הגדרות|חיסכון).*")) return battery();
         if (t.matches(".*(פנס|הפנס)( .*|$)")) return torch(!t.matches(OFF));
         if ((r = ringerAndDnd(t)) != null) return r;
@@ -172,7 +177,6 @@ final class DeviceSkills {
         if ((r = media(t)) != null) return r;
         if ((r = radios(t)) != null) return r;
         if ((r = screenActions(t)) != null) return r;
-        if ((r = navigate(t)) != null) return r;
         if ((r = settings(t)) != null) return r;
         Matcher m = Pattern.compile("^(פתחי|תפתחי|פתח|תפתח|כנס ל|תיכנס ל|תכנס ל|היכנס ל|הפעל את|תפעיל את|הפעל|תפעיל|הרץ|תריץ)\\s*(את )?(אפליקציית |האפליקציה |אפליקציה |יישום |היישום )?(.+)$").matcher(t);
         if (m.find()) {
@@ -416,20 +420,219 @@ final class DeviceSkills {
         return null;
     }
 
+    // ---------- ניווט ומפות ----------
+
+    private static final Pattern NAV = Pattern.compile("^(נווט|תנווט|נווטי|תנווטי|ניווט|פתח ניווט|תפתח ניווט|התחל ניווט|תתחיל ניווט|תן לי ניווט"
+            + "|קח אותי|תיקח אותי|איך מגיעים|איך אני מגיע|איך אני מגיעה|איך להגיע|הוראות הגעה|הוראות נסיעה"
+            + "|מסלול|מסלול נסיעה|תן לי מסלול|הראה לי מסלול|תראה לי מסלול|הראה מסלול|תראה מסלול)(?= |$)\\s*(.*)$");
+    /** מילת היחס לפני שם אפליקציה: "עם וייז", "במוביט", "באפליקציית OsmAnd". */
+    private static final Pattern NAV_VIA = Pattern.compile("(?:^| )(?:באמצעות |באפליקציית |באפליקציה של |באפליקציה |ב-|ב |עם |דרך |ב)(?=\\S)");
+    private static final Pattern NAV_MODE = Pattern.compile("(?:^| )(ברגל|בהליכה|הליכה|באופניים|באופנים|בתחבורה ציבורית|בתחבורה הציבורית"
+            + "|בתחבורה|בתחב\"צ|באוטובוס|ברכבת|ברכב פרטי|ברכב|באוטו|במכונית|בנסיעה)(?= |$)");
+    /** "מתל אביב לירושלים" - המוצא עד מילת היחס הראשונה (ל / אל / עד). */
+    private static final Pattern NAV_FROM_TO = Pattern.compile("^(?:מן |מ-?)(.+?)\\s+(?:(?:אל|עד)\\s+|ל-?\\s*)(.+)$");
+    private static final String HERE_WORDS = "המיקום שלי|המיקום הנוכחי|מיקומי|המקום שלי|המקום הנוכחי|כאן|פה|איפה שאני|איפה שאני נמצא|איפה שאני נמצאת";
+    /** "לירושלים", ואחריו אולי "מהמיקום שלי" / "מהבית" (מוצא אחר אחרי היעד לא נתפס - "לרחוב מנחם בגין"). */
+    private static final Pattern NAV_TO = Pattern.compile("^(?:(?:אל|עד)\\s+|ל-?\\s*)(.+?)(?:\\s+(?:מן |מ-?)(" + HERE_WORDS + "|הבית))?$");
+    private static final String HOME_WORDS = "^(הבית|בית|הביתה|הבית שלי|בית שלי)$";
+    /** פועל שאחריו מותר יעד גם בלי ל': "ניווט ירושלים", "תנווט הכותל". */
+    private static final String NAV_STRONG = "^(נווט|תנווט|נווטי|תנווטי|ניווט|פתח ניווט|תפתח ניווט|התחל ניווט|תתחיל ניווט|תן לי ניווט|הוראות הגעה|הוראות נסיעה)$";
+    /** לפני שם אפליקציה שמשמש כפועל: "תפתח וייז לחיפה", "תעשה וייז הביתה". */
+    private static final String APP_VERB = "^(?:פתח|תפתח|פתחי|תפתחי|תעשה|עשה|תעשי|הפעל|תפעיל|הפעילי|תפעילי)(?: לי)?(?: את)?(?: אפליקציית| האפליקציה)? ";
+
     Reply navigate(String t) {
-        Matcher m = Pattern.compile("^(נווט|תנווט|נווטי|תנווטי|קח אותי|תיקח אותי|איך מגיעים|איך אני מגיע|איך מגיעים מכאן|דרך|הוראות הגעה|מסלול)( אל| ל-| ל|ל| עד)\\s*(.+)$").matcher(t);
-        if (!m.find()) {
-            m = Pattern.compile("^(נווט|תנווט|קח אותי|תיקח אותי) (הביתה|לבית)$").matcher(t);
-            if (!m.find()) return null;
-            String home = env.pref("home_address", "").trim();
-            if (home.isEmpty()) return Reply.fail("לא הוגדרה כתובת בית. אפשר להגדיר בהגדרות.").icon("navigation").act(Action.OUR_SETTINGS, "הגדרות", "places", "settings");
-            return new Reply("ניווט הביתה", "navigation", home).act(Action.NAVIGATE, null, home);
+        String rest, verb = "", named = null;
+        Matcher m = NAV.matcher(t);
+        if (m.find()) {
+            verb = m.group(1);
+            rest = m.group(2);
+        } else {
+            // שם אפליקציה במקום הפועל: "וייז לחיפה", "תפתח את מוביט לתל אביב" ("תפתח וייז" לבד - פתיחת האפליקציה)
+            String[] words = t.replaceFirst(APP_VERB, "").split(" ");
+            rest = null;
+            for (int n = Math.min(3, words.length - 1); n >= 1 && rest == null; n--) {
+                String name = String.join(" ", java.util.Arrays.copyOfRange(words, 0, n));
+                // רק שמות מוכרים (בלי לשאול את הטלפון על כל בקשה), ולא "גוגל" לבד
+                String pkg = appNorm(name).matches("גוגל|google") ? null : NavApps.match(name, new ArrayList<>());
+                String after = String.join(" ", java.util.Arrays.copyOfRange(words, n, words.length));
+                if (pkg == null || !after.matches("^(ל|אל |עד |הביתה$|מ).*")
+                        || after.matches("^(מה|מי|מתי|מאיפה|מאיזה|מאיזו|מדוע|מזה|מספר)( .*)?$")) continue;
+                named = pkg;
+                rest = after;
+            }
+            if (rest == null) return null;
         }
-        String where = m.group(3).trim();
-        if (where.isEmpty()) return null;
-        Reply r = new Reply("ניווט", "navigation", where + "\nנפתחת אפליקציית הניווט.");
-        r.speech = "פותח ניווט ל" + where;
-        r.act(Action.NAVIGATE, null, where);
+        List<Env.App> apps = env.navApps();
+        rest = rest.replaceAll("(^| )(בבקשה|עכשיו|מיד|אותי|אותנו)(?= |$)", " ").trim().replaceFirst("^לי ", "");
+        // שם אפליקציה, בכל מקום במשפט - רק אם זה באמת שם של אפליקציית ניווט ("לקניון בחולון" נשאר יעד)
+        Matcher v = NAV_VIA.matcher(rest);
+        search:
+        while (v.find()) {
+            String[] words = rest.substring(v.end()).split(" ");
+            for (int n = Math.min(3, words.length); n >= 1; n--) {
+                String name = String.join(" ", java.util.Arrays.copyOfRange(words, 0, n));
+                String pkg = NavApps.match(name, apps);
+                if (pkg != null) {
+                    named = pkg;
+                    rest = (rest.substring(0, v.start()) + " " + rest.substring(v.end() + name.length())).replaceAll("\\s+", " ").trim();
+                    break search;
+                }
+            }
+        }
+        String mode = "";
+        Matcher md = NAV_MODE.matcher(rest);
+        if (md.find()) {
+            String w = md.group(1);
+            mode = w.matches("ברגל|בהליכה|הליכה") ? "w" : w.startsWith("באופנ") ? "b"
+                    : w.matches("ברכב.*|באוטו|במכונית|בנסיעה") ? "d" : "transit";
+            rest = (rest.substring(0, md.start()) + " " + rest.substring(md.end())).replaceAll("\\s+", " ").trim();
+        }
+        if (rest.isEmpty()) {
+            // "נווט עם וייז", "פתח ניווט" - בלי יעד: פותחים את האפליקציה
+            if (named == null && !verb.matches("(פתח|תפתח|התחל|תתחיל) ניווט")) return null;
+            Env.App a = named != null ? NavApps.installed(named, apps) : NavApps.choose(apps, null, env.pref(NavApps.PREF, ""), mode, false, false);
+            if (a == null) {
+                return named == null ? null : Reply.fail(NavApps.label(named, apps) + " לא מותקנת במכשיר.").icon("navigation");
+            }
+            return new Reply("פותח את " + a.label).icon("navigation").act(Action.OPEN_APP, null, a.pkg);
+        }
+        String from = "", to;
+        if (rest.equals("הביתה")) {
+            to = rest;
+        } else if ((m = NAV_FROM_TO.matcher(rest)).find()) {
+            from = m.group(1).trim();
+            to = m.group(2).trim();
+        } else if ((m = NAV_TO.matcher(rest)).find()) {
+            to = m.group(1).trim();
+            if (m.group(2) != null) from = m.group(2);
+            // "ניווט לוד": ה-ל' היא חלק מהשם
+            if (rest.startsWith("ל") && Places.coords(to) == null && Places.coords(rest) != null) to = rest;
+        } else if (verb.matches(NAV_STRONG) && !rest.matches("^(מן |מ-?)(" + HERE_WORDS + "|הבית)$")) {
+            to = rest; // "ניווט ירושלים"
+        } else {
+            return null;
+        }
+        if (from.matches("^(" + HERE_WORDS + ")$")) from = "";
+        if (to.isEmpty() || to.matches("^(" + HERE_WORDS + ")$")) return null;
+        String home = env.pref("home_address", "").trim();
+        boolean toHome = to.matches(HOME_WORDS), fromHome = from.matches(HOME_WORDS);
+        if ((toHome || fromHome) && home.isEmpty()) {
+            return Reply.fail("לא הוגדרה כתובת בית. אפשר להגדיר בהגדרות.").icon("navigation").act(Action.OUR_SETTINGS, "הגדרות", "places", "settings");
+        }
+        String toShown = toHome ? "הבית - " + home : to, fromShown = fromHome ? "הבית" : from;
+        if (toHome) to = home;
+        if (fromHome) from = home;
+
+        boolean hasFrom = !from.isEmpty();
+        double[] toLL = toHome ? null : Places.coords(to), fromLL = hasFrom && !fromHome ? Places.coords(from) : null;
+        boolean coords = toLL != null && (!hasFrom || fromLL != null);
+        Env.App app = NavApps.choose(apps, named, env.pref(NavApps.PREF, ""), mode, hasFrom, coords);
+        String pkg = app == null ? "" : app.pkg;
+
+        String modeName = "w".equals(mode) ? "ברגל" : "b".equals(mode) ? "באופניים" : "transit".equals(mode) ? "בתחבורה ציבורית" : "d".equals(mode) ? "ברכב" : "";
+        StringBuilder body = new StringBuilder();
+        if (hasFrom) body.append("מ: ").append(fromShown).append('\n');
+        body.append("אל: ").append(toShown);
+        if (!modeName.isEmpty()) body.append('\n').append(modeName);
+        if (app != null) {
+            body.append("\nנפתח ב").append(app.label.matches("^[A-Za-z].*") ? "-" : "").append(app.label).append('.');
+            for (String s : NavApps.limits(pkg, app.label, mode, hasFrom, coords)) body.append('\n').append(s);
+        } else {
+            body.append("\nנפתחת אפליקציית הניווט.");
+        }
+        if (named != null && NavApps.installed(named, apps) == null) {
+            body.append('\n').append(NavApps.label(named, apps)).append(" לא מותקנת במכשיר.");
+        }
+        Reply r = new Reply(toHome ? "ניווט הביתה" : hasFrom ? "מסלול" : "ניווט", "navigation", body.toString());
+        r.speech = "פותח ניווט " + (toHome ? "הביתה" : (to.startsWith("ה") ? "אל " : "ל") + to) + (hasFrom ? " מ" + fromShown : "") + (modeName.isEmpty() ? "" : " " + modeName)
+                + (app != null && apps.size() > 1 ? " ב" + NavApps.spoken(pkg, apps) : "");
+        String tail = "|" + from + "|" + mode + "|";
+        String ll = "|" + latLon(toLL) + "|" + latLon(fromLL);
+        r.act(Action.NAVIGATE, null, to + tail + pkg + ll);
+        // שאר אפליקציות הניווט שמותקנות - כפתורים, לבחירה אחרת הפעם
+        int chips = 0;
+        for (Env.App other : apps) {
+            if (other.pkg.equals(pkg) || chips >= 3) continue;
+            r.act(Action.NAVIGATE, other.label, to + tail + other.pkg + ll, "navigation");
+            chips++;
+        }
+        return r;
+    }
+
+    private static String latLon(double[] ll) {
+        return ll == null ? "" : String.format(Locale.ROOT, "%.5f,%.5f", ll[0], ll[1]);
+    }
+
+    private static final Pattern NAV_DEFAULT = Pattern.compile(
+            "^(?:(?:מעכשיו|מהיום|מעתה|מכאן והלאה|תמיד) (?:תנווט|נווט|תנווטי|נווטי)|(?:תנווט|נווט|תנווטי|נווטי) תמיד)(?: רק)? (?:עם |באמצעות |דרך |ב-|ב)(.+)$"
+            + "|^(?:קבע|תקבע|קבעי|תקבעי|הגדר|תגדיר|שים|תשים) (?:את )?(.+?) (?:כ|בתור )(?:אפליקציית (?:ה)?ניווט(?: (?:ה)?קבועה)?|ברירת (?:ה)?מחדל לניווט|אפליקציה לניווט)$");
+
+    /** "מעכשיו תנווט עם וייז" / "תקבע את מוביט כאפליקציית ניווט" / "תנווט לפי הבקשה" / "באיזו אפליקציה אתה מנווט". */
+    Reply navDefault(String t) {
+        if (t.matches("^(תנווט|נווט|תנווטי|נווטי) (לפי הבקשה|אוטומטית|בלי אפליקציה קבועה)$"
+                + "|^(בטל|תבטל|מחק|תמחק|הסר|תסיר) (את )?(ה)?אפליקציי?ת (ה)?ניווט (ה)?קבועה$")) {
+            env.setPref(NavApps.PREF, null);
+            return new Reply("ניווט לפי הבקשה", "navigation", "מעכשיו אבחר אפליקציה לפי הבקשה: Waze ברכב, Moovit בתחבורה ציבורית, "
+                    + "מפות Google ברגל ובמסלול ממקום אחר (מה שמותקן).");
+        }
+        if (t.matches("^(מה|איזו|איזה) (ה)?אפליקציי?ת (ה)?ניווט( שלי| הקבועה)?$|^באיזו אפליקציה (אתה מנווט|את מנווטת|תנווט|תנווטי|מנווטים)$")) {
+            List<Env.App> apps = env.navApps();
+            Env.App d = NavApps.installed(env.pref(NavApps.PREF, ""), apps);
+            StringBuilder sb = new StringBuilder(d != null ? "אפליקציית הניווט הקבועה: " + d.label + "." : "אין אפליקציה קבועה - אני בוחר לפי הבקשה.");
+            if (!apps.isEmpty()) {
+                sb.append("\nמותקנות: ");
+                for (int i = 0; i < apps.size(); i++) sb.append(i > 0 ? ", " : "").append(apps.get(i).label);
+            }
+            sb.append("\nלשינוי: \"מעכשיו תנווט עם …\" או בהגדרות ← מקום וזמנים.");
+            return new Reply("אפליקציית ניווט", "navigation", sb.toString());
+        }
+        Matcher m = NAV_DEFAULT.matcher(t);
+        if (!m.find()) return null;
+        String name = (m.group(1) != null ? m.group(1) : m.group(2)).trim();
+        List<Env.App> apps = env.navApps();
+        String pkg = NavApps.match(name, apps);
+        if (pkg == null) return Reply.fail("לא מצאתי אפליקציית ניווט בשם \"" + name + "\".").icon("navigation");
+        Env.App a = NavApps.installed(pkg, apps);
+        if (a == null) return Reply.fail(NavApps.label(pkg, apps) + " לא מותקנת במכשיר.").icon("navigation");
+        env.setPref(NavApps.PREF, a.pkg);
+        Reply r = new Reply("אפליקציית ניווט", "navigation", "מעכשיו אנווט עם " + a.label
+                + ". כשהיא לא יודעת לעשות משהו (למשל מסלול ממקום אחר) - אבחר אחרת ואגיד.");
+        r.speech = "מעכשיו אנווט עם " + NavApps.spoken(a.pkg, apps);
+        return r;
+    }
+
+    /** "איפה תחנת הדלק הקרובה", "חפש לי בית מרקחת קרוב". */
+    private static final Pattern NEARBY = Pattern.compile("^(?:(?:איפה|היכן)(?: יש| נמצא| נמצאת| נמצאים| נמצאות)?|(?:חפש|תחפש|חפשי|תחפשי|מצא|תמצא|מצאי|תמצאי)(?: לי)?)"
+            + "\\s+(?:את )?(.+?)\\s+(הכי קרוב|הכי קרובה|הכי קרובים|הכי קרובות|הקרוב|הקרובה|הקרובים|הקרובות|קרוב|קרובה|קרובים|קרובות)"
+            + "(?: אליי| אלי| לכאן| לפה| לידי| מכאן| באזור| בסביבה)?$");
+    /** "הראה את חיפה במפה", "תראה לי במפה את הכותל", "איפה זה טבריה במפה", "מפה של צפת". */
+    private static final Pattern ON_MAP = Pattern.compile("^(?:(?:הראה|תראה|הצג|תציג|הראי|תראי)(?: לי)?(?: את)? (.+?) (?:במפה|על המפה|במפות)"
+            + "|(?:הראה|תראה|הצג|תציג|הראי|תראי)(?: לי)? (?:במפה|על המפה|במפות)(?: את)? (.+)"
+            + "|(?:איפה|היכן)(?: נמצא| נמצאת| נמצאים| זה)? (.+?) (?:במפה|על המפה)"
+            + "|(?:(?:פתח|תפתח|הראה|תראה|הצג|תציג) )?(?:לי )?(?:את )?(?:ה)?מפה של (.+))$");
+
+    Reply mapSearch(String t) {
+        Matcher m = NEARBY.matcher(t);
+        if (m.find()) {
+            String what = m.group(1).trim();
+            // "המניין הקרוב", "החג הקרוב" - לא מקום
+            if (what.matches(".*(מניין|מנין|תפילה|שחרית|מנחה|ערבית|חג|שבת|תזכורת|אירוע|פגישה|ראש חודש|צום|שעה|זמן).*")) return null;
+            // "התחנה הקרובה" -> "תחנה": שם התואר המיודע מעיד שה-ה' היא ה' הידיעה
+            if (m.group(2).startsWith("ה") && what.startsWith("ה") && what.length() > 3) what = what.substring(1);
+            Reply r = new Reply("חיפוש במפה", "location", what + " - קרוב למיקום שלך\nנפתחת המפה.");
+            r.speech = "מחפש " + what + " קרוב אליך";
+            r.act(Action.MAP, null, what + "|" + NavApps.mapApp(env.navApps(), env.pref(NavApps.PREF, "")));
+            return r;
+        }
+        m = ON_MAP.matcher(t);
+        if (!m.find()) return null;
+        String place = null;
+        for (int g = 1; g <= 4 && place == null; g++) place = m.group(g);
+        place = place == null ? "" : place.trim();
+        if (place.isEmpty()) return null;
+        Reply r = new Reply("במפה", "location", place + "\nנפתחת המפה.");
+        r.speech = "פותח את " + place + " במפה";
+        r.act(Action.MAP, null, place + "|" + NavApps.mapApp(env.navApps(), env.pref(NavApps.PREF, "")));
         return r;
     }
 

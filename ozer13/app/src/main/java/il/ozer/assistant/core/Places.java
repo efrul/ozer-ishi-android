@@ -21,6 +21,22 @@ public final class Places {
         return Zmanim.CANDLE_NAMES.clone();
     }
 
+    /** {רוחב, אורך} של עיר מהרשימה לפי השם ("ירושלים" = מרכז העיר), או null. */
+    public static double[] coords(String name) {
+        String n = name == null ? "" : name.trim();
+        if (n.isEmpty()) return null;
+        Zmanim.City first = null;
+        for (Zmanim.City c : Zmanim.CITIES) {
+            if (c.name.equals(n)) return new double[]{c.lat, c.lon};
+            int dash = c.name.indexOf(" - ");
+            if (dash > 0 && c.name.substring(0, dash).equals(n)) {
+                if (c.name.contains("מרכז")) return new double[]{c.lat, c.lon};
+                if (first == null) first = c;
+            }
+        }
+        return first == null ? null : new double[]{first.lat, first.lon};
+    }
+
     /** {אינדקס העיר הקרובה, מרחק בק"מ}. */
     public static double[] nearest(double lat, double lon) {
         int best = 0;

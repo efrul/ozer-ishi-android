@@ -1,5 +1,6 @@
 package il.ozer.assistant.ui;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.SearchManager;
 import android.app.StatusBarManager;
@@ -35,6 +36,7 @@ import java.util.List;
 import il.ozer.assistant.R;
 import il.ozer.assistant.core.Action;
 import il.ozer.assistant.core.Env;
+import il.ozer.assistant.core.NavApps;
 import il.ozer.assistant.core.Reply;
 import il.ozer.assistant.core.Txt;
 import il.ozer.assistant.sys.AndroidEnv;
@@ -159,6 +161,9 @@ final class Actions {
                 case Action.NAVIGATE:
                     navigate(act, arg);
                     return;
+                case Action.MAP:
+                    map(act, arg);
+                    return;
                 case Action.MINYAN: {
                     Intent i = Minyanim.open(act, arg.isEmpty() ? -1 : (int) num(arg, -1));
                     if (i == null) act.notice(R.string.no_app_for_action);
@@ -263,10 +268,16 @@ final class Actions {
         }
     }
 
+    /** חיוג אמיתי. בפעם הראשונה מתבקשת הרשאת החיוג; רק אם היא נדחתה - נפתח החייגן עם המספר. */
     private static void call(BaseActivity act, String number) {
-        Uri tel = Uri.fromParts("tel", number, null);
-        boolean can = AndroidEnv.granted(act, Env.PHONE);
-        start(act, new Intent(can ? Intent.ACTION_CALL : Intent.ACTION_DIAL, tel), true);
+        callIntent(act, new Intent(Intent.ACTION_CALL, Uri.fromParts("tel", number, null)));
+    }
+
+    private static void callIntent(BaseActivity act, Intent call) {
+        act.askPermissions(new String[]{Manifest.permission.CALL_PHONE}, () -> start(act, call, true), () -> {
+            act.notice(R.string.call_needs_permission);
+            start(act, new Intent(call).setAction(Intent.ACTION_DIAL), true);
+        });
     }
 
     private static void intent(BaseActivity act, String uri) throws Exception {
@@ -276,7 +287,10 @@ final class Actions {
         i.setFlags(i.getFlags() & ~(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                 | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION));
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        if (Intent.ACTION_CALL.equals(i.getAction()) && !AndroidEnv.granted(act, Env.PHONE)) i.setAction(Intent.ACTION_DIAL);
+        if (Intent.ACTION_CALL.equals(i.getAction())) {
+            callIntent(act, i);
+            return;
+        }
         start(act, i, true);
     }
 
@@ -369,14 +383,74 @@ final class Actions {
 
     // ---------- ניווט וחיפוש ----------
 
-    private static void navigate(BaseActivity act, String dest) {
-        boolean coords = dest.matches("^-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?$");
-        String q = Uri.encode(dest.trim());
-        Intent waze = new Intent(Intent.ACTION_VIEW, Uri.parse(coords
-                ? "https://waze.com/ul?ll=" + dest.replace(" ", "") + "&navigate=yes"
-                : "https://waze.com/ul?q=" + q + "&navigate=yes")).setPackage("com.waze");
-        if (tryStart(act, waze) || tryStart(act, new Intent(Intent.ACTION_VIEW, Uri.parse("google.navigation:q=" + q)))
-                || tryStart(act, new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + q)))) {
+    /** arg כמו ב-{@link Action#NAVIGATE}: "יעד|מוצא|אופן|חבילה|lat,lon יעד|lat,lon מוצא". */
+    private static void navigate(BaseActivity act, String arg) {
+        String[] p = split(arg, 6);
+        String dest = p[0].trim(), from = p[1].trim(), mode = p[2].trim(), pkg = p[3].trim(), destLL = p[4].trim(), fromLL = p[5].trim();
+        boolean ok = !pkg.isEmpty() && (tryStart(act, navIntent(pkg, dest, from, mode, destLL, fromLL))
+                || tryStart(act, geo(dest, destLL).setPackage(pkg)));
+        if (!ok) {
+            // בלי אפליקציה מסוימת (או שהיא לא נפתחה): Waze, מפות Google, ואז כל אפליקציית מפות
+            String q = Uri.encode(dest);
+            ok = from.isEmpty() && tryStart(act, navIntent(NavApps.WAZE, dest, "", "", destLL, ""))
+                    || tryStart(act, navIntent(NavApps.GOOGLE, dest, from, mode, destLL, fromLL))
+                    || tryStart(act, viewUri("google.navigation:q=" + q))
+                    || tryStart(act, geo(dest, destLL));
+        }
+        if (ok) act.launched();
+        else act.notice(R.string.no_app_for_action);
+    }
+
+    private static final String COORDS = "^-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?$";
+
+    /** הקישור העשיר ביותר שהאפליקציה מבינה; לאפליקציה לא מוכרת - geo: (יעד בלבד). */
+    static Intent navIntent(String pkg, String dest, String from, String mode, String destLL, String fromLL) {
+        String q = Uri.encode(dest);
+        if (NavApps.GOOGLE.equals(pkg)) {
+            if (!from.isEmpty() || "transit".equals(mode)) {
+                String travel = "w".equals(mode) ? "walking" : "b".equals(mode) ? "bicycling" : "transit".equals(mode) ? "transit" : "driving";
+                return viewUri("https://www.google.com/maps/dir/?api=1" + (from.isEmpty() ? "" : "&origin=" + Uri.encode(from))
+                        + "&destination=" + q + "&travelmode=" + travel).setPackage(pkg);
+            }
+            return viewUri("google.navigation:q=" + q + "&mode=" + (mode.isEmpty() || "transit".equals(mode) ? "d" : mode)).setPackage(pkg);
+        }
+        if (NavApps.WAZE.equals(pkg)) {
+            boolean coords = dest.matches(COORDS);
+            return viewUri(coords ? "https://waze.com/ul?ll=" + dest.replace(" ", "") + "&navigate=yes"
+                    : "https://waze.com/ul?q=" + q + "&navigate=yes").setPackage(pkg);
+        }
+        if (NavApps.MOOVIT.equals(pkg)) {
+            // https://moovit.com/developers/deeplinking/ - בלי קואורדינטות נפתחת המפה במיקום הנוכחי
+            StringBuilder u = new StringBuilder("moovit://directions?");
+            String[] d = destLL.split(",");
+            if (d.length == 2) u.append("dest_lat=").append(d[0]).append("&dest_lon=").append(d[1]).append('&');
+            u.append("dest_name=").append(q);
+            String[] o = fromLL.split(",");
+            if (!from.isEmpty() && o.length == 2) {
+                u.append("&orig_lat=").append(o[0]).append("&orig_lon=").append(o[1]).append("&orig_name=").append(Uri.encode(from));
+            }
+            u.append("&auto_run=true&partner_id=voice-assistant");
+            return viewUri(u.toString()).setPackage(pkg);
+        }
+        return geo(dest, destLL).setPackage(pkg);
+    }
+
+    /** geo: - עם קואורדינטות כשיש (כל אפליקציות המפות מבינות), אחרת חיפוש לפי שם. */
+    private static Intent geo(String dest, String ll) {
+        return ll.isEmpty() ? viewUri("geo:0,0?q=" + Uri.encode(dest)) : viewUri("geo:" + ll + "?q=" + ll + "(" + Uri.encode(dest) + ")");
+    }
+
+    private static Intent viewUri(String uri) {
+        return new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+    }
+
+    /** arg = "מה לחפש|חבילה": מקום במפה, או חיפוש בסביבה ("תחנת דלק"). */
+    private static void map(BaseActivity act, String arg) {
+        String[] p = split(arg, 2);
+        String q = Uri.encode(p[0].trim()), pkg = p[1].trim();
+        Intent geo = viewUri("geo:0,0?q=" + q);
+        if (!pkg.isEmpty() && tryStart(act, new Intent(geo).setPackage(pkg)) || tryStart(act, geo)
+                || tryStart(act, viewUri("https://www.google.com/maps/search/?api=1&query=" + q))) {
             act.launched();
         } else {
             act.notice(R.string.no_app_for_action);

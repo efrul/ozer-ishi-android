@@ -52,6 +52,8 @@
         <package android:name="com.meir.minyanimkrovim" />
         <package android:name="com.arlosoft.macrodroid" />
         <package android:name="com.waze" />
+        <package android:name="com.tranzmate" />
+        <package android:name="com.google.android.apps.maps" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

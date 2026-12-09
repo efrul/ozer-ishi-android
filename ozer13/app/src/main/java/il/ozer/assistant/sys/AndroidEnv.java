@@ -56,6 +56,7 @@ import java.util.List;
 import java.util.Map;
 
 import il.ozer.assistant.core.Env;
+import il.ozer.assistant.core.NavApps;
 
 /** המימוש של {@link Env} באנדרואיד: כל מה שהבינה צריכה מהטלפון. רץ בתהליכון של הבינה (לא בתהליכון הראשי). */
 public final class AndroidEnv implements Env {
@@ -492,6 +493,36 @@ public final class AndroidEnv implements Env {
         appCache = out;
         appAt = now;
         return out;
+    }
+
+    @Override
+    public List<App> navApps() {
+        return navApps(c);
+    }
+
+    /** אפליקציות שמקבלות יעד: כל מי שמטפל ב-geo:, ועוד Moovit (שלא בהכרח מטפלת בו). */
+    public static List<App> navApps(Context c) {
+        PackageManager pm = c.getPackageManager();
+        LinkedHashMap<String, App> out = new LinkedHashMap<>();
+        try {
+            Intent geo = new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=x"));
+            for (ResolveInfo ri : pm.queryIntentActivities(geo, 0)) {
+                String pkg = ri.activityInfo.packageName;
+                if (pkg.equals(c.getPackageName()) || out.containsKey(pkg)) continue;
+                out.put(pkg, new App(String.valueOf(ri.activityInfo.applicationInfo.loadLabel(pm)), pkg));
+            }
+        } catch (Throwable ignored) {
+        }
+        for (String pkg : new String[]{NavApps.MOOVIT, NavApps.WAZE, NavApps.GOOGLE}) {
+            if (out.containsKey(pkg)) continue;
+            try {
+                if (pm.getLaunchIntentForPackage(pkg) != null) {
+                    out.put(pkg, new App(String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0))), pkg));
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return new ArrayList<>(out.values());
     }
 
     @Override

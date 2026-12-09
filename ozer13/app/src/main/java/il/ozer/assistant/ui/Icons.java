@@ -100,6 +100,7 @@ final class Icons {
             case Action.OUR_SETTINGS: return R.drawable.ic_settings;
             case Action.WEB: return R.drawable.ic_search;
             case Action.NAVIGATE: return R.drawable.ic_navigation;
+            case Action.MAP: return R.drawable.ic_location;
             case Action.ALARM:
             case Action.SHOW_ALARMS: return R.drawable.ic_alarm;
             case Action.TIMER: return R.drawable.ic_timer;

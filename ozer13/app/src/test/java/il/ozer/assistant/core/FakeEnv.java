@@ -157,6 +157,13 @@ class FakeEnv implements Env {
         return new ArrayList<>(apps);
     }
 
+    final List<App> navApps = new ArrayList<>();
+
+    @Override
+    public List<App> navApps() {
+        return new ArrayList<>(navApps);
+    }
+
     @Override
     public boolean macroApp() {
         return macroApp;
