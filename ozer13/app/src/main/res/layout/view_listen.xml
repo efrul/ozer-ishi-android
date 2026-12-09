@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- לוח ההקשבה: מצב, עוצמת הקול, ומה שנשמע עד עכשיו -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/listen"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/dock_pad"
+    android:layout_marginEnd="@dimen/dock_pad"
+    android:orientation="vertical"
+    android:paddingTop="6dp"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <il.ozer.assistant.ui.LevelView
+            android:id="@+id/level"
+            android:layout_width="44dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="6dp"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/listen_state"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/state_listening"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="?attr/colorPrimary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/listen_cancel"
+            style="@style/Widget.Ozer.IconButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/cancel"
+            app:icon="@drawable/ic_close" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/partial"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bubble_live"
+        android:hint="@string/listening_hint"
+        android:maxLines="4"
+        android:minHeight="44dp"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp"
+        android:textAlignment="viewStart"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurface"
+        android:textColorHint="?attr/colorOnSurfaceVariant"
+        android:textDirection="anyRtl" />
+</LinearLayout>

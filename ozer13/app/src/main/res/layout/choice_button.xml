@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- בחירה מתוך רשימה (כמה אנשי קשר דומים, הקלטות...) - כפתור ברוחב מלא, הטקסט בתחילת השורה -->
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Ozer.Button.Tonal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="2dp"
+    android:layout_marginBottom="2dp"
+    android:gravity="center_vertical|start"
+    android:minHeight="48dp"
+    android:textAlignment="viewStart"
+    android:textDirection="anyRtl" />

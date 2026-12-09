@@ -201,6 +201,56 @@
     <string name="search">חיפוש</string>
     <string name="not_available">לא זמין במכשיר הזה</string>
 
+    <!-- הגדרות - תוספות -->
+    <string name="set_auto_call">חיוג בלי שאלת אישור</string>
+    <string name="set_auto_call_sum">״תתקשר לאמא״ מחייג מיד, בלי ״לחייג?״</string>
+    <string name="set_night">שקט בלילה</string>
+    <string name="set_night_sum">״נא לא להפריע״ בשעות הלילה (בלי גישה - רטט)</string>
+    <string name="set_night_from">תחילת הלילה</string>
+    <string name="set_night_to">סוף הלילה</string>
+    <string name="set_candles">הדלקת נרות</string>
+    <string name="set_home">כתובת הבית</string>
+    <string name="set_home_hint">לבקשה ״נווט הביתה״</string>
+    <string name="set_home_none">לא הוגדרה</string>
+    <string name="set_city_here">לפי המיקום הנוכחי</string>
+    <string name="set_city_found">העיר הקרובה: %1$s</string>
+    <string name="set_emergency_pick">בחירה מאנשי הקשר</string>
+    <string name="set_emergency_type">הקלדת מספר</string>
+    <string name="set_emergency_clear">בלי איש קשר לחירום</string>
+    <string name="set_zim_add">הוספת קובץ ZIM</string>
+    <string name="set_zim_checking">בודק את הקובץ…</string>
+    <string name="set_zim_added">הקובץ נוסף</string>
+    <string name="set_zim_remove_q">להסיר את %1$s מהרשימה? (הקובץ עצמו לא נמחק)</string>
+    <string name="set_minyan_missing">האפליקציה ״מניינים קרובים״ לא מותקנת</string>
+    <string name="set_keys_off">השירות כבוי - לחיצה להפעלה בהגדרות הנגישות</string>
+    <string name="set_history_q">למחוק את כל השיחה?</string>
+    <string name="set_tap_to_grant">לחיצה לאישור</string>
+    <string name="set_restricted_title">לפני שמפעילים</string>
+    <string name="set_no_commands_app">לא נמצאו אפליקציות</string>
+    <string name="set_no_shortcuts">אין במכשיר אפליקציות שמציעות קיצורים</string>
+    <string name="set_shortcut_failed">לא התקבל קיצור דרך</string>
+    <string name="set_say_name_help">במסך השיחה: אמרו את השם, בדיוק כמו שתגידו אותו כדי להפעיל.</string>
+    <string name="cmd_no_name">(בלי שם)</string>
+    <string name="cmd_macro_reply_q">המאקרו מחזיר תשובה לעוזר?</string>
+    <string name="yes">כן</string>
+    <string name="no">לא</string>
+    <string name="perm_g_contacts">אנשי קשר</string>
+    <string name="perm_g_phone">חיוג</string>
+    <string name="perm_g_calllog">יומן שיחות</string>
+    <string name="perm_g_sms">הודעות SMS</string>
+    <string name="perm_g_calendar">יומן</string>
+    <string name="perm_g_location">מיקום</string>
+    <string name="perm_g_mic">מיקרופון</string>
+    <string name="perm_g_notify">התראות</string>
+    <string name="macro_help">במאקרו דרואיד:
+
+1. טריגר: ״Intent Received״ עם הפעולה il.ozer.assistant.MACRO.
+2. מהטריגר מגיעים: name (שם המאקרו), text (המילים שאחרי השם) ו-reply_id.
+3. אפשר לבדוק את name בתנאי, כדי שמאקרו אחד יטפל בכמה פקודות.
+4. כדי לענות לעוזר (פקודה שסומן בה ״המאקרו מחזיר תשובה״): פעולה ״Send Intent״, סוג Broadcast, הפעולה il.ozer.assistant.REPLY, החבילה il.ozer.assistant, עם reply_id (אותו ערך שהגיע) ו-text (התשובה).
+
+התשובה מופיעה בכרטיס של הבקשה ומוקראת. קוד reply_id תקף דקה אחת.</string>
+
     <!-- פקודות -->
     <string name="cmd_type_title">מה הפקודה תעשה?</string>
     <string-array name="cmd_types">

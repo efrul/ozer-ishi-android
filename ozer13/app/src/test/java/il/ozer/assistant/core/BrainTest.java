@@ -184,6 +184,20 @@ public class BrainTest {
     }
 
     @Test
+    public void alarmOnFarDayRingsOnce() {
+        // אפליקציית השעון יודעת רק שעה או ימים קבועים בשבוע - ליום רחוק נקבעת תזכורת חד-פעמית עם צלצול
+        Reply a = say("תעיר אותי ביום שישי בשבע בבוקר");
+        assertNull(a.find(Action.ALARM));
+        List<Reminders.Item> all = Reminders.all(env);
+        assertEquals(1, all.size());
+        Calendar at = env.now();
+        at.setTimeInMillis(all.get(0).at);
+        assertEquals(Calendar.FRIDAY, at.get(Calendar.DAY_OF_WEEK));
+        assertEquals(7, at.get(Calendar.HOUR_OF_DAY));
+        assertNull(all.get(0).rule);
+    }
+
+    @Test
     public void calculator() {
         assertEquals("56", say("כמה זה 7 כפול 8").hero);
     }
@@ -203,6 +217,19 @@ public class BrainTest {
         boolean mda = false;
         for (Action a : r.actions) if (Action.CALL.equals(a.kind) && "101".equals(a.arg)) mda = true;
         assertTrue(mda);
+    }
+
+    @Test
+    public void emergencyContactFromSettings() {
+        // איש קשר שנבחר בהגדרות נשמר כ"שם|מספר" - עובד גם בלי הרשאת אנשי קשר
+        env.denied.add(Env.CONTACTS);
+        env.prefs.put("emergency", "אמא|052-111 2233");
+        Reply r = say("חירום");
+        assertTrue(r.text.contains("אמא"));
+        boolean callMom = false;
+        for (Action a : r.actions) if (Action.CALL.equals(a.kind) && "0521112233".equals(a.arg)) callMom = true;
+        assertTrue(callMom);
+        assertNotNull(r.find(Action.CONFIRM));
     }
 
     @Test

@@ -1,0 +1,527 @@
+package il.ozer.assistant.sys;
+
+import android.content.Context;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.Build;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import il.ozer.assistant.core.Brain;
+import il.ozer.assistant.core.Reply;
+import il.ozer.assistant.voice.Recognizer;
+import il.ozer.assistant.voice.Speaker;
+import il.ozer.assistant.voice.Speech;
+import il.ozer.assistant.voice.SystemRecognizer;
+
+/**
+ * הלב של התהליך: מחזיק את הבינה, ההכתבה, ההקראה וההיסטוריה מעבר למסכים (וסיבובי מסך).
+ * הבקשות רצות בתהליכון "brain"; כל השאר - בתהליכון הראשי. המסכים נרשמים כ-{@link Listener}.
+ */
+public final class Core {
+    public interface Listener {
+        /** השיחה השתנתה: index = הפריט שנוסף/עודכן; -1 = הכול התחלף. */
+        void onHistory(int index, boolean added);
+
+        /** תשובה חדשה (גם המשך): המסך מבצע את הפעולות האוטומטיות שלה. */
+        void onReply(Reply r, Entry e, boolean voice);
+
+        /** חושב / מקריא השתנה. */
+        void onState();
+
+        /** לפתוח שוב את המיקרופון (העוזר שאל שאלה, מצב רשימה או הכתבה). */
+        void onListenAgain();
+    }
+
+    /** תוכן הלוח האחרון שהמסך ראה (אנדרואיד 10+ מרשה לקרוא את הלוח רק כשהאפליקציה בחזית). */
+    public static volatile String clip;
+
+    private static Core inst;
+
+    public static synchronized Core get(Context c) {
+        if (inst == null) inst = new Core(c.getApplicationContext());
+        return inst;
+    }
+
+    private static final int MAX_HISTORY = 300;
+
+    public final Context app;
+    public final AndroidEnv env;
+    public final Brain brain;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "brain");
+        t.setPriority(Thread.NORM_PRIORITY);
+        return t;
+    });
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final List<Entry> history = new ArrayList<>();
+    private final List<Listener> listeners = new ArrayList<>();
+    private long nextId = 1;
+    private int busy;
+    private Speaker speaker;
+    private Recognizer recognizer;
+    private Speech speech;
+    private int speechKind = -1;
+    private String askOnReturn;
+    /** כותרת המצב הפעיל (רשימה / הכתבה / מתן שם) - מתעדכנת אחרי כל בקשה, כדי שהמסך לא יחכה לבינה. */
+    private volatile String mode;
+    private final Runnable saveTask = this::save;
+
+    private Core(Context c) {
+        app = c;
+        env = new AndroidEnv(c);
+        brain = new Brain(env);
+        load();
+        Macro.listen(c, this::macroReply);
+    }
+
+    // ---------- מאזינים ----------
+
+    public void addListener(Listener l) {
+        if (!listeners.contains(l)) listeners.add(l);
+    }
+
+    public void removeListener(Listener l) {
+        listeners.remove(l);
+    }
+
+    private Listener top() {
+        return listeners.isEmpty() ? null : listeners.get(listeners.size() - 1);
+    }
+
+    private void changed(int index, boolean added) {
+        for (Listener l : new ArrayList<>(listeners)) l.onHistory(index, added);
+        main.removeCallbacks(saveTask);
+        main.postDelayed(saveTask, 800);
+    }
+
+    private void state() {
+        for (Listener l : new ArrayList<>(listeners)) l.onState();
+    }
+
+    // ---------- בקשות ----------
+
+    public List<Entry> entries() {
+        return history;
+    }
+
+    public boolean busy() {
+        return busy > 0;
+    }
+
+    /** בקשה מהמשתמש (הקלדה, הכתבה או כפתור). */
+    public void ask(String text, boolean voice) {
+        String t = text == null ? "" : text.trim();
+        if (t.isEmpty()) return;
+        stopSpeaking();
+        busy++;
+        state();
+        worker.execute(() -> {
+            boolean cont = brain.isContinue(t);
+            main.post(() -> {
+                if (!cont) add(Entry.user(nextId++, t, voice));
+            });
+            Reply r = brain.handle(t);
+            boolean want = brain.wantsListen();
+            mode = brain.mode();
+            main.post(() -> {
+                busy--;
+                apply(r, voice, want);
+            });
+        });
+    }
+
+    /** הבקשה שוב, בלי בועת בקשה נוספת (אחרי שאושרה הרשאה). */
+    public void retry(String text, boolean voice) {
+        if (text == null || text.trim().isEmpty()) return;
+        run(() -> brain.handle(text.trim()), voice);
+    }
+
+    /** כפתור "כן"/"שלח" של אישור. number - לחיוג אם האישור כבר לא בתוקף (כפתור ישן בשיחה). */
+    public void confirm(boolean voice, String number) {
+        run(() -> {
+            if (number != null && !number.isEmpty() && !brain.pending())
+                return new Reply("מתקשר…").icon("call").act(il.ozer.assistant.core.Action.CALL, null, number);
+            return brain.confirm();
+        }, voice);
+    }
+
+    /** כפתור "ביטול"/"לא" של אישור. */
+    public void cancel(boolean voice) {
+        run(() -> {
+            boolean had = brain.pending();
+            brain.cancelPending();
+            Reply r = new Reply(had ? "בוטל." : "אין מה לבטל.").icon("close");
+            r.speech = had ? "בוטל" : "";
+            return r;
+        }, voice);
+    }
+
+    public void cancelPending() {
+        worker.execute(() -> {
+            brain.cancelPending();
+            mode = brain.mode();
+        });
+    }
+
+    /** המצב הפעיל לפס העליון, או null. */
+    public String mode() {
+        return mode;
+    }
+
+    /** תשובה שנוצרה בממשק עצמו (הקלטה נשמרה, תמונה צולמה, הרשאה נדחתה) - נכנסת לשיחה כמו תשובה של העוזר. */
+    public void post(Reply r) {
+        apply(r, false, false);
+    }
+
+    /** הכפתורים של כרטיס שכבר טופל (אישור/ביטול) יורדים, כדי שלא ילחצו פעמיים. */
+    public void consume(Entry e) {
+        int i = history.indexOf(e);
+        if (i < 0 || e.actions.isEmpty()) return;
+        e.actions.clear();
+        changed(i, false);
+    }
+
+    /** תשובה למיקום שנמצא (פעולת LOCATE). */
+    public void located(double[] loc) {
+        run(() -> brain.located(loc), false);
+    }
+
+    private interface Job {
+        Reply run();
+    }
+
+    private void run(Job job, boolean voice) {
+        busy++;
+        state();
+        worker.execute(() -> {
+            Reply r = job.run();
+            boolean want = brain.wantsListen();
+            mode = brain.mode();
+            main.post(() -> {
+                busy--;
+                apply(r, voice, want);
+            });
+        });
+    }
+
+    private void apply(Reply r, boolean voice, boolean wantsListen) {
+        Entry e;
+        Entry last = lastReply();
+        if (r.append && last != null) {
+            last.append(r);
+            e = last;
+            changed(history.indexOf(last), false);
+        } else {
+            e = Entry.reply(nextId++, r);
+            add(e);
+        }
+        Listener l = top();
+        if (l != null) l.onReply(r, e, voice);
+        state();
+        boolean again = wantsListen && voice && Prefs.on(app, Prefs.FOLLOW, true);
+        String say = r.speakText();
+        if (shouldSpeak(voice) && say != null && !say.isEmpty()) speak(say, again);
+        else if (again) listenAgain();
+    }
+
+    private Entry lastReply() {
+        for (int i = history.size() - 1; i >= 0; i--) {
+            Entry e = history.get(i);
+            if (!e.isUser()) return e;
+        }
+        return null;
+    }
+
+    private void add(Entry e) {
+        history.add(e);
+        while (history.size() > MAX_HISTORY) history.remove(0);
+        changed(history.size() - 1, true);
+    }
+
+    public void clear() {
+        history.clear();
+        changed(-1, false);
+    }
+
+    /** "שיחה חדשה": הכול נמחק חוץ מהתשובה שאישרה את זה. */
+    public void clearExcept(Entry keep) {
+        history.clear();
+        if (keep != null) history.add(keep);
+        changed(-1, false);
+    }
+
+    /** עותק של השיחה (לביטול ניקוי). */
+    public List<Entry> snapshot() {
+        return new ArrayList<>(history);
+    }
+
+    public void restore(List<Entry> old) {
+        history.clear();
+        history.addAll(old);
+        changed(-1, false);
+    }
+
+    public void remove(Entry e) {
+        int i = history.indexOf(e);
+        if (i < 0) return;
+        history.remove(i);
+        changed(-1, false);
+    }
+
+    /** "מחק את הבקשה האחרונה": הבקשה הזו ותשובתה, וגם הבקשה שלפניה עם התשובות שלה. */
+    public void removeLastExchange(Entry current) {
+        int i = history.indexOf(current);
+        if (i < 0) i = history.size() - 1;
+        int users = 0;
+        while (i >= 0 && users < 2) {
+            if (history.get(i).isUser()) users++;
+            history.remove(i);
+            i--;
+        }
+        changed(-1, false);
+    }
+
+    /** בקשה שתישלח כשמסך השיחה יחזור לחזית (למשל "תן שם לפקודה החדשה" מההגדרות). */
+    public void askOnReturn(String text) {
+        askOnReturn = text;
+    }
+
+    public String takeAskOnReturn() {
+        String t = askOnReturn;
+        askOnReturn = null;
+        return t;
+    }
+
+    // ---------- תשובות ממאקרו דרואיד ----------
+
+    private void macroReply(String id, String text) {
+        main.post(() -> {
+            for (int i = history.size() - 1; i >= 0; i--) {
+                Entry e = history.get(i);
+                if (id.equals(e.waitId)) {
+                    Reply r = new Reply(text == null ? "(עדיין לא הגיעה תשובה)" : text);
+                    r.append = true;
+                    r.sep = "\n\n";
+                    e.append(r);
+                    changed(i, false);
+                    if (text != null && shouldSpeak(e.voice)) speak(text, false);
+                    return;
+                }
+            }
+        });
+    }
+
+    // ---------- הקראה ----------
+
+    public Speaker speaker() {
+        if (speaker == null) {
+            speaker = new Speaker(app);
+            speaker.setOnStateChanged(this::state);
+        }
+        speaker.setRate(rate());
+        return speaker;
+    }
+
+    float rate() {
+        try {
+            return Math.max(0.5f, Math.min(2f, Float.parseFloat(Prefs.get(app, Prefs.RATE, "1"))));
+        } catch (NumberFormatException e) {
+            return 1f;
+        }
+    }
+
+    public boolean shouldSpeak(boolean voice) {
+        String m = Prefs.get(app, Prefs.SPEAK, "voice");
+        return "always".equals(m) || "voice".equals(m) && voice;
+    }
+
+    public boolean speaking() {
+        return speaker != null && speaker.speaking();
+    }
+
+    public void speak(String text, boolean thenListen) {
+        speaker().say(text, ok -> {
+            if (ok && thenListen) listenAgain();
+        });
+    }
+
+    public void stopSpeaking() {
+        if (speaker != null) speaker.stop();
+    }
+
+    private void listenAgain() {
+        Listener l = top();
+        if (l != null) l.onListenAgain();
+    }
+
+    // ---------- הכתבה ----------
+
+    /** מנוע ההקשבה לפי ההגדרות (המובנה, אם המודל ארוז; אחרת של המערכת). */
+    public Speech speech() {
+        int kind = Prefs.num(app, Prefs.ENGINE, 0);
+        if (kind == 0 && !Recognizer.bundled(app)) kind = 1;
+        if (kind == 1 && !SystemRecognizer.available(app) && Recognizer.bundled(app)) kind = 0;
+        if (speech == null || kind != speechKind) {
+            if (speech != null) speech.cancel();
+            speech = kind == 0 ? recognizer() : new SystemRecognizer(app);
+            speechKind = kind;
+        }
+        return speech;
+    }
+
+    public Recognizer recognizer() {
+        if (recognizer == null) recognizer = new Recognizer(app);
+        return recognizer;
+    }
+
+    /** טעינת מודל ההכתבה מראש (כשהמסך נפתח), כדי שההקשבה הראשונה תתחיל מיד. */
+    public void preload() {
+        if (speech() instanceof Recognizer) ((Recognizer) speech).preload(null);
+    }
+
+    /** זיכרון נמוך: שחרור המודל אם לא מקשיבים עכשיו. */
+    public void trim() {
+        if (recognizer != null && !recognizer.listening()) {
+            recognizer.release();
+            recognizer = null;
+            if (speechKind == 0) {
+                speech = null;
+                speechKind = -1;
+            }
+        }
+    }
+
+    // ---------- מיקום ----------
+
+    private CancellationSignal locating;
+
+    /** מיקום עכשווי (עד 20 שניות), ואז התשובה מהבינה. */
+    public void locate() {
+        LocationManager lm = app.getSystemService(LocationManager.class);
+        if (lm == null || !AndroidEnv.granted(app, AndroidEnv.LOCATION)) {
+            located(null);
+            return;
+        }
+        if (locating != null) locating.cancel();
+        CancellationSignal cs = new CancellationSignal();
+        locating = cs;
+        boolean[] done = {false};
+        Runnable timeout = () -> {
+            if (done[0]) return;
+            done[0] = true;
+            cs.cancel();
+            located(env.lastLocation());
+        };
+        main.postDelayed(timeout, 20000);
+        try {
+            String provider = Build.VERSION.SDK_INT >= 31 && lm.hasProvider(LocationManager.FUSED_PROVIDER) ? LocationManager.FUSED_PROVIDER
+                    : lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
+            if (Build.VERSION.SDK_INT >= 30) {
+                lm.getCurrentLocation(provider, cs, app.getMainExecutor(), loc -> {
+                    if (done[0]) return;
+                    done[0] = true;
+                    main.removeCallbacks(timeout);
+                    located(loc != null ? toArray(loc) : env.lastLocation());
+                });
+            } else {
+                //noinspection deprecation
+                lm.requestSingleUpdate(provider, new android.location.LocationListener() {
+                    @Override
+                    public void onLocationChanged(Location loc) {
+                        if (done[0]) return;
+                        done[0] = true;
+                        main.removeCallbacks(timeout);
+                        located(toArray(loc));
+                    }
+
+                    @Override
+                    public void onProviderDisabled(String p) {
+                    }
+
+                    @Override
+                    public void onProviderEnabled(String p) {
+                    }
+
+                    @Override
+                    public void onStatusChanged(String p, int status, android.os.Bundle extras) {
+                    }
+                }, Looper.getMainLooper());
+            }
+        } catch (Throwable e) {
+            Logs.w(app, "מיקום: " + e);
+            main.removeCallbacks(timeout);
+            if (!done[0]) {
+                done[0] = true;
+                located(env.lastLocation());
+            }
+        }
+    }
+
+    private static double[] toArray(Location l) {
+        return new double[]{l.getLatitude(), l.getLongitude(), l.getAccuracy(), l.getTime()};
+    }
+
+    // ---------- שמירה ----------
+
+    private File historyFile() {
+        return new File(app.getFilesDir(), "history.json");
+    }
+
+    private void load() {
+        try (FileInputStream in = new FileInputStream(historyFile())) {
+            byte[] b = new byte[(int) historyFile().length()];
+            int n = 0;
+            while (n < b.length) {
+                int k = in.read(b, n, b.length - n);
+                if (k < 0) break;
+                n += k;
+            }
+            JSONArray a = new JSONArray(new String(b, 0, n, StandardCharsets.UTF_8));
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject o = a.optJSONObject(i);
+                if (o == null) continue;
+                Entry e = Entry.fromJson(o);
+                history.add(e);
+                nextId = Math.max(nextId, e.id + 1);
+            }
+        } catch (Throwable ignored) {
+            // אין עדיין היסטוריה, או קובץ פגום - מתחילים שיחה חדשה
+        }
+    }
+
+    private void save() {
+        final String json;
+        try {
+            JSONArray a = new JSONArray();
+            for (Entry e : history) a.put(e.toJson());
+            json = a.toString();
+        } catch (Throwable e) {
+            return;
+        }
+        worker.execute(() -> {
+            File f = historyFile(), tmp = new File(f.getPath() + ".tmp");
+            try (FileOutputStream out = new FileOutputStream(tmp)) {
+                out.write(json.getBytes(StandardCharsets.UTF_8));
+                out.getFD().sync();
+            } catch (Throwable e) {
+                return;
+            }
+            //noinspection ResultOfMethodCallIgnored
+            tmp.renameTo(f);
+        });
+    }
+}

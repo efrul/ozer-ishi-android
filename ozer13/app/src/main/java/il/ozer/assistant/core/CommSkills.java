@@ -551,7 +551,17 @@ final class CommSkills {
     Reply emergency() {
         String em = env.pref("emergency", "").trim();
         String num = null, name = null;
-        if (!em.isEmpty()) {
+        int bar = em.indexOf('|');
+        if (bar >= 0) {
+            // נבחר מאנשי הקשר בהגדרות: "שם|מספר" - לא צריך הרשאת אנשי קשר ברגע החירום
+            String digits = em.substring(bar + 1).replaceAll("[^0-9+*#]", "");
+            name = em.substring(0, bar).trim();
+            em = name;
+            if (digits.replace("+", "").length() >= 3) {
+                num = digits;
+                if (name.isEmpty()) name = digits;
+            }
+        } else if (!em.isEmpty()) {
             String raw = Brain.rawNumber(em);
             if (raw != null) {
                 num = raw;

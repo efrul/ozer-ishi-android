@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- שורת הבקשה: שדה הקלדה בתוך "גלולה", ולידו כפתור המיקרופון הגדול (גם יעד ברור למקשים). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dock"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/dock_pad"
+    android:paddingTop="@dimen/dock_pad"
+    android:paddingEnd="@dimen/dock_pad"
+    android:paddingBottom="@dimen/dock_pad">
+
+    <LinearLayout
+        android:id="@+id/input_box"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/dock_bg"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/mic_size"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/input"
+            style="@style/Widget.Ozer.Input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:autofillHints="no"
+            android:hint="@string/hint_input"
+            android:importantForAutofill="no" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/send"
+            style="@style/Widget.Ozer.IconButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/send"
+            android:visibility="gone"
+            app:icon="@drawable/ic_send"
+            app:iconTint="?attr/colorPrimary" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/mic"
+        style="@style/Widget.Ozer.IconButton.Filled"
+        android:layout_width="@dimen/mic_size"
+        android:layout_height="@dimen/mic_size"
+        android:layout_marginStart="8dp"
+        android:contentDescription="@string/mic_start"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        app:icon="@drawable/ic_mic"
+        app:iconSize="26dp"
+        app:shapeAppearance="@style/ShapeAppearance.Ozer.Full" />
+</LinearLayout>

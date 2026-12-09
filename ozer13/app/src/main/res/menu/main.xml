@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/m_speak"
+        android:icon="@drawable/ic_volume_up"
+        android:title="@string/speak_on"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/m_help"
+        android:icon="@drawable/ic_help"
+        android:title="@string/menu_help"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/m_clear"
+        android:icon="@drawable/ic_clear_all"
+        android:title="@string/menu_clear"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/m_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/menu_settings"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/m_update"
+        android:icon="@drawable/ic_update"
+        android:title="@string/menu_update"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/m_about"
+        android:icon="@drawable/ic_info"
+        android:title="@string/menu_about"
+        app:showAsAction="never" />
+</menu>
