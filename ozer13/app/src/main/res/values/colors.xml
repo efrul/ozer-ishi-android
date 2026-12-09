@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- הווידג׳ט מצויר בהקשר של מסך הבית, ולכן צבעים קבועים ולא תכונות של ערכת הנושא -->
+    <color name="widget_bg">@color/brand_surface_container_high</color>
+    <color name="widget_on_bg">@color/brand_on_surface_variant</color>
+    <color name="widget_accent">@color/brand_primary</color>
+    <color name="widget_on_accent">@color/brand_on_primary</color>
+    <color name="ring_bg">@color/brand_primary</color>
+</resources>

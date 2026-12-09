@@ -1,0 +1,116 @@
+plugins {
+    id 'com.android.application'
+}
+
+// גרסה: ב-CI מועברים -PvCode=<מספר הריצה> -PvName=v1.N (לפי מספר התגיות ozer13-v1.* הקיימות)
+def vCode = (project.findProperty('vCode') ?: '1') as int
+def vName = (project.findProperty('vName') ?: 'dev') as String
+
+android {
+    namespace 'il.ozer.assistant'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'il.ozer.assistant'
+        minSdk 26
+        targetSdk 35
+        versionCode vCode
+        versionName vName
+        ndk {
+            // מכשירים של 64 ו-32 ביט, ו-x86_64 לבדיקה במחשב ובאמולטור
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+        // האפליקציה בעברית בלבד: מחרוזות הספריות רק בעברית (וברירת המחדל)
+        resourceConfigurations += ['iw']
+        buildConfigField 'String', 'UPDATE_REPO', '"efrul/ozer-ishi-android"'
+        buildConfigField 'String', 'TAG_PREFIX', '"ozer13-v"'
+    }
+
+    signingConfigs {
+        debug {
+            // המפתח הקבוע של המאגר: עדכונים מותקנים מעל הגרסה הקודמת (גם עדכון מתוך האפליקציה)
+            storeFile rootProject.file('../app/debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // מודל ההכתבה לא דחוס: נטען ישירות מה-APK (mmap), בלי עותק נוסף בזיכרון הטלפון
+    androidResources {
+        noCompress 'onnx'
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging true   // ספריות דחוסות: APK קטן יותר להורדה
+        }
+        resources {
+            excludes += ['META-INF/versions/**', 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES']
+        }
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.all {
+            testLogging {
+                events 'failed', 'skipped'
+                exceptionFormat 'full'
+                showStandardStreams = true
+            }
+            // בדיקת ההכתבה מול המודל האמיתי - רק כשה-CI הוריד אותו (אחרת מדולגת)
+            systemProperty 'asr.dir', System.getenv('ASR_DIR') ?: ''
+            systemProperty 'asr.audio', System.getenv('ASR_AUDIO') ?: ''
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core:1.16.0'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'com.google.android.material:material:1.13.0'
+    // הכתבה אופליין: ONNX Runtime (Java API) - בלי קוד נייטיב משלנו
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0'
+    // פענוח קבצי ZIM: zstd (נייטיב, עם גיבוי Java טהור) ו-xz
+    implementation 'com.github.luben:zstd-jni:1.5.5-6@aar'
+    implementation 'io.airlift:aircompressor:0.27'
+    implementation 'org.tukaani:xz:1.9'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+    // בדיקת ההכתבה ב-JVM: אותו API של ONNX Runtime, עם הספרייה ל-Linux
+    testImplementation 'com.microsoft.onnxruntime:onnxruntime:1.22.0'
+}
+
+// בבדיקות ה-JVM - רק ONNX Runtime של המחשב (הספריות שבחבילת האנדרואיד לא נטענות ב-Linux)
+configurations.configureEach {
+    if (name.contains('UnitTest')) {
+        exclude group: 'com.microsoft.onnxruntime', module: 'onnxruntime-android'
+    }
+}

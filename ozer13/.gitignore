@@ -1,0 +1,6 @@
+.gradle/
+build/
+app/build/
+local.properties
+# מודל ההכתבה יורד ב-CI (72MB) - לא נשמר במאגר
+app/src/main/assets/asr/

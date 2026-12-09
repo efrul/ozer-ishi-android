@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- סגנונות הרכיבים. כל רכיב שאפשר להגיע אליו במקשים מקבל סימון מיקוד ברור (מסגרת בצבע הראשי). -->
+<resources>
+    <!-- כרטיס תשובה -->
+    <style name="Widget.Ozer.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="strokeColor">@color/focus_stroke</item>
+        <item name="strokeWidth">@dimen/focus_ring</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ozer.Card</item>
+    </style>
+
+    <style name="Widget.Ozer.Card.Accent">
+        <item name="cardBackgroundColor">?attr/colorSecondaryContainer</item>
+    </style>
+
+    <style name="Widget.Ozer.Card.Error">
+        <item name="cardBackgroundColor">?attr/colorErrorContainer</item>
+    </style>
+
+    <style name="ShapeAppearance.Ozer.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Ozer.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Ozer.Full" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- שבבי פעולה מתחת לתשובה -->
+    <style name="Widget.Ozer.Chip" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipIconTint">?attr/colorPrimary</item>
+        <item name="chipIconSize">18dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:stateListAnimator">@animator/focus_lift</item>
+    </style>
+
+    <!-- שבבי הצעה במסך הפתיחה -->
+    <style name="Widget.Ozer.Chip.Suggestion" parent="Widget.Material3.Chip.Suggestion">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:stateListAnimator">@animator/focus_lift</item>
+    </style>
+
+    <style name="Widget.Ozer.Toolbar" parent="Widget.Material3.Toolbar.Surface">
+        <item name="titleTextAppearance">@style/TextAppearance.Ozer.TopBarTitle</item>
+        <item name="subtitleTextAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:minHeight">@dimen/topbar_height</item>
+    </style>
+
+    <style name="TextAppearance.Ozer.TopBarTitle" parent="TextAppearance.Ozer.TitleLarge">
+        <item name="android:textSize">@dimen/topbar_title</item>
+    </style>
+
+    <style name="Widget.Ozer.Button" parent="Widget.Material3.Button">
+        <item name="strokeColor">@color/focus_stroke_on_primary</item>
+        <item name="strokeWidth">@dimen/focus_ring</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+    </style>
+
+    <style name="Widget.Ozer.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="strokeColor">@color/focus_stroke</item>
+        <item name="strokeWidth">@dimen/focus_ring</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+    </style>
+
+    <style name="Widget.Ozer.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="strokeColor">@color/focus_stroke</item>
+        <item name="strokeWidth">@dimen/focus_ring</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+    </style>
+
+    <style name="Widget.Ozer.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/outlined_stroke</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+    </style>
+
+    <!-- כפתורי סמל -->
+    <style name="Widget.Ozer.IconButton" parent="Widget.Material3.Button.IconButton">
+        <item name="strokeColor">@color/focus_stroke</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Ozer.IconButton.Tonal" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="strokeColor">@color/focus_stroke</item>
+        <item name="strokeWidth">2dp</item>
+    </style>
+
+    <style name="Widget.Ozer.IconButton.Filled" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="strokeColor">@color/focus_stroke_on_primary</item>
+        <item name="strokeWidth">3dp</item>
+    </style>
+
+    <!-- שדה הקלט בתחתית -->
+    <style name="Widget.Ozer.Input" parent="">
+        <item name="android:background">@null</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textDirection">anyRtl</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:minHeight">@dimen/input_min_height</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:imeOptions">actionSend|flagNoExtractUi</item>
+        <item name="android:inputType">textShortMessage|textMultiLine|textCapSentences</item>
+        <item name="android:maxLines">4</item>
+    </style>
+
+    <!-- שורה ברשימת ההגדרות -->
+    <style name="Ozer.SettingRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">@dimen/screen_pad</item>
+        <item name="android:paddingEnd">@dimen/screen_pad</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">@drawable/row_bg</item>
+        <item name="android:foreground">@drawable/focus_ring</item>
+    </style>
+</resources>

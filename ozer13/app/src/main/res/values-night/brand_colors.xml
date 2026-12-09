@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 color roles generated (material-color-utilities, TonalSpot 2021) from seed #1E6F7A - dark -->
+<resources>
+    <color name="brand_primary">#82D3E0</color>
+    <color name="brand_on_primary">#00363D</color>
+    <color name="brand_primary_container">#004F58</color>
+    <color name="brand_on_primary_container">#9EEFFD</color>
+    <color name="brand_secondary">#B1CBD0</color>
+    <color name="brand_on_secondary">#1C3438</color>
+    <color name="brand_secondary_container">#334B4F</color>
+    <color name="brand_on_secondary_container">#CDE7EC</color>
+    <color name="brand_tertiary">#BAC6EA</color>
+    <color name="brand_on_tertiary">#24304D</color>
+    <color name="brand_tertiary_container">#3B4664</color>
+    <color name="brand_on_tertiary_container">#DAE2FF</color>
+    <color name="brand_error">#FFB4AB</color>
+    <color name="brand_on_error">#690005</color>
+    <color name="brand_error_container">#93000A</color>
+    <color name="brand_on_error_container">#FFDAD6</color>
+    <color name="brand_surface">#0E1415</color>
+    <color name="brand_on_surface">#DEE3E5</color>
+    <color name="brand_on_surface_variant">#BFC8CA</color>
+    <color name="brand_surface_dim">#0E1415</color>
+    <color name="brand_surface_bright">#343A3B</color>
+    <color name="brand_surface_container_lowest">#090F10</color>
+    <color name="brand_surface_container_low">#171D1E</color>
+    <color name="brand_surface_container">#1B2122</color>
+    <color name="brand_surface_container_high">#252B2C</color>
+    <color name="brand_surface_container_highest">#303637</color>
+    <color name="brand_outline">#899294</color>
+    <color name="brand_outline_variant">#3F484A</color>
+    <color name="brand_inverse_surface">#DEE3E5</color>
+    <color name="brand_inverse_on_surface">#2B3133</color>
+    <color name="brand_inverse_primary">#006874</color>
+    <color name="brand_surface_variant">#3F484A</color>
+    <color name="brand_primary_fixed">#9EEFFD</color>
+    <color name="brand_primary_fixed_dim">#82D3E0</color>
+    <color name="brand_on_primary_fixed">#001F24</color>
+    <color name="brand_on_primary_fixed_variant">#004F58</color>
+</resources>

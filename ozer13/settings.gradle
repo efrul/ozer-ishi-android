@@ -1,0 +1,17 @@
+// עוזר - אפליקציה חדשה לאנדרואיד 13 (פרויקט Gradle נפרד מהאפליקציה הישנה שבשורש המאגר)
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'ozer13'
+include ':app'
