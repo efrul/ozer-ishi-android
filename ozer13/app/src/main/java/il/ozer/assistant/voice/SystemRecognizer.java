@@ -101,9 +101,11 @@ public final class SystemRecognizer implements Speech {
         i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
         i.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
         i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, app.getPackageName());
-        if (longForm) {
-            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L);
-            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L);
+        // אורך השקט בסוף דיבור: רק כשהוא שונה מהרגיל (לא כל מנוע מכבד את זה)
+        if (longForm || Recognizer.pauseIndex(app) != 1) {
+            long ms = Recognizer.endTenths(app, longForm) * 100L;
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, ms);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, ms);
         }
         active = true;
         l.onState(State.LISTENING);

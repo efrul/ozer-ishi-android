@@ -6,7 +6,7 @@
 
     <!-- רכיבי מערכת -->
     <string name="accessibility_label">עוזר: מקש עוצמה ופעולות מסך</string>
-    <string name="accessibility_desc">לחיצה ארוכה על מקש הגברת העוצמה פותחת הקשבה (לחיצה קצרה ממשיכה לשנות עוצמה כרגיל). בנוסף העוזר יכול לבצע בבקשה: חזרה, מסך הבית, אפליקציות אחרונות, התראות, הגדרות מהירות, נעילת מסך, צילום מסך והקראת הכתוב על המסך. שום מידע לא נשמר ולא נשלח.</string>
+    <string name="accessibility_desc">לחיצה ארוכה על מקש עוצמה (הגברה, או הנמכה לפי ההגדרות של העוזר) פותחת הקשבה (לחיצה קצרה ממשיכה לשנות עוצמה כרגיל). בנוסף העוזר יכול לבצע בבקשה: חזרה, מסך הבית, אפליקציות אחרונות, התראות, הגדרות מהירות, נעילת מסך, צילום מסך והקראת הכתוב על המסך. שום מידע לא נשמר ולא נשלח.</string>
     <string name="notify_listener_label">עוזר: הקראת התראות ושליטה במדיה</string>
     <string name="tile_label">עוזר</string>
     <string name="tile_subtitle">הקשבה</string>
@@ -136,6 +136,12 @@
         <item>מובנה, בלי אינטרנט</item>
         <item>של המערכת</item>
     </string-array>
+    <string name="set_pause">המתנה בסוף דיבור</string>
+    <string-array name="pauses">
+        <item>קצרה - שנייה</item>
+        <item>רגילה - שנייה וחצי</item>
+        <item>ארוכה - שתיים וחצי</item>
+    </string-array>
     <string name="set_theme">ערכת נושא</string>
     <string-array name="themes">
         <item>לפי המערכת</item>
@@ -144,11 +150,18 @@
     </string-array>
     <string name="set_dynamic">צבעים מהטפט</string>
     <string name="set_dynamic_sum">צבעי העוזר לפי הרקע שבחרת (Material You)</string>
+    <string name="set_awake">המסך נשאר דלוק</string>
+    <string name="set_awake_sum">כל עוד העוזר פתוח, המסך לא כבה לבד</string>
     <string name="set_assistant">עוזר ברירת המחדל</string>
     <string name="set_assistant_sum">לחיצה ארוכה על כפתור הבית או החלקה מהפינה פותחת את העוזר</string>
     <string name="set_assistant_help">במסך שייפתח: ״אפליקציה של עוזר דיגיטלי״ ← עוזר.</string>
     <string name="set_keys">מקש העוצמה ופעולות מסך</string>
-    <string name="set_keys_sum">לחיצה ארוכה על הגברת העוצמה פותחת הקשבה</string>
+    <string name="set_keys_sum">לחיצה ארוכה על מקש העוצמה פותחת הקשבה</string>
+    <string name="set_key">איזה מקש</string>
+    <string-array name="keys">
+        <item>הגברת עוצמה</item>
+        <item>הנמכת עוצמה</item>
+    </string-array>
     <string name="set_tile">אריח בהגדרות המהירות</string>
     <string name="set_tile_sum">הקשבה ישר מהחלונית העליונה</string>
     <string name="set_widget">וידג׳ט במסך הבית</string>
