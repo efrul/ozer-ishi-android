@@ -194,7 +194,7 @@ public class BrainTest {
         at.setTimeInMillis(all.get(0).at);
         assertEquals(Calendar.FRIDAY, at.get(Calendar.DAY_OF_WEEK));
         assertEquals(7, at.get(Calendar.HOUR_OF_DAY));
-        assertNull(all.get(0).rule);
+        assertFalse(all.get(0).repeats());
     }
 
     @Test
