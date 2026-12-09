@@ -28,6 +28,7 @@ public class CalcTest {
     @Test
     public void shownExpression() {
         assertEquals("7 * 8", Calc.eval("שבע כפול שמונה").expr);
+        assertEquals("15% מ-240", Calc.eval("15 אחוז מ240").expr);
     }
 
     @Test

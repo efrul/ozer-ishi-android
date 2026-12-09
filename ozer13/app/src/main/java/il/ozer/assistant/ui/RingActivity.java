@@ -16,6 +16,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
+import il.ozer.assistant.App;
 import il.ozer.assistant.R;
 import il.ozer.assistant.sys.AlarmReceiver;
 import il.ozer.assistant.sys.Core;
@@ -31,6 +32,7 @@ public final class RingActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        App.rtl(this);
         if (Build.VERSION.SDK_INT >= 27) {
             setShowWhenLocked(true);
             setTurnScreenOn(true);

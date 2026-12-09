@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# צילומי מסך של האפליקציה באמולטור (job "shots" ב-ozer13.yml): מסך רגיל ומסך קטן, בהיר וכהה.
+# צילומי מסך של האפליקציה באמולטור (job "shots" ב-ozer13.yml): מסך רגיל ומסך קטן, בהיר וכהה, וחלונות.
 # שימוש: bash ozer13/tools/shots.sh <תיקיית ה-APK> <תיקיית הפלט>
+# שפת האמולטור נשארת אנגלית בכוונה: כך בודקים שהאפליקציה עוברת לעברית ומימין לשמאל בעצמה.
 set -u
 APK_DIR="${1:-apk}"
 OUT="${2:-shots}"
 PKG=il.ozer.assistant
 MAIN="$PKG/.ui.MainActivity"
+QUICK="$PKG/.ui.QuickActivity"
 mkdir -p "$OUT"
 
 APK=$(ls "$APK_DIR"/*.apk | head -n 1)
@@ -25,6 +27,7 @@ adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard 2>/dev/null || true
 adb shell cmd uimode night no
+echo "timezone: $(adb shell getprop persist.sys.timezone | tr -d '\r')"
 
 # -g: כל ההרשאות מאושרות מראש (בלי חלונות הרשאה בצילומים)
 adb install -r -g "$APK" || { echo "install failed"; exit 1; }
@@ -42,6 +45,37 @@ ask() {
   sleep "${2:-2}"
 }
 
+quick_ask() {
+  adb shell "am start -W -a il.ozer.assistant.QUICK_ASK -n $QUICK --es text '$1'" >/dev/null
+}
+
+screen_size() {
+  # הגודל בפועל (Override אחרי wm size, אחרת Physical)
+  adb shell wm size | tr -d '\r' | awk -F': ' '/Physical/{p=$2} /Override/{o=$2} END{print (o != "" ? o : p)}'
+}
+
+swipe_up() {
+  local s w h
+  s=$(screen_size)
+  w=${s%x*}
+  h=${s#*x}
+  adb shell input swipe $((w / 2)) $((h * 3 / 4)) $((w / 2)) $((h / 4)) 400
+}
+
+tap_text() {
+  # לחיצה על רכיב לפי הטקסט שלו (uiautomator), בלי קואורדינטות קבועות
+  local b
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -F "text=\"$1\"" | head -n 1 \
+    | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p')
+  if [ -z "$b" ]; then
+    echo "tap_text: '$1' not found"
+    return 1
+  fi
+  set -- $b
+  adb shell input tap $((($1 + $3) / 2)) $((($2 + $4) / 2))
+}
+
 size_small() {
   # 320x427dp - טלפון קטן / טלפון מקשים
   adb shell wm size 640x854
@@ -56,8 +90,10 @@ size_normal() {
 }
 
 size_normal
+echo "screen: $(screen_size)"
 adb shell am start -W -n "$MAIN" >/dev/null
-shot 01-welcome 5
+# בהפעלה הראשונה המערכת מחילה את העברית ובונה את המסך מחדש
+shot 01-welcome 6
 
 size_small
 shot 02-welcome-small 3
@@ -76,49 +112,68 @@ shot 05-help 1
 ask "מתי השקיעה היום" 2
 ask "מה הפרשה השבוע" 2
 shot 06-chat-more 1
+ask "בוקר טוב" 3
+shot 07-summary 1
 
 adb shell cmd uimode night yes
-shot 07-chat-dark 4
+shot 08-chat-dark 4
 
 # החלון המהיר מעל מסך הבית
 adb shell input keyevent KEYCODE_HOME
 sleep 2
-adb shell "am start -W -a il.ozer.assistant.QUICK_ASK -n $PKG/.ui.QuickActivity --es text 'כמה סוללה נשארה'" >/dev/null
-shot 08-quick-dark 3
+quick_ask "כמה סוללה נשארה"
+shot 09-quick-dark 3
 adb shell input keyevent KEYCODE_BACK
 sleep 1
 
 adb shell am start -W -n "$PKG/.ui.SettingsActivity" >/dev/null
-shot 09-settings-dark 3
-adb shell input swipe 300 1600 300 500 300
-shot 10-settings-dark-2 2
+shot 10-settings-dark 3
+swipe_up
+shot 11-settings-dark-2 2
+swipe_up
+shot 12-settings-dark-3 2
 adb shell input keyevent KEYCODE_BACK
 
 adb shell cmd uimode night no
 sleep 2
 adb shell am start -W -n "$PKG/.ui.SettingsActivity" >/dev/null
-shot 11-settings 3
+shot 13-settings 3
+tap_text "הקראת תשובות" && shot 14-settings-dialog 2 && adb shell input keyevent KEYCODE_BACK
+sleep 1
+swipe_up
+swipe_up
+swipe_up
+swipe_up
+shot 15-settings-places 2
+tap_text "כתובת הבית" && shot 16-settings-input 2 && adb shell input keyevent KEYCODE_BACK && sleep 1 && adb shell input keyevent KEYCODE_BACK
+sleep 1
 adb shell input keyevent KEYCODE_BACK
 
 adb shell input keyevent KEYCODE_HOME
 sleep 1
-adb shell "am start -W -a il.ozer.assistant.QUICK_ASK -n $PKG/.ui.QuickActivity --es text 'מה הדף היומי'" >/dev/null
-shot 12-quick 3
+quick_ask "מה הדף היומי"
+shot 17-quick 3
 adb shell input keyevent KEYCODE_BACK
 sleep 1
 
 size_small
-adb shell "am start -W -a il.ozer.assistant.QUICK_ASK -n $PKG/.ui.QuickActivity --es text 'מה השעה'" >/dev/null
-shot 13-quick-small 3
+quick_ask "מה השעה"
+shot 18-quick-small 3
 adb shell input keyevent KEYCODE_BACK
 sleep 1
 adb shell am start -W -n "$PKG/.ui.SettingsActivity" >/dev/null
-shot 14-settings-small 3
+shot 19-settings-small 3
 adb shell input keyevent KEYCODE_BACK
 size_normal
 
 adb shell "am start -W -n $PKG/.ui.RingActivity --ei mode 0 --ei id 1 --es text 'לכבות את הגז'" >/dev/null
-shot 15-reminder 3
+shot 20-reminder 3
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+
+# הקשבה (באמולטור בלי שמע ייתכן שתופיע הודעת שגיאה במקום פס העוצמה)
+adb shell am start -W -a il.ozer.assistant.LISTEN -n "$MAIN" >/dev/null
+shot 21-listen 2
 adb shell input keyevent KEYCODE_BACK
 
 # קריסות ויומן האפליקציה

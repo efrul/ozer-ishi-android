@@ -165,8 +165,10 @@ jobs:
           api-level: 33
           target: google_apis
           arch: x86_64
+          profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          # שעון ישראל: זמני היום והשעה כמו בטלפון אמיתי. השפה נשארת אנגלית - האפליקציה עוברת לעברית בעצמה
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -timezone Asia/Jerusalem
           script: bash ozer13/tools/shots.sh apk shots
 
       - name: Upload screenshots
