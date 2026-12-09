@@ -436,4 +436,29 @@ public class BrainTest {
         // מילה של כלל אחר בתוך היעד לא חוטפת את הבקשה
         assertEquals("רחוב הפנס", nav("נווט לרחוב הפנס")[0]);
     }
+
+    @Test
+    public void navigateOsmAndAndOrganicMaps() {
+        env.navApps.add(new Env.App("OsmAnd+", "net.osmand.plus"));
+        env.navApps.add(new Env.App("Organic Maps", NavApps.ORGANIC));
+        // מוצא ויעד בערים מוכרות - עוברים ל-OsmAnd עם הקואורדינטות של שניהם
+        String[] p = nav("נווט מתל אביב לירושלים");
+        assertEquals("net.osmand.plus", p[3]);
+        assertEquals("תל אביב", p[1]);
+        assertFalse(p[4].isEmpty());
+        assertFalse(p[5].isEmpty());
+        // מוצא לא מוכר: התשובה אומרת מה העוזר לא מעביר - לא שהאפליקציה לא יודעת
+        Reply r = say("נווט מהקניון לחיפה");
+        assertTrue(r.text, r.text.contains("רק כשהיא עיר מוכרת"));
+        assertFalse(r.text.contains("מקבלת רק יעד"));
+        // בשם, עם אופן נסיעה
+        p = nav("נווט לחיפה ברגל עם אורגניק מאפס");
+        assertEquals(NavApps.ORGANIC, p[3]);
+        assertEquals("w", p[2]);
+        // הקבועה OsmAnd, אבל בתחבורה ציבורית - Moovit
+        env.navApps.add(new Env.App("Moovit", NavApps.MOOVIT));
+        env.prefs.put(NavApps.PREF, "net.osmand.plus");
+        assertEquals(NavApps.MOOVIT, nav("נווט לחיפה בתחבורה ציבורית")[3]);
+        assertEquals("net.osmand.plus", nav("נווט לצפת")[3]);
+    }
 }
