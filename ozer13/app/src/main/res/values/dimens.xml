@@ -12,7 +12,9 @@
     <dimen name="welcome_top">12dp</dimen>
     <dimen name="icon_badge">28dp</dimen>
     <dimen name="max_content_width">640dp</dimen>
-    <dimen name="quick_peek">280dp</dimen>
+    <!-- החלון המהיר: כרטיס צף - המרווח מהקצוות, והרוחב המרבי (קריא גם בטאבלט) -->
+    <dimen name="quick_margin">8dp</dimen>
+    <dimen name="quick_max_width">460dp</dimen>
     <dimen name="focus_ring">3dp</dimen>
     <dimen name="topbar_title">18sp</dimen>
 </resources>

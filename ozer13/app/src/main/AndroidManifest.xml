@@ -162,6 +162,11 @@
                 <action android:name="android.speech.action.VOICE_SEARCH_HANDS_FREE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- לחיצה ארוכה על כפתור האוזניות כשהמסך פתוח (אחרת - VOICE_SEARCH_HANDS_FREE); כך גם אפליקציית Google -->
+            <intent-filter>
+                <action android:name="android.speech.action.WEB_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <activity

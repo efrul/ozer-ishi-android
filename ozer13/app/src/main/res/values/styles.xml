@@ -56,6 +56,20 @@
         <item name="android:stateListAnimator">@animator/focus_lift</item>
     </style>
 
+    <!-- הצעות שמרחפות מעל החלון המהיר: אטומות, עם הצללה, בלי מסגרת (מסגרת רק במיקוד) -->
+    <style name="Widget.Ozer.Chip.Float" parent="Widget.Material3.Chip.Assist.Elevated">
+        <item name="chipBackgroundColor">@color/chip_float_bg</item>
+        <item name="chipStrokeColor">@color/focus_stroke</item>
+        <item name="chipStrokeWidth">2dp</item>
+        <item name="chipCornerRadius">12dp</item>
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipIconTint">?attr/colorPrimary</item>
+        <item name="chipIconSize">18dp</item>
+        <item name="chipIconVisible">true</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:stateListAnimator">@animator/focus_lift</item>
+    </style>
+
     <style name="Widget.Ozer.Toolbar" parent="Widget.Material3.Toolbar.Surface">
         <item name="titleTextAppearance">@style/TextAppearance.Ozer.TopBarTitle</item>
         <item name="subtitleTextAppearance">?attr/textAppearanceLabelMedium</item>
