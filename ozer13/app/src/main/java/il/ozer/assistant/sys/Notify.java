@@ -113,7 +113,7 @@ public final class Notify {
         if (allowed(c)) NotificationManagerCompat.from(c).notify(ID_GUARD, n);
     }
 
-    static void cancel(Context c, int nid) {
+    public static void cancel(Context c, int nid) {
         NotificationManagerCompat.from(c).cancel(nid);
     }
 }
