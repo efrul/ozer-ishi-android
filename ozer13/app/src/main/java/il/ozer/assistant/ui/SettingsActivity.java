@@ -118,6 +118,7 @@ public final class SettingsActivity extends AppCompatActivity {
     protected void onCreate(Bundle b) {
         EdgeToEdge.enable(this);
         super.onCreate(b);
+        App.rtl(this);
         setContentView(R.layout.activity_settings);
         core = Core.get(this);
         look = App.look;

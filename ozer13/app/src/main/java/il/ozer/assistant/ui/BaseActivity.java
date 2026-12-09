@@ -83,6 +83,7 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        App.rtl(this);
         core = Core.get(this);
         look = App.look;
         if (b != null) {

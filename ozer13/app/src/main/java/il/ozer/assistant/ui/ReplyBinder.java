@@ -74,6 +74,9 @@ final class ReplyBinder {
             TextViewCompat.setTextAppearance(title, R.style.TextAppearance_Ozer_TitleMedium);
             title.setText(e.title);
             title.setVisibility(hasTitle ? View.VISIBLE : View.GONE);
+            // ערך ארוך ("מסכת ערכין, דף כ\"ב") בגופן קטן יותר, כדי שלא יתפרש על כמה שורות במסך קטן
+            TextViewCompat.setTextAppearance(hero, hasHero && e.hero.length() > 12
+                    ? R.style.TextAppearance_Ozer_HeadlineSmall : R.style.TextAppearance_Ozer_HeadlineMedium);
             hero.setText(e.hero);
             hero.setVisibility(hasHero ? View.VISIBLE : View.GONE);
             body.setText(text);

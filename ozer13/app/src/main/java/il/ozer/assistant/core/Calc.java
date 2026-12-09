@@ -47,7 +47,9 @@ final class Calc {
                 int used = (a.equals("לחלק") || a.equals("מחולק")) && i + 1 < w.length
                         && (w[i + 1].equals("ל") || w[i + 1].equals("ב")) ? 2 : 1;
                 tok.add(op);
-                shown.append(' ').append(op.equals(PCT) ? "% מ-" : op).append(' ');
+                // "15% מ-240" - בלי רווחים סביב האחוז, כמו שכותבים בעברית
+                if (op.equals(PCT)) shown.append("% מ-");
+                else shown.append(' ').append(op).append(' ');
                 anyOp = true;
                 i += used;
                 // "לחלק ל3", "לחלק לשלוש"
