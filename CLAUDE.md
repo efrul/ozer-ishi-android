@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 עוזר קולי בעברית, אופליין לגמרי, לאנדרואיד 4.4 ומעלה (Java, minSdk 19, בלי AndroidX). מכשיר יעד: Xiaomi/Duoqin Qin 1S+ (מקשים, 2 ליבות, 512MB RAM). קלט בהקלדה או בהכתבה, תשובה מוצגת ו/או מוקראת לפי בחירת המשתמש. כל התקשורת עם המשתמש - בעברית בלבד.
 
+בתיקיית `ozer13/` יש אפליקציה נפרדת וחדשה - "עוזר" לאנדרואיד 13 (`il.ozer.assistant`, Material 3, workflow משלה `ozer13.yml`). כשעובדים עליה - לפי `ozer13/CLAUDE.md`; כל השאר כאן מתאר את האפליקציה הישנה.
+
 ## בנייה והרצה
 - רק ב-GitHub Actions (`.github/workflows/build.yml`). לא לבנות מקומית ולא להוריד SDK/NDK. בדיקות יחידה ב-JVM (`app/src/test`, JUnit 4) רצות ב-job `test` (`gradle testDebugUnitTest -PnoNative`), וה-job `app` תלוי בו - בדיקה שנכשלת עוצרת את ה-Release.
 - כל push ל-main מפעיל בנייה ומפרסם Release בשם `v1.N` - N = מספר תגיות `v1.*` שכבר קיימות (v1.0 הראשונה), וה-`versionName` באפליקציה זהה; `versionCode` = מספר הריצה. לעקוב לבד: `gh run list -L 1`, `gh run view <id> --log-failed`. הרשת (NetFree) מנתקת לפעמים - לנסות שוב.
