@@ -461,4 +461,39 @@ public class BrainTest {
         assertEquals(NavApps.MOOVIT, nav("נווט לחיפה בתחבורה ציבורית")[3]);
         assertEquals("net.osmand.plus", nav("נווט לצפת")[3]);
     }
+
+    @Test
+    public void explicitReadAloudIsSpokenEvenWhenTyped() {
+        assertTrue(say("הקרא את ההודעות").aloud);
+        assertTrue(say("תקרא לי את הפתקים").aloud);
+        assertTrue(say("תקריא לאט יותר").aloud);
+        // "תקרא ל..." = לקרוא למישהו, לא להקריא
+        assertFalse(say("תקרא לאבא").aloud);
+        assertFalse(say("מה השעה").aloud);
+        assertTrue(say("חזור על זה").aloud);
+        // בהכתבה "הקרא..." הוא טקסט שנכתב
+        say("הכתבה");
+        assertFalse(say("הקרא את זה בקול רם").aloud);
+    }
+
+    @Test
+    public void screenHintsCallNumbersShownOnScreen() {
+        List<ScreenHints.Hint> h = ScreenHints.of("מרפאת הכרמל\nטלפון: 04-8123456\nנייד ‎+972-52-765-4321\n"
+                + "לבירורים *2421\nפקס 04-8123456");
+        assertEquals("הקרא את המסך", h.get(0).request);
+        assertEquals(1 + ScreenHints.MAX_PHONES, h.size());
+        assertEquals("חיוג ל-04-8123456", h.get(1).label);
+        assertEquals("תתקשר למספר 048123456", h.get(1).request);
+        assertEquals("תתקשר למספר 0527654321", h.get(2).request);
+        // לחיצה על הצעה = בקשה רגילה, עם שאלת אישור לפני החיוג
+        Reply r = say(h.get(2).request);
+        assertTrue(r.ask);
+        assertEquals("0527654321", digits(r.find(Action.CONFIRM).arg));
+        assertEquals(List.of("*2421", "1800500600"), ScreenHints.phones("שירות לקוחות *2421 או 1-800-500-600"));
+        assertEquals("*2421", say("תתקשר למספר *2421").find(Action.CONFIRM).arg);
+        // ספרות שהן חלק ממספר אחר (כרטיס, תאריך, שעה) - לא מספר טלפון
+        assertTrue(ScreenHints.phones("כרטיס 4580012345678901, תאריך 02-12-2026, שעה 08:30").isEmpty());
+        // בלי טקסט מהמסך (קיצורי הנגישות כבויים) - רק הקראה
+        assertEquals(1, ScreenHints.of(null).size());
+    }
 }

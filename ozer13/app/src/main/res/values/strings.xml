@@ -86,6 +86,10 @@
     <!-- חלון מהיר -->
     <string name="quick_title">עוזר</string>
     <string name="quick_hint">אפשר לדבר, או להקיש כאן</string>
+    <string name="screen_hints">הצעות לפי המסך</string>
+    <string name="hint_follow">אפשר להמשיך לשאול</string>
+    <string name="volume_muted">עוצמת המדיה על אפס, ולכן התשובה לא הוקראה</string>
+    <string name="volume_raise">הגברה והקראה</string>
 
     <!-- צלצול "איפה הטלפון" ותזכורת מלאה -->
     <string name="ring_here">הטלפון כאן!</string>

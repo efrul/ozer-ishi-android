@@ -67,6 +67,9 @@ public final class Brain {
     private static final Pattern REPEAT_THAT = Pattern.compile(
             "^(חזור על זה|תחזור על זה|תחזור על זה שוב|תחזור שוב|חזור שוב|תגיד שוב|תגיד עוד פעם|עוד פעם|מה אמרת|לא שמעתי|תקריא שוב|הקרא שוב|תחזור על התשובה)$");
 
+    /** בקשה מפורשת לשמוע: התשובה מוקראת גם כשהבקשה הוקלדה או נלחצה (ולא "תקרא לאמא" - שם זה לקרוא למישהו). */
+    private static final Pattern ALOUD = Pattern.compile("^(הקרא|תקריא|הקריאי|תקריאי)( |$)|^(תקרא|קרא|תקראי)( לי)? את ");
+
     /** הנקודה המרכזית: טקסט מהמשתמש -> תשובה. */
     public synchronized Reply handle(String raw) {
         String t = Txt.normalize(raw);
@@ -76,9 +79,12 @@ public final class Brain {
             Reply r = new Reply(lastReply.title, lastReply.icon, lastReply.text);
             r.hero = lastReply.hero;
             r.speech = lastReply.speech;
+            r.aloud = true;
             return r;
         }
         Reply r;
+        // בהכתבה וברשימה "הקרא..." הוא טקסט שנכתב, לא בקשה לשמוע
+        boolean modal = listItems != null || dictMode;
         try {
             r = handleInner(raw, t);
         } catch (RuntimeException e) {
@@ -86,6 +92,7 @@ public final class Brain {
             r = Reply.fail("משהו השתבש בטיפול בבקשה. אפשר לנסות שוב או בניסוח אחר.");
         }
         if (r == null) r = notUnderstood(t);
+        if (!modal && ALOUD.matcher(t).find()) r.aloud = true;
         if (!r.hasAuto() && !r.error && !r.append) lastReply = r;
         return r;
     }

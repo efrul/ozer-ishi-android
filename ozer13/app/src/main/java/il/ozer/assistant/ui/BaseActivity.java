@@ -5,6 +5,7 @@ import android.content.ClipData;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -374,6 +375,31 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
     @Override
     public void onState() {
         refreshMic();
+    }
+
+    @Override
+    public void onSilent(String say) {
+        if (isFinishing()) return;
+        View host = findViewById(R.id.root);
+        if (host == null) return;
+        Snackbar s = Snackbar.make(host, R.string.volume_muted, 7000);
+        s.setAction(R.string.volume_raise, v -> {
+            AudioManager am = getSystemService(AudioManager.class);
+            try {
+                if (am != null) {
+                    am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0);
+                    int max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                    if (am.getStreamVolume(AudioManager.STREAM_MUSIC) < max / 2)
+                        am.setStreamVolume(AudioManager.STREAM_MUSIC, Math.max(1, max / 2), AudioManager.FLAG_SHOW_UI);
+                }
+            } catch (Throwable t) {
+                Logs.w(this, "הגברת עוצמה: " + t);
+            }
+            core.speak(say, false);
+        });
+        View a = anchor();
+        if (a != null && a.isShown()) s.setAnchorView(a);
+        s.show();
     }
 
     // ---------- הודעות ----------

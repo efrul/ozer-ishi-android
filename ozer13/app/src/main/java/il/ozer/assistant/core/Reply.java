@@ -18,6 +18,8 @@ public final class Reply {
     public String text;
     /** מה להקריא, אם שונה מהטקסט המוצג ("" = לא להקריא). */
     public String speech;
+    /** ביקשו במפורש לשמוע ("הקרא...", "חזור על זה"): מוקרא גם כשהבקשה הוקלדה, בכל הגדרת הקראה. */
+    public boolean aloud;
     public final List<Action> actions = new ArrayList<>();
     /** רשימת בחירה (למשל כמה אנשי קשר דומים) - כל בחירה שולחת בקשה. */
     public final List<Action> choices = new ArrayList<>();

@@ -86,11 +86,13 @@ final class HebNum {
         while (k < w.length) {
             String a = w[k];
             String clean = a.replaceAll("[\\-()]", "");
-            if (k == i) clean = clean.replaceFirst("^(ל|ב)(?=\\d)", "");
-            if (clean.matches("\\+?\\d+")) {
+            if (k == i) clean = clean.replaceFirst("^(ל|ב)(?=[\\d*])", "");
+            // מספר כוכבית (*2421) - רק בתחילת המספר
+            if (clean.matches("\\+?\\d+") || (k == i && clean.matches("\\*\\d{2,5}"))) {
                 if (clean.startsWith("+") && sb.length() > 0) break;
                 sb.append(clean);
                 k++;
+                if (clean.startsWith("*")) break;   // מספר כוכבית שלם בפני עצמו
                 continue;
             }
             if (a.equals("אפס") || a.equals("ואפס") || (k == i && (a.equals("לאפס") || a.equals("באפס")))) {

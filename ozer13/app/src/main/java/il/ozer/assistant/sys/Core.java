@@ -3,6 +3,7 @@ package il.ozer.assistant.sys;
 import android.content.Context;
 import android.location.Location;
 import android.location.LocationManager;
+import android.media.AudioManager;
 import android.os.Build;
 import android.os.CancellationSignal;
 import android.os.Handler;
@@ -44,6 +45,10 @@ public final class Core {
 
         /** לפתוח שוב את המיקרופון (העוזר שאל שאלה, מצב רשימה או הכתבה). */
         void onListenAgain();
+
+        /** תשובה שהייתה אמורה להיות מוקראת, אבל עוצמת המדיה על אפס: להציע להגביר ולהקריא. */
+        default void onSilent(String say) {
+        }
     }
 
     /** תוכן הלוח האחרון שהמסך ראה (אנדרואיד 10+ מרשה לקרוא את הלוח רק כשהאפליקציה בחזית). */
@@ -234,8 +239,38 @@ public final class Core {
         state();
         boolean again = wantsListen && voice && Prefs.on(app, Prefs.FOLLOW, true);
         String say = r.speakText();
-        if (shouldSpeak(voice) && say != null && !say.isEmpty()) speak(say, again);
-        else if (again) listenAgain();
+        if ((shouldSpeak(voice) || r.aloud) && say != null && !say.isEmpty()) {
+            if (muted()) {
+                // מקריאים לתוך שקט: עדיף להגיד את זה פעם אחת ולהציע להגביר
+                warnMuted(say);
+                if (again) listenAgain();
+            } else {
+                speak(say, again);
+            }
+        } else if (again) {
+            listenAgain();
+        }
+    }
+
+    private long mutedWarned;
+
+    /** עוצמת המדיה (הערוץ שבו ההקראה נשמעת) על אפס או מושתקת. */
+    public boolean muted() {
+        try {
+            AudioManager am = app.getSystemService(AudioManager.class);
+            return am != null && (am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0 || am.isStreamMute(AudioManager.STREAM_MUSIC));
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private void warnMuted(String say) {
+        long now = System.currentTimeMillis();
+        // מי שהשתיק בכוונה לא יקבל את ההודעה בכל תשובה
+        if (now - mutedWarned < 20 * 60 * 1000L) return;
+        mutedWarned = now;
+        Listener l = top();
+        if (l != null) l.onSilent(say);
     }
 
     private Entry lastReply() {

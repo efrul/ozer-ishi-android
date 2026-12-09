@@ -186,6 +186,7 @@ public final class Txt {
 
     /** מספר טלפון להקראה: ספרות מופרדות, בקבוצות. */
     public static String speakable(String num) {
+        if (num.startsWith("*")) return "כוכבית " + speakable(num.substring(1));
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < num.length(); i++) {
             if (i > 0) sb.append(i == 3 || i == 6 ? ", " : " ");
