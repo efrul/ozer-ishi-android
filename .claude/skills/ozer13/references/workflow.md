@@ -23,6 +23,7 @@
 4. **push**: `git push -u origin <הענף של הסשן>`; כשל רשת -> לנסות שוב עד 4 פעמים עם המתנה גדלה. לא לדחוף כשריצה קודמת עוד רצה על אותו ענף: ה-concurrency מבטל אותה, ותוצאותיה (וצילומיה) אובדות.
 5. **מעקב ברקע**: `bash .claude/skills/ozer13/scripts/ci/watch.sh` עם `run_in_background` (או Monitor). מדפיס כל job שהסתיים ובסוף את ה-artifacts. אין `sleep` בחזית.
 6. **כישלון** -> `bash .claude/skills/ozer13/scripts/ci/log.sh <run> test|apk|shots` (הלוג המלא נשמר לקובץ, מודפסות שורות השגיאה).
+   - גם כשהריצה ירוקה: לוודא בלוג של test שבדיקות ההכתבה רצו ולא דולגו (הן מדולגות כשתיקיית המודל ריקה).
 7. **צילומים** -> `bash .claude/skills/ozer13/scripts/ci/fetch.sh <run> ozer13-shots <תיקייה ב-scratchpad>`, ואז לראות את קובצי ה-PNG בכלי Read. `crash.txt` חייב להיות ריק.
 8. **לעדכן את הסקיל** (ההוק דורש): מה שנלמד, ו-`references/backlog.md`.
 
@@ -33,16 +34,18 @@
 - **apk** (כ-1.5 דקות עם מטמון): גרסה `v1.N` - N = מספר התגיות `ozer13-v1.*` הקיימות; `versionCode` = מספר הריצה. `gradle :app:assembleDebug -PvCode -PvName`. artifact `ozer13-apk` (~86MB, כולל את המודל). Release רק ב-push ל-main.
 - **shots** (כ-6 דקות): רק עם `[shots]` בהודעת ה-commit או ב-workflow_dispatch. אמולטור API 33, pixel_6, google_apis x86_64, שעון ישראל, שפת מערכת אנגלית בכוונה (בודק שהאפליקציה עוברת לעברית ול-RTL לבד). artifact `ozer13-shots` (PNG, `crash.txt`, `logcat.txt`, `app-log.txt`). קריסה מכשילה את ה-job.
 - **הרצה מחדש של jobs שנכשלו** (למשל כשל רשת בהורדה): `gh api -X POST repos/efrul/ozer-ishi-android/actions/runs/<id>/rerun-failed-jobs`.
+  הסיבה הנפוצה: Maven Central מחזיר 429 (Too Many Requests) בזמן ש-Gradle מוריד תלויות - קרה פעמיים. אחרי הבקשה הריצה מקבלת `run_attempt` חדש; לחכות שהסטטוס יחזור ל-completed.
 - **ריצות אחרונות**: `gh api "repos/efrul/ozer-ishi-android/actions/runs?branch=<ענף>&per_page=3" --jq '.workflow_runs[] | [.id,.name,.status,.conclusion,.head_sha[0:7]] | @tsv'`.
 
 ## 4. צילומי מסך באמולטור (`ozer13/tools/shots.sh`)
-- `shot <שם> <שניות המתנה>` שומר `<שם>.png`. השמות ממוספרים לפי הסדר (01-welcome ... 22-quick-listen); צילום חדש - מספר חדש בסוף, עם HOME/BACK כדי לא להשאיר מסך פתוח לצילום הבא.
+- `shot <שם> <שניות המתנה>` שומר `<שם>.png` (`adb exec-out screencap -p`, אחרי `CLOSE_SYSTEM_DIALOGS`); `tap_text` מקיש לפי טקסט דרך `uiautomator dump`. השמות ממוספרים לפי הסדר (01-welcome ... 22-quick-listen); צילום חדש - מספר חדש בסוף, עם HOME/BACK כדי לא להשאיר מסך פתוח לצילום הבא.
 - מסך קטן: `size_small` (`wm size 640x854`, `wm density 320` = רוחב 320dp) ואחר כך `size_normal`. כהה: `cmd uimode night yes`.
 - ההתקנה עם `-g` (כל ההרשאות מאושרות - אין חלונות הרשאה בצילומים). מסכים שלא מיוצאים (הגדרות, צלצול) נפתחים כ-root (אפשר בתמונת google_apis).
 - חלונות מערכת שמסתירים צילומים (ANR של מסך הבית אחרי הפעלה קרה, הסבר "מסך מלא") מנוטרלים בתחילת הסקריפט.
 - טקסט עברי ב-`adb shell am start --es text '...'` - בגרש בודד, בלי גרש בתוך הטקסט.
 - באמולטור אין שמע: מסך ההקשבה עשוי להראות הודעת שגיאה במקום פס עוצמה; זה לא באג.
 - לשלוח למשתמש כמה צילומים יחד: לחבר אותם לתמונה אחת (PIL), עם כיתוב לכל צילום.
+- לבדוק כל צילום חדש, במיוחד הקטן והכהה; לצפייה - עותק בחצי גודל כשהרוחב 1000 ומעלה.
 
 ## 5. כישלונות נפוצים ב-CI
 - **javac flow** (משתנה לא מאותחל, return חסר, חריגה שלא נתפסה, משתנה בלמבדה שאינו effectively final): מופיעות רק אחרי שאין שגיאות טיפוסים - תיקון אחד חושף את הבאה. `check.sh` לפני כל push.
@@ -60,6 +63,6 @@
 - ה-APK נחתם ב-`app/debug.keystore` (של האפליקציה הישנה, קבוע), כך שעדכון מתוך האפליקציה (`Updater`, מחפש את התגית החדשה ביותר שמתחילה ב-`ozer13-v`) מותקן מעל.
 
 ## 7. מסירה למשתמש
-- **APK**: `fetch.sh <run> ozer13-apk <תיקייה>` ואז SendUserFile (קובץ אחד, ~86MB). לציין מה חדש בו.
+- **APK**: `fetch.sh <run> ozer13-apk <תיקייה>` ואז SendUserFile. ה-zip (~86MB) מכיל `ozer13-v1.0.apk` (~102MB עם המודל); לשנות שם לתיאורי (למשל `ozer13-navigation.apk`) ולציין מה חדש בו.
 - **סיכום**: בעברית, בלי ז'רגון מיותר, בלשון ניטרלית. מה נעשה, מה נבדק (ריצת CI ירוקה, צילומים, בדיקות), מה לא נבדק (אין מכשיר אמיתי - רק אמולטור), ומה עוד אפשר.
 - המשתמש בודק על טלפון אמיתי. דיווח שלו שמשהו לא עובד ("חיוג רק פתח חייגן") - לבדוק בקוד את הזרימה בפועל, לא להסביר למה זה אמור לעבוד.

@@ -24,7 +24,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 ## בתחילת סשן
 1. `git status --short`, `git log --oneline -5` - באיזה ענף, האם יש עבודה שלא נשמרה.
 2. האם הריצה האחרונה ב-CI עברה: `bash .claude/skills/ozer13/scripts/ci/watch.sh` ברקע (על HEAD), או שורת `gh api` מ-`references/workflow.md`.
-3. `references/backlog.md` - מה הלאה. אם המשתמש לא אמר מה לעשות, להציע משם 2-3 צעדים.
+3. `references/backlog.md` - מה הלאה, ו-`references/user.md` - מי המשתמש ואילו שאלות שלי עוד לא נענו. אם המשתמש לא אמר מה לעשות, להציע משם 2-3 צעדים.
 4. ozer13 עדיין לא ב-main: סשן שהתחיל מ-main לא רואה אותו. לבדוק ש-`ozer13/` קיים; אם לא - לאתר את ענף ה-`claude/*` האחרון שיש בו ozer13 (`git ls-remote --heads origin 'claude/*'`), להביא אותו בשמו (`git fetch origin <ענף>`) ולהמשיך ממנו.
 
 ## מחזור שינוי (פירוט ב-`references/workflow.md`)
@@ -32,7 +32,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 2. **בדיקות javac בלי קומפילציה**: `bash .claude/skills/ozer13/scripts/lint/check.sh`. javac ב-CI מדווח על שגיאות flow רק אחרי שאין שגיאות טיפוסים, כך שבלי זה כל תיקון עולה ריצה נוספת.
 3. **commit** (`git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit`), הודעה `ozer13: <מה>`, עם `[shots]` כששינוי נראה במסך, ושורות הייחוס שה-system prompt נותן. באותו commit (או מיד אחריו) - **עדכון הסקיל** (ההוק דורש; ראו למטה).
 4. **push** עם ניסיונות חוזרים; לא כשריצה עוד רצה על אותו ענף (ה-concurrency מבטל אותה).
-5. **מעקב ברקע**: `scripts/ci/watch.sh`; כישלון -> `scripts/ci/log.sh <run> test|apk|shots`; צילומים -> `scripts/ci/fetch.sh <run> ozer13-shots <תיקייה>` ולראות את ה-PNG עם Read (`crash.txt` ריק).
+5. **מעקב ברקע**: `scripts/ci/watch.sh`; כישלון -> `scripts/ci/log.sh <run> test|apk|shots` (429 מ-Maven Central או כשל רשת = `rerun-failed-jobs`, לא שינוי קוד); צילומים -> `scripts/ci/fetch.sh <run> ozer13-shots <תיקייה>` ולראות את ה-PNG עם Read (`crash.txt` ריק).
 6. **מסירה**: `fetch.sh <run> ozer13-apk <תיקייה>` -> SendUserFile, וסיכום קצר בעברית.
 
 ## איפה מוסיפים מה
@@ -57,11 +57,15 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 ## כלים מצורפים
 | סקריפט | מה |
 |---|---|
-| `scripts/lint/check.sh [נתיבים]` | שלוש בדיקות javac בלי קומפילציה (tree-sitter): לכידה בלמבדה, return חסר, משתנה כפול. מתקין tree-sitter אם חסר |
+| `scripts/lint/check.sh [נתיבים]` | בדיקות javac בלי קומפילציה: לכידה בלמבדה, return חסר, משתנה כפול (tree-sitter), וגישה בין חבילות לשדה/שיטה שאינם public (`visibility.py`). מתקין tree-sitter אם חסר |
 | `scripts/ci/watch.sh [sha] [ענף]` | ברקע בלבד: מחכה לריצה, מדווח על jobs, בסוף artifacts |
 | `scripts/ci/log.sh <run> <job> [regex]` | לוג job לקובץ + שורות שגיאה |
 | `scripts/ci/fetch.sh <run> <artifact> <תיקייה>` | הורדת artifact ופתיחה (ניסיונות חוזרים) |
 | `scripts/apk/*.py` | ניתוח APK בלי להריץ (חתימה, מניפסט, Intents, מחרוזות, פריסות) - הוראות ב-`scripts/apk/README.md` |
+| `scripts/design/icon.py <res/drawable> שם:סמל[:fill][:mirror]` | אייקון Material Symbols Rounded כ-vector drawable, באותו פורמט של הקיימים (לא דורס קובץ קיים) |
+| `scripts/design/palette.py <seed> <res> <lib>` | צבעי `brand_*` מצבע בסיס (TonalSpot 2021); הבסיס הנוכחי `#1E6F7A` |
+| `scripts/design/render.js <svg/html> <png>` | תצוגה מקדימה כ-PNG (Playwright) |
+| `scripts/research/urlcheck.py <report> <notes>` | כל קישור בדוח מחקר מופיע ברשימות |
 
 ## הידע שנאסף
 | קובץ | מתי לקרוא |
@@ -69,6 +73,8 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `references/workflow.md` | כל push, כישלון ב-CI, צילומים, מיזוג ל-main, מסירת APK |
 | `references/lessons.md` | לפני שינוי בתחום שכבר נכווינו בו: בנייה, אנדרואיד 13, עברית, הורדות, תקשורת עם המשתמש |
 | `references/backlog.md` | בתחילת סשן ובסופו (לעדכן!) |
+| `references/user.md` | בתחילת סשן: ההודעות של המשתמש מילה במילה, איך לעבוד איתו, שאלות פתוחות |
+| `references/decisions.md` | לפני שינוי מבני (Compose, גרסת ONNX Runtime, אריזה, מראה, ניווט, שחרור) - למה זה בנוי כך |
 | `references/navigation.md` | כל דבר שקשור לניווט, מפות ואפליקציות ניווט |
 | `references/gemini.md` | עיצוב החלון המהיר, הצעות לפי מסך, אוזניות, מצב שיחה, כרטיסי פעולה |
 | `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי" |

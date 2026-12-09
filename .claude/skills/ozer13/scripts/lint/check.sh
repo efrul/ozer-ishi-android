@@ -4,6 +4,8 @@
 #   capture.py - משתנה מקומי שנלכד בלמבדה/מחלקה אנונימית ואינו effectively final
 #   returns.py - מתודה (או למבדה שמחזירה ערך) שהגוף שלה יכול להסתיים בלי return
 #   shadow.py  - משתנה מקומי שמוגדר שוב כשמשתנה באותו שם עדיין בתוקף
+#   visibility.py - גישה מחבילה אחרת (ui/sys/core) לשדה או שיטה שאינם public (regex, לפי טיפוס המשתנה).
+#     התראת שווא ידועה: ReplyBinder e(Entry).icon - שתי מחלקות בשם Entry (sys.Entry ו-ZimFile.Entry).
 # אלה קירובים: אזהרה חשודה - לבדוק בקוד; "לא נמצא" - לא הוכחה שהקוד מתקמפל.
 # הפעלה: bash .claude/skills/ozer13/scripts/lint/check.sh [תיקיות או קבצים...]   (ברירת מחדל: ozer13/app/src)
 set -euo pipefail
@@ -18,3 +20,4 @@ paths=("$@")
 python3 -I "$here/capture.py" "${paths[@]}"
 python3 -I "$here/returns.py" "${paths[@]}"
 find "${paths[@]}" -name '*.java' -print0 | xargs -0 python3 -I "$here/shadow.py" | grep -v 'no shadowing found' || echo "no shadowing found"
+for p in "${paths[@]}"; do if [ -d "$p" ]; then python3 -I "$here/visibility.py" "$p"; fi; done
