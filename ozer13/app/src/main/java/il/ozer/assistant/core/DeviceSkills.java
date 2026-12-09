@@ -490,7 +490,7 @@ final class DeviceSkills {
         if (rest.isEmpty()) {
             // "נווט עם וייז", "פתח ניווט" - בלי יעד: פותחים את האפליקציה
             if (named == null && !verb.matches("(פתח|תפתח|התחל|תתחיל) ניווט")) return null;
-            Env.App a = named != null ? NavApps.installed(named, apps) : NavApps.choose(apps, null, env.pref(NavApps.PREF, ""), mode, false, false);
+            Env.App a = named != null ? NavApps.installed(named, apps) : NavApps.choose(apps, null, env.pref(NavApps.PREF, ""), mode, false, false, false);
             if (a == null) {
                 return named == null ? null : Reply.fail(NavApps.label(named, apps) + " לא מותקנת במכשיר.").icon("navigation");
             }
@@ -525,8 +525,7 @@ final class DeviceSkills {
 
         boolean hasFrom = !from.isEmpty();
         double[] toLL = toHome ? null : Places.coords(to), fromLL = hasFrom && !fromHome ? Places.coords(from) : null;
-        boolean coords = toLL != null && (!hasFrom || fromLL != null);
-        Env.App app = NavApps.choose(apps, named, env.pref(NavApps.PREF, ""), mode, hasFrom, coords);
+        Env.App app = NavApps.choose(apps, named, env.pref(NavApps.PREF, ""), mode, hasFrom, toLL != null, fromLL != null);
         String pkg = app == null ? "" : app.pkg;
 
         String modeName = "w".equals(mode) ? "ברגל" : "b".equals(mode) ? "באופניים" : "transit".equals(mode) ? "בתחבורה ציבורית" : "d".equals(mode) ? "ברכב" : "";
@@ -536,7 +535,7 @@ final class DeviceSkills {
         if (!modeName.isEmpty()) body.append('\n').append(modeName);
         if (app != null) {
             body.append("\nנפתח ב").append(app.label.matches("^[A-Za-z].*") ? "-" : "").append(app.label).append('.');
-            for (String s : NavApps.limits(pkg, app.label, mode, hasFrom, coords)) body.append('\n').append(s);
+            for (String s : NavApps.limits(pkg, app.label, mode, hasFrom, toLL != null, fromLL != null)) body.append('\n').append(s);
         } else {
             body.append("\nנפתחת אפליקציית הניווט.");
         }

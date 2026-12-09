@@ -387,13 +387,13 @@ final class Actions {
     private static void navigate(BaseActivity act, String arg) {
         String[] p = split(arg, 6);
         String dest = p[0].trim(), from = p[1].trim(), mode = p[2].trim(), pkg = p[3].trim(), destLL = p[4].trim(), fromLL = p[5].trim();
-        boolean ok = !pkg.isEmpty() && (tryStart(act, navIntent(pkg, dest, from, mode, destLL, fromLL))
+        boolean ok = !pkg.isEmpty() && (tryStart(act, navIntent(act, pkg, dest, from, mode, destLL, fromLL))
                 || tryStart(act, geo(dest, destLL).setPackage(pkg)));
         if (!ok) {
             // בלי אפליקציה מסוימת (או שהיא לא נפתחה): Waze, מפות Google, ואז כל אפליקציית מפות
             String q = Uri.encode(dest);
-            ok = from.isEmpty() && tryStart(act, navIntent(NavApps.WAZE, dest, "", "", destLL, ""))
-                    || tryStart(act, navIntent(NavApps.GOOGLE, dest, from, mode, destLL, fromLL))
+            ok = from.isEmpty() && tryStart(act, navIntent(act, NavApps.WAZE, dest, "", "", destLL, ""))
+                    || tryStart(act, navIntent(act, NavApps.GOOGLE, dest, from, mode, destLL, fromLL))
                     || tryStart(act, viewUri("google.navigation:q=" + q))
                     || tryStart(act, geo(dest, destLL));
         }
@@ -404,8 +404,44 @@ final class Actions {
     private static final String COORDS = "^-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?$";
 
     /** הקישור העשיר ביותר שהאפליקציה מבינה; לאפליקציה לא מוכרת - geo: (יעד בלבד). */
-    static Intent navIntent(String pkg, String dest, String from, String mode, String destLL, String fromLL) {
+    static Intent navIntent(Context c, String pkg, String dest, String from, String mode, String destLL, String fromLL) {
         String q = Uri.encode(dest);
+        String[] d = destLL.split(","), o = from.isEmpty() ? new String[0] : fromLL.split(",");
+        if (NavApps.isOsmAnd(pkg)) {
+            // osmand.api://navigate (ExternalApiHelper של OsmAnd; פתוח לכל אפליקציה). בלי start_* - מהמיקום הנוכחי
+            String profile = "w".equals(mode) ? "pedestrian" : "b".equals(mode) ? "bicycle" : "transit".equals(mode) ? "public_transport" : "car";
+            String start = o.length == 2 ? "&start_lat=" + o[0] + "&start_lon=" + o[1] + "&start_name=" + Uri.encode(from) : "";
+            if (d.length == 2) {
+                return viewUri("osmand.api://navigate?dest_lat=" + d[0] + "&dest_lon=" + d[1] + "&dest_name=" + q
+                        + start + "&profile=" + profile).setPackage(pkg);
+            }
+            // יעד בלי קואורדינטות: חיפוש סביב המוצא או המיקום הנוכחי, ובחירה מתוך התוצאות
+            double[] here = new AndroidEnv(c).lastLocation();
+            String center = o.length == 2 ? o[0] + "&search_lon=" + o[1]
+                    : here != null ? fmt(here[0]) + "&search_lon=" + fmt(here[1]) : null;
+            if (center == null) return geo(dest, "").setPackage(pkg);
+            return viewUri("osmand.api://navigate_search?dest_search_query=" + q + "&search_lat=" + center
+                    + "&show_search_results=true" + start + "&profile=" + profile).setPackage(pkg);
+        }
+        if (NavApps.isOrganic(pkg)) {
+            // om://route - חמשת הפרמטרים חובה ובסדר הזה (map/mwm_url.cpp של Organic Maps); מוצא ויעד בקואורדינטות
+            if (d.length != 2) return geo(dest, "").setPackage(pkg); // חיפוש
+            String type = "w".equals(mode) ? "pedestrian" : "b".equals(mode) ? "bicycle" : "transit".equals(mode) ? "transit" : "vehicle";
+            String sll = null, sname = from;
+            if (o.length == 2) {
+                sll = o[0] + "," + o[1];
+            } else if (from.isEmpty()) {
+                double[] here = new AndroidEnv(c).lastLocation();
+                // רק מיקום עדכני (עד 10 דקות) - אחרת המסלול יתחיל ממקום אחר
+                if (here != null && here.length > 3 && System.currentTimeMillis() - (long) here[3] < 10 * 60_000L) {
+                    sll = fmt(here[0]) + "," + fmt(here[1]);
+                    sname = c.getString(R.string.my_location);
+                }
+            }
+            if (sll == null) return geo(dest, destLL).setPackage(pkg); // כרטיס המקום - ממנו "מסלול"
+            return viewUri("om://route?sll=" + sll + "&saddr=" + Uri.encode(sname) + "&dll=" + d[0] + "," + d[1]
+                    + "&daddr=" + q + "&type=" + type).setPackage(pkg);
+        }
         if (NavApps.GOOGLE.equals(pkg)) {
             if (!from.isEmpty() || "transit".equals(mode)) {
                 String travel = "w".equals(mode) ? "walking" : "b".equals(mode) ? "bicycling" : "transit".equals(mode) ? "transit" : "driving";
@@ -422,11 +458,9 @@ final class Actions {
         if (NavApps.MOOVIT.equals(pkg)) {
             // https://moovit.com/developers/deeplinking/ - בלי קואורדינטות נפתחת המפה במיקום הנוכחי
             StringBuilder u = new StringBuilder("moovit://directions?");
-            String[] d = destLL.split(",");
             if (d.length == 2) u.append("dest_lat=").append(d[0]).append("&dest_lon=").append(d[1]).append('&');
             u.append("dest_name=").append(q);
-            String[] o = fromLL.split(",");
-            if (!from.isEmpty() && o.length == 2) {
+            if (o.length == 2) {
                 u.append("&orig_lat=").append(o[0]).append("&orig_lon=").append(o[1]).append("&orig_name=").append(Uri.encode(from));
             }
             u.append("&auto_run=true&partner_id=voice-assistant");
@@ -438,6 +472,10 @@ final class Actions {
     /** geo: - עם קואורדינטות כשיש (כל אפליקציות המפות מבינות), אחרת חיפוש לפי שם. */
     private static Intent geo(String dest, String ll) {
         return ll.isEmpty() ? viewUri("geo:0,0?q=" + Uri.encode(dest)) : viewUri("geo:" + ll + "?q=" + ll + "(" + Uri.encode(dest) + ")");
+    }
+
+    private static String fmt(double v) {
+        return String.format(java.util.Locale.ROOT, "%.5f", v);
     }
 
     private static Intent viewUri(String uri) {

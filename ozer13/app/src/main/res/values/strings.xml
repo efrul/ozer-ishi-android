@@ -58,6 +58,7 @@
     <string name="scroll_down">לסוף השיחה</string>
     <string name="action_failed">לא הצלחתי לבצע את הפעולה</string>
     <string name="no_app_for_action">אין במכשיר אפליקציה שיכולה לעשות את זה</string>
+    <string name="my_location">המיקום שלי</string>
     <string name="call_needs_permission">בלי הרשאת שיחות נפתח רק החייגן. אפשר לאשר בהגדרות ← הרשאות</string>
 
     <string-array name="suggestions">
