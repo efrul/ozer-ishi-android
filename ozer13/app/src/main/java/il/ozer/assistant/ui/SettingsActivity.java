@@ -63,6 +63,7 @@ import il.ozer.assistant.BuildConfig;
 import il.ozer.assistant.R;
 import il.ozer.assistant.core.Commands;
 import il.ozer.assistant.core.Env;
+import il.ozer.assistant.core.NavApps;
 import il.ozer.assistant.core.Places;
 import il.ozer.assistant.sys.AndroidEnv;
 import il.ozer.assistant.sys.Books;
@@ -434,6 +435,23 @@ public final class SettingsActivity extends AppCompatActivity {
                     Prefs.put(this, "home_address", s.isEmpty() ? null : s);
                     rebuild();
                 }));
+        // אפליקציית הניווט: הרשימה נבנית ממה שמותקן (כל מי שמקבל יעד)
+        List<Env.App> navs = AndroidEnv.navApps(this);
+        if (!navs.isEmpty()) {
+            String cur = Prefs.get(this, NavApps.PREF, "");
+            String[] labels = new String[navs.size() + 1];
+            labels[0] = getString(R.string.set_nav_auto);
+            int sel = 0;
+            for (int i = 0; i < navs.size(); i++) {
+                labels[i + 1] = navs.get(i).label;
+                if (navs.get(i).pkg.equals(cur)) sel = i + 1;
+            }
+            int si = sel;
+            row(R.drawable.ic_navigation, R.string.set_nav_app, labels[si], v -> choose(getString(R.string.set_nav_app), labels, si, w -> {
+                Prefs.put(this, NavApps.PREF, w == 0 ? null : navs.get(w - 1).pkg);
+                rebuild();
+            }));
+        }
 
         View first = null;
         for (Uri u : Books.uris(this)) {

@@ -58,6 +58,7 @@
     <string name="scroll_down">לסוף השיחה</string>
     <string name="action_failed">לא הצלחתי לבצע את הפעולה</string>
     <string name="no_app_for_action">אין במכשיר אפליקציה שיכולה לעשות את זה</string>
+    <string name="call_needs_permission">בלי הרשאת שיחות נפתח רק החייגן. אפשר לאשר בהגדרות ← הרשאות</string>
 
     <string-array name="suggestions">
         <item>מה השעה</item>
@@ -225,6 +226,8 @@
     <string name="set_home">כתובת הבית</string>
     <string name="set_home_hint">לבקשה ״נווט הביתה״</string>
     <string name="set_home_none">לא הוגדרה</string>
+    <string name="set_nav_app">אפליקציית ניווט</string>
+    <string name="set_nav_auto">לפי הבקשה (Waze ברכב, Moovit בתחבורה ציבורית…)</string>
     <string name="set_city_here">לפי המיקום הנוכחי</string>
     <string name="set_city_found">העיר הקרובה: %1$s</string>
     <string name="set_emergency_pick">בחירה מאנשי הקשר</string>

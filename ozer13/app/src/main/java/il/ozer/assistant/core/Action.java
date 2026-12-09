@@ -46,8 +46,11 @@ public final class Action {
     public static final String CONTACT_ADD = "contact_add";
     /** arg = "כותרת|התחלה|סוף" (מילישניות). */
     public static final String EVENT_ADD = "event_add";
-    /** arg = יעד (כתובת או "lat,lon"). */
+    /** arg = "יעד|מוצא|אופן|חבילה|lat,lon של היעד|lat,lon של המוצא" - רק היעד חובה (מוצא ריק = המיקום הנוכחי;
+     * אופן: d / w / b / transit; חבילה ריקה = Waze, מפות Google או כל אפליקציית מפות). */
     public static final String NAVIGATE = "navigate";
+    /** arg = "מה לחפש|חבילה" - הצגת מקום או חיפוש בסביבה באפליקציית מפות (geo:). */
+    public static final String MAP = "map";
     /** arg = מספר המיקום במניינים קרובים, או ריק. */
     public static final String MINYAN = "minyan";
     public static final String CLEAR_CHAT = "clear_chat";

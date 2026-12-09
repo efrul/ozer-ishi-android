@@ -250,6 +250,11 @@ public interface Env {
         return new ArrayList<>();
     }
 
+    /** אפליקציות מותקנות שמקבלות יעד לניווט (כל מי שמטפל ב-geo:, ועוד אפליקציות ניווט מוכרות). */
+    default List<App> navApps() {
+        return new ArrayList<>();
+    }
+
     /** {רוחב, אורך, דיוק במטרים, זמן}, או null. */
     default double[] lastLocation() {
         return null;

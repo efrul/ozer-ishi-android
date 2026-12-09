@@ -297,4 +297,143 @@ public class BrainTest {
         assertFalse(r.error);
         assertEquals("לילה||null", env.macros.get(0));
     }
+
+    // ---------- ניווט ומפות ----------
+
+    private void navApps() {
+        env.navApps.add(new Env.App("Waze", NavApps.WAZE));
+        env.navApps.add(new Env.App("מפות", NavApps.GOOGLE));
+        env.navApps.add(new Env.App("Moovit", NavApps.MOOVIT));
+        env.navApps.add(new Env.App("OsmAnd", "net.osmand.plus"));
+    }
+
+    /** {יעד, מוצא, אופן, חבילה, קואורדינטות יעד, קואורדינטות מוצא} של פעולת הניווט שמתבצעת מיד. */
+    private String[] nav(String s) {
+        Reply r = say(s);
+        Action a = null;
+        for (Action x : r.actions) if (Action.NAVIGATE.equals(x.kind) && x.label == null) a = x;
+        assertNotNull("אין ניווט: " + s, a);
+        String[] p = (a.arg + "|||||").split("\\|", -1);
+        return new String[]{p[0], p[1], p[2], p[3], p[4], p[5]};
+    }
+
+    @Test
+    public void navigateFromMyLocation() {
+        navApps();
+        String[] p = nav("ניווט מהמיקום שלי לירושלים");
+        assertEquals("ירושלים", p[0]);
+        assertEquals("", p[1]);                 // מהמיקום שלי = המיקום הנוכחי
+        assertEquals(NavApps.WAZE, p[3]);       // ברכב, בלי מוצא אחר - Waze
+        assertEquals("ירושלים", nav("נווט לירושלים")[0]);
+        assertEquals("ירושלים", nav("תנווט אותי לירושלים מהמיקום שלי")[0]);
+        assertEquals("", nav("איך מגיעים מכאן לחיפה")[1]);
+    }
+
+    @Test
+    public void navigateFromPlaceToPlace() {
+        navApps();
+        String[] p = nav("נווט מתל אביב לירושלים");
+        assertEquals("ירושלים", p[0]);
+        assertEquals("תל אביב", p[1]);
+        assertEquals(NavApps.GOOGLE, p[3]);     // רק מפות Google מקבלות מוצא בטקסט
+        assertEquals("ראשון לציון", nav("איך מגיעים מלוד לראשון לציון")[0]);
+        assertEquals("לוד", nav("איך מגיעים מלוד לראשון לציון")[1]);
+    }
+
+    @Test
+    public void navigateModesAndApps() {
+        navApps();
+        String[] p = nav("נווט לחיפה בתחבורה ציבורית");
+        assertEquals("transit", p[2]);
+        assertEquals(NavApps.MOOVIT, p[3]);     // תחבורה ציבורית + עיר מוכרת (יש קואורדינטות)
+        assertFalse(p[4].isEmpty());
+        p = nav("נווט לכותל ברגל");
+        assertEquals("w", p[2]);
+        assertEquals(NavApps.GOOGLE, p[3]);
+        assertEquals("כותל", p[0]);
+        // שם אפליקציה - בכל מקום במשפט
+        assertEquals(NavApps.MOOVIT, nav("נווט לירושלים עם מוביט")[3]);
+        assertEquals("net.osmand.plus", nav("נווט באוסמנד לצפת")[3]);
+        assertEquals("צפת", nav("נווט באוסמנד לצפת")[0]);
+        // "בחולון" אינו שם של אפליקציה - נשאר חלק מהיעד
+        assertEquals("קניון בחולון", nav("נווט לקניון בחולון")[0]);
+        // שאר האפליקציות - כפתורים
+        Reply r = say("נווט לנתניה");
+        int chips = 0;
+        for (Action a : r.actions) if (Action.NAVIGATE.equals(a.kind) && a.label != null) chips++;
+        assertEquals(3, chips);
+    }
+
+    @Test
+    public void navigationDefaultApp() {
+        navApps();
+        Reply set = say("מעכשיו תנווט עם מוביט");
+        assertFalse(set.error);
+        assertEquals(NavApps.MOOVIT, env.prefs.get(NavApps.PREF));
+        assertEquals(NavApps.MOOVIT, nav("נווט לבני ברק")[3]);
+        // הקבועה לא יודעת מסלול ממקום אחר בלי קואורדינטות - נבחרת אחרת, והתשובה אומרת
+        assertEquals(NavApps.GOOGLE, nav("נווט מהקניון לרחוב הרצל")[3]);
+        say("תנווט לפי הבקשה");
+        assertNull(env.prefs.get(NavApps.PREF));
+        assertTrue(say("מעכשיו תנווט עם סייגיק").error); // לא מותקנת
+    }
+
+    @Test
+    public void navigateHome() {
+        navApps();
+        Reply r = say("נווט הביתה");
+        assertTrue(r.error);                    // אין כתובת בית
+        assertNotNull(r.find(Action.OUR_SETTINGS));
+        env.prefs.put("home_address", "הרצל 5 חולון");
+        assertEquals("הרצל 5 חולון", nav("נווט הביתה")[0]);
+        assertEquals("הרצל 5 חולון", nav("קח אותי לבית")[0]);
+        assertEquals("בית שמש", nav("נווט לבית שמש")[0]);
+    }
+
+    @Test
+    public void mapSearchAndShow() {
+        navApps();
+        Action a = say("איפה תחנת הדלק הקרובה").find(Action.MAP);
+        assertNotNull(a);
+        assertEquals("תחנת הדלק|" + NavApps.GOOGLE, a.arg);
+        assertEquals("סופר|" + NavApps.GOOGLE, say("איפה הסופר הכי קרוב").find(Action.MAP).arg);
+        assertEquals("בית מרקחת|" + NavApps.GOOGLE, say("חפש לי בית מרקחת קרוב").find(Action.MAP).arg);
+        assertEquals("חיפה|" + NavApps.GOOGLE, say("הראה את חיפה במפה").find(Action.MAP).arg);
+        assertEquals("צפת|" + NavApps.GOOGLE, say("מפה של צפת").find(Action.MAP).arg);
+        // לא מקום
+        assertNull(say("איפה המניין הקרוב").find(Action.MAP));
+        assertNull(say("מתי החג הקרוב").find(Action.MAP));
+    }
+
+    @Test
+    public void navigateAppAsVerbAndBareDestination() {
+        navApps();
+        String[] p = nav("וייז לחיפה");
+        assertEquals("חיפה", p[0]);
+        assertEquals(NavApps.WAZE, p[3]);
+        p = nav("תפתח את מוביט לתל אביב");
+        assertEquals("תל אביב", p[0]);
+        assertEquals(NavApps.MOOVIT, p[3]);
+        assertEquals(NavApps.GOOGLE, nav("גוגל מפות מתל אביב לחיפה")[3]);
+        assertEquals("ירושלים", nav("ניווט ירושלים")[0]);
+        assertEquals("לוד", nav("ניווט לוד")[0]);           // ה-ל' חלק מהשם
+        assertEquals("לוד", nav("נווט ללוד")[0]);
+        assertEquals("חיפה", nav("תנווט בבקשה לחיפה")[0]);
+        // בלי יעד - פותחים את האפליקציה; "תפתח וייז" לבד - לא ניווט
+        Action open = say("נווט עם וייז").find(Action.OPEN_APP);
+        assertNotNull(open);
+        assertEquals(NavApps.WAZE, open.arg);
+        assertNull(say("תפתח וייז").find(Action.NAVIGATE));
+        assertNull(say("גוגל מה השעה").find(Action.NAVIGATE));
+        assertNull(say("דרך לחסוך בסוללה").find(Action.NAVIGATE));
+        // "מן הבית", "אל הכותל"
+        env.prefs.put("home_address", "הרצל 5 חולון");
+        assertEquals("הרצל 5 חולון", nav("נווט מן הבית לחיפה")[1]);
+        assertTrue(say("נווט אל הכותל").speech.startsWith("פותח ניווט אל הכותל"));
+        // "בתור אפליקציית ניווט" - לא כינוי לאיש קשר
+        say("תקבע את וייז בתור אפליקציית ניווט");
+        assertEquals(NavApps.WAZE, env.prefs.get(NavApps.PREF));
+        // מילה של כלל אחר בתוך היעד לא חוטפת את הבקשה
+        assertEquals("רחוב הפנס", nav("נווט לרחוב הפנס")[0]);
+    }
 }
