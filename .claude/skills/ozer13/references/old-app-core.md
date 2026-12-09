@@ -1,6 +1,8 @@
 # מה נלמד מהליבה של האפליקציה הישנה (לוגיקה בלבד)
 
-סיכום שנכתב בתחילת העבודה על ozer13, מקריאת הקוד הלוגי של האפליקציה הישנה (`app/`, `il.ozerishi`). קובצי העיצוב שלה לא נפתחו - ולא נפתחים גם עכשיו: `Ui.java`, `MainActivity.java`, `SettingsActivity.java`, `ChipFlowLayout.java`, `Widget.java`, `app/src/main/res/**`, ה-README שלה ו-`docs/icon.png`.
+סיכום שנכתב בתחילת העבודה על ozer13, מקריאת הקוד הלוגי של האפליקציה הישנה - "עוזר אישי" של יאיר דניאל (`il.ozerishi`). קובצי העיצוב שלה לא נפתחו - ולא נפתחים גם עכשיו: `Ui.java`, `MainActivity.java`, `SettingsActivity.java`, `ChipFlowLayout.java`, `Widget.java`, `app/src/main/res/**`, ה-README שלה ו-`docs/icon.png`.
+
+**איפה הקוד הישן עכשיו**: מ-9.12.2026 הוא לא בעץ - רק בהיסטוריה ובמאגר המקורי. קובץ לוגיקה בשמו: `git show 2d7fa41:app/src/main/java/il/ozerishi/Assistant.java` (וכך `Commands.java`, `Suggest.java`, `Wiki.java`, `Contacts.java`...). ההוראות שלו: `git show 2d7fa41:CLAUDE.md`. רשימת קבצים: `git ls-tree --name-only 2d7fa41 app/src/main/java/il/ozerishi/` (שמות בלבד). חילוץ לתיקייה בלי קובצי העיצוב - בראש `scripts/research/origin.py`. הגרסה החדשה במאגר המקורי - `lessons.md` §5.
 
 כל התכונות שכאן כבר הועברו ל-ozer13 (נבדק בדצמבר 2026). הקובץ שימושי כשנוגעים בהכתבה (הפרמטרים המדויקים של fbank, המקודד וזיהוי סוף הדיבור), בהתאמת אנשי קשר או ב-"לא הבנתי" - כדי לא לשבור התנהגות שהמשתמש רגיל אליה.
 
@@ -30,7 +32,7 @@
   encoder T=141 (meta "T"), shift 128 ("decode_chunk_len"), joiner_dim meta (joiner), vocab_size meta (decoder); input[0]="x" [1,T,80]; other inputs states zeros (dyn dims->1); outputs index-paired (out[0]=encoder_out, then new states)
   decoder in "y" int64 [1,2] -> "decoder_out" ; joiner "encoder_out","decoder_out" [1,dim] -> "logit"; greedy argmax, blank=0, hyp starts [0,0]
   finish: append 1.5s zeros; FramesReady(n,fin): nf=(n+80)/160; if !fin drop frames whose window exceeds n; run chunk while processed+T < numFrames
-  files: encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt (piece id; ▁=space); HF ivrit-ai/zipformer2-66m-streaming-he rev ee769a2a13b887f91572eec349458bfb0fe79e7a /sherpa-onnx/, SHA256 in old build.yml
+  files: encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt (piece id; ▁=space); HF ivrit-ai/zipformer2-66m-streaming-he rev ee769a2a13b887f91572eec349458bfb0fe79e7a /sherpa-onnx/, SHA256 in old build.yml (`git show 2d7fa41:.github/workflows/build.yml`) and in ozer13/tools/get-model.sh
 - Recognizer: AudioRecord VOICE_RECOGNITION 16k mono, 0.1s buffers, VAD: noise floor adaptive, thr speech? max(150,noise*1.8):max(200,noise*2.5), speech after 2 loud bufs, end after endSilence(15=1.5s) silent bufs, give up after 7s no speech, max 60s (manual 5min); beep ToneGenerator; batch queue up to 2s; partial on token count change
 - Speaker: TTS he-IL, sentence split, QUEUE_ADD per sentence, audio focus transient may duck, gen counter for stop
 - Contacts.score: exact 100; each query word must match a name word: equal 3, prefix(len>=2) 2, edit<=1 (len>=3) 1; s=40+exact*10+fuzzy*4-extra name words*3; keep within best-15; tie -> choose

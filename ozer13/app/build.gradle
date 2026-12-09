@@ -28,8 +28,9 @@ android {
 
     signingConfigs {
         debug {
-            // המפתח הקבוע של המאגר: עדכונים מותקנים מעל הגרסה הקודמת (גם עדכון מתוך האפליקציה)
-            storeFile rootProject.file('../app/debug.keystore')
+            // המפתח הקבוע של המאגר: עדכונים מותקנים מעל הגרסה הקודמת (גם עדכון מתוך האפליקציה).
+            // עד 9.12.2026 היה ב-app/ של האפליקציה הישנה; הועבר לכאן כמו שהוא (אותו קובץ = אותה חתימה).
+            storeFile file('debug.keystore')
             storePassword 'android'
             keyAlias 'androiddebugkey'
             keyPassword 'android'

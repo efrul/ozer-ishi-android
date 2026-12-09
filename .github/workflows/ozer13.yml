@@ -1,6 +1,7 @@
 name: Ozer13 - עוזר לאנדרואיד 13
 
-# האפליקציה החדשה (תיקיית ozer13) - נפרדת לגמרי מהאפליקציה הישנה ומה-workflow שלה (build.yml).
+# העוזר (תיקיית ozer13): בדיקות, APK, צילומי מסך, ו-Release מ-main. זה ה-workflow היחיד במאגר
+# (build.yml של "עוזר אישי", האפליקציה הישנה, הוסר איתה ב-9.12.2026).
 on:
   push:
     branches: [ main, 'claude/**' ]
@@ -127,7 +128,9 @@ jobs:
           path: ozer13/ozer13-v*.apk
           retention-days: 14
 
-      # רק מ-main. --latest=false: "latest" נשאר של האפליקציה הישנה (המעדכן שלה קורא releases/latest)
+      # רק מ-main, ומסומן כ-latest: זו האפליקציה של המאגר. המעדכן של האפליקציה הישנה קורא את
+      # releases/latest של YairDaniel11/ozer-ishi-android (Updater.java שלה), לא של המאגר הזה,
+      # והמעדכן של העוזר מחפש את התגית החדשה ביותר שמתחילה ב-ozer13-v.
       - name: Publish release
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         env:
@@ -136,8 +139,8 @@ jobs:
           gh release create "ozer13-v$VERSION" "ozer13-v$VERSION.apk" \
             --target "${{ github.sha }}" \
             --title "עוזר לאנדרואיד 13 - v$VERSION" \
-            --notes "עוזר - עוזר קולי בעברית, אופליין, מותאם לאנדרואיד 13 (עובד מאנדרואיד 8). כולל את מודל ההכתבה; arm64-v8a, armeabi-v7a, x86_64." \
-            --latest=false
+            --notes "עוזר - עוזר קולי בעברית, אופליין, מותאם לאנדרואיד 13 (עובד מאנדרואיד 8). כולל את מודל ההכתבה; arm64-v8a, armeabi-v7a, x86_64. מבוסס על \"עוזר אישי\" של יאיר דניאל (YairDaniel11/ozer-ishi-android)." \
+            --latest
 
   # צילומי מסך באמולטור (בקשה ידנית, או [shots] בהודעת ה-commit): מסך קטן ומסך רגיל, בהיר וכהה
   shots:

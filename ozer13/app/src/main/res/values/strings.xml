@@ -303,9 +303,9 @@
     <string name="upd_allow_install">צריך לאשר התקנה מהעוזר, ואז לנסות שוב</string>
 
     <!-- אודות -->
-    <string name="about_text">עוזר קולי בעברית. ההכתבה, ההבנה, הלוח העברי והזמנים - הכול במכשיר, בלי אינטרנט. הרשת משמשת רק לבדיקת עדכונים.</string>
+    <string name="about_text">עוזר קולי בעברית. ההכתבה, ההבנה, הלוח העברי והזמנים - הכול במכשיר, בלי אינטרנט. הרשת משמשת רק לבדיקת עדכונים.\n\nמבוסס על \"עוזר אישי\" של יאיר דניאל: חלק מהקוד הגיע ממנו, והשאר נכתב מחדש לאנדרואיד 13.</string>
     <string name="about_licenses">רישיונות</string>
-    <string name="licenses_text">מודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.\nהגופן Rubik: רישיון SIL Open Font License 1.1.\nסמלים: Material Symbols, רישיון Apache 2.0.\nONNX Runtime: רישיון MIT.\nzstd-jni: רישיון BSD. aircompressor: רישיון Apache 2.0. XZ for Java: נחלת הכלל.\nספריות AndroidX ו-Material Components: רישיון Apache 2.0.\nזמני היום מחושבים לפי אלגוריתם NOAA; הלימוד היומי לפי @hebcal/learning (BSD).</string>
+    <string name="licenses_text">הלוח העברי, זמני היום, המספרים והתאריכים בעברית, המחשבון, המרת היחידות וקורא ה-ZIM - מתוך \"עוזר אישי\" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android); גם הפקודות, ההצעות והתזכורות מבוססים עליו.\nמודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.\nהגופן Rubik: רישיון SIL Open Font License 1.1.\nסמלים: Material Symbols, רישיון Apache 2.0.\nONNX Runtime: רישיון MIT.\nzstd-jni: רישיון BSD. aircompressor: רישיון Apache 2.0. XZ for Java: נחלת הכלל.\nספריות AndroidX ו-Material Components: רישיון Apache 2.0.\nזמני היום מחושבים לפי אלגוריתם NOAA; הלימוד היומי לפי @hebcal/learning (BSD).</string>
 
     <!-- קיצורי דרך -->
     <string name="sc_listen_short">הקשבה</string>

@@ -21,7 +21,7 @@ import ai.onnxruntime.TensorInfo;
 
 /**
  * זיהוי דיבור זורם בעברית: zipformer2 transducer (ivrit-ai/zipformer2-66m-streaming-he, יצוא sherpa-onnx int8),
- * ב-Java בלבד דרך ONNX Runtime. אותו אלגוריתם כמו המנוע הנייטיב של האפליקציה הישנה:
+ * ב-Java בלבד דרך ONNX Runtime. אותו אלגוריתם כמו המנוע הנייטיב של "עוזר אישי" של יאיר דניאל (asr_jni.cpp):
  *  1. fbank (ראו {@link Fbank});
  *  2. encoder על חלונות של T פריימים (מטא-דאטה "T"), בהתקדמות של "decode_chunk_len", עם מצבים שעוברים בין חלונות;
  *  3. פענוח חמדני: joiner(encoder_out[t], decoder_out) -> argmax; טוקן שאינו blank (0) מעדכן את ה-decoder.

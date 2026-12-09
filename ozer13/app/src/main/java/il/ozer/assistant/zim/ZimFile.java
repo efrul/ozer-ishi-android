@@ -1,3 +1,4 @@
+// מקור: "עוזר אישי" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android, zim/ZimFile.java), כמעט כמו שהוא.
 package il.ozer.assistant.zim;
 
 import il.ozer.assistant.core.HebText;
