@@ -1,6 +1,6 @@
 ---
 name: ozer13
-description: Knowledge base and working method for "עוזר" (ozer13/, package il.ozer.assistant) - the offline Hebrew voice assistant for Android 13 in this repo. Covers the user's standing rules (design built from scratch, what may be learned from Gemini, Hebrew-only communication, CI-only builds), the edit -> local javac checks -> push -> CI -> screenshots -> APK loop with bundled scripts, where things live in the code, pitfalls that already cost time, navigation-app knowledge, the Gemini teardown, research on open-source assistants and integrations, and the prioritized backlog. Use it for ANY work that touches ozer13 or the new assistant app - features, Brain rules, UI, voice/ASR, navigation, CI failures, screenshots, APK delivery, releases, planning or research - even when the user only says "העוזר", "האפליקציה החדשה", "עוזר 13", "תמשיך מאיפה שהפסקנו" or asks what to do next. Not for the old Android 4.4 app in app/ (il.ozerishi).
+description: Knowledge base and working method for "עוזר" (ozer13/, package il.ozer.assistant) - the offline Hebrew voice assistant for Android 13 in this repo. Covers the user's standing rules (design built from scratch, what may be learned from Gemini, Hebrew-only communication, CI-only builds), the loop of edit, local javac checks, push, CI, screenshots and APK delivery with bundled scripts, where things live in the code, pitfalls that already cost time, navigation-app knowledge, the Gemini teardown, research on open-source assistants and integrations, and the prioritized backlog. Use it for ANY work that touches ozer13 or the new assistant app - features, Brain rules, UI, voice/ASR, navigation, CI failures, screenshots, APK delivery, releases, planning or research - even when the user only says "העוזר", "האפליקציה החדשה", "עוזר 13", "תמשיך מאיפה שהפסקנו" or asks what to do next. Not for the old Android 4.4 app in app/ (il.ozerishi).
 ---
 
 # עוזר (ozer13) - הידע והשיטה
@@ -79,6 +79,6 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 ב-`.claude/settings.json` מוגדר הוק (`.claude/hooks/skill_guard.py`) שמחייב את זה:
 - **Stop** (סוף תור): אם יש commits ב-`ozer13/` אחרי העדכון האחרון של הסקיל, שינויים לא שמורים ב-`ozer13/` בלי שינוי בסקיל, עדכון סקיל שלא נשמר, או עדכון שנשמר ולא נדחף - התור לא נגמר, וההוק מסביר מה חסר. חוסם פעם אחת לכל עצירה (`stop_hook_active`), כדי לא להיתקע.
 - **לפני `git push`**: דחייה אם הדחיפה כוללת commits שמשנים את `ozer13/` ואף commit שלא נדחף לא מעדכן את `.claude/skills/ozer13/`.
-- ההוק לא משנה קבצים, וכל שגיאה בו (אין git, קלט לא צפוי) = לא חוסם.
+- ההוק לא משנה קבצים, וכל שגיאה בו (אין git, קלט לא צפוי) = לא חוסם. בשכפול בלי ענפים מרוחקים מקומיים (`refs/remotes` ריק) הוא לא בודק דחיפה.
 
 **מה לכתוב**: מה שיחסוך זמן לסשן הבא - החלטות והסיבות להן, מלכודות ושגיאות שנפתרו, פקודות וכלים חדשים, התנהגות שהשתנתה ושהמשתמש מכיר, ו-`references/backlog.md` (להוריד מה שנעשה, להוסיף מה שהתגלה). **לא יומן שינויים** - זה כבר ב-git log. לתיקון קטן מספיקה שורה אמיתית ב-backlog (למשל ב"נעשה לאחרונה"). כשהסקיל מתארך: SKILL.md קצר (עד ~200 שורות), הפירוט ב-references.

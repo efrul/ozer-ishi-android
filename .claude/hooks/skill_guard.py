@@ -33,7 +33,10 @@ def git(repo, *args):
 
 
 def unpushed(repo, path):
-    """commits ב-HEAD שנוגעים ב-path ועוד לא נמצאים באף ענף מרוחק (גם ענף חדש בלי upstream)."""
+    """commits ב-HEAD שנוגעים ב-path ועוד לא נמצאים באף ענף מרוחק (גם ענף חדש בלי upstream).
+    None כשאין אף ענף מרוחק מקומי (שכפול בלי refs/remotes): אז כל ההיסטוריה הייתה נראית "לא נדחפה"."""
+    if not git(repo, "for-each-ref", "--count=1", "refs/remotes"):
+        return None
     return git(repo, "rev-list", "HEAD", "--not", "--remotes", "--", path)
 
 
