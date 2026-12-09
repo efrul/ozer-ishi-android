@@ -3,8 +3,11 @@ name: Build APK
 on:
   push:
     branches: [ main ]
+    # האפליקציה החדשה (ozer13) נבנית ב-ozer13.yml - שינוי רק שם לא מפרסם גרסה של האפליקציה הזו
+    paths-ignore: [ 'ozer13/**', '.github/workflows/ozer13.yml', 'CLAUDE.md' ]
   pull_request:
     branches: [ main ]
+    paths-ignore: [ 'ozer13/**', '.github/workflows/ozer13.yml', 'CLAUDE.md' ]
   workflow_dispatch:
 
 permissions:
