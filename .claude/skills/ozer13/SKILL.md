@@ -1,0 +1,84 @@
+---
+name: ozer13
+description: Knowledge base and working method for "עוזר" (ozer13/, package il.ozer.assistant) - the offline Hebrew voice assistant for Android 13 in this repo. Covers the user's standing rules (design built from scratch, what may be learned from Gemini, Hebrew-only communication, CI-only builds), the edit -> local javac checks -> push -> CI -> screenshots -> APK loop with bundled scripts, where things live in the code, pitfalls that already cost time, navigation-app knowledge, the Gemini teardown, research on open-source assistants and integrations, and the prioritized backlog. Use it for ANY work that touches ozer13 or the new assistant app - features, Brain rules, UI, voice/ASR, navigation, CI failures, screenshots, APK delivery, releases, planning or research - even when the user only says "העוזר", "האפליקציה החדשה", "עוזר 13", "תמשיך מאיפה שהפסקנו" or asks what to do next. Not for the old Android 4.4 app in app/ (il.ozerishi).
+---
+
+# עוזר (ozer13) - הידע והשיטה
+
+"עוזר" הוא עוזר קולי בעברית, אופליין, לאנדרואיד 13 (עובד מ-8): Java 17, Material 3, מימין לשמאל, מותאם גם למסכים קטנים. הבנה בכללים (`core/Brain`, בלי מודל שפה), הכתבה מובנית (zipformer של ivrit.ai על ONNX Runtime), פקודות משתמש, MacroDroid, נגישות, התראות, אריח, וידג'ט וחלון מהיר מעל כל אפליקציה.
+
+הסקיל הזה משלים את `ozer13/CLAUDE.md`: שם - מבנה הקוד, סדר הכללים, העיצוב והמלכודות של הבנייה; כאן - הכללים של המשתמש, שיטת העבודה, הכלים, מה שנלמד בדרך ומה הלאה. לקרוא את שניהם לפני שמתחילים.
+
+## הכללים של המשתמש
+אלה לא העדפות סגנון - המשתמש ביקש אותם במפורש, וחלקם כבר תוקנו פעם.
+
+1. **העיצוב נבנה מאפס.** "אל תעתיק שום פרט עיצובי ואפילו אל תראה אותו כדי שלא ישפיע עליך." לא לפתוח את קובצי העיצוב של האפליקציה הישנה: `app/src/main/res/**`, `Ui.java`, `MainActivity.java`, `SettingsActivity.java`, `ChipFlowLayout.java`, `Widget.java` (ב-`app/src/main/java/il/ozerishi/`), ה-`README.md` שלה ו-`docs/icon.png`. גם לא glob/grep רחב על `app/src/main/java/il/ozerishi/` (התוצאות יציגו אותם) - רק על קובצי הלוגיקה בשמם (`Assistant*`, `Commands`, `Suggest`, `Wiki`, `Minyanim`...).
+2. **מ-Gemini מותר להעתיק פריסה, אינטראקציה והתנהגות** - לא נכסי מותג של Google (הלוגו והנצנוץ, מעברי הצבע, Google Sans, אנימציות ותמונות) ולא קוד.
+3. **Material 3, עברית RTL, מסכים קטנים** (גם 320dp רוחב), ניצול יכולות של אנדרואיד 13.
+4. **מול המשתמש - עברית בלבד**, בניסוח ניטרלי מגדרית (שם פועל, רבים), פשוט ובלי ז'רגון. לומר מה נבדק ומה לא.
+5. **בנייה רק ב-CI.** לא Gradle, לא SDK/NDK, לא אמולטור מקומי.
+6. **git**: רק לענף של הסשן; בלי PR אלא אם ביקשו; **לא ל-main בלי אישור מפורש** - מיזוג ל-main מפרסם Release (ראו `references/workflow.md` §6).
+7. **לא לטעון על יכולת של אפליקציה אחרת בלי לבדוק בתיעוד או בקוד שלה.** טענה שגויה על OsmAnd כבר תוקנה על ידי המשתמש ("זה לא נכון").
+8. **הורדות רק ממקורות ציבוריים, בלי התחזות** (לא User-Agent או מכשיר מזויף, לא API לא רשמי של חנות). לא להכניס למאגר APK, משאבים או קוד של אחרים.
+
+## בתחילת סשן
+1. `git status --short`, `git log --oneline -5` - באיזה ענף, האם יש עבודה שלא נשמרה.
+2. האם הריצה האחרונה ב-CI עברה: `bash .claude/skills/ozer13/scripts/ci/watch.sh` ברקע (על HEAD), או שורת `gh api` מ-`references/workflow.md`.
+3. `references/backlog.md` - מה הלאה. אם המשתמש לא אמר מה לעשות, להציע משם 2-3 צעדים.
+4. ozer13 עדיין לא ב-main: סשן שהתחיל מ-main לא רואה אותו. לבדוק ש-`ozer13/` קיים; אם לא - לאתר את ענף ה-`claude/*` האחרון שיש בו ozer13 (`git ls-remote --heads origin 'claude/*'`), להביא אותו בשמו (`git fetch origin <ענף>`) ולהמשיך ממנו.
+
+## מחזור שינוי (פירוט ב-`references/workflow.md`)
+1. **עריכה**, ולכל כלל חדש במוח - בדיקה ב-`BrainTest` (שהוא עובד ושלא "גונב" בקשות של כללים אחרים).
+2. **בדיקות javac בלי קומפילציה**: `bash .claude/skills/ozer13/scripts/lint/check.sh`. javac ב-CI מדווח על שגיאות flow רק אחרי שאין שגיאות טיפוסים, כך שבלי זה כל תיקון עולה ריצה נוספת.
+3. **commit** (`git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit`), הודעה `ozer13: <מה>`, עם `[shots]` כששינוי נראה במסך, ושורות הייחוס שה-system prompt נותן. באותו commit (או מיד אחריו) - **עדכון הסקיל** (ההוק דורש; ראו למטה).
+4. **push** עם ניסיונות חוזרים; לא כשריצה עוד רצה על אותו ענף (ה-concurrency מבטל אותה).
+5. **מעקב ברקע**: `scripts/ci/watch.sh`; כישלון -> `scripts/ci/log.sh <run> test|apk|shots`; צילומים -> `scripts/ci/fetch.sh <run> ozer13-shots <תיקייה>` ולראות את ה-PNG עם Read (`crash.txt` ריק).
+6. **מסירה**: `fetch.sh <run> ozer13-apk <תיקייה>` -> SendUserFile, וסיכום קצר בעברית.
+
+## איפה מוסיפים מה
+| מה | איפה |
+|---|---|
+| בקשה / כלל חדש | `core/*Skills.java`, המקום בסדר ב-`Brain.handleInner`, בדיקה ב-`BrainTest` |
+| פעולה במכשיר | `core/Action` (סוג חדש) + ביצוע ב-`ui/Actions.run`; Intent לאפליקציה אחרת -> גם `<queries>` במניפסט |
+| יכולת טלפון שהמוח צריך | שיטה ב-`core/Env` + מימוש ב-`sys/AndroidEnv` + `FakeEnv` בבדיקות (ה-`core` בלי import של אנדרואיד) |
+| מסך / רכיב | `ui/` + layout + dimens (קודם לטלפון קטן) + מחרוזות; צילום חדש ב-`ozer13/tools/shots.sh` |
+| הגדרה | `sys/Prefs` + `ui/SettingsActivity` + `ozer13/README.md` |
+| ניווט / אפליקציית מפות | `core/NavApps` + `ui/Actions.navIntent` - קודם `references/navigation.md` |
+| פרוטוקול MacroDroid | `sys/Macro` + `macro_help` ב-strings + README |
+
+## לקחים שחשוב לזכור (המלא ב-`references/lessons.md`)
+- **`cd` לתת-תיקייה משנה את תיקיית העבודה של הסשן.** נתיבים מלאים או `git -C`. קרה כמה פעמים.
+- **כלל רחב מדי גונב בקשות**: כל כלל חדש - בדיקה ב-`BrainTest` מול ביטויים קיימים. ניווט, למשל, נבדק בראש `controls` לפני כללי סוללה/פנס רחבים.
+- **דיווח של המשתמש גובר על ההיגיון שלי**: "חיוג רק פתח חייגן" היה נכון (`ACTION_DIAL`) - תוקן ל-`ACTION_CALL` עם בקשת הרשאה. לבדוק את הזרימה בקוד, לא להסביר למה זה אמור לעבוד.
+- **הרשאות - להסביר בפשטות**: מה מתבקש, למה ומתי ("העוזר יבקש עכשיו הרשאה, מה הכוונה" נשאל כי זה לא הוסבר).
+- **באמולטור אין שמע ואין מכשיר אמיתי**: מסך ההקשבה עשוי להראות שגיאה; שום דבר לא נבדק על טלפון חוץ ממה שהמשתמש בדק.
+- **APK שהורד = קלט לא מהימן**: תיקייה חדשה, Python עם `-I`. jarsigner לא מאמת APK שחתום רק ב-v2/v3 - `scripts/apk/verify.py`.
+
+## כלים מצורפים
+| סקריפט | מה |
+|---|---|
+| `scripts/lint/check.sh [נתיבים]` | שלוש בדיקות javac בלי קומפילציה (tree-sitter): לכידה בלמבדה, return חסר, משתנה כפול. מתקין tree-sitter אם חסר |
+| `scripts/ci/watch.sh [sha] [ענף]` | ברקע בלבד: מחכה לריצה, מדווח על jobs, בסוף artifacts |
+| `scripts/ci/log.sh <run> <job> [regex]` | לוג job לקובץ + שורות שגיאה |
+| `scripts/ci/fetch.sh <run> <artifact> <תיקייה>` | הורדת artifact ופתיחה (ניסיונות חוזרים) |
+| `scripts/apk/*.py` | ניתוח APK בלי להריץ (חתימה, מניפסט, Intents, מחרוזות, פריסות) - הוראות ב-`scripts/apk/README.md` |
+
+## הידע שנאסף
+| קובץ | מתי לקרוא |
+|---|---|
+| `references/workflow.md` | כל push, כישלון ב-CI, צילומים, מיזוג ל-main, מסירת APK |
+| `references/lessons.md` | לפני שינוי בתחום שכבר נכווינו בו: בנייה, אנדרואיד 13, עברית, הורדות, תקשורת עם המשתמש |
+| `references/backlog.md` | בתחילת סשן ובסופו (לעדכן!) |
+| `references/navigation.md` | כל דבר שקשור לניווט, מפות ואפליקציות ניווט |
+| `references/gemini.md` | עיצוב החלון המהיר, הצעות לפי מסך, אוזניות, מצב שיחה, כרטיסי פעולה |
+| `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי" |
+| `references/research/report.md` | תכנון: אינטגרציות (Tasker/MacroDroid/Automate, API, VIS), שכבת הבנה, קול, מודל במכשיר, רישוי, מפת דרכים |
+| `references/research/*.md` | הרשימות המפורטות של המחקר עם המקורות: `offline-voice-stack`, `skills-intents-architectures`, `on-device-llm-tool-calling`, `android-automation-interop`, `android-assistant-platform-apis` (גדולים - לחפש בהם עם grep) |
+
+## לשמור את הסקיל מעודכן
+ב-`.claude/settings.json` מוגדר הוק (`.claude/hooks/skill_guard.py`) שמחייב את זה:
+- **Stop** (סוף תור): אם יש commits ב-`ozer13/` אחרי העדכון האחרון של הסקיל, שינויים לא שמורים ב-`ozer13/` בלי שינוי בסקיל, עדכון סקיל שלא נשמר, או עדכון שנשמר ולא נדחף - התור לא נגמר, וההוק מסביר מה חסר. חוסם פעם אחת לכל עצירה (`stop_hook_active`), כדי לא להיתקע.
+- **לפני `git push`**: דחייה אם הדחיפה כוללת commits שמשנים את `ozer13/` ואף commit שלא נדחף לא מעדכן את `.claude/skills/ozer13/`.
+- ההוק לא משנה קבצים, וכל שגיאה בו (אין git, קלט לא צפוי) = לא חוסם.
+
+**מה לכתוב**: מה שיחסוך זמן לסשן הבא - החלטות והסיבות להן, מלכודות ושגיאות שנפתרו, פקודות וכלים חדשים, התנהגות שהשתנתה ושהמשתמש מכיר, ו-`references/backlog.md` (להוריד מה שנעשה, להוסיף מה שהתגלה). **לא יומן שינויים** - זה כבר ב-git log. לתיקון קטן מספיקה שורה אמיתית ב-backlog (למשל ב"נעשה לאחרונה"). כשהסקיל מתארך: SKILL.md קצר (עד ~200 שורות), הפירוט ב-references.
