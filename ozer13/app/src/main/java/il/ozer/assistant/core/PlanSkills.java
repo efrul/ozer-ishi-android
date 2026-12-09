@@ -71,11 +71,20 @@ final class PlanSkills {
         String hm = Txt.hm(w.at);
         long days = HebDate.rdOf(w.at) - HebDate.rdOf(now);
         String day = days == 0 ? "" : days == 1 ? "מחר" : Txt.dayName(w.at);
+        if (days > 1) {
+            // אפליקציית השעון מקבלת רק שעה (וימים קבועים בשבוע = שעון שחוזר כל שבוע). ליום רחוק - תזכורת עם צלצול משלנו.
+            Reminders.add(env, w.at.getTimeInMillis(), label.isEmpty() ? "שעון מעורר" : label, null);
+            Reply r = new Reply("צלצול · " + day, "alarm", (label.isEmpty() ? "" : label + "\n")
+                    + "שעון מעורר רגיל נקבע רק ליממה הקרובה, אז קבעתי תזכורת עם צלצול.");
+            r.hero = hm;
+            r.speech = "קבעתי צלצול ל" + day + " ב" + hm;
+            r.act(Action.SAY, "התזכורות שלי", "מה התזכורות שלי", "alarm");
+            return r;
+        }
         Reply r = new Reply("שעון מעורר" + (day.isEmpty() ? "" : " · " + day), "alarm", label.isEmpty() ? Txt.inMinutes(minutesUntil(now, w.at)) : label);
         r.hero = hm;
         r.speech = "קובע שעון מעורר ל" + (day.isEmpty() ? "" : day + " ב") + hm;
-        r.act(Action.ALARM, null, w.at.get(Calendar.HOUR_OF_DAY) + "|" + w.at.get(Calendar.MINUTE) + "|" + label
-                + (days > 1 ? "|" + w.at.get(Calendar.DAY_OF_WEEK) : ""));
+        r.act(Action.ALARM, null, w.at.get(Calendar.HOUR_OF_DAY) + "|" + w.at.get(Calendar.MINUTE) + "|" + label);
         r.act(Action.SHOW_ALARMS, "כל השעונים", null, "alarm");
         return r;
     }

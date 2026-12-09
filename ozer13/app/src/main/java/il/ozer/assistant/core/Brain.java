@@ -382,6 +382,11 @@ public final class Brain {
         namingId = 0;
     }
 
+    /** יש פעולה שמחכה לאישור (לכפתורי "כן" ישנים בשיחה). */
+    public synchronized boolean pending() {
+        return hasPending();
+    }
+
     boolean hasPending() {
         return pendingCall != null || pendingSmsNumber != null || pendingNotifKey != null || pendingClearNotes
                 || pendingClearReminders || pendingDeleteCmd != null;

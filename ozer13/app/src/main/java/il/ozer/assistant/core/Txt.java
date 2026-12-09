@@ -135,6 +135,11 @@ public final class Txt {
         return hm(c);
     }
 
+    /** "יום רביעי, כ״ט בכסלו תשפ״ז" - שורת התאריך של מסך הפתיחה. */
+    public static String today(Calendar c) {
+        return dayName(c) + ", " + HebDate.of(c);
+    }
+
     public static String dayName(Calendar c) {
         int dow = c.get(Calendar.DAY_OF_WEEK) - 1;
         return dow == 6 ? "שבת" : "יום " + DAYS[dow];

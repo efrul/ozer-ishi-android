@@ -22,7 +22,7 @@ public final class Action {
     public static final String INTENT = "intent";
     /** arg = כתובת לפתיחה (geo:, https:, content:...). */
     public static final String VIEW = "view";
-    /** arg = "שעה|דקה|תווית" - שעון מעורר באפליקציית השעון. */
+    /** arg = "שעה|דקה|תווית" - שעון מעורר חד-פעמי באפליקציית השעון (ביממה הקרובה). */
     public static final String ALARM = "alarm";
     /** arg = "שניות|תווית" - טיימר באפליקציית השעון. */
     public static final String TIMER = "timer";
