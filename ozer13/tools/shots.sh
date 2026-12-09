@@ -26,7 +26,14 @@ adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard 2>/dev/null || true
+# חלונות מערכת שמסתירים את הצילומים: "האפליקציה לא מגיבה" של מסך הבית אחרי הפעלה קרה, והסבר "מסך מלא"
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell cmd uimode night no
+# מסך הבית מסיים לעלות לפני שמתחילים
+adb shell input keyevent KEYCODE_HOME
+sleep 20
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 echo "timezone: $(adb shell getprop persist.sys.timezone | tr -d '\r')"
 
 # -g: כל ההרשאות מאושרות מראש (בלי חלונות הרשאה בצילומים)
@@ -35,6 +42,7 @@ adb logcat -c
 
 shot() {
   sleep "${2:-2}"
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
   adb exec-out screencap -p > "$OUT/$1.png"
   echo "shot: $1"
 }
