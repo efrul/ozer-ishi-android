@@ -19,6 +19,9 @@ public final class Prefs {
     public static final String BEEP = "beep";
     public static final String READY = "ready";            // שירות קבוע ברקע
     public static final String KEYS = "keys";              // לחיצה ארוכה על מקש עוצמה
+    public static final String KEY = "key";                // איזה מקש: up (ברירת מחדל) / down
+    public static final String PAUSE = "pause";            // שקט בסוף דיבור: 0 קצר, 1 רגיל, 2 ארוך
+    public static final String AWAKE = "awake";            // המסך לא כבה כשהעוזר פתוח
     public static final String GUARD = "guard";            // איפה הטלפון
     public static final String GUARD_CODE = "guard_code";
     public static final String GUARD_CALLS = "guard_calls";

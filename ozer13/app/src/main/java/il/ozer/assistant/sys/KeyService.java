@@ -16,7 +16,7 @@ import java.util.List;
 import il.ozer.assistant.ui.QuickActivity;
 
 /**
- * שירות נגישות: (1) לחיצה ארוכה על הגברת העוצמה פותחת הקשבה (לחיצה קצרה - עוצמה כרגיל), לפי ההגדרה;
+ * שירות נגישות: (1) לחיצה ארוכה על מקש עוצמה (הגברה או הנמכה, לפי ההגדרה) פותחת הקשבה (לחיצה קצרה - עוצמה כרגיל);
  * (2) פעולות מערכת בבקשה (חזרה, בית, נעילה, צילום מסך...); (3) קריאת הטקסט שעל המסך (של האפליקציה שמאחורי החלון המהיר).
  */
 public final class KeyService extends AccessibilityService {
@@ -66,7 +66,9 @@ public final class KeyService extends AccessibilityService {
 
     @Override
     protected boolean onKeyEvent(KeyEvent e) {
-        if (e.getKeyCode() != KeyEvent.KEYCODE_VOLUME_UP || !Prefs.on(this, Prefs.KEYS, true)) return false;
+        boolean down = "down".equals(Prefs.get(this, Prefs.KEY, "up"));
+        if (e.getKeyCode() != (down ? KeyEvent.KEYCODE_VOLUME_DOWN : KeyEvent.KEYCODE_VOLUME_UP)
+                || !Prefs.on(this, Prefs.KEYS, true)) return false;
         AudioManager am = getSystemService(AudioManager.class);
         if (am != null && (am.getMode() == AudioManager.MODE_IN_CALL || am.getMode() == AudioManager.MODE_IN_COMMUNICATION
                 || am.getMode() == AudioManager.MODE_RINGTONE)) {
@@ -84,7 +86,8 @@ public final class KeyService extends AccessibilityService {
             downHandled = false;
             main.removeCallbacks(longPress);
             if (!longFired && am != null) {
-                am.adjustSuggestedStreamVolume(AudioManager.ADJUST_RAISE, AudioManager.USE_DEFAULT_STREAM_TYPE, AudioManager.FLAG_SHOW_UI);
+                am.adjustSuggestedStreamVolume(down ? AudioManager.ADJUST_LOWER : AudioManager.ADJUST_RAISE,
+                        AudioManager.USE_DEFAULT_STREAM_TYPE, AudioManager.FLAG_SHOW_UI);
             }
             return true;
         }

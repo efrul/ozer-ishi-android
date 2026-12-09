@@ -12,6 +12,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import il.ozer.assistant.sys.Prefs;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -196,12 +198,25 @@ public final class Recognizer implements Speech {
         recording = false;
     }
 
+    /** שקט בסוף דיבור לפי ההגדרה, בעשיריות שנייה: קצר כשנייה, רגיל שנייה וחצי, ארוך שתיים וחצי. */
+    private static final int[] PAUSES = {9, 15, 25};
+
+    public static int pauseIndex(Context c) {
+        return Math.max(0, Math.min(PAUSES.length - 1, Prefs.num(c, Prefs.PAUSE, 1)));
+    }
+
+    /** כמה עשיריות שנייה של שקט אחרי דיבור עוצרות את ההקשבה; בהכתבה ארוכה - פי שניים. */
+    public static int endTenths(Context c, boolean longForm) {
+        int t = PAUSES[pauseIndex(c)];
+        return longForm ? 2 * t : t;
+    }
+
     private Thread micThread(AudioRecord r, LinkedBlockingQueue<short[]> q, Listener l,
                              boolean beep, boolean longForm, int my) {
         return new Thread(() -> {
             int count = 0, silent = 0, loud = 0;
             boolean speech = false;
-            final int end = longForm ? 30 : 15;    // עשיריות שנייה של שקט אחרי דיבור
+            final int end = endTenths(app, longForm);    // עשיריות שנייה של שקט אחרי דיבור
             final int max = longForm ? MAX_BUFFERS_LONG : MAX_BUFFERS;
             double noise = -1;
             try {

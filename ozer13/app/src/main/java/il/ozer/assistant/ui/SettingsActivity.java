@@ -275,6 +275,12 @@ public final class SettingsActivity extends AppCompatActivity {
             Prefs.put(this, Prefs.ENGINE, String.valueOf(w));
             rebuild();
         }));
+        String[] pauses = getResources().getStringArray(R.array.pauses);
+        int pi = Recognizer.pauseIndex(this);
+        row(R.drawable.ic_timer, R.string.set_pause, pauses[pi], v -> choose(getString(R.string.set_pause), pauses, pi, w -> {
+            Prefs.put(this, Prefs.PAUSE, String.valueOf(w));
+            rebuild();
+        }));
         toggle(R.drawable.ic_call, R.string.set_auto_call, sum(R.string.set_auto_call_sum), "1".equals(Prefs.get(this, "auto_call", "0")),
                 on -> Prefs.put(this, "auto_call", on ? "1" : "0"));
     }
@@ -297,6 +303,8 @@ public final class SettingsActivity extends AppCompatActivity {
                 recreate();
             });
         }
+        toggle(R.drawable.ic_brightness, R.string.set_awake, sum(R.string.set_awake_sum), Prefs.on(this, Prefs.AWAKE, false),
+                on -> Prefs.set(this, Prefs.AWAKE, on));
     }
 
     // ---------- הפעלה מהירה ----------
@@ -321,6 +329,12 @@ public final class SettingsActivity extends AppCompatActivity {
         if (KeyService.running()) {
             toggle(R.drawable.ic_accessibility, R.string.set_keys, sum(R.string.set_keys_sum), Prefs.on(this, Prefs.KEYS, true),
                     on -> Prefs.set(this, Prefs.KEYS, on));
+            String[] keys = getResources().getStringArray(R.array.keys);
+            int ki = "down".equals(Prefs.get(this, Prefs.KEY, "up")) ? 1 : 0;
+            row(0, R.string.set_key, keys[ki], v -> choose(getString(R.string.set_key), keys, ki, w -> {
+                Prefs.put(this, Prefs.KEY, w == 1 ? "down" : "up");
+                rebuild();
+            }));
         } else {
             row(R.drawable.ic_accessibility, R.string.set_keys, sum(R.string.set_keys_off), v -> restrictedThen("accessibility"));
         }
