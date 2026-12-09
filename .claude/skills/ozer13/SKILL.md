@@ -1,18 +1,18 @@
 ---
 name: ozer13
-description: Knowledge base and working method for "עוזר" (ozer13/, package il.ozer.assistant) - the offline Hebrew voice assistant for Android 13 in this repo. Covers the user's standing rules (design built from scratch, what may be learned from Gemini, Hebrew-only communication, CI-only builds), the loop of edit, local javac checks, push, CI, screenshots and APK delivery with bundled scripts, where things live in the code, pitfalls that already cost time, navigation-app knowledge, the Gemini teardown, research on open-source assistants and integrations, and the prioritized backlog. Use it for ANY work that touches ozer13 or the new assistant app - features, Brain rules, UI, voice/ASR, navigation, CI failures, screenshots, APK delivery, releases, planning or research - even when the user only says "העוזר", "האפליקציה החדשה", "עוזר 13", "תמשיך מאיפה שהפסקנו" or asks what to do next. Not for the old Android 4.4 app in app/ (il.ozerishi).
+description: Knowledge base and working method for "עוזר" (ozer13/, package il.ozer.assistant) - the offline Hebrew voice assistant for Android 13 in this repo. Covers the user's standing rules (design built from scratch, what may be learned from Gemini, Hebrew-only communication, CI-only builds), the loop of edit, local javac checks, push, CI, screenshots and APK delivery with bundled scripts, where things live in the code, pitfalls that already cost time, navigation-app knowledge, the Gemini teardown, research on open-source assistants and integrations, and the prioritized backlog. Use it for ANY work that touches ozer13 or the new assistant app - features, Brain rules, UI, voice/ASR, navigation, CI failures, screenshots, APK delivery, releases, planning or research - even when the user only says "העוזר", "האפליקציה החדשה", "עוזר 13", "תמשיך מאיפה שהפסקנו" or asks what to do next. It is the repo's only app (on main); the old 4.4 app it is based on, Yair Daniel's il.ozerishi, is only in git history.
 ---
 
 # עוזר (ozer13) - הידע והשיטה
 
-"עוזר" הוא עוזר קולי בעברית, אופליין, לאנדרואיד 13 (עובד מ-8): Java 17, Material 3, מימין לשמאל, מותאם גם למסכים קטנים. הבנה בכללים (`core/Brain`, בלי מודל שפה), הכתבה מובנית (zipformer של ivrit.ai על ONNX Runtime), פקודות משתמש, MacroDroid, נגישות, התראות, אריח, וידג'ט וחלון מהיר מעל כל אפליקציה.
+"עוזר" הוא עוזר קולי בעברית, אופליין, לאנדרואיד 13 (עובד מ-8): Java 17, Material 3, מימין לשמאל, מותאם גם למסכים קטנים. הבנה בכללים (`core/Brain`, בלי מודל שפה), הכתבה מובנית (zipformer של ivrit.ai על ONNX Runtime), פקודות משתמש, MacroDroid, נגישות, התראות, אריח, וידג'ט וחלון מהיר מעל כל אפליקציה. מבוסס על "עוזר אישי" של יאיר דניאל (אנדרואיד 4.4), ומ-9.12.2026 נמצא ב-main במקומו.
 
 הסקיל הזה משלים את `ozer13/CLAUDE.md`: שם - מבנה הקוד, סדר הכללים, העיצוב והמלכודות של הבנייה; כאן - הכללים של המשתמש, שיטת העבודה, הכלים, מה שנלמד בדרך ומה הלאה. לקרוא את שניהם לפני שמתחילים.
 
 ## הכללים של המשתמש
 אלה לא העדפות סגנון - המשתמש ביקש אותם במפורש, וחלקם כבר תוקנו פעם.
 
-1. **העיצוב נבנה מאפס.** "אל תעתיק שום פרט עיצובי ואפילו אל תראה אותו כדי שלא ישפיע עליך." לא לפתוח את קובצי העיצוב של האפליקציה הישנה: `app/src/main/res/**`, `Ui.java`, `MainActivity.java`, `SettingsActivity.java`, `ChipFlowLayout.java`, `Widget.java` (ב-`app/src/main/java/il/ozerishi/`), ה-`README.md` שלה ו-`docs/icon.png`. גם לא glob/grep רחב על `app/src/main/java/il/ozerishi/` (התוצאות יציגו אותם) - רק על קובצי הלוגיקה בשמם (`Assistant*`, `Commands`, `Suggest`, `Wiki`, `Minyanim`...).
+1. **העיצוב נבנה מאפס.** "אל תעתיק שום פרט עיצובי ואפילו אל תראה אותו כדי שלא ישפיע עליך." לא לפתוח את קובצי העיצוב של האפליקציה הישנה: `app/src/main/res/**`, `Ui.java`, `MainActivity.java`, `SettingsActivity.java`, `ChipFlowLayout.java`, `Widget.java` (ב-`app/src/main/java/il/ozerishi/`), ה-`README.md` שלה ו-`docs/icon.png`. גם לא glob/grep רחב על `app/src/main/java/il/ozerishi/` (התוצאות יציגו אותם) - רק על קובצי הלוגיקה בשמם (`Assistant*`, `Commands`, `Suggest`, `Wiki`, `Minyanim`...). מ-9.12.2026 הקוד הישן רק בהיסטוריה (`git show 2d7fa41:<נתיב>`) ובמאגר המקורי - אותו איסור גם שם (גם לא `git grep` רחב, ו-`git archive` רק עם `--exclude` לקובצי העיצוב, כמו ב-`scripts/research/origin.py`).
 2. **מ-Gemini מותר להעתיק פריסה, אינטראקציה והתנהגות** - לא נכסי מותג של Google (הלוגו והנצנוץ, מעברי הצבע, Google Sans, אנימציות ותמונות) ולא קוד.
 3. **Material 3, עברית RTL, מסכים קטנים** (גם 320dp רוחב), ניצול יכולות של אנדרואיד 13.
 4. **מול המשתמש - עברית בלבד**, בניסוח ניטרלי מגדרית (שם פועל, רבים), פשוט ובלי ז'רגון. לומר מה נבדק ומה לא.
@@ -20,12 +20,13 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 6. **git**: רק לענף של הסשן; בלי PR אלא אם ביקשו; **לא ל-main בלי אישור מפורש** - מיזוג ל-main מפרסם Release (ראו `references/workflow.md` §6).
 7. **לא לטעון על יכולת של אפליקציה אחרת בלי לבדוק בתיעוד או בקוד שלה.** טענה שגויה על OsmAnd כבר תוקנה על ידי המשתמש ("זה לא נכון").
 8. **הורדות רק ממקורות ציבוריים, בלי התחזות** (לא User-Agent או מכשיר מזויף, לא API לא רשמי של חנות). לא להכניס למאגר APK, משאבים או קוד של אחרים.
+9. **הקרדיט ל"עוזר אישי" של יאיר דניאל נשאר.** "...אם תיעוד שהמקור הוא מה אפליקציה של יאיר דניאל". הוא מופיע ב-`README.md` שבשורש (פירוט מה הגיע משם), ב-`ozer13/README.md`, במסך "אודות" (`about_text`, `licenses_text`), בהערות ה-Release, ב-`CLAUDE.md`, ובשורת `// מקור:` בראש כל קובץ שהגיע משם (21 קובצי קוד ו-8 בדיקות). קוד חדש שמבוסס על הישנה - מקבל שורת מקור; `scripts/research/origin.py` בודק שלא חסרה.
 
 ## בתחילת סשן
 1. `git status --short`, `git log --oneline -5` - באיזה ענף, האם יש עבודה שלא נשמרה.
 2. האם הריצה האחרונה ב-CI עברה: `bash .claude/skills/ozer13/scripts/ci/watch.sh` ברקע (על HEAD), או שורת `gh api` מ-`references/workflow.md`.
 3. `references/backlog.md` - מה הלאה, ו-`references/user.md` - מי המשתמש ואילו שאלות שלי עוד לא נענו. אם המשתמש לא אמר מה לעשות, להציע משם 2-3 צעדים.
-4. ozer13 עדיין לא ב-main: סשן שהתחיל מ-main לא רואה אותו. לבדוק ש-`ozer13/` קיים; אם לא - לאתר את ענף ה-`claude/*` האחרון שיש בו ozer13 (`git ls-remote --heads origin 'claude/*'`), להביא אותו בשמו (`git fetch origin <ענף>`) ולהמשיך ממנו.
+4. מ-9.12.2026 ozer13 ב-main (במקום "עוזר אישי" - ראו "המקור" ב-`CLAUDE.md` שבשורש), וסשן חדש מ-main רואה את הכול. אם `ozer13/` חסר - הענף ישן: `git fetch origin main` ולהמשיך מ-main.
 
 ## מחזור שינוי (פירוט ב-`references/workflow.md`)
 1. **עריכה**, ולכל כלל חדש במוח - בדיקה ב-`BrainTest` (שהוא עובד ושלא "גונב" בקשות של כללים אחרים).
@@ -66,6 +67,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `scripts/design/palette.py <seed> <res> <lib>` | צבעי `brand_*` מצבע בסיס (TonalSpot 2021); הבסיס הנוכחי `#1E6F7A` |
 | `scripts/design/render.js <svg/html> <png>` | תצוגה מקדימה כ-PNG (Playwright) |
 | `scripts/research/urlcheck.py <report> <notes>` | כל קישור בדוח מחקר מופיע ברשימות |
+| `scripts/research/origin.py <new-root> <old-dir>` | אילו קבצים הגיעו מ"עוזר אישי" (חלק השורות הזהות) והאם יש להם שורת `// מקור:`; איך לחלץ את הקוד הישן בלי קובצי העיצוב - בראש הסקריפט |
 
 ## הידע שנאסף
 | קובץ | מתי לקרוא |
@@ -77,7 +79,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `references/decisions.md` | לפני שינוי מבני (Compose, גרסת ONNX Runtime, אריזה, מראה, ניווט, שחרור) - למה זה בנוי כך |
 | `references/navigation.md` | כל דבר שקשור לניווט, מפות ואפליקציות ניווט |
 | `references/gemini.md` | עיצוב החלון המהיר, הצעות לפי מסך, אוזניות, מצב שיחה, כרטיסי פעולה |
-| `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי" |
+| `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי"; איך מגיעים לקוד הישן בהיסטוריה |
 | `references/research/report.md` | תכנון: אינטגרציות (Tasker/MacroDroid/Automate, API, VIS), שכבת הבנה, קול, מודל במכשיר, רישוי, מפת דרכים |
 | `references/research/*.md` | הרשימות המפורטות של המחקר עם המקורות: `offline-voice-stack`, `skills-intents-architectures`, `on-device-llm-tool-calling`, `android-automation-interop`, `android-assistant-platform-apis` (גדולים - לחפש בהם עם grep) |
 

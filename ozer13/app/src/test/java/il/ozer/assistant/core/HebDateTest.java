@@ -1,3 +1,4 @@
+// מקור: "עוזר אישי" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android, app/src/test: HebDateTest.java), כמעט כמו שהוא.
 package il.ozer.assistant.core;
 
 import static org.junit.Assert.assertEquals;

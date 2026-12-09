@@ -3,7 +3,8 @@ package il.ozer.assistant.voice;
 /**
  * מאפייני fbank בסגנון kaldi, כמו שהמודל אומן עליהם: 80 ערוצי mel, חלון povey של 25ms, צעד 10ms,
  * הדגשה מוקדמת 0.97, הסרת DC, בלי חיתוך שוליים (שיקוף בקצוות), דגימות בטווח [-1,1].
- * אותם חישובים (וגם אותו סדר פעולות) כמו במנוע הנייטיב של האפליקציה הישנה, שנבדק מול kaldi-native-fbank.
+ * אותם חישובים (וגם אותו סדר פעולות) כמו במנוע הנייטיב של "עוזר אישי" של יאיר דניאל (asr_jni.cpp,
+ * github.com/YairDaniel11/ozer-ishi-android), שנבדק מול kaldi-native-fbank - נכתב מחדש ב-Java לפיו.
  */
 public final class Fbank {
     public static final int SR = 16000, WIN = 400, SHIFT = 160, FFT = 512, MEL = 80;

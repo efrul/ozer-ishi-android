@@ -1,3 +1,4 @@
+// מקור: "עוזר אישי" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android, Tehillim.java), כמעט כמו שהוא.
 package il.ozer.assistant.core;
 
 /** חלוקת תהילים לימי החודש ולימי השבוע, וגימטריה. */

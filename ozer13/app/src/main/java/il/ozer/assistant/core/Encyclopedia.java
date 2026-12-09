@@ -1,3 +1,4 @@
+// מקור: "עוזר אישי" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android, Wiki.java), עם שינויים.
 package il.ozer.assistant.core;
 
 import java.io.IOException;

@@ -1,3 +1,4 @@
+// מקור: "עוזר אישי" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android, zim/SplitSource.java), כמעט כמו שהוא.
 package il.ozer.assistant.zim;
 
 import java.io.Closeable;

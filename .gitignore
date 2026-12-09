@@ -1,13 +1,9 @@
 .gradle/
 build/
-.cxx/
 local.properties
 *.iml
 .idea/
-# נבנה ב-CI, לא נשמר במאגר
-app/src/main/cpp/ort/
-# מודל ההכתבה יורד מ-Hugging Face בזמן הבנייה ב-CI
-app/src/main/assets/asr/
+# מודלים לא נשמרים במאגר (מודל ההכתבה יורד ב-CI, ראו ozer13/tools/get-model.sh)
 *.onnx
 # סקריפטים של הסקיל וההוק (Python)
 __pycache__/

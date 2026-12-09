@@ -1,3 +1,4 @@
+// מקור: "עוזר אישי" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android, zim/Decompressors.java), כמעט כמו שהוא.
 package il.ozer.assistant.zim;
 
 import com.github.luben.zstd.ZstdInputStream;

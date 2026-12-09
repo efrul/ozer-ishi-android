@@ -1,18 +1,18 @@
 # CLAUDE.md - עוזר לאנדרואיד 13 (תיקיית ozer13)
 
-אפליקציה חדשה, נפרדת לגמרי מהאפליקציה הישנה שבשורש המאגר (`app/`, `il.ozerishi`, אנדרואיד 4.4): פרויקט Gradle משלה, חבילה `il.ozer.assistant`, minSdk 26, targetSdk 35, compileSdk 36, Java 17, AndroidX + Material Components. ההוראות הכלליות של המאגר (עברית בלבד מול המשתמש, בנייה רק ב-CI, עריכה בסקריפט Python לקבצי CRLF) חלות גם כאן.
+האפליקציה של המאגר (מ-9.12.2026 היחידה בו): פרויקט Gradle משלה, חבילה `il.ozer.assistant`, minSdk 26, targetSdk 35, compileSdk 36, Java 17, AndroidX + Material Components. מבוססת על "עוזר אישי" של יאיר דניאל (`il.ozerishi`, אנדרואיד 4.4), שהיה בשורש המאגר עד אז ונשאר בהיסטוריה (`2d7fa41`) - ראו "המקור" ב-`CLAUDE.md` שבשורש. קבצים שהגיעו ממנו מתחילים בשורת `// מקור:`. ההוראות הכלליות שבשורש (עברית בלבד מול המשתמש, בנייה רק ב-CI) חלות גם כאן.
 
 הקובץ הזה מתאר את הקוד. שיטת העבודה, הכלים (בדיקות javac בלי קומפילציה, מעקב CI, ניתוח APK), הלקחים, המחקר ורשימת ההמשך - בסקיל `ozer13` (`.claude/skills/ozer13/SKILL.md`). שינוי כאן מחייב עדכון שם (הוק).
 
 ## הוראות המשתמש לאפליקציה הזו
-- העיצוב נבנה מאפס. לא להעתיק שום פרט עיצובי מהאפליקציה הישנה, ואפילו לא לפתוח את קבצי העיצוב שלה: `app/src/main/res/**`, `Ui.java`, `MainActivity.java`, `SettingsActivity.java`, `ChipFlowLayout.java`, `Widget.java`, `README.md` ו-`docs/icon.png` של הישנה. מהישנה לומדים רק לוגיקה (`Assistant*`, `Commands`, `Suggest`, `Wiki`, `Minyanim` וכו').
+- העיצוב נבנה מאפס. לא להעתיק שום פרט עיצובי מהאפליקציה הישנה, ואפילו לא לפתוח את קבצי העיצוב שלה - גם בהיסטוריה (`git show 2d7fa41:...`) ובמאגר המקורי: `app/src/main/res/**`, `Ui.java`, `MainActivity.java`, `SettingsActivity.java`, `ChipFlowLayout.java`, `Widget.java`, `README.md` ו-`docs/icon.png` של הישנה. מהישנה לומדים רק לוגיקה (`Assistant*`, `Commands`, `Suggest`, `Wiki`, `Minyanim` וכו').
 - Material 3, עברית מימין לשמאל, דגש על מסכים קטנים (גם 320dp רוחב), ניצול יכולות של אנדרואיד 13.
 - מ-Gemini (אפליקציית Google) מותר ללמוד ולהעתיק פריסה, אינטראקציה והתנהגות - אבל לא נכסי מותג של Google (הלוגו והנצנוץ, מעברי הצבע, הגופן Google Sans, אנימציות ותמונות) ולא קוד.
 
 ## בנייה ובדיקה
 - רק ב-CI: `.github/workflows/ozer13.yml`, רץ ב-push ל-main או ל-`claude/**` כשמשתנה משהו ב-`ozer13/**`. לא לבנות מקומית ולא להוריד SDK.
 - `test`: בדיקות JVM (`app/src/test`), כולל ההכתבה מול המודל האמיתי והקלטות בעברית (`tools/get-model.sh`, `tools/get-test-audio.sh`; בלי המודל הבדיקות האלה מדולגות).
-- `apk`: גרסה `v1.N` = מספר התגיות `ozer13-v1.*` שכבר קיימות; `versionCode` = מספר הריצה. Release רק מ-main, עם `--latest=false` (המעדכן של האפליקציה הישנה קורא את releases/latest; המעדכן כאן מחפש את התגית החדשה ביותר שמתחילה ב-`ozer13-v`). נחתם ב-`../app/debug.keystore`, כך שעדכון מתוך האפליקציה מותקן מעל.
+- `apk`: גרסה `v1.N` = מספר התגיות `ozer13-v1.*` שכבר קיימות; `versionCode` = מספר הריצה. Release רק מ-main, מסומן latest (המעדכן של האפליקציה הישנה קורא את releases/latest של המאגר של יאיר דניאל, לא של זה; המעדכן כאן מחפש את התגית החדשה ביותר שמתחילה ב-`ozer13-v`). נחתם ב-`app/debug.keystore` (עד 9.12.2026 היה ב-`../app/`; אותו קובץ), כך שעדכון מתוך האפליקציה מותקן מעל.
 - `shots`: אמולטור API 33 שמריץ את `tools/shots.sh` - צילומי מסך (רגיל וקטן, בהיר וכהה) ויומני קריסה, ב-artifact `ozer13-shots`. רץ ב-workflow_dispatch או כשבהודעת ה-commit יש `[shots]`. קריסה מכשילה את ה-job.
 - מעקב: `gh api "repos/efrul/ozer-ishi-android/actions/runs?branch=<ענף>&per_page=3"`, ולוג: `gh api repos/efrul/ozer-ishi-android/actions/jobs/<id>/logs`.
 - javac מדווח על שגיאות flow (משתנה שלא אותחל, return חסר, חריגה שלא נתפסה, משתנה בלמבדה שאינו effectively final) רק אחרי שאין שגיאות טיפוסים - ולכן תיקון אחד יכול לחשוף את הבאה. לבדוק את אלה לפני push.
