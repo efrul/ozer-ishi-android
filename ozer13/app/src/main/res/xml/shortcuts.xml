@@ -44,7 +44,7 @@
         android:shortcutLongLabel="@string/sc_torch_long"
         android:shortcutShortLabel="@string/sc_torch_short">
         <intent
-            android:action="il.ozer.assistant.ASK"
+            android:action="il.ozer.assistant.QUICK_ASK"
             android:targetClass="il.ozer.assistant.ui.QuickActivity"
             android:targetPackage="il.ozer.assistant">
             <extra android:name="text" android:value="פנס" />
