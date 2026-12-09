@@ -184,6 +184,13 @@ adb shell am start -W -a il.ozer.assistant.LISTEN -n "$MAIN" >/dev/null
 shot 21-listen 2
 adb shell input keyevent KEYCODE_BACK
 
+# החלון המהיר לפני בקשה: הקשבה, וההצעות לפי המסך מעל הכרטיס
+adb shell input keyevent KEYCODE_HOME
+sleep 1
+adb shell am start -W -a il.ozer.assistant.QUICK_LISTEN -n "$QUICK" >/dev/null
+shot 22-quick-listen 3
+adb shell input keyevent KEYCODE_BACK
+
 # קריסות ויומן האפליקציה
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null || true
 adb logcat -d -s AndroidRuntime:E Ozer:I > "$OUT/logcat.txt" 2>/dev/null || true
