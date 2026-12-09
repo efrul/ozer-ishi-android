@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_pad">14dp</dimen>
+    <dimen name="card_pad">14dp</dimen>
+    <dimen name="bubble_side_gap">56dp</dimen>
+</resources>

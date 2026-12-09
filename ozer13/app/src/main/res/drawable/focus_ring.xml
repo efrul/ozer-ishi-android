@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- טבעת מיקוד לשורות ולרכיבים פשוטים (לפי מפרט Material 3: 3dp בצבע הראשי) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <inset android:inset="3dp">
+            <shape android:shape="rectangle">
+                <stroke android:width="@dimen/focus_ring" android:color="?attr/colorPrimary" />
+                <corners android:radius="16dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

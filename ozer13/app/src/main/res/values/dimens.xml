@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ברירת המחדל = מסך קטן (למשל 320x426dp בטלפון מקשים). מסכים גדולים יותר: values-w360dp, values-h560dp, values-w600dp. -->
+<resources>
+    <dimen name="screen_pad">10dp</dimen>
+    <dimen name="topbar_height">48dp</dimen>
+    <dimen name="mic_size">48dp</dimen>
+    <dimen name="input_min_height">48dp</dimen>
+    <dimen name="dock_pad">8dp</dimen>
+    <dimen name="card_pad">12dp</dimen>
+    <dimen name="item_gap">8dp</dimen>
+    <dimen name="bubble_side_gap">40dp</dimen>
+    <dimen name="welcome_top">12dp</dimen>
+    <dimen name="icon_badge">28dp</dimen>
+    <dimen name="max_content_width">640dp</dimen>
+    <dimen name="quick_peek">280dp</dimen>
+    <dimen name="focus_ring">3dp</dimen>
+    <dimen name="topbar_title">18sp</dimen>
+</resources>

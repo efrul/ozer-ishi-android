@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/sc_listen"
+        android:shortcutId="listen"
+        android:shortcutLongLabel="@string/sc_listen_long"
+        android:shortcutShortLabel="@string/sc_listen_short">
+        <intent
+            android:action="il.ozer.assistant.LISTEN"
+            android:targetClass="il.ozer.assistant.ui.MainActivity"
+            android:targetPackage="il.ozer.assistant" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/sc_reminders"
+        android:shortcutId="reminders"
+        android:shortcutLongLabel="@string/sc_reminders_long"
+        android:shortcutShortLabel="@string/sc_reminders_short">
+        <intent
+            android:action="il.ozer.assistant.ASK"
+            android:targetClass="il.ozer.assistant.ui.MainActivity"
+            android:targetPackage="il.ozer.assistant">
+            <extra android:name="text" android:value="מה התזכורות שלי" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/sc_zmanim"
+        android:shortcutId="zmanim"
+        android:shortcutLongLabel="@string/sc_zmanim_long"
+        android:shortcutShortLabel="@string/sc_zmanim_short">
+        <intent
+            android:action="il.ozer.assistant.ASK"
+            android:targetClass="il.ozer.assistant.ui.MainActivity"
+            android:targetPackage="il.ozer.assistant">
+            <extra android:name="text" android:value="זמני היום" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/sc_torch"
+        android:shortcutId="torch"
+        android:shortcutLongLabel="@string/sc_torch_long"
+        android:shortcutShortLabel="@string/sc_torch_short">
+        <intent
+            android:action="il.ozer.assistant.ASK"
+            android:targetClass="il.ozer.assistant.ui.QuickActivity"
+            android:targetPackage="il.ozer.assistant">
+            <extra android:name="text" android:value="פנס" />
+        </intent>
+    </shortcut>
+</shortcuts>

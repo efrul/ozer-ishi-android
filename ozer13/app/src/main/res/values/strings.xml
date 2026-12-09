@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- כל הטקסטים בעברית. גרש וגרשיים - בסימנים העבריים ׳ ו-״ (לא ' ו-"). -->
+<resources>
+    <string name="app_name">עוזר</string>
+    <string name="settings">הגדרות</string>
+
+    <!-- רכיבי מערכת -->
+    <string name="accessibility_label">עוזר: מקש עוצמה ופעולות מסך</string>
+    <string name="accessibility_desc">לחיצה ארוכה על מקש הגברת העוצמה פותחת הקשבה (לחיצה קצרה ממשיכה לשנות עוצמה כרגיל). בנוסף העוזר יכול לבצע בבקשה: חזרה, מסך הבית, אפליקציות אחרונות, התראות, הגדרות מהירות, נעילת מסך, צילום מסך והקראת הכתוב על המסך. שום מידע לא נשמר ולא נשלח.</string>
+    <string name="notify_listener_label">עוזר: הקראת התראות ושליטה במדיה</string>
+    <string name="tile_label">עוזר</string>
+    <string name="tile_subtitle">הקשבה</string>
+    <string name="widget_label">עוזר</string>
+    <string name="widget_desc">שורת בקשה עם מיקרופון</string>
+    <string name="widget_hint">במה אפשר לעזור?</string>
+    <string name="ready_service_label">עוזר מוכן ברקע</string>
+
+    <!-- מסך השיחה -->
+    <string name="hint_input">במה אפשר לעזור?</string>
+    <string name="mic_start">הקשבה</string>
+    <string name="mic_stop">עצירת ההקשבה</string>
+    <string name="send">שליחה</string>
+    <string name="speak_on">הקראת תשובות פעילה</string>
+    <string name="speak_off">הקראת תשובות כבויה</string>
+    <string name="stop_speaking">הפסקת ההקראה</string>
+    <string name="menu_clear">ניקוי השיחה</string>
+    <string name="menu_help">מה אפשר לבקש</string>
+    <string name="menu_about">אודות</string>
+    <string name="menu_update">בדיקת עדכון</string>
+    <string name="menu_settings">הגדרות</string>
+    <string name="state_ready">מוכן</string>
+    <string name="state_listening">מקשיב…</string>
+    <string name="state_thinking">רגע…</string>
+    <string name="state_speaking">מקריא…</string>
+    <string name="state_loading">מכין את ההכתבה…</string>
+    <string name="state_offline">פועל בלי אינטרנט</string>
+    <string name="greet_morning">בוקר טוב</string>
+    <string name="greet_noon">צהריים טובים</string>
+    <string name="greet_afternoon">אחר צהריים טובים</string>
+    <string name="greet_evening">ערב טוב</string>
+    <string name="greet_night">לילה טוב</string>
+    <string name="welcome_try">אפשר לבקש למשל</string>
+    <string name="welcome_more">עוד רעיונות</string>
+    <string name="listening_hint">אפשר לדבר…</string>
+    <string name="heard_nothing">לא נשמע דיבור</string>
+    <string name="copy">העתקה</string>
+    <string name="copied">הועתק</string>
+    <string name="share">שיתוף</string>
+    <string name="say_again">הקראה שוב</string>
+    <string name="remove_from_chat">הסרה מהשיחה</string>
+    <string name="cleared">השיחה נוקתה</string>
+    <string name="undo">ביטול</string>
+    <string name="you_said">ביקשת</string>
+    <string name="open_in_app">פתיחה באפליקציה</string>
+    <string name="keyboard">הקלדה</string>
+    <string name="close">סגירה</string>
+    <string name="more_options">אפשרויות נוספות</string>
+    <string name="scroll_down">לסוף השיחה</string>
+    <string name="action_failed">לא הצלחתי לבצע את הפעולה</string>
+    <string name="no_app_for_action">אין במכשיר אפליקציה שיכולה לעשות את זה</string>
+
+    <string-array name="suggestions">
+        <item>מה השעה</item>
+        <item>תזכיר לי בעוד עשר דקות לכבות את הגז</item>
+        <item>מתי השקיעה היום</item>
+        <item>מה הפרשה השבוע</item>
+        <item>תדליק פנס</item>
+        <item>מה התאריך העברי</item>
+        <item>כמה סוללה נשארה</item>
+        <item>מה הדף היומי</item>
+        <item>תעיר אותי מחר בשש וחצי</item>
+        <item>כמה זה 15 אחוז מ-240</item>
+        <item>מי התקשר אליי</item>
+        <item>תרשום פתק לקנות חלב</item>
+    </string-array>
+
+    <!-- הרשאות -->
+    <string name="perm_title">צריך אישור</string>
+    <string name="perm_mic">כדי להקשיב צריך גישה למיקרופון.</string>
+    <string name="perm_denied_forever">ההרשאה נחסמה. אפשר לאשר אותה בפרטי האפליקציה.</string>
+    <string name="perm_open_settings">לפרטי האפליקציה</string>
+    <string name="perm_notifications">כדי שתזכורות יופיעו בזמן צריך לאשר התראות.</string>
+
+    <!-- חלון מהיר -->
+    <string name="quick_title">עוזר</string>
+    <string name="quick_hint">אפשר לדבר, או להקיש כאן</string>
+
+    <!-- צלצול "איפה הטלפון" ותזכורת מלאה -->
+    <string name="ring_here">הטלפון כאן!</string>
+    <string name="ring_stop">הפסקה</string>
+    <string name="ring_snooze">עוד 10 דקות</string>
+    <string name="reminder_title">תזכורת</string>
+    <string name="reminder_done">בוצע</string>
+
+    <!-- ערוצי התראות -->
+    <string name="ch_reminders">תזכורות</string>
+    <string name="ch_reminders_desc">תזכורות שביקשת מהעוזר</string>
+    <string name="ch_guard">איפה הטלפון</string>
+    <string name="ch_guard_desc">צלצול כשמחפשים את הטלפון</string>
+    <string name="ch_ready">פועל ברקע</string>
+    <string name="ch_ready_desc">התראה קבועה כשהעוזר נשאר מוכן ברקע</string>
+    <string name="ch_updates">עדכונים</string>
+    <string name="ch_updates_desc">גרסה חדשה של העוזר</string>
+    <string name="ready_text">לחיצה פותחת הקשבה</string>
+    <string name="ready_listen">הקשבה</string>
+
+    <!-- הגדרות -->
+    <string name="sec_voice">קול ודיבור</string>
+    <string name="sec_look">מראה</string>
+    <string name="sec_quick">הפעלה מהירה</string>
+    <string name="sec_access">גישה ושירותים</string>
+    <string name="sec_places">מקום וזמנים</string>
+    <string name="sec_safety">בטיחות</string>
+    <string name="sec_commands">הפקודות שלי</string>
+    <string name="sec_info">מידע</string>
+
+    <string name="set_speak">הקראת תשובות</string>
+    <string-array name="speak_modes">
+        <item>תמיד</item>
+        <item>רק כשמדברים אליו</item>
+        <item>אף פעם</item>
+    </string-array>
+    <string name="set_rate">מהירות הדיבור</string>
+    <string-array name="rates">
+        <item>איטית</item>
+        <item>רגילה</item>
+        <item>מהירה</item>
+    </string-array>
+    <string name="set_tts">מנוע ההקראה וקולות</string>
+    <string name="set_tts_sum">בהגדרות המערכת</string>
+    <string name="set_follow">הקשבה להמשך</string>
+    <string name="set_follow_sum">כשהעוזר שואל, המיקרופון נפתח לבד</string>
+    <string name="set_beep">צליל בתחילת הקשבה</string>
+    <string name="set_engine">זיהוי דיבור</string>
+    <string-array name="engines">
+        <item>מובנה, בלי אינטרנט</item>
+        <item>של המערכת</item>
+    </string-array>
+    <string name="set_theme">ערכת נושא</string>
+    <string-array name="themes">
+        <item>לפי המערכת</item>
+        <item>בהירה</item>
+        <item>כהה</item>
+    </string-array>
+    <string name="set_dynamic">צבעים מהטפט</string>
+    <string name="set_dynamic_sum">צבעי העוזר לפי הרקע שבחרת (Material You)</string>
+    <string name="set_assistant">עוזר ברירת המחדל</string>
+    <string name="set_assistant_sum">לחיצה ארוכה על כפתור הבית או החלקה מהפינה פותחת את העוזר</string>
+    <string name="set_assistant_help">במסך שייפתח: ״אפליקציה של עוזר דיגיטלי״ ← עוזר.</string>
+    <string name="set_keys">מקש העוצמה ופעולות מסך</string>
+    <string name="set_keys_sum">לחיצה ארוכה על הגברת העוצמה פותחת הקשבה</string>
+    <string name="set_tile">אריח בהגדרות המהירות</string>
+    <string name="set_tile_sum">הקשבה ישר מהחלונית העליונה</string>
+    <string name="set_widget">וידג׳ט במסך הבית</string>
+    <string name="set_widget_sum">שורת בקשה עם מיקרופון</string>
+    <string name="set_ready">מוכן ברקע</string>
+    <string name="set_ready_sum">פתיחה מהירה יותר, עם התראה קבועה</string>
+    <string name="set_notif_access">גישה להתראות</string>
+    <string name="set_notif_access_sum">הקראת התראות, תשובה להודעות ושליטה בנגן</string>
+    <string name="set_dnd_access">שליטה ב״נא לא להפריע״</string>
+    <string name="set_write_settings">שינוי בהירות המסך</string>
+    <string name="set_permissions">הרשאות</string>
+    <string name="set_permissions_sum">אנשי קשר, שיחות, הודעות, יומן ומיקום</string>
+    <string name="set_zim">אנציקלופדיה בלי אינטרנט</string>
+    <string name="set_zim_none">לא נבחר קובץ (ZIM)</string>
+    <string name="set_zim_help">אפשר להוריד ויקיפדיה בעברית כקובץ ZIM (למשל מ־Kiwix) ולבחור אותו כאן.</string>
+    <string name="set_city">עיר לזמני היום</string>
+    <string name="set_city_auto">לפי המיקום</string>
+    <string name="set_minyan">מניינים קרובים</string>
+    <string name="set_minyan_sum">״מתי המניין הקרוב״ - דרך האפליקציה מניינים קרובים</string>
+    <string name="set_emergency">איש קשר לחירום</string>
+    <string name="set_emergency_none">לא נבחר</string>
+    <string name="set_guard">איפה הטלפון</string>
+    <string name="set_guard_sum">הודעה עם מילת קוד, או 3 שיחות מאותו מספר תוך 5 דקות - והטלפון מצלצל גם במצב שקט</string>
+    <string name="set_guard_code">מילת הקוד</string>
+    <string name="set_guard_calls">צלצול אחרי 3 שיחות</string>
+    <string name="set_commands">הפקודות שלי</string>
+    <string name="set_commands_sum">שמות משלך לאפליקציות, קיצורים ובקשות</string>
+    <string name="set_command_add">הוספת פקודה</string>
+    <string name="set_macro">מאקרו דרואיד</string>
+    <string name="set_macro_sum">הפעלת מאקרו בשם, וקבלת תשובה ממנו</string>
+    <string name="set_update">עדכונים</string>
+    <string name="set_update_auto">בדיקה אוטומטית</string>
+    <string name="set_history">מחיקת היסטוריית השיחה</string>
+    <string name="set_about">אודות</string>
+    <string name="set_version">גרסה %1$s</string>
+    <string name="set_restricted">אם האפשרות אפורה ולא ניתנת להפעלה: פרטי האפליקציה ← ⋮ (למעלה) ← ״הרשאת הגדרות מוגבלות״, ואז לחזור לכאן.</string>
+    <string name="set_continue">להמשיך</string>
+    <string name="on">פועל</string>
+    <string name="off">כבוי</string>
+    <string name="granted">יש גישה</string>
+    <string name="not_granted">אין גישה</string>
+    <string name="ok">אישור</string>
+    <string name="cancel">ביטול</string>
+    <string name="save">שמירה</string>
+    <string name="delete">מחיקה</string>
+    <string name="rename">שינוי שם</string>
+    <string name="add_name">שם נוסף</string>
+    <string name="say_name">אמירת השם</string>
+    <string name="choose">בחירה</string>
+    <string name="search">חיפוש</string>
+    <string name="not_available">לא זמין במכשיר הזה</string>
+
+    <!-- פקודות -->
+    <string name="cmd_type_title">מה הפקודה תעשה?</string>
+    <string-array name="cmd_types">
+        <item>פתיחת אפליקציה</item>
+        <item>קיצור של אפליקציה</item>
+        <item>מאקרו במאקרו דרואיד</item>
+        <item>בקשה לעוזר</item>
+    </string-array>
+    <string name="cmd_name_title">איך תקראו לפקודה?</string>
+    <string name="cmd_name_hint">למשל: רדיו, ניווט הביתה</string>
+    <string name="cmd_macro_title">שם המאקרו במאקרו דרואיד</string>
+    <string name="cmd_request_title">איזו בקשה לבצע?</string>
+    <string name="cmd_request_hint">למשל: תפתח את הרדיו</string>
+    <string name="cmd_rest">המילים שאחרי השם מצטרפות לבקשה</string>
+    <string name="cmd_reply">המאקרו מחזיר תשובה</string>
+    <string name="cmd_empty">עדיין אין פקודות. אפשר גם לבקש בקול: ״תוסיף פקודה״.</string>
+    <string name="cmd_saved">נשמר. אפשר לומר ״%1$s״.</string>
+    <string name="cmd_name_taken">השם הזה כבר בשימוש</string>
+    <string name="cmd_name_reserved">השם הזה שמור לבקשות של העוזר</string>
+
+    <!-- עדכון -->
+    <string name="upd_checking">בודק אם יש גרסה חדשה…</string>
+    <string name="upd_none">יש לך את הגרסה האחרונה</string>
+    <string name="upd_available">גרסה חדשה: %1$s</string>
+    <string name="upd_install">התקנה</string>
+    <string name="upd_later">אחר כך</string>
+    <string name="upd_downloading">מוריד…</string>
+    <string name="upd_failed">העדכון נכשל: %1$s</string>
+    <string name="upd_allow_install">צריך לאשר התקנה מהעוזר, ואז לנסות שוב</string>
+
+    <!-- אודות -->
+    <string name="about_text">עוזר קולי בעברית. ההכתבה, ההבנה, הלוח העברי והזמנים - הכול במכשיר, בלי אינטרנט. הרשת משמשת רק לבדיקת עדכונים.</string>
+    <string name="about_licenses">רישיונות</string>
+    <string name="licenses_text">מודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.\nהגופן Rubik: רישיון SIL Open Font License 1.1.\nסמלים: Material Symbols, רישיון Apache 2.0.\nONNX Runtime: רישיון MIT.\nzstd-jni: רישיון BSD. aircompressor: רישיון Apache 2.0. XZ for Java: נחלת הכלל.\nספריות AndroidX ו-Material Components: רישיון Apache 2.0.\nזמני היום מחושבים לפי אלגוריתם NOAA; הלימוד היומי לפי @hebcal/learning (BSD).</string>
+
+    <!-- קיצורי דרך -->
+    <string name="sc_listen_short">הקשבה</string>
+    <string name="sc_listen_long">להתחיל להקשיב</string>
+    <string name="sc_reminders_short">תזכורות</string>
+    <string name="sc_reminders_long">התזכורות שלי</string>
+    <string name="sc_zmanim_short">זמני היום</string>
+    <string name="sc_zmanim_long">זמני היום</string>
+    <string name="sc_torch_short">פנס</string>
+    <string name="sc_torch_long">הדלקת פנס</string>
+</resources>

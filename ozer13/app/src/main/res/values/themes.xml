@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- ערכת הנושא: Material 3. צבעים דינמיים (Material You) מוחלים מעליה מאנדרואיד 12 לפי ההגדרה. -->
+    <style name="Base.Theme.Ozer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/brand_inverse_primary</item>
+        <item name="colorPrimaryFixed">@color/brand_primary_fixed</item>
+        <item name="colorPrimaryFixedDim">@color/brand_primary_fixed_dim</item>
+        <item name="colorOnPrimaryFixed">@color/brand_on_primary_fixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/brand_on_primary_fixed_variant</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorOnSecondary">@color/brand_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/brand_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/brand_on_secondary_container</item>
+        <item name="colorTertiary">@color/brand_tertiary</item>
+        <item name="colorOnTertiary">@color/brand_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/brand_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/brand_on_tertiary_container</item>
+        <item name="colorError">@color/brand_error</item>
+        <item name="colorOnError">@color/brand_on_error</item>
+        <item name="colorErrorContainer">@color/brand_error_container</item>
+        <item name="colorOnErrorContainer">@color/brand_on_error_container</item>
+        <item name="android:colorBackground">@color/brand_surface</item>
+        <item name="colorOnBackground">@color/brand_on_surface</item>
+        <item name="colorSurface">@color/brand_surface</item>
+        <item name="colorOnSurface">@color/brand_on_surface</item>
+        <item name="colorSurfaceVariant">@color/brand_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/brand_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/brand_surface_dim</item>
+        <item name="colorSurfaceBright">@color/brand_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/brand_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/brand_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/brand_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/brand_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/brand_surface_container_highest</item>
+        <item name="colorSurfaceInverse">@color/brand_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/brand_inverse_on_surface</item>
+        <item name="colorOutline">@color/brand_outline</item>
+        <item name="colorOutlineVariant">@color/brand_outline_variant</item>
+
+        <!-- טיפוגרפיה -->
+        <item name="fontFamily">@font/rubik</item>
+        <item name="android:fontFamily">@font/rubik</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Ozer.DisplaySmall</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Ozer.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Ozer.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Ozer.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Ozer.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Ozer.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Ozer.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Ozer.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Ozer.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Ozer.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Ozer.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Ozer.LabelSmall</item>
+
+        <!-- רכיבים -->
+        <item name="materialCardViewStyle">@style/Widget.Ozer.Card</item>
+        <item name="chipStyle">@style/Widget.Ozer.Chip</item>
+        <item name="toolbarStyle">@style/Widget.Ozer.Toolbar</item>
+        <item name="materialSwitchStyle">@style/Widget.Material3.CompoundButton.MaterialSwitch</item>
+        <item name="materialButtonStyle">@style/Widget.Ozer.Button</item>
+        <item name="borderlessButtonStyle">@style/Widget.Ozer.Button.Text</item>
+        <item name="snackbarStyle">@style/Widget.Material3.Snackbar</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/brand_surface</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Ozer.Dialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Ozer.Dialog</item>
+
+        <!-- קצה לקצה: הפסים שקופים, התוכן מטפל בשוליים בעצמו -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+    </style>
+
+    <style name="Theme.Ozer" parent="Base.Theme.Ozer">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+    </style>
+
+    <!-- חלון העוזר המהיר: שקוף, מעמעם את מה שמאחור, הכרטיס יושב בתחתית -->
+    <style name="Theme.Ozer.Quick" parent="Theme.Ozer">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.32</item>
+        <item name="android:windowAnimationStyle">@style/Ozer.QuickAnimation</item>
+    </style>
+
+    <style name="Ozer.QuickAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/sheet_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/sheet_out</item>
+    </style>
+
+    <style name="ThemeOverlay.Ozer.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="fontFamily">@font/rubik</item>
+        <item name="android:fontFamily">@font/rubik</item>
+    </style>
+</resources>
