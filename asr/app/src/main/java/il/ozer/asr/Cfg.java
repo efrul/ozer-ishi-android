@@ -20,4 +20,13 @@ final class Cfg {
     static void setKeep(Context c, boolean on) {
         p(c).edit().putBoolean("keep", on).apply();
     }
+
+    /** המשתמש כבר ביקש להפוך את האפליקציה לספק הזיהוי של המערכת (לכן מחזירים את ההגדרה אם נמחקה). */
+    static boolean wantDefault(Context c) {
+        return p(c).getBoolean("want_default", false);
+    }
+
+    static void setWantDefault(Context c, boolean on) {
+        p(c).edit().putBoolean("want_default", on).apply();
+    }
 }

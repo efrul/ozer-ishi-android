@@ -61,6 +61,7 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_perms).setOnClickListener(v -> perms.launch(permissionList()));
         findViewById(R.id.btn_default).setOnClickListener(v -> openVoiceInputSettings());
+        findViewById(R.id.btn_root).setOnClickListener(v -> setupWithRoot());
         findViewById(R.id.btn_set_default).setOnClickListener(v -> setAsDefault());
         findViewById(R.id.btn_battery).setOnClickListener(v -> askBattery());
         test.setOnClickListener(v -> toggleTest());
@@ -133,10 +134,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private boolean isDefaultRecognizer() {
-        String s = Settings.Secure.getString(getContentResolver(), "voice_recognition_service");
-        if (s == null) return false;
-        ComponentName c = ComponentName.unflattenFromString(s);
-        return c != null && c.equals(new ComponentName(this, OzerRecognitionService.class));
+        return SystemProvider.isDefault(this);
+    }
+
+    /** רוט: מבקש su ומעניק הכול, בלי פקודות ידניות. חלון האישור של מנהל הרוט מופיע על המסך. */
+    private void setupWithRoot() {
+        Toast.makeText(this, R.string.root_running, Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            String err = SystemProvider.grantWithRoot(getApplicationContext());
+            runOnUiThread(() -> {
+                Toast.makeText(this, err == null ? getString(R.string.root_ok) : err, Toast.LENGTH_LONG).show();
+                KeepAliveService.start(this);
+                refresh();
+            });
+        }, "root-setup").start();
     }
 
     /**
@@ -145,14 +156,9 @@ public class MainActivity extends AppCompatActivity {
      * בלי ההרשאה - מראים את הפקודה להעתקה.
      */
     private void setAsDefault() {
-        if (checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
-            try {
-                String me = new ComponentName(this, OzerRecognitionService.class).flattenToString();
-                Settings.Secure.putString(getContentResolver(), "voice_recognition_service", me);
-                Toast.makeText(this, isDefaultRecognizer() ? R.string.set_ok : R.string.set_fail, Toast.LENGTH_LONG).show();
-            } catch (Throwable t) {
-                Toast.makeText(this, R.string.set_fail, Toast.LENGTH_LONG).show();
-            }
+        if (SystemProvider.canWrite(this)) {
+            Cfg.setWantDefault(this, true);
+            Toast.makeText(this, SystemProvider.set(this) ? R.string.set_ok : R.string.set_fail, Toast.LENGTH_LONG).show();
             refresh();
             return;
         }

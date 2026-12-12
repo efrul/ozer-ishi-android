@@ -17,6 +17,11 @@
     <string name="battery_no">חיסכון בסוללה: לא פטור. אנדרואיד עלול לזרוק את המודל מהזיכרון.</string>
 
     <string name="keep_loaded">להחזיק את המודל טעון תמיד</string>
+    <string name="btn_root">הגדרה אוטומטית עם רוט (הכול בלחיצה)</string>
+    <string name="root_running">מבקש הרשאת רוט…</string>
+    <string name="root_ok">הכול הוגדר: הרשאות, ספק הזיהוי של המערכת ופטור מחיסכון בסוללה.</string>
+    <string name="root_none">אין גישת רוט במכשיר, או שהיא נדחתה.</string>
+    <string name="root_fail">הרוט אושר, אבל ההגדרה לא התקבלה. ייתכן שהמערכת חוסמת אותה.</string>
     <string name="btn_perms">אישור מיקרופון והתראות</string>
     <string name="btn_default">פתיחת הגדרות קלט קולי של המערכת</string>
     <string name="btn_set_default">הגדרה כספק הזיהוי של המערכת</string>

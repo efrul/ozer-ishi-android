@@ -65,11 +65,18 @@
             android:text="@string/keep_loaded" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_root"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_root" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_perms"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:text="@string/btn_perms" />
 
         <com.google.android.material.button.MaterialButton
