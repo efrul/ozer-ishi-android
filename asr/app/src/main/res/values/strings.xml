@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">זיהוי דיבור עברי</string>
+    <string name="recognizer_label">זיהוי דיבור עברי (אופליין)</string>
+    <string name="title">זיהוי דיבור עברי לכל המערכת</string>
+    <string name="subtitle">מודל אחד, בלי אינטרנט, לכל אפליקציה שמבקשת זיהוי דיבור.</string>
+
+    <string name="model_missing">המודל לא נמצא בחבילה.</string>
+    <string name="model_loading">המודל נטען לזיכרון…</string>
+    <string name="model_loaded">המודל טעון בזיכרון (הטעינה נמשכה %1$d מילי־שניות).</string>
+    <string name="model_error">שגיאה בטעינת המודל: %1$s</string>
+    <string name="mic_ok">מיקרופון: מאושר.</string>
+    <string name="mic_missing">מיקרופון: חסרה הרשאה.</string>
+    <string name="default_yes">ספק הזיהוי של המערכת: האפליקציה הזו.</string>
+    <string name="default_no">ספק הזיהוי של המערכת: ספק אחר. הדיבור באפליקציות אחרות עדיין לא עובר דרך המודל.</string>
+    <string name="battery_ok">חיסכון בסוללה: פטור, המודל לא ייזרק.</string>
+    <string name="battery_no">חיסכון בסוללה: לא פטור. אנדרואיד עלול לזרוק את המודל מהזיכרון.</string>
+
+    <string name="keep_loaded">להחזיק את המודל טעון תמיד</string>
+    <string name="btn_perms">אישור מיקרופון והתראות</string>
+    <string name="btn_default">בחירת ספק זיהוי הדיבור של המערכת</string>
+    <string name="btn_battery">פטור מחיסכון בסוללה</string>
+
+    <string name="test_start">בדיקה: דברו עכשיו</string>
+    <string name="test_stop">סיום ההקשבה</string>
+    <string name="test_speak">מקשיב…</string>
+    <string name="test_error">הבדיקה נכשלה (קוד %1$d)</string>
+
+    <string name="channel_name">מודל הזיהוי</string>
+    <string name="notif_ready">זיהוי דיבור עברי מוכן</string>
+    <string name="notif_loading">טוען את מודל הזיהוי…</string>
+    <string name="notif_text">המודל טעון בזיכרון, והזיהוי מתחיל מיד.</string>
+</resources>

@@ -1,0 +1,97 @@
+plugins {
+    id 'com.android.application'
+}
+
+// גרסה: ב-CI מועברים -PvCode=<מספר הריצה> -PvName=v1.N
+def vCode = (project.findProperty('vCode') ?: '1') as int
+def vName = (project.findProperty('vName') ?: 'dev') as String
+
+android {
+    namespace 'il.ozer.asr'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'il.ozer.asr'
+        minSdk 26
+        targetSdk 35
+        versionCode vCode
+        versionName vName
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+        resourceConfigurations += ['iw']
+    }
+
+    signingConfigs {
+        debug {
+            // מפתח קבוע של המאגר: עדכון מותקן מעל הגרסה הקודמת
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // המודל לא דחוס: נטען ישירות מה-APK (mmap), בלי עותק נוסף בזיכרון
+    androidResources {
+        noCompress 'onnx'
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+        resources {
+            excludes += ['META-INF/versions/**', 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES']
+        }
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.all {
+            testLogging {
+                events 'failed', 'skipped'
+                exceptionFormat 'full'
+                showStandardStreams = true
+            }
+            systemProperty 'asr.dir', System.getenv('ASR_DIR') ?: ''
+            systemProperty 'asr.audio', System.getenv('ASR_AUDIO') ?: ''
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core:1.16.0'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.microsoft.onnxruntime:onnxruntime:1.22.0'
+}
+
+configurations.configureEach {
+    if (name.contains('UnitTest')) {
+        exclude group: 'com.microsoft.onnxruntime', module: 'onnxruntime-android'
+    }
+}
