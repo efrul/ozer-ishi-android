@@ -55,6 +55,8 @@ public final class Zipformer implements AutoCloseable {
     private boolean finished;
     private long[] hyp = new long[64];
     private int hypLen;
+    private int blankRun;                          // פריימי encoder ברצף בלי טוקן, מאז הטוקן האחרון
+    private double msPerFrame = 40;                // משך פריים encoder, בהתאם למודל
     private final float[] decOut;
     private final float[] chunk;
     private final FloatBuffer encFrame, decFrame;
@@ -141,6 +143,7 @@ public final class Zipformer implements AutoCloseable {
         numFrames = processed = 0;
         finished = false;
         hypLen = 0;
+        blankRun = 0;
         pushHyp(0);
         pushHyp(0);
         chunks = 0;
@@ -230,6 +233,7 @@ public final class Zipformer implements AutoCloseable {
         OnnxTensor eo = (OnnxTensor) res.get(0);
         long[] dims = eo.getInfo().getShape();
         if (dims.length != 3 || dims[2] != joinerDim) throw new IllegalStateException("encoder_out dim mismatch");
+        msPerFrame = chunkShift * 10.0 / Math.max(1, dims[1]);   // פריים fbank = 10ms
         FloatBuffer e = eo.getFloatBuffer();
         float[] frames = new float[(int) (dims[1] * joinerDim)];
         e.get(frames);
@@ -260,8 +264,11 @@ public final class Zipformer implements AutoCloseable {
                 }
             }
             if (best != 0) {
+                blankRun = 0;
                 pushHyp(best);
                 runDecoder();
+            } else {
+                blankRun++;
             }
         }
         long t2 = System.nanoTime();
@@ -290,6 +297,15 @@ public final class Zipformer implements AutoCloseable {
 
     public int tokenCount() {
         return Math.max(0, hypLen - 2);
+    }
+
+    /**
+     * כמה מילי-שניות עברו מאז הטוקן האחרון שהמודל פלט (כשעוד לא פלט כלום - מתחילת הזרם).
+     * זה "השקט" לפי המודל עצמו, ולא לפי עוצמת הקול: מתאים לזיהוי סוף דיבור (כמו כללי ה-endpoint של Kaldi ו-sherpa-onnx).
+     * מתעדכן עם עיבוד כל חלון, ולכן מפגר אחרי השמע בכחצי שנייה.
+     */
+    public int trailingBlankMs() {
+        return (int) Math.round(blankRun * msPerFrame);
     }
 
     /** כמה שניות שמע נקלטו בזרם הנוכחי. */

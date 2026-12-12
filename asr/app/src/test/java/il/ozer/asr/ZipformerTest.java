@@ -93,6 +93,41 @@ public class ZipformerTest {
         }
     }
 
+    /** סוף דיבור לפי המודל: בזמן הדיבור השקט קצר, ואחרי שקט אמיתי הוא גדל - כך שאפשר לעצור לפיו. */
+    @Test
+    public void trailingSilenceGrowsAfterSpeech() throws Exception {
+        File dir = modelDir();
+        Assume.assumeTrue("no model", dir != null);
+        String audio = System.getProperty("asr.audio", "");
+        File[] wavs = audio.isEmpty() ? null : new File(audio).listFiles((d, n) -> n.endsWith(".wav"));
+        Assume.assumeTrue("no test audio", wavs != null && wavs.length > 0);
+        Arrays.sort(wavs);
+        try (Zipformer z = open(dir)) {
+            for (File w : wavs) {
+                short[] pcm = readWav(w);
+                z.reset();
+                int maxDuring = 0;
+                for (int i = 0; i < pcm.length; i += 1600) {
+                    int n = Math.min(1600, pcm.length - i);
+                    z.accept(Arrays.copyOfRange(pcm, i, i + n), n);
+                    if (z.tokenCount() > 0) maxDuring = Math.max(maxDuring, z.trailingBlankMs());
+                }
+                // שקט מלא אחרי הדיבור: מתי המודל "מבין" שנגמר?
+                int reachedMs = -1;
+                short[] quiet = new short[1600];
+                for (int t = 1; t <= 40; t++) {
+                    z.accept(quiet, quiet.length);
+                    if (reachedMs < 0 && z.trailingBlankMs() >= 1200) reachedMs = t * 100;
+                }
+                System.out.println(String.format(Locale.ROOT,
+                        "ENDPOINT %-14s tokens=%d maxBlankDuringSpeech=%dms  blank>=1200ms after %dms of silence",
+                        w.getName(), z.tokenCount(), maxDuring, reachedMs));
+                assertTrue(w.getName() + ": no tokens", z.tokenCount() > 0);
+                assertTrue(w.getName() + ": silence not detected (reached=" + reachedMs + ")", reachedMs > 0);
+            }
+        }
+    }
+
     private static void feed(Zipformer z, short[] pcm, int piece) throws Exception {
         for (int i = 0; i < pcm.length; i += piece) {
             int n = Math.min(piece, pcm.length - i);

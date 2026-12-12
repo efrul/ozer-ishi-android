@@ -193,16 +193,18 @@ public final class Engine {
     /** הקשבה אחת. stop = לסיים עכשיו ולמסור את מה שנאמר; cancel = לבטל בלי תוצאה. */
     public final class Session {
         final Listener l;
-        final int endBuffers;                  // עשיריות שנייה של שקט אחרי דיבור
+        final int endMs;                       // שקט אחרי דיבור שעוצר את ההקשבה
+        final int endBuffers;                  // אותו דבר בעשיריות שנייה (גיבוי לפי עוצמת הקול)
         volatile boolean recording = true;
         volatile boolean cancelled;
         volatile boolean timedOut;
         boolean started;                       // תהליכוני ההקלטה והפענוח כבר רצים
         boolean finished;
 
-        Session(Listener l, int endBuffers) {
+        Session(Listener l, int endMs) {
             this.l = l;
-            this.endBuffers = endBuffers;
+            this.endMs = endMs;
+            this.endBuffers = endMs / 100;
         }
 
         public void stop() {
@@ -237,7 +239,7 @@ public final class Engine {
      * אם המודל עוד לא נטען - נטען קודם. אם כבר מקשיבים - onError(ERROR_RECOGNIZER_BUSY).
      */
     public Session start(Listener l, int endSilenceMs) {
-        final Session s = new Session(l, Math.max(5, endSilenceMs / 100));
+        final Session s = new Session(l, Math.max(500, endSilenceMs));
         synchronized (lock) {
             if (active != null) {
                 s.cancelled = true;
@@ -329,7 +331,9 @@ public final class Engine {
                         silent++;
                         noise = noise * 0.95 + rms * 0.05;
                     }
-                    if (speech && silent >= s.endBuffers) break;
+                    // הגיבוי לפי עוצמת הקול: רק אחרי כפול מהשקט, למקרה שהמודל "נתקע" על רעש.
+                    // הסיום הרגיל מגיע מהמודל (ראו decode).
+                    if (speech && silent >= 2 * s.endBuffers) break;
                     if (!speech && count >= MAX_SILENCE_START) {
                         s.timedOut = true;
                         break;
@@ -417,6 +421,16 @@ public final class Engine {
                         break;
                     }
                     z.accept(pcm, pcm.length);
+                    // סוף דיבור לפי המודל: דיברו, ואז השקט (בלי טוקנים חדשים) ארוך מההגדרה.
+                    // ואם לא נאמר כלום תוך MAX_SILENCE_START - מוותרים.
+                    if (s.recording) {
+                        if (z.tokenCount() > 0 && z.trailingBlankMs() >= s.endMs) {
+                            s.recording = false;
+                        } else if (z.tokenCount() == 0 && z.seconds() >= MAX_SILENCE_START / 10.0) {
+                            s.timedOut = true;
+                            s.recording = false;
+                        }
+                    }
                     if (z.tokenCount() != shown) {
                         shown = z.tokenCount();
                         final String partial = tk.text(z.tokens());
@@ -432,7 +446,7 @@ public final class Engine {
                 finish(s);
                 main.post(() -> {
                     if (s.cancelled) return;
-                    if (s.timedOut) s.l.onError(SpeechRecognizer.ERROR_SPEECH_TIMEOUT);
+                    if (s.timedOut && text.isEmpty()) s.l.onError(SpeechRecognizer.ERROR_SPEECH_TIMEOUT);
                     else s.l.onFinal(text);
                 });
             }
