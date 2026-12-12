@@ -1,6 +1,8 @@
 package il.ozer.asr;
 
 import android.Manifest;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -15,6 +17,7 @@ import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -24,6 +27,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.util.ArrayList;
@@ -57,6 +61,7 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_perms).setOnClickListener(v -> perms.launch(permissionList()));
         findViewById(R.id.btn_default).setOnClickListener(v -> openVoiceInputSettings());
+        findViewById(R.id.btn_set_default).setOnClickListener(v -> setAsDefault());
         findViewById(R.id.btn_battery).setOnClickListener(v -> askBattery());
         test.setOnClickListener(v -> toggleTest());
 
@@ -132,6 +137,35 @@ public class MainActivity extends AppCompatActivity {
         if (s == null) return false;
         ComponentName c = ComponentName.unflattenFromString(s);
         return c != null && c.equals(new ComponentName(this, OzerRecognitionService.class));
+    }
+
+    /**
+     * מגדיר את האפליקציה כספק הזיהוי של המערכת ישירות (Settings.Secure.voice_recognition_service).
+     * דורש את ההרשאה WRITE_SECURE_SETTINGS, שאפשר להעניק בלי רוט, פעם אחת, מ-ADB (ניפוי באמצעות WiFi מספיק).
+     * בלי ההרשאה - מראים את הפקודה להעתקה.
+     */
+    private void setAsDefault() {
+        if (checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
+            try {
+                String me = new ComponentName(this, OzerRecognitionService.class).flattenToString();
+                Settings.Secure.putString(getContentResolver(), "voice_recognition_service", me);
+                Toast.makeText(this, isDefaultRecognizer() ? R.string.set_ok : R.string.set_fail, Toast.LENGTH_LONG).show();
+            } catch (Throwable t) {
+                Toast.makeText(this, R.string.set_fail, Toast.LENGTH_LONG).show();
+            }
+            refresh();
+            return;
+        }
+        final String cmd = "adb shell pm grant " + getPackageName() + " android.permission.WRITE_SECURE_SETTINGS";
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.adb_title)
+                .setMessage(getString(R.string.adb_message, cmd))
+                .setPositiveButton(R.string.adb_copy, (d, w) -> {
+                    ClipboardManager cm = getSystemService(ClipboardManager.class);
+                    cm.setPrimaryClip(ClipData.newPlainText("adb", cmd));
+                })
+                .setNegativeButton(R.string.adb_close, null)
+                .show();
     }
 
     private void openVoiceInputSettings() {
