@@ -28,6 +28,35 @@ def text_of(rec, s):
     return (r if isinstance(r, str) else r.text).strip()
 
 
+def check_vad(model, wavs):
+    """Silero: מזהה דיבור בהקלטות ושקט בשקט. נכשל רק אם המודל לא נטען או לא מזהה כלום."""
+    try:
+        cfg = sherpa_onnx.VadModelConfig(
+            silero_vad=sherpa_onnx.SileroVadModelConfig(
+                model=str(model / "silero_vad.onnx"), threshold=0.4, min_silence_duration=0.3,
+                min_speech_duration=0.1, window_size=512),
+            sample_rate=SR, num_threads=1)
+        vad = sherpa_onnx.VoiceActivityDetector(cfg, buffer_size_in_seconds=30)
+    except Exception as e:  # noqa: BLE001
+        print("VAD לא נטען:", e)
+        return False
+    heard = 0
+    for w in wavs:
+        pcm = read_wav(w)
+        vad.reset()
+        seen = False
+        for i in range(0, len(pcm) - 511, 512):
+            vad.accept_waveform(pcm[i:i + 512])
+            seen = seen or vad.is_speech_detected()
+        heard += seen
+    vad.reset()
+    for i in range(0, 4 * SR, 512):
+        vad.accept_waveform(np.zeros(512, dtype=np.float32))
+    quiet = not vad.is_speech_detected()
+    print(f"VAD heard speech in {heard} of {len(wavs)} clips; silence reads as quiet: {quiet}")
+    return heard > 0 and quiet
+
+
 def main():
     model = pathlib.Path(sys.argv[1])
     audio = pathlib.Path(sys.argv[2])
@@ -51,6 +80,7 @@ def main():
     if not wavs:
         print("אין הקלטות לבדיקה")
         return 0
+    vad_ok = check_vad(model, wavs)
     good = 0
     for w in wavs:
         pcm = read_wav(w)
@@ -92,6 +122,9 @@ def main():
         print(f"{'OK ' if ok else 'BAD'} sim={sim:.2f} expected='{expected}' got='{text}' "
               f"listening_stops_{after}ms_after_audio_ends")
     print(f"recognized {good} of {len(wavs)}")
+    if not vad_ok:
+        print("Silero VAD לא עבר את הבדיקה")
+        return 1
     return 0 if good * 2 >= len(wavs) else 1
 
 

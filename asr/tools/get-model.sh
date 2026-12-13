@@ -17,4 +17,8 @@ feb03e7c8aa761593a9284a6fa1e91259be3702de75f630062256c1a59c5a906  decoder.int8.o
 1d2c6d8e6dabc5eb52de52e95718e9bdfbffbfe7ead3808fb5ffd74e83bd9cae  joiner.int8.onnx
 e4ebb5e72a6aeef47437a55fa2308ebbedb7c51c557de7a89bf965c23ea9af4a  tokens.txt
 SUMS
+# Silero VAD (MIT, 644KB) מהגרסה הקבועה של sherpa-onnx: מבדיל בין דיבור לרעש
+curl -fsSL --retry 4 --retry-delay 5 -o silero_vad.onnx \
+  https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx
+echo "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6  silero_vad.onnx" | sha256sum -c
 ls -la

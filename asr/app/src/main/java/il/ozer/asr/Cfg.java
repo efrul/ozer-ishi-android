@@ -39,6 +39,24 @@ final class Cfg {
         p(c).edit().putBoolean("pause_music", on).apply();
     }
 
+    /** לזהות דיבור אמיתי עם Silero VAD (עוצר גם כשרעש גורם למודל "לשמוע" מילים). ברירת מחדל: כן. */
+    static boolean vad(Context c) {
+        return p(c).getBoolean("vad", true);
+    }
+
+    static void setVad(Context c, boolean on) {
+        p(c).edit().putBoolean("vad", on).apply();
+    }
+
+    /** אורך השקט (באלפיות שנייה) שעוצר את ההקשבה. 0 = לפי מה שהאפליקציה הקוראת מבקשת. */
+    static int silence(Context c) {
+        return p(c).getInt("silence", 0);
+    }
+
+    static void setSilence(Context c, int ms) {
+        p(c).edit().putInt("silence", ms).apply();
+    }
+
     /** רק מי שמדבר קרוב למיקרופון: מסנן רעשים של המערכת והנמכת דיבור רחוק. ברירת מחדל: לא. */
     static boolean nearOnly(Context c) {
         return p(c).getBoolean("near_only", false);

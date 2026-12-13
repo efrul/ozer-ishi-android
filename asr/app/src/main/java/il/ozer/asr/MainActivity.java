@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private TextView model, mic, def, battery, result;
     private MaterialButton test;
+    private MaterialButton silenceButton;
     private SpeechRecognizer recognizer;
     private boolean testing;
 
@@ -69,6 +70,12 @@ public class MainActivity extends AppCompatActivity {
         MaterialSwitch pause = findViewById(R.id.switch_pause);
         pause.setChecked(Cfg.pauseMusic(this));
         pause.setOnCheckedChangeListener((v, on) -> Cfg.setPauseMusic(this, on));
+        MaterialSwitch vad = findViewById(R.id.switch_vad);
+        vad.setChecked(Cfg.vad(this));
+        vad.setOnCheckedChangeListener((v, on) -> Cfg.setVad(this, on));
+        silenceButton = findViewById(R.id.btn_silence);
+        silenceButton.setOnClickListener(v -> chooseSilence());
+        showSilence();
         MaterialSwitch near = findViewById(R.id.switch_near);
         near.setChecked(Cfg.nearOnly(this));
         near.setOnCheckedChangeListener((v, on) -> Cfg.setNearOnly(this, on));
@@ -199,6 +206,37 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /** בדיקה דרך השירות עצמו (כמו שכל אפליקציה אחרת תקרא לו). */
+    private static final int[] SILENCE_MS = {0, 1000, 1500, 2500};
+
+    private void showSilence() {
+        String[] names = silenceNames();
+        int i = 0;
+        for (int k = 0; k < SILENCE_MS.length; k++) {
+            if (SILENCE_MS[k] == Cfg.silence(this)) i = k;
+        }
+        silenceButton.setText(getString(R.string.silence_button, names[i]));
+    }
+
+    private String[] silenceNames() {
+        return new String[]{getString(R.string.silence_app), getString(R.string.silence_short),
+                getString(R.string.silence_normal), getString(R.string.silence_long)};
+    }
+
+    private void chooseSilence() {
+        int checked = 0;
+        for (int k = 0; k < SILENCE_MS.length; k++) {
+            if (SILENCE_MS[k] == Cfg.silence(this)) checked = k;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.silence_title)
+                .setSingleChoiceItems(silenceNames(), checked, (d, which) -> {
+                    Cfg.setSilence(this, SILENCE_MS[which]);
+                    showSilence();
+                    d.dismiss();
+                })
+                .show();
+    }
+
     private void toggleTest() {
         if (testing) {
             if (recognizer != null) recognizer.stopListening();

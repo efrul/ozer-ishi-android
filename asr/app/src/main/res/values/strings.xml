@@ -18,6 +18,13 @@
 
     <string name="keep_loaded">להחזיק את המודל טעון תמיד</string>
     <string name="pause_music">להשהות מוזיקה בזמן ההקשבה</string>
+    <string name="vad_on">זיהוי דיבור מול רעש (Silero): לעצור גם כשיש רעש ברקע</string>
+    <string name="silence_button">אורך השקט שעוצר את ההקשבה: %1$s</string>
+    <string name="silence_title">אורך השקט שעוצר את ההקשבה</string>
+    <string name="silence_app">לפי האפליקציה</string>
+    <string name="silence_short">קצר (שנייה)</string>
+    <string name="silence_normal">רגיל (שנייה וחצי)</string>
+    <string name="silence_long">ארוך (שתיים וחצי)</string>
     <string name="near_only">רק מי שמדבר קרוב למיקרופון (מסנן דיבור רחוק)</string>
     <string name="btn_root">הגדרה אוטומטית עם רוט (הכול בלחיצה)</string>
     <string name="root_running">מבקש הרשאת רוט…</string>

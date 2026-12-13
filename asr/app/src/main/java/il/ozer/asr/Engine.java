@@ -22,6 +22,9 @@ import com.k2fsa.sherpa.onnx.OnlineRecognizer;
 import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig;
 import com.k2fsa.sherpa.onnx.OnlineStream;
 import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig;
+import com.k2fsa.sherpa.onnx.SileroVadModelConfig;
+import com.k2fsa.sherpa.onnx.Vad;
+import com.k2fsa.sherpa.onnx.VadModelConfig;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -44,6 +47,9 @@ public final class Engine {
     private static final int MAX_BUFFERS = 3000;           // 5 דקות
     private static final int MAX_NO_SPEECH_SEC = 10;       // 10 שניות בלי מילה - מוותרים
     private static final float SEGMENT_SILENCE = 0.6f;     // שניות: חיתוך לקטעים (לא סוף ההקשבה)
+    private static final int VAD_WINDOW = 512;            // חלון של Silero ב-16kHz
+    private static final float VAD_THRESHOLD = 0.4f;       // מתחת ל-0.5 כדי לא לפספס דיבור שקט
+    private static final int VAD_EXTRA_MS = 300;           // חסד לפני שעוצרים רק לפי Silero
     private static final String DIR = "asr/";
     private static final short[] END = new short[0];
 
@@ -80,6 +86,7 @@ public final class Engine {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Object lock = new Object();
     private OnlineRecognizer recognizer;
+    private Vad vad;                       // null אם Silero לא נטען (ממשיכים בלעדיו)
     private String loadError;
     private boolean loading;
     private long loadMs;
@@ -151,6 +158,7 @@ public final class Engine {
     private void loadNow() {
         long t0 = System.currentTimeMillis();
         OnlineRecognizer r = null;
+        Vad v = null;
         String err = null;
         try {
             OnlineTransducerModelConfig transducer = new OnlineTransducerModelConfig();
@@ -173,6 +181,19 @@ public final class Engine {
             config.setEnableEndpoint(true);
             config.setDecodingMethod("greedy_search");
             r = new OnlineRecognizer(app.getAssets(), config);
+            try {
+                SileroVadModelConfig silero = new SileroVadModelConfig();
+                silero.setModel(DIR + "silero_vad.onnx");
+                silero.setWindowSize(VAD_WINDOW);
+                VadModelConfig vc = new VadModelConfig();
+                vc.setSileroVadModelConfig(silero);
+                vc.setSampleRate(SR);
+                vc.setNumThreads(1);
+                vc.setProvider("cpu");
+                v = new Vad(app.getAssets(), vc);
+            } catch (Throwable e) {
+                Log.w(TAG, "vad load failed - continuing without it", e);
+            }
             Log.i(TAG, "model loaded in " + (System.currentTimeMillis() - t0) + "ms");
         } catch (Throwable e) {
             err = String.valueOf(e.getMessage() != null ? e.getMessage() : e);
@@ -181,6 +202,7 @@ public final class Engine {
         List<Runnable> run;
         synchronized (lock) {
             recognizer = r;
+            vad = v;
             loadError = err;
             loadMs = System.currentTimeMillis() - t0;
             loading = false;
@@ -194,16 +216,20 @@ public final class Engine {
     public void release() {
         Session s;
         OnlineRecognizer r;
+        Vad v;
         synchronized (lock) {
             s = active;
             r = recognizer;
+            v = vad;
             recognizer = null;
+            vad = null;
         }
         if (s != null) s.cancel();
         if (r != null) {
             new Thread(() -> {
                 synchronized (r) {
                     r.release();
+                    if (v != null) v.release();
                 }
             }, "asr-free").start();
         }
@@ -286,7 +312,8 @@ public final class Engine {
      * אם המודל עוד לא נטען - נטען קודם. אם כבר מקשיבים - onError(ERROR_RECOGNIZER_BUSY).
      */
     public Session start(Listener l, int endSilenceMs) {
-        final Session s = new Session(l, Math.max(500, endSilenceMs));
+        int fixed = Cfg.silence(app);   // בחירה במסך גוברת על בקשת האפליקציה
+        final Session s = new Session(l, Math.max(500, fixed > 0 ? fixed : endSilenceMs));
         synchronized (lock) {
             if (active != null) {
                 s.cancelled = true;
@@ -448,8 +475,10 @@ public final class Engine {
 
     private void decode(Session s, LinkedBlockingQueue<short[]> q) {
         OnlineRecognizer r;
+        Vad v;
         synchronized (lock) {
             r = recognizer;
+            v = Cfg.vad(app) ? vad : null;
         }
         if (r == null) {
             s.recording = false;
@@ -464,7 +493,10 @@ public final class Engine {
                 String cur;
                 String shown = "";
                 boolean spoke = false;
-                long samples = 0, lastChange = 0;
+                long samples = 0, lastChange = 0, lastVoice = -1;
+                float[] win = new float[VAD_WINDOW];
+                int winFill = 0;
+                if (v != null) v.reset();
                 while (true) {
                     short[] pcm = batch(q, q.take());
                     if (s.cancelled) {
@@ -476,6 +508,17 @@ public final class Engine {
                     float[] f = new float[pcm.length];
                     for (int i = 0; i < f.length; i++) f[i] = pcm[i] / 32768.0f;
                     st.acceptWaveform(f, SR);
+                    if (v != null) {
+                        // Silero: חלונות של 512 דגימות; סימון הרגע האחרון שבו שמעו דיבור אמיתי
+                        long base = samples;
+                        for (int i = 0; i < f.length; i++) {
+                            win[winFill++] = f[i];
+                            if (winFill == VAD_WINDOW) {
+                                winFill = 0;
+                                if (v.compute(win) >= VAD_THRESHOLD) lastVoice = base + i + 1;
+                            }
+                        }
+                    }
                     samples += pcm.length;
                     while (r.isReady(st)) r.decode(st);
                     cur = r.getResult(st).getText().trim();
@@ -503,7 +546,12 @@ public final class Engine {
                     }
                     // סוף ההקשבה: דיברו, ואז עבר זמן ההפסקה בלי מילה חדשה. לא דיברו בכלל - מוותרים אחרי כמה שניות
                     if (s.recording) {
-                        if (!shown.isEmpty() && (samples - lastChange) >= (long) s.endMs * (SR / 1000)) {
+                        long endSamples = (long) s.endMs * (SR / 1000);
+                        boolean textQuiet = (samples - lastChange) >= endSamples;
+                        // רעש שגורם למודל לשנות את הטקסט לא מאריך את ההקשבה: Silero ראה שקט כבר זמן רב
+                        boolean voiceQuiet = lastVoice >= 0
+                                && (samples - lastVoice) >= endSamples + (long) VAD_EXTRA_MS * (SR / 1000);
+                        if (!shown.isEmpty() && (textQuiet || voiceQuiet)) {
                             s.recording = false;
                         } else if (shown.isEmpty() && samples >= (long) MAX_NO_SPEECH_SEC * SR) {
                             s.timedOut = true;

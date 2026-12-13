@@ -78,6 +78,21 @@
             android:minHeight="48dp"
             android:text="@string/near_only" />
 
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switch_vad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/vad_on" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_silence"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/silence_title" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_root"
             android:layout_width="match_parent"
