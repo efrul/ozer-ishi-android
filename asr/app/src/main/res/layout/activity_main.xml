@@ -64,6 +64,20 @@
             android:minHeight="48dp"
             android:text="@string/keep_loaded" />
 
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switch_pause"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/pause_music" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switch_near"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/near_only" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_root"
             android:layout_width="match_parent"

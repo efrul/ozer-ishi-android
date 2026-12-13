@@ -66,6 +66,13 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btn_battery).setOnClickListener(v -> askBattery());
         test.setOnClickListener(v -> toggleTest());
 
+        MaterialSwitch pause = findViewById(R.id.switch_pause);
+        pause.setChecked(Cfg.pauseMusic(this));
+        pause.setOnCheckedChangeListener((v, on) -> Cfg.setPauseMusic(this, on));
+        MaterialSwitch near = findViewById(R.id.switch_near);
+        near.setChecked(Cfg.nearOnly(this));
+        near.setOnCheckedChangeListener((v, on) -> Cfg.setNearOnly(this, on));
+
         MaterialSwitch keep = findViewById(R.id.switch_keep);
         keep.setChecked(Cfg.keep(this));
         keep.setOnCheckedChangeListener((v, on) -> {

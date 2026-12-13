@@ -29,4 +29,22 @@ final class Cfg {
     static void setWantDefault(Context c, boolean on) {
         p(c).edit().putBoolean("want_default", on).apply();
     }
+
+    /** להשהות מוזיקה ומדיה אחרת בזמן ההקשבה. ברירת מחדל: כן. */
+    static boolean pauseMusic(Context c) {
+        return p(c).getBoolean("pause_music", true);
+    }
+
+    static void setPauseMusic(Context c, boolean on) {
+        p(c).edit().putBoolean("pause_music", on).apply();
+    }
+
+    /** רק מי שמדבר קרוב למיקרופון: מסנן רעשים של המערכת והנמכת דיבור רחוק. ברירת מחדל: לא. */
+    static boolean nearOnly(Context c) {
+        return p(c).getBoolean("near_only", false);
+    }
+
+    static void setNearOnly(Context c, boolean on) {
+        p(c).edit().putBoolean("near_only", on).apply();
+    }
 }

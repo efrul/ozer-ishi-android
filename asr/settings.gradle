@@ -11,6 +11,13 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // sherpa-onnx (מנוע הזיהוי) מופצת ל-Gradle דרך JitPack
+        maven {
+            url 'https://jitpack.io'
+            content {
+                includeGroup 'com.github.k2-fsa.sherpa-onnx'
+            }
+        }
     }
 }
 rootProject.name = 'asr'

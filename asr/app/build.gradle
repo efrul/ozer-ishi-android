@@ -47,7 +47,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    // המודל לא דחוס: נטען ישירות מה-APK (mmap), בלי עותק נוסף בזיכרון
+    // המודל לא דחוס ב-APK
     androidResources {
         noCompress 'onnx'
     }
@@ -61,19 +61,6 @@ android {
         }
     }
 
-    testOptions {
-        unitTests.returnDefaultValues = true
-        unitTests.all {
-            testLogging {
-                events 'failed', 'skipped'
-                exceptionFormat 'full'
-                showStandardStreams = true
-            }
-            systemProperty 'asr.dir', System.getenv('ASR_DIR') ?: ''
-            systemProperty 'asr.audio', System.getenv('ASR_AUDIO') ?: ''
-        }
-    }
-
     lint {
         abortOnError false
         checkReleaseBuilds false
@@ -84,14 +71,6 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'androidx.core:core:1.16.0'
     implementation 'com.google.android.material:material:1.13.0'
-    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0'
-
-    testImplementation 'junit:junit:4.13.2'
-    testImplementation 'com.microsoft.onnxruntime:onnxruntime:1.22.0'
-}
-
-configurations.configureEach {
-    if (name.contains('UnitTest')) {
-        exclude group: 'com.microsoft.onnxruntime', module: 'onnxruntime-android'
-    }
+    // מנוע הזיהוי: sherpa-onnx (כולל ONNX Runtime וספריות נייטיב מוכנות)
+    implementation 'com.github.k2-fsa.sherpa-onnx:sherpa-onnx:v2.0.4'
 }

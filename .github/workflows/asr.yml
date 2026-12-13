@@ -21,18 +21,14 @@ env:
   GRADLE_VERSION: '8.14.3'
 
 jobs:
-  test:
+  validate:
+    # המודל מול sherpa-onnx (אותו מנוע של האפליקציה, דרך pip), על הקלטות בעברית, עם אותו כלל סוף דיבור
     runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: asr
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
 
       - name: Restore ASR model
         id: asr
@@ -51,26 +47,14 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           bash tools/get-test-audio.sh "$RUNNER_TEMP/audio"
 
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: ${{ env.GRADLE_VERSION }}
-
-      - name: Unit tests
-        env:
-          ASR_DIR: ${{ github.workspace }}/asr/app/src/main/assets/asr
-          ASR_AUDIO: ${{ runner.temp }}/audio
-        run: gradle :app:testDebugUnitTest --no-daemon
-
-      - name: Upload test report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: asr-test-report
-          path: asr/app/build/reports/tests/testDebugUnitTest
-          retention-days: 7
+      - name: Validate model with sherpa-onnx
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q sherpa-onnx numpy
+          "$RUNNER_TEMP/venv/bin/python" tools/validate_model.py app/src/main/assets/asr "$RUNNER_TEMP/audio"
 
   apk:
-    needs: test
+    needs: validate
     runs-on: ubuntu-24.04
     defaults:
       run:

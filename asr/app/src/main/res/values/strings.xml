@@ -17,6 +17,8 @@
     <string name="battery_no">חיסכון בסוללה: לא פטור. אנדרואיד עלול לזרוק את המודל מהזיכרון.</string>
 
     <string name="keep_loaded">להחזיק את המודל טעון תמיד</string>
+    <string name="pause_music">להשהות מוזיקה בזמן ההקשבה</string>
+    <string name="near_only">רק מי שמדבר קרוב למיקרופון (מסנן דיבור רחוק)</string>
     <string name="btn_root">הגדרה אוטומטית עם רוט (הכול בלחיצה)</string>
     <string name="root_running">מבקש הרשאת רוט…</string>
     <string name="root_ok">הכול הוגדר: הרשאות, ספק הזיהוי של המערכת ופטור מחיסכון בסוללה.</string>

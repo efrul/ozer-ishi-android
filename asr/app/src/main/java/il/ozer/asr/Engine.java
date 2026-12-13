@@ -3,19 +3,27 @@ package il.ozer.asr;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.AssetFileDescriptor;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
 import android.media.AudioFormat;
+import android.media.AudioManager;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
+import android.media.audiofx.NoiseSuppressor;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.SpeechRecognizer;
 import android.util.Log;
 
-import java.io.FileInputStream;
+import com.k2fsa.sherpa.onnx.EndpointConfig;
+import com.k2fsa.sherpa.onnx.EndpointRule;
+import com.k2fsa.sherpa.onnx.OnlineModelConfig;
+import com.k2fsa.sherpa.onnx.OnlineRecognizer;
+import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig;
+import com.k2fsa.sherpa.onnx.OnlineStream;
+import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig;
+
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -23,15 +31,20 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 /**
  * המנוע המשותף לכל המערכת: מודל אחד טעון בזיכרון (תהליך אחד), והקשבה אחת בכל רגע.
+ * הזיהוי עצמו הוא sherpa-onnx (OnlineRecognizer, zipformer זורם של ivrit.ai): הקלטה 16kHz -> תמלול חלקי תוך כדי דיבור.
  * המודל נטען פעם אחת ונשאר עד {@link #release()}; {@link KeepAliveService} מחזיק את התהליך חי כדי שלא ייזרק.
- * הקלטה 16kHz -> {@link Zipformer} (תמלול חלקי תוך כדי דיבור), סוף דיבור לפי שקט.
+ *
+ * סוף דיבור: sherpa מזהה הפסקות (כלל 2, קצר) וחותכת את הדיבור לקטעים; ההקשבה נגמרת רק אחרי {@code endSilenceMs}
+ * בלי מילה חדשה, ולכן אפשר להפסיק באמצע משפט בלי שההקשבה תיסגר, וההפסקה הארוכה שמבקשת האפליקציה מכובדת.
  * כל הקריאות ל-{@link Listener} מגיעות בתהליכון הראשי.
  */
 public final class Engine {
     private static final String TAG = "AsrEngine";
     private static final int SR = 16000, BUF = 1600;      // 0.1 שנייה
     private static final int MAX_BUFFERS = 3000;           // 5 דקות
-    private static final int MAX_SILENCE_START = 100;      // 10 שניות בלי דיבור - מוותרים
+    private static final int MAX_NO_SPEECH_SEC = 10;       // 10 שניות בלי מילה - מוותרים
+    private static final float SEGMENT_SILENCE = 0.6f;     // שניות: חיתוך לקטעים (לא סוף ההקשבה)
+    private static final String DIR = "asr/";
     private static final short[] END = new short[0];
 
     /** תוצאות ההקשבה. הקודים של onError הם SpeechRecognizer.ERROR_*. */
@@ -39,6 +52,7 @@ public final class Engine {
         /** המיקרופון פתוח ומקשיב. */
         void onListening();
 
+        /** המילה הראשונה זוהתה. */
         void onSpeechStart();
 
         /** עוצמת הקול 0..1, בערך 10 פעמים בשנייה. */
@@ -46,7 +60,7 @@ public final class Engine {
 
         void onPartial(String text);
 
-        /** הדיבור נגמר; מפענחים את הסוף. */
+        /** ההקלטה הסתיימה; מסיימים לפענח את הסוף. */
         void onSpeechEnd();
 
         /** הטקסט הסופי (יכול להיות ריק). */
@@ -65,13 +79,13 @@ public final class Engine {
     private final Context app;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Object lock = new Object();
-    private Zipformer model;
-    private Tokens tokens;
+    private OnlineRecognizer recognizer;
     private String loadError;
     private boolean loading;
     private long loadMs;
     private final List<Runnable> afterLoad = new ArrayList<>();
     private Session active;
+    private AudioFocusRequest focus;
 
     private Engine(Context c) {
         app = c;
@@ -79,7 +93,7 @@ public final class Engine {
 
     /** האם המודל ארוז באפליקציה. */
     public static boolean bundled(Context c) {
-        try (AssetFileDescriptor afd = c.getAssets().openFd("asr/" + Zipformer.ENCODER)) {
+        try (AssetFileDescriptor afd = c.getAssets().openFd(DIR + "encoder.int8.onnx")) {
             return afd.getLength() > 1000000;
         } catch (IOException e) {
             return false;
@@ -88,7 +102,7 @@ public final class Engine {
 
     public boolean loaded() {
         synchronized (lock) {
-            return model != null;
+            return recognizer != null;
         }
     }
 
@@ -120,7 +134,7 @@ public final class Engine {
     /** טוען את המודל ברקע (אם עוד לא נטען). then - בתהליכון הראשי, גם אם הטעינה נכשלה. */
     public void preload(Runnable then) {
         synchronized (lock) {
-            if (model != null) {
+            if (recognizer != null) {
                 if (then != null) main.post(then);
                 return;
             }
@@ -136,55 +150,60 @@ public final class Engine {
 
     private void loadNow() {
         long t0 = System.currentTimeMillis();
-        Zipformer z = null;
-        Tokens tk = null;
+        OnlineRecognizer r = null;
         String err = null;
         try {
-            try (InputStream in = app.getAssets().open("asr/tokens.txt")) {
-                tk = new Tokens(in);
-            }
-            int cpus = Runtime.getRuntime().availableProcessors();
-            z = new Zipformer((env, name, so) -> {
-                try (AssetFileDescriptor afd = app.getAssets().openFd("asr/" + name);
-                     FileInputStream fis = new FileInputStream(afd.getFileDescriptor())) {
-                    MappedByteBuffer mb = fis.getChannel().map(FileChannel.MapMode.READ_ONLY,
-                            afd.getStartOffset(), afd.getDeclaredLength());
-                    return env.createSession(mb, so);
-                }
-            }, Math.max(1, Math.min(4, cpus / 2)));
-            Log.i(TAG, "model loaded in " + (System.currentTimeMillis() - t0) + "ms, vocab " + z.vocabSize());
+            OnlineTransducerModelConfig transducer = new OnlineTransducerModelConfig();
+            transducer.setEncoder(DIR + "encoder.int8.onnx");
+            transducer.setDecoder(DIR + "decoder.int8.onnx");
+            transducer.setJoiner(DIR + "joiner.int8.onnx");
+            OnlineModelConfig model = new OnlineModelConfig();
+            model.setTransducer(transducer);
+            model.setTokens(DIR + "tokens.txt");
+            model.setNumThreads(Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)));
+            model.setProvider("cpu");
+            // כלל 1 (שקט בלי דיבור) רחוק - את ההמתנה לדיבור מנהלים בעצמנו; כלל 3 חותך קטע ארוך מדי
+            EndpointConfig endpoint = new EndpointConfig(
+                    new EndpointRule(false, 60.0f, 0.0f),
+                    new EndpointRule(true, SEGMENT_SILENCE, 0.0f),
+                    new EndpointRule(false, 0.0f, 20.0f));
+            OnlineRecognizerConfig config = new OnlineRecognizerConfig();
+            config.setModelConfig(model);
+            config.setEndpointConfig(endpoint);
+            config.setEnableEndpoint(true);
+            config.setDecodingMethod("greedy_search");
+            r = new OnlineRecognizer(app.getAssets(), config);
+            Log.i(TAG, "model loaded in " + (System.currentTimeMillis() - t0) + "ms");
         } catch (Throwable e) {
             err = String.valueOf(e.getMessage() != null ? e.getMessage() : e);
             Log.w(TAG, "model load failed", e);
         }
         List<Runnable> run;
         synchronized (lock) {
-            model = z;
-            tokens = tk;
+            recognizer = r;
             loadError = err;
             loadMs = System.currentTimeMillis() - t0;
             loading = false;
             run = new ArrayList<>(afterLoad);
             afterLoad.clear();
         }
-        for (Runnable r : run) main.post(r);
+        for (Runnable x : run) main.post(x);
     }
 
     /** משחרר את המודל מהזיכרון (ההקשבה הבאה תטען אותו מחדש). */
     public void release() {
         Session s;
-        Zipformer z;
+        OnlineRecognizer r;
         synchronized (lock) {
             s = active;
-            z = model;
-            model = null;
-            tokens = null;
+            r = recognizer;
+            recognizer = null;
         }
         if (s != null) s.cancel();
-        if (z != null) {
+        if (r != null) {
             new Thread(() -> {
-                synchronized (z) {
-                    z.close();
+                synchronized (r) {
+                    r.release();
                 }
             }, "asr-free").start();
         }
@@ -193,8 +212,7 @@ public final class Engine {
     /** הקשבה אחת. stop = לסיים עכשיו ולמסור את מה שנאמר; cancel = לבטל בלי תוצאה. */
     public final class Session {
         final Listener l;
-        final int endMs;                       // שקט אחרי דיבור שעוצר את ההקשבה
-        final int endBuffers;                  // אותו דבר בעשיריות שנייה (גיבוי לפי עוצמת הקול)
+        final int endMs;                       // שקט אחרי הטקסט האחרון שעוצר את ההקשבה
         volatile boolean recording = true;
         volatile boolean cancelled;
         volatile boolean timedOut;
@@ -204,7 +222,6 @@ public final class Engine {
         Session(Listener l, int endMs) {
             this.l = l;
             this.endMs = endMs;
-            this.endBuffers = endMs / 100;
         }
 
         public void stop() {
@@ -223,6 +240,7 @@ public final class Engine {
     }
 
     private void finish(Session s) {
+        dropFocus();
         synchronized (lock) {
             s.finished = true;
             if (active == s) active = null;
@@ -234,8 +252,37 @@ public final class Engine {
         if (!s.cancelled) main.post(() -> s.l.onError(code));
     }
 
+    // ---- הפסקת מוזיקה בזמן ההקשבה (כמו ב"עוזר אישי" של יאיר דניאל) ----
+
+    private synchronized void takeFocus() {
+        if (focus != null || !Cfg.pauseMusic(app)) return;
+        try {
+            AudioManager am = app.getSystemService(AudioManager.class);
+            AudioFocusRequest req = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                    .setAudioAttributes(new AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_ASSISTANT)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                    .setOnAudioFocusChangeListener(change -> {
+                    })
+                    .build();
+            if (am.requestAudioFocus(req) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) focus = req;
+        } catch (Throwable t) {
+            Log.w(TAG, "focus", t);
+        }
+    }
+
+    private synchronized void dropFocus() {
+        if (focus == null) return;
+        try {
+            app.getSystemService(AudioManager.class).abandonAudioFocusRequest(focus);
+        } catch (Throwable t) {
+            Log.w(TAG, "focus", t);
+        }
+        focus = null;
+    }
+
     /**
-     * מתחיל להקשיב. endSilenceMs = כמה שקט אחרי דיבור עוצר את ההקשבה.
+     * מתחיל להקשיב. endSilenceMs = כמה שקט אחרי המילה האחרונה עוצר את ההקשבה.
      * אם המודל עוד לא נטען - נטען קודם. אם כבר מקשיבים - onError(ERROR_RECOGNIZER_BUSY).
      */
     public Session start(Listener l, int endSilenceMs) {
@@ -280,6 +327,7 @@ public final class Engine {
             fail(s, SpeechRecognizer.ERROR_AUDIO);
             return;
         }
+        takeFocus();
         LinkedBlockingQueue<short[]> q = new LinkedBlockingQueue<>();
         synchronized (lock) {
             s.started = true;
@@ -295,9 +343,20 @@ public final class Engine {
 
     private Thread micThread(Session s, AudioRecord r, LinkedBlockingQueue<short[]> q) {
         return new Thread(() -> {
-            int count = 0, silent = 0, loud = 0;
-            boolean speech = false;
-            double noise = -1;
+            int count = 0;
+            double level = 0;
+            boolean near = Cfg.nearOnly(app);
+            NoiseSuppressor ns = null;
+            if (near) {
+                try {
+                    if (NoiseSuppressor.isAvailable()) {
+                        ns = NoiseSuppressor.create(r.getAudioSessionId());
+                        if (ns != null) ns.setEnabled(true);
+                    }
+                } catch (Throwable t) {
+                    Log.w(TAG, "noise suppressor", t);
+                }
+            }
             try {
                 r.startRecording();
                 while (s.recording && count < MAX_BUFFERS) {
@@ -305,39 +364,22 @@ public final class Engine {
                     int n = r.read(buf, 0, buf.length);
                     if (n < 0) break;
                     if (n == 0) continue;
+                    double rms = rms(buf, n);
+                    // סינון דיבור רחוק (כמו ב"עוזר אישי" של יאיר דניאל): רמת הדיבור של המשתמש = שיא שדועך לאט;
+                    // קטע חלש מ-30% ממנה (כ-10dB) מונמך מאוד, כך שדיבור ברקע לא נכנס לתמלול
+                    if (near) {
+                        level = Math.max(level * 0.995, rms);
+                        if (level > 500 && rms < level * 0.3) {
+                            for (int i = 0; i < n; i++) buf[i] = (short) (buf[i] / 8);
+                            rms /= 8;
+                        }
+                    }
                     q.put(n == buf.length ? buf : Arrays.copyOf(buf, n));
                     count++;
-                    double rms = rms(buf, n);
-                    final float level = level(rms);
+                    final float shown = level(rms);
                     main.post(() -> {
-                        if (!s.cancelled) s.l.onLevel(level);
+                        if (!s.cancelled) s.l.onLevel(shown);
                     });
-                    // רעש רקע: יורד מיד לקטע השקט ביותר, ועולה לאט רק בקטעים שקטים
-                    if (noise < 0) noise = Math.min(rms, 300);
-                    // אחרי שהדיבור התחיל - סף נמוך יותר, כדי שמילים שקטות לא ייחשבו להפסקה
-                    double thr = speech ? Math.max(150, noise * 1.8) : Math.max(200, noise * 2.5);
-                    if (rms < noise) noise = rms;
-                    if (rms > thr) {
-                        loud++;
-                        silent = 0;
-                        if (loud >= 2 && !speech) {
-                            speech = true;
-                            main.post(() -> {
-                                if (!s.cancelled) s.l.onSpeechStart();
-                            });
-                        }
-                    } else {
-                        loud = 0;
-                        silent++;
-                        noise = noise * 0.95 + rms * 0.05;
-                    }
-                    // הגיבוי לפי עוצמת הקול: רק אחרי כפול מהשקט, למקרה שהמודל "נתקע" על רעש.
-                    // הסיום הרגיל מגיע מהמודל (ראו decode).
-                    if (speech && silent >= 2 * s.endBuffers) break;
-                    if (!speech && count >= MAX_SILENCE_START) {
-                        s.timedOut = true;
-                        break;
-                    }
                 }
             } catch (Throwable t) {
                 Log.w(TAG, "mic", t);
@@ -348,6 +390,7 @@ public final class Engine {
                 } catch (Throwable ignored) {
                 }
                 r.release();
+                if (ns != null) ns.release();
                 try {
                     q.put(END);
                 } catch (InterruptedException ignored) {
@@ -390,22 +433,38 @@ public final class Engine {
         return out;
     }
 
-    private void decode(Session s, LinkedBlockingQueue<short[]> q) {
-        Zipformer z;
-        Tokens tk;
-        synchronized (lock) {
-            z = model;
-            tk = tokens;
+    private static String join(List<String> done, String cur) {
+        StringBuilder sb = new StringBuilder();
+        for (String d : done) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(d);
         }
-        if (z == null || tk == null) {
+        if (!cur.isEmpty()) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(cur);
+        }
+        return sb.toString();
+    }
+
+    private void decode(Session s, LinkedBlockingQueue<short[]> q) {
+        OnlineRecognizer r;
+        synchronized (lock) {
+            r = recognizer;
+        }
+        if (r == null) {
             s.recording = false;
             fail(s, SpeechRecognizer.ERROR_CLIENT);
             return;
         }
-        int shown = -1;
+        OnlineStream st = null;
         try {
-            synchronized (z) {
-                z.reset();
+            synchronized (r) {
+                st = r.createStream("");
+                List<String> done = new ArrayList<>();
+                String cur;
+                String shown = "";
+                boolean spoke = false;
+                long samples = 0, lastChange = 0;
                 while (true) {
                     short[] pcm = batch(q, q.take());
                     if (s.cancelled) {
@@ -413,36 +472,54 @@ public final class Engine {
                         finish(s);
                         return;
                     }
-                    if (pcm == END) {
-                        main.post(() -> {
-                            if (!s.cancelled) s.l.onSpeechEnd();
-                        });
-                        z.finish();
-                        break;
+                    if (pcm == END) break;
+                    float[] f = new float[pcm.length];
+                    for (int i = 0; i < f.length; i++) f[i] = pcm[i] / 32768.0f;
+                    st.acceptWaveform(f, SR);
+                    samples += pcm.length;
+                    while (r.isReady(st)) r.decode(st);
+                    cur = r.getResult(st).getText().trim();
+                    if (r.isEndpoint(st)) {          // הפסקה: סוגרים קטע וממשיכים להקשיב
+                        if (!cur.isEmpty()) done.add(cur);
+                        r.reset(st);
+                        cur = "";
                     }
-                    z.accept(pcm, pcm.length);
-                    // סוף דיבור לפי המודל: דיברו, ואז השקט (בלי טוקנים חדשים) ארוך מההגדרה.
-                    // ואם לא נאמר כלום תוך MAX_SILENCE_START - מוותרים.
+                    String now = join(done, cur);
+                    if (!now.equals(shown)) {
+                        shown = now;
+                        lastChange = samples;
+                        final String partial = now;
+                        if (!now.isEmpty()) {
+                            if (!spoke) {
+                                spoke = true;
+                                main.post(() -> {
+                                    if (!s.cancelled) s.l.onSpeechStart();
+                                });
+                            }
+                            main.post(() -> {
+                                if (!s.cancelled) s.l.onPartial(partial);
+                            });
+                        }
+                    }
+                    // סוף ההקשבה: דיברו, ואז עבר זמן ההפסקה בלי מילה חדשה. לא דיברו בכלל - מוותרים אחרי כמה שניות
                     if (s.recording) {
-                        if (z.tokenCount() > 0 && z.trailingBlankMs() >= s.endMs) {
+                        if (!shown.isEmpty() && (samples - lastChange) >= (long) s.endMs * (SR / 1000)) {
                             s.recording = false;
-                        } else if (z.tokenCount() == 0 && z.seconds() >= MAX_SILENCE_START / 10.0) {
+                        } else if (shown.isEmpty() && samples >= (long) MAX_NO_SPEECH_SEC * SR) {
                             s.timedOut = true;
                             s.recording = false;
                         }
                     }
-                    if (z.tokenCount() != shown) {
-                        shown = z.tokenCount();
-                        final String partial = tk.text(z.tokens());
-                        main.post(() -> {
-                            if (!s.cancelled) s.l.onPartial(partial);
-                        });
-                    }
                 }
-                final String text = tk.text(z.tokens());
-                long[] st = z.stats();
-                Log.i(TAG, String.format(java.util.Locale.ROOT, "%.1fs audio, %d chunks, enc %dms, dec %dms, feat %dms",
-                        z.seconds(), st[0], st[1], st[2], st[3]));
+                dropFocus();   // המוזיקה ממשיכה כבר עכשיו, בזמן עיבוד הסוף
+                main.post(() -> {
+                    if (!s.cancelled) s.l.onSpeechEnd();
+                });
+                st.inputFinished();
+                while (r.isReady(st)) r.decode(st);
+                cur = r.getResult(st).getText().trim();
+                if (!cur.isEmpty()) done.add(cur);
+                final String text = join(done, "");
                 finish(s);
                 main.post(() -> {
                     if (s.cancelled) return;
@@ -455,6 +532,8 @@ public final class Engine {
         } catch (Throwable t) {
             Log.w(TAG, "decode", t);
             fail(s, SpeechRecognizer.ERROR_CLIENT);
+        } finally {
+            if (st != null) st.release();
         }
     }
 }

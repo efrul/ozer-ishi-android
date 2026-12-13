@@ -42,7 +42,7 @@
 20. **VoiceInteractionService** עם Session ו-RecognitionService: מיקרופון מהרקע, הקשר מסך בלי נגישות, מסך נעילה, קיצורי כל האפליקציות. גם הגיבוי ל-`KeyService` כשאנדרואיד 17 מצמצם נגישות.
 21. **הטיית שמות בהכתבה**: beam search וגרף הקשר (Java טהור; sherpa-onnx כמדד).
 22. **שכבה סמנטית**: מקודד קטן ו-k-NN על ONNX Runtime (תלוי בטבלת הדוגמאות).
-23. **מקלדת קולית ופעילות `RECOGNIZE_SPEECH`**: הכתבה עברית אופליין בכל אפליקציה. **בעבודה בענף `claude/asr-service`**: אפליקציה נפרדת בתיקייה `asr/` (חבילה `il.ozer.asr`, workflow `asr.yml`) - `RecognitionService` מעל אותו מנוע, שירות קדמי שמחזיק את המודל טעון וסקריפט רוט; "עוזר" יעבוד מולה דרך `SystemRecognizer`. טרם נבדק על מכשיר, וטרם נבדק אם Gboard מכבדת ספק חיצוני.
+23. **מקלדת קולית ופעילות `RECOGNIZE_SPEECH`**: הכתבה עברית אופליין בכל אפליקציה. **בעבודה בענף `claude/asr-service`**: אפליקציה נפרדת בתיקייה `asr/` (חבילה `il.ozer.asr`, workflow `asr.yml`) - `RecognitionService` מעל אותו מנוע, שירות קדמי שמחזיק את המודל טעון וסקריפט רוט; המנוע שם הוא sherpa-onnx (JitPack `com.github.k2-fsa.sherpa-onnx:sherpa-onnx:v2.0.4`, API של Kotlin מג'אווה), סוף דיבור = קטעים של 0.6 ש' + שקט שהאפליקציה הקוראת מבקשת; ה-CI בודק את המודל מול sherpa ב-pip. "עוזר" יעבוד מולה דרך `SystemRecognizer`. טרם נבדק על מכשיר, וטרם נבדק אם Gboard מכבדת ספק חיצוני.
 24. **CallScreeningService**: הכרזת מתקשר ("מתקשר: אמא").
 
 ## אופציונלי, לפי ביקוש
