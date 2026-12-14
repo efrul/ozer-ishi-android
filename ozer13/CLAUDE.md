@@ -11,7 +11,7 @@
 
 ## בנייה ובדיקה
 - רק ב-CI: `.github/workflows/ozer13.yml`, רץ ב-push ל-main או ל-`claude/**` כשמשתנה משהו ב-`ozer13/**`. לא לבנות מקומית ולא להוריד SDK.
-- `test`: בדיקות JVM (`app/src/test`), כולל ההכתבה מול המודל האמיתי והקלטות בעברית (`tools/get-model.sh`, `tools/get-test-audio.sh`; בלי המודל הבדיקות האלה מדולגות).
+- `test`: בדיקות JVM (`app/src/test`), כולל ההכתבה מול המודל האמיתי והקלטות בעברית (`tools/get-model.sh`, `tools/get-test-audio.sh`; בלי המודל הבדיקות האלה מדולגות). `CorpusEval` ("מבחן העוזר") מריץ סטים של בקשות (`src/test/resources/corpus`, ו-MASSIVE he-IL מ-`tools/get-massive.sh`) וכותב מה המוח החזיר ל-`build/reports/tests/testDebugUnitTest/corpus` - מודד, לא נכשל על תוצאות.
 - `apk`: גרסה `v1.N` = מספר התגיות `ozer13-v1.*` שכבר קיימות; `versionCode` = מספר הריצה. Release רק מ-main, מסומן latest (המעדכן של האפליקציה הישנה קורא את releases/latest של המאגר של יאיר דניאל, לא של זה; המעדכן כאן מחפש את התגית החדשה ביותר שמתחילה ב-`ozer13-v`). נחתם ב-`app/debug.keystore` (עד 9.12.2026 היה ב-`../app/`; אותו קובץ), כך שעדכון מתוך האפליקציה מותקן מעל.
 - `shots`: אמולטור API 33 שמריץ את `tools/shots.sh` - צילומי מסך (רגיל וקטן, בהיר וכהה) ויומני קריסה, ב-artifact `ozer13-shots`. רץ ב-workflow_dispatch או כשבהודעת ה-commit יש `[shots]`. קריסה מכשילה את ה-job.
 - מעקב: `gh api "repos/efrul/ozer-ishi-android/actions/runs?branch=<ענף>&per_page=3"`, ולוג: `gh api repos/efrul/ozer-ishi-android/actions/jobs/<id>/logs`.

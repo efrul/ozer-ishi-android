@@ -81,6 +81,8 @@ android {
             // בדיקת ההכתבה מול המודל האמיתי - רק כשה-CI הוריד אותו (אחרת מדולגת)
             systemProperty 'asr.dir', System.getenv('ASR_DIR') ?: ''
             systemProperty 'asr.audio', System.getenv('ASR_AUDIO') ?: ''
+            // מבחן העוזר (CorpusEval): בקשות MASSIVE בעברית - רק כשה-CI הוריד אותן (tools/get-massive.sh)
+            systemProperty 'massive.dir', System.getenv('MASSIVE_DIR') ?: ''
         }
     }
 

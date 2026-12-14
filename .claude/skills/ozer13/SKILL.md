@@ -67,6 +67,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `scripts/design/palette.py <seed> <res> <lib>` | צבעי `brand_*` מצבע בסיס (TonalSpot 2021); הבסיס הנוכחי `#1E6F7A` |
 | `scripts/design/render.js <svg/html> <png>` | תצוגה מקדימה כ-PNG (Playwright) |
 | `scripts/research/urlcheck.py <report> <notes>` | כל קישור בדוח מחקר מופיע ברשימות |
+| `scripts/research/corpus_gen.py` | יוצר את "מבחן העוזר" - `ozer13/app/src/test/resources/corpus/ozer.tsv` (בקשה + התווית הצפויה, dev/test) ו-`dialogs.tsv` (תרחישי שיחה). `CorpusEval` מריץ אותם ב-CI (ועוד MASSIVE he-IL) ל-`corpus/out-*.tsv` ב-artifact `ozer13-test-report` |
 | `scripts/research/origin.py <new-root> <old-dir>` | אילו קבצים הגיעו מ"עוזר אישי" (חלק השורות הזהות) והאם יש להם שורת `// מקור:`; איך לחלץ את הקוד הישן בלי קובצי העיצוב - בראש הסקריפט |
 
 ## הידע שנאסף
