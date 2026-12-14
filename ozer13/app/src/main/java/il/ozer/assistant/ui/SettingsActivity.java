@@ -74,6 +74,7 @@ import il.ozer.assistant.sys.Night;
 import il.ozer.assistant.sys.Prefs;
 import il.ozer.assistant.sys.ReadyService;
 import il.ozer.assistant.voice.Recognizer;
+import il.ozer.assistant.voice.SystemRecognizer;
 
 /** ההגדרות: רשימה אחת בגלילה, מחולקת לאזורים. כל שורה - סמל, כותרת, מצב נוכחי, ולפעמים מתג. */
 public final class SettingsActivity extends AppCompatActivity {
@@ -266,6 +267,9 @@ public final class SettingsActivity extends AppCompatActivity {
                 on -> Prefs.set(this, Prefs.FOLLOW, on));
         toggle(R.drawable.ic_waves, R.string.set_beep, null, Prefs.on(this, Prefs.BEEP, true), on -> Prefs.set(this, Prefs.BEEP, on));
         String[] engines = getResources().getStringArray(R.array.engines);
+        // ספק זיהוי שהותקן ונבחר במכשיר: "של המערכת" מקשיב דרכו - שיראו את שמו
+        String provider = SystemRecognizer.providerName(this);
+        if (provider != null) engines[1] = getString(R.string.set_engine_provider, provider);
         boolean model = Recognizer.available(this);
         int engine = Prefs.num(this, Prefs.ENGINE, 0);
         if (engine == 0 && !model) engine = 1;

@@ -147,6 +147,7 @@
         <item>מובנה, בלי אינטרנט</item>
         <item>של המערכת</item>
     </string-array>
+    <string name="set_engine_provider">של המערכת: %1$s</string>
     <string name="set_model">מודל ההכתבה</string>
     <string name="set_model_bundled">ארוז באפליקציה</string>
     <string name="set_model_imported">יובא מקובץ · לחיצה להחלפה או למחיקה</string>
