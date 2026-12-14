@@ -1,7 +1,9 @@
 """שלב 2: מודל שפה קטן כמנתב כוונות (zero-shot, עם דוגמה עברית אחת לכל כישור מה-dev) - על מדגם מהמבחן.
 
 שימוש (venv עם torch, transformers):
-  python -I nlu_llm.py <תיקיית corpus> <תיקיית מודל> <שם בטבלה> <פלט.md> [גודל מדגם MASSIVE לכל קבוצה] [כמה מה-test שלנו; 0 = כולו]
+  python -I nlu_llm.py <תיקיית corpus> <תיקיית מודל> <שם בטבלה> <פלט.md> [גודל מדגם MASSIVE לכל קבוצה] [כמה מה-test שלנו; 0 = כולו] [constrained]
+constrained: הפענוח מוגבל לשמות הכישורים (ו-oos) - המודל רק בוחר, לא כותב חופשי. DictaLM-3.0 בלי זה ענה במשפט עברי
+ב-503 מתוך 554 בקשות ("אני...", "כמובן..."), כך שנמדד הפורמט ולא ההבנה. בטלפון: ORT GenAI תומך בפענוח מוגבל.
 המודל מקבל רשימת כישורים (שם + תיאור באנגלית + דוגמה בעברית) ומחזיר שם אחד, או oos. פענוח חמדני (greedy).
 הזמן נמדד על המעבד הזה (לא טלפון), עם שמירת החלק הקבוע של ההנחיה (prefix cache).
 """
@@ -98,6 +100,17 @@ def unpack_qat(model):
     return n
 
 
+def label_trie(tok, labels, eos_ids):
+    """לכל קידומת של שם כישור (בטוקנים) - אילו טוקנים מותרים אחריה; אחרי שם שלם - גם סיום."""
+    trie = collections.defaultdict(set)
+    for lab in labels:
+        t = tok(lab, add_special_tokens=False)["input_ids"]
+        for k in range(len(t)):
+            trie[tuple(t[:k])].add(t[k])
+        trie[tuple(t)].update(eos_ids)
+    return trie
+
+
 def count_params(model):
     """מספר הפרמטרים האמיתי: בשכבות ארוזות סופרים ערכים, לא בתים."""
     total, seen = 0, set()
@@ -122,6 +135,7 @@ def main():
     corpus, path, name, out_md = sys.argv[1:5]
     per_group = int(sys.argv[5]) if len(sys.argv) > 5 else 100
     ours_n = int(sys.argv[6]) if len(sys.argv) > 6 else 0  # 0 = כל ה-test שלנו
+    constrained = len(sys.argv) > 7 and sys.argv[7] == "constrained"
     torch.set_num_threads(4)
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(path)
@@ -159,13 +173,26 @@ def main():
         # (ב-Gemma 4: ‏262K מילים -> כמה GB, וזה מה שהפיל אותו בזיכרון)
         cache = model(pre_ids, use_cache=True, logits_to_keep=1).past_key_values
     labels = set(DESC) | {"oos"}
+    gen_kw = {}
+    if constrained:
+        eos = model.generation_config.eos_token_id
+        eos_ids = set(eos if isinstance(eos, list) else [eos]) | {tok.eos_token_id}
+        im_end = tok.convert_tokens_to_ids("<|im_end|>")  # סוף תור בתבנית של Qwen/DictaLM
+        if isinstance(im_end, int) and im_end != tok.unk_token_id:
+            eos_ids.add(im_end)
+        eos_ids.discard(None)
+        trie = label_trie(tok, sorted(labels), eos_ids)
+        gen_kw["eos_token_id"] = sorted(eos_ids)
     preds, times, raw = [], [], []
     for i, r in enumerate(sample):
         ids = tok(pre + r["text"] + post, return_tensors="pt", add_special_tokens=False)["input_ids"]
+        if constrained:
+            n0 = ids.shape[1]
+            gen_kw["prefix_allowed_tokens_fn"] = lambda b, x, n0=n0: sorted(trie.get(tuple(x[n0:].tolist()), eos_ids))
         t0 = time.time()
         with torch.no_grad():
             out = model.generate(ids, past_key_values=copy.deepcopy(cache), max_new_tokens=8, do_sample=False,
-                                 pad_token_id=tok.eos_token_id)
+                                 pad_token_id=tok.eos_token_id, **gen_kw)
         times.append(time.time() - t0)
         ans = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip().split()[0:1]
         a = ans[0].strip(".,:;\"'`") if ans else ""
@@ -180,7 +207,8 @@ def main():
         from nlu_data import HEADER, SEP
         f.write(HEADER + " זמן לבקשה (ms, מעבד שולחני, חציון) | פרמטרים |\n" + SEP + "---|---|\n")
         f.write(summarize("כללים - על אותו מדגם", [r["rules"] for r in sample], sample, " 0.4 | - |") + "\n")
-        f.write(summarize(f"{name} (zero-shot)", preds, sample, f" {ms:.0f} | {params:.0f}M |") + "\n")
+        mode = "zero-shot, מוגבל לשמות הכישורים" if constrained else "zero-shot"
+        f.write(summarize(f"{name} ({mode})", preds, sample, f" {ms:.0f} | {params:.0f}M |") + "\n")
         casc = [r["rules"] if r["rules"] != "nu" else p for p, r in zip(preds, sample)]
         f.write(summarize(f"כללים, ואז {name}", casc, sample, f" {ms:.0f} | {params:.0f}M |") + "\n")
         f.write(f"\nתשובות שאינן תווית: {sum(1 for a in raw if a not in labels)}; הנפוצות: {collections.Counter(a for a in raw if a not in labels).most_common(8)}\n")
