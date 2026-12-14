@@ -5,10 +5,12 @@
 
 לולאה: המודל כותב; כל <tool_call> מקבל תשובה מדומה (STUB: אנשי קשר, יומן, זמנים, הודעות...) ומוחזר כתור
 "tool", עד 5 סבבים או עד תשובה בלי קריאה. פעולות "מתבצעות" רק ברישום. החלק הקבוע של ההנחיה (המערכת והכלים)
-מחושב פעם אחת. לכל בקשה נשמר המעקב המלא (<פלט>-<שם>.jsonl) - לקרוא כמה ביד לפני שמסיקים.
+מחושב פעם אחת, ואחרי כל סבב המטמון נחתך חזרה לאורך שלו (crop) - בלי עותק לכל סבב: עותקים של ~330MB בכל סבב
+ניפחו את הזיכרון עד 13.9GB, והבקשות האטו מ-10 שניות ל-11 דקות. לכל בקשה נשמר המעקב המלא (<פלט>-<שם>.jsonl) - לקרוא כמה ביד לפני שמסיקים.
 """
 import collections
-import copy
+import ctypes
+import gc
 import json
 import os
 import re
@@ -211,6 +213,8 @@ def main():
     print(f"prompt prefix: {pre_ids.shape[1]} tokens", flush=True)
     with torch.no_grad():
         cache = model(pre_ids, use_cache=True, logits_to_keep=1).past_key_values
+    pre_len = pre_ids.shape[1]
+    libc = ctypes.CDLL("libc.so.6")
     res, traces = [], []
     for gid, kind, expect, text in reqs:
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}]
@@ -219,10 +223,12 @@ def main():
         for _ in range(5):
             full = render(msgs)
             ids = tok(full, return_tensors="pt", add_special_tokens=False)["input_ids"]
-            kw = {"past_key_values": copy.deepcopy(cache)} if full.startswith(pre) else {}
+            kw = {"past_key_values": cache} if full.startswith(pre) else {}
             with torch.no_grad():
                 out = model.generate(ids, max_new_tokens=160, do_sample=False, pad_token_id=tok.eos_token_id,
                                      stopping_criteria=[no_call_stop(tok, ids.shape[1])], **kw)
+            if kw and cache.get_seq_length() > pre_len:  # בגרסה 5: crop מקבל כמה טוקנים להוריד (מספר שלילי)
+                cache.crop(pre_len - cache.get_seq_length())
             txt = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=False)
             for end in ("<|im_end|>", "<|endoftext|>"):
                 txt = txt.split(end)[0]
@@ -237,11 +243,14 @@ def main():
                 calls.append((n, a))
                 msgs.append({"role": "tool", "name": n, "content": json.dumps(stub(n, a), ensure_ascii=False)})
         secs = time.time() - t0
+        gc.collect()
+        libc.malloc_trim(0)
+        rss = int(open("/proc/self/status").read().split("VmRSS:")[1].split()[0]) // 1024
         v, extra, note = verdict(gid, kind, expect, calls)
         res.append((gid, kind, expect, text, calls, v, extra, note, secs, outs[-1] if outs else ""))
         traces.append({"id": gid, "kind": kind, "expect": expect, "text": text, "outputs": outs,
                        "calls": calls, "verdict": v, "extra_action": extra, "note": note, "secs": round(secs, 1)})
-        print(f"{gid} {kind} {v}{' +extra' if extra else ''} {note} | {' '.join(n for n, _ in calls)} | {secs:.1f}s", flush=True)
+        print(f"{gid} {kind} {v}{' +extra' if extra else ''} {note} | {' '.join(n for n, _ in calls)} | {secs:.1f}s {rss}MB", flush=True)
     kinds = (("pair", "זוג"), ("chain", "שרשרת"), ("routine", "שגרה"), ("single", "ביקורת: בקשה אחת"))
     md = [f"### {name} - בקשות מורכבות עם כלים ({len(res)} בקשות{', bf16' if bf16 else ''}; "
           f"הנחיה קבועה {pre_ids.shape[1]} טוקנים)", "",
