@@ -36,7 +36,7 @@
 - **shots** (כ-6 דקות): רק עם `[shots]` בהודעת ה-commit או ב-workflow_dispatch. אמולטור API 33, pixel_6, google_apis x86_64, שעון ישראל, שפת מערכת אנגלית בכוונה (בודק שהאפליקציה עוברת לעברית ול-RTL לבד). artifact `ozer13-shots` (PNG, `crash.txt`, `logcat.txt`, `app-log.txt`). קריסה מכשילה את ה-job.
 - **הרצה מחדש של jobs שנכשלו** (למשל כשל רשת בהורדה): `gh api -X POST repos/efrul/ozer-ishi-android/actions/runs/<id>/rerun-failed-jobs`.
   הסיבה הנפוצה: Maven Central מחזיר 429 (Too Many Requests) בזמן ש-Gradle מוריד תלויות - קרה ארבע פעמים (פעמיים ב-14.12.2026, על הענף ועל main). אחרי הבקשה הריצה מקבלת `run_attempt` חדש; לחכות שהסטטוס יחזור ל-completed.
-  **ב-main זה סביר יותר**: ריצה ב-main משחזרת cache רק מ-main (ענף משחזר גם מ-main, לא להפך), ולכן הריצה הראשונה ב-main אחרי תלות חדשה (למשל הפלאגין של Kotlin) מורידה אותה מ-Maven Central. ה-Release לא מתפרסם עד שה-test וה-apk עוברים - הרצה מחדש מספיקה.
+  **ב-main זה סביר יותר**: ריצה ב-main משחזרת cache רק מ-main (ענף משחזר גם מ-main, לא להפך), ולכן הריצה הראשונה ב-main אחרי תלות חדשה (למשל הפלאגין של Kotlin) מורידה אותה מ-Maven Central. ה-Release לא מתפרסם עד שה-test וה-apk עוברים. ב-14.12.2026 שלוש הרצות ב-main נכשלו כך ברצף (גם אחרי המתנה של 5 דקות), ולכן מאז `ozer13/settings.gradle` מוריד קודם מהמראה של Google ל-Maven Central (`maven-central.storage-download.googleapis.com/maven2`, אותם קבצים), ו-`mavenCentral()` רק אחריה כגיבוי.
 - **ריצות אחרונות**: `gh api "repos/efrul/ozer-ishi-android/actions/runs?branch=<ענף>&per_page=3" --jq '.workflow_runs[] | [.id,.name,.status,.conclusion,.head_sha[0:7]] | @tsv'`.
 
 ## 4. צילומי מסך באמולטור (`ozer13/tools/shots.sh`)
