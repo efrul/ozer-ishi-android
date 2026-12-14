@@ -187,6 +187,11 @@ public final class Core {
         return mode;
     }
 
+    /** קובץ כרטיסי כלים שנפתח עם העוזר: המוח בודק ושואל אם להוסיף ({@code Brain.offerTools}). מהתהליכון הראשי. */
+    public void offerTools(String fileName, String json) {
+        run(() -> brain.offerTools(fileName, json), false);
+    }
+
     /** תשובה שנוצרה בממשק עצמו (הקלטה נשמרה, תמונה צולמה, הרשאה נדחתה) - נכנסת לשיחה כמו תשובה של העוזר. */
     public void post(Reply r) {
         apply(r, false, false);

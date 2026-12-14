@@ -71,13 +71,31 @@ public final class Fix {
      * known - מילים שאסור "לתקן" (שמות אנשי קשר, אפליקציות, כינויים ופקודות), בנוסף לאוצר המילים.
      */
     public static List<Candidate> candidates(String t, Set<String> known, int max) {
+        return candidates(t, known, null, max);
+    }
+
+    /** extra = מילים נוספות שאפשר לתקן אליהן (המילים של כרטיסי הכלים), מקופלות. */
+    public static List<Candidate> candidates(String t, Set<String> known, Set<String> extra, int max) {
+        String[] vocab = Vocab.list(), vocabF = Vocab.foldedList();
+        if (extra != null && !extra.isEmpty()) {
+            List<String> w = new ArrayList<>(java.util.Arrays.asList(vocab)), f = new ArrayList<>(java.util.Arrays.asList(vocabF));
+            Set<String> have = Vocab.folded();
+            for (String x : extra) {
+                String xf = HebText.fold(x);
+                if (have.contains(xf)) continue;
+                w.add(HebText.finalizeWord(x));
+                f.add(xf);
+            }
+            vocab = w.toArray(new String[0]);
+            vocabF = f.toArray(new String[0]);
+        }
         String[] words = t.split(" ");
         Set<String> knownF = new HashSet<>();
         if (known != null) for (String k : known) for (String w : k.split("\\s+")) if (!w.isEmpty()) knownF.add(HebText.fold(w));
         // לכל מילה לא מוכרת: עד 3 תיקונים בעלות הקרובה לטובה ביותר (תיקו לא נפסל - הכללים יכריעו)
         List<List<Edit>> alts = new ArrayList<>();
         for (int i = 0; i < words.length && alts.size() < 6; i++) {
-            List<Edit> e = best(i, words[i], knownF);
+            List<Edit> e = best(i, words[i], knownF, vocab, vocabF);
             if (!e.isEmpty()) alts.add(e);
         }
         List<Candidate> out = new ArrayList<>();
@@ -165,7 +183,7 @@ public final class Fix {
     }
 
     /** התיקונים הטובים למילה לא מוכרת: עד 3, בעלות של עד 0.3 מעל הטוב ביותר (הזול קודם). */
-    private static List<Edit> best(int index, String w, Set<String> knownF) {
+    private static List<Edit> best(int index, String w, Set<String> knownF, String[] vocab, String[] vocabF) {
         List<Edit> out = new ArrayList<>();
         if (!onlyHebrew(w) || known(w, knownF)) return out;
         String f = HebText.fold(w);
@@ -174,7 +192,6 @@ public final class Fix {
         for (int p = 0; p <= 2 && p < f.length() - 2; p++) {
             if (p > 0 && PREFIXES.indexOf(f.charAt(p - 1)) < 0) break;
             String rest = f.substring(p);
-            String[] vocab = Vocab.list(), vocabF = Vocab.foldedList();
             for (int k = 0; k < vocab.length; k++) {
                 String v = vocab[k], vf = vocabF[k];
                 if (vf.length() < 3 || Math.abs(vf.length() - rest.length()) > 2) continue;

@@ -96,6 +96,9 @@ final class Actions {
                 case Action.VIEW:
                     view(act, arg);
                     return;
+                case Action.BROADCAST:
+                    broadcast(act, arg);
+                    return;
                 case Action.ALARM:
                     alarm(act, arg);
                     return;
@@ -292,6 +295,21 @@ final class Actions {
             return;
         }
         start(act, i, true);
+    }
+
+    /** broadcast מכרטיס כלי: רק לחבילה מסוימת, בלי הרשאות לקבצים (כמו {@link #intent}). */
+    private static void broadcast(BaseActivity act, String uri) throws Exception {
+        Intent i = Intent.parseUri(uri, Intent.URI_INTENT_SCHEME);
+        i.setSelector(null);
+        i.setClipData(null);
+        i.setFlags(i.getFlags() & ~(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION));
+        if (i.getPackage() == null && i.getComponent() == null) {
+            act.notice(R.string.no_app_for_action);
+            return;
+        }
+        i.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
+        act.sendBroadcast(i);
     }
 
     private static void view(BaseActivity act, String arg) {

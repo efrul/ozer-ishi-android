@@ -332,6 +332,14 @@ public interface Env {
         return false;
     }
 
+    /**
+     * כרטיסי כלים מאפליקציות מותקנות ({@link Tools}): {חבילה, שם האפליקציה, JSON}. אפליקציה מפרסמת אותם ב-receiver
+     * עם הפעולה il.ozer.assistant.TOOLS ו-meta-data בשם il.ozer.assistant.tools שמצביע על קובץ ב-res/raw.
+     */
+    default List<String[]> appTools() {
+        return new ArrayList<>();
+    }
+
     /** null = נשלח; אחרת הודעה. */
     default String sendMacro(String name, String text, String replyId) {
         return "מאקרו דרואיד לא מותקן";

@@ -1,7 +1,11 @@
 package il.ozer.assistant.ui;
 
 import android.Manifest;
+import android.content.ContentResolver;
 import android.content.Intent;
+import android.database.Cursor;
+import android.net.Uri;
+import android.provider.OpenableColumns;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -15,6 +19,7 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.core.content.IntentCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -29,10 +34,15 @@ import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.List;
 
 import il.ozer.assistant.R;
+import il.ozer.assistant.core.Reply;
+import il.ozer.assistant.core.Tools;
 import il.ozer.assistant.core.Txt;
 import il.ozer.assistant.sys.Entry;
 import il.ozer.assistant.sys.Prefs;
@@ -144,9 +154,43 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         } else if (ACTION_ASK.equals(a)) {
             String t = i.getStringExtra(EXTRA_TEXT);
             if (t != null && !t.trim().isEmpty()) core.ask(t, false);
+        } else if (Intent.ACTION_VIEW.equals(a) || Intent.ACTION_SEND.equals(a)) {
+            // קובץ כרטיסי כלים (JSON) שנפתח או שותף עם העוזר
+            Uri u = Intent.ACTION_SEND.equals(a) ? IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri.class) : i.getData();
+            if (u != null) importTools(u);
         }
         // לא לחזור על אותה פעולה אחרי סיבוב מסך
         i.setAction(Intent.ACTION_MAIN);
+    }
+
+    /** קריאה ברקע (עד {@link Tools#MAX_CHARS} תווים), ואז המוח בודק את הכרטיסים ושואל אם להוסיף - שום דבר לא נשמר בלי אישור. */
+    private void importTools(Uri u) {
+        ContentResolver cr = getContentResolver();
+        new Thread(() -> {
+            String name = null, json = null;
+            try (Cursor c = cr.query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                if (c != null && c.moveToFirst()) name = c.getString(0);
+            } catch (Exception ignored) {
+                // אין שם - לפי הכתובת
+            }
+            try (InputStream in = cr.openInputStream(u)) {
+                if (in != null) {
+                    ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                    byte[] b = new byte[8192];
+                    int n;
+                    while ((n = in.read(b)) > 0 && buf.size() <= Tools.MAX_CHARS * 3) buf.write(b, 0, n);
+                    if (buf.size() <= Tools.MAX_CHARS * 3) json = new String(buf.toByteArray(), StandardCharsets.UTF_8);
+                }
+            } catch (Exception ignored) {
+                // json נשאר null
+            }
+            String fileName = name != null ? name : u.getLastPathSegment();
+            String text = json;
+            runOnUiThread(() -> {
+                if (text == null) core.post(Reply.fail(getString(R.string.tools_file_unreadable)));
+                else core.offerTools(fileName, text);
+            });
+        }, "tools-import").start();
     }
 
     @Override

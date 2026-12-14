@@ -112,6 +112,10 @@
         <intent>
             <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
         </intent>
+        <!-- אפליקציות שמפרסמות כרטיסי כלים (core/Tools, README "כלים") -->
+        <intent>
+            <action android:name="il.ozer.assistant.TOOLS" />
+        </intent>
     </queries>
 
     <application
@@ -135,6 +139,13 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- קובץ כרטיסי כלים (JSON) שנפתח או משותף עם העוזר: בדיקה ושאלה אם להוסיף -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
             </intent-filter>
             <meta-data
                 android:name="android.app.shortcuts"

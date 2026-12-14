@@ -19,6 +19,7 @@ public final class Brain {
     final DeviceSkills device;
     final KnowSkills know;
     final CommandSkills cmds;
+    final ToolSkills tools;
 
     // ---------- הקשר שיחה ----------
     Encyclopedia.Article article;
@@ -39,6 +40,9 @@ public final class Brain {
     String pendingNotifKey, pendingNotifName, pendingNotifText;
     boolean pendingClearNotes, pendingClearReminders;
     Commands.Cmd pendingDeleteCmd;
+    /** כלי שמחכה לאישור (התשובה המוכנה), קובץ כלים לייבוא, וקובץ כלים למחיקה. */
+    java.util.function.Supplier<Reply> pendingTool;
+    String pendingImportName, pendingImportJson, pendingRemoveTool;
 
     // ---------- מצבים ----------
     /** מצב רשימה/הכתבה: כל משפט = פריט/קטע. null כשהמצב כבוי. */
@@ -72,6 +76,7 @@ public final class Brain {
         device = new DeviceSkills(this);
         know = new KnowSkills(this);
         cmds = new CommandSkills(this);
+        tools = new ToolSkills(this);
     }
 
     private static final Pattern REPEAT_THAT = Pattern.compile(
@@ -138,6 +143,9 @@ public final class Brain {
         if (EMERGENCY.matcher(t).matches()) return comm.emergency();
         Reply mine = cmds.commands(t);
         if (mine != null) return mine;
+        // כלים מקובץ שהמשתמש ייבא ואישר - כמו הפקודות שלו, לפני הכללים המובנים
+        if ((mine = tools.manage(t)) != null) return mine;
+        if ((mine = tools.handle(raw, t, false)) != null) return mine;
         if (DICT_START.matcher(t).matches()) return plan.listStart(false, null, true);
         if ((m = LIST_START.matcher(t)).find()
                 && (m.group(1) != null || m.group(2) != null || !m.group(3).equals("רשימה") || m.group(4) == null && m.group(6) == null)) {
@@ -193,6 +201,9 @@ public final class Brain {
         }
         if (t.matches("^(מחק|תמחק|בטל|תבטל) (את )?(ה)?פתק (ה)?אחרון$")) return plan.removeLastNote();
 
+        // כלים של אפליקציות מותקנות - אחרי כל הכללים המובנים (אפליקציה לא "גונבת" בקשה מוכרת)
+        Reply tool = tools.handle(raw, t, true);
+        if (tool != null) return tool;
         String q = KnowSkills.wikiQuery(t);
         if (q != null) return know.lookup(q, true);
         // שם של פקודה עם שגיאת הכתבה קטנה - כשאף כלל לא הבין, לפני ניחוש ערך מהמשפט כולו
@@ -221,7 +232,7 @@ public final class Brain {
                 Reply r = handleInner(learned, Txt.normalize(learned));
                 if (r != null) return r;
             }
-            for (Fix.Candidate c : Fix.candidates(t, knownNames(), 12)) {
+            for (Fix.Candidate c : Fix.candidates(t, knownNames(), tools.words(), 12)) {
                 if (!c.sure) continue;   // יוצע ב"אולי התכוונת ל..."
                 Reply r = handleInner(c.text, c.text);
                 if (r != null) {
@@ -252,6 +263,7 @@ public final class Brain {
             for (Env.App a : env.apps()) if (a.label != null) out.add(a.label);
             out.addAll(People.nicknames(env).keySet());
             out.addAll(Commands.allNames(Commands.load(env)));
+            out.addAll(tools.words());
         } catch (RuntimeException e) {
             env.log("knownNames: " + e);
         }
@@ -422,6 +434,13 @@ public final class Brain {
 
     /** אישור הפעולה שמחכה (גם מכפתור). */
     public synchronized Reply confirm() {
+        if (pendingTool != null) {
+            // קודם מנקים, ורק אז מפעילים: כלי שמבצע בקשה ("say") יכול לבקש אישור משלו (חיוג)
+            java.util.function.Supplier<Reply> run = pendingTool;
+            clearPending();
+            Reply r = run.get();
+            return r != null ? r : Reply.fail("הכלי לא החזיר תשובה.");
+        }
         try {
             if (pendingCall != null) {
                 return new Reply("מתקשר ל" + pendingCallName + "…").icon("call").act(Action.CALL, null, pendingCall);
@@ -453,6 +472,8 @@ public final class Brain {
                 Reminders.clear(env);
                 return new Reply("כל התזכורות נמחקו.").icon("alarm");
             }
+            if (pendingImportJson != null) return tools.confirmImport(pendingImportName, pendingImportJson);
+            if (pendingRemoveTool != null) return tools.confirmRemove(pendingRemoveTool);
             if (pendingDeleteCmd != null) {
                 Commands.remove(env, pendingDeleteCmd.id);
                 return new Reply("הפקודה \"" + pendingDeleteCmd.name() + "\" נמחקה.").icon("commands");
@@ -473,6 +494,8 @@ public final class Brain {
         pendingNotifKey = pendingNotifName = pendingNotifText = null;
         pendingClearNotes = pendingClearReminders = false;
         pendingDeleteCmd = null;
+        pendingTool = null;
+        pendingImportName = pendingImportJson = pendingRemoveTool = null;
         namingId = 0;
     }
 
@@ -483,7 +506,8 @@ public final class Brain {
 
     boolean hasPending() {
         return pendingCall != null || pendingSmsNumber != null || pendingNotifKey != null || pendingClearNotes
-                || pendingClearReminders || pendingDeleteCmd != null;
+                || pendingClearReminders || pendingDeleteCmd != null || pendingTool != null || pendingImportJson != null
+                || pendingRemoveTool != null;
     }
 
     static Reply confirmCard(String question, String yes) {
@@ -498,6 +522,17 @@ public final class Brain {
     }
 
     /** "המשך" כשיש ערך פתוח, או כל קלט במצב רשימה - מצטרף לכרטיס הקיים, בלי בועת בקשה. */
+    /** קובץ כרטיסי כלים שנפתח עם העוזר (שיתוף / "פתח באמצעות"): בדיקה ושאלה אם להוסיף. */
+    public synchronized Reply offerTools(String fileName, String json) {
+        clearPending();
+        try {
+            return tools.offer(fileName, json);
+        } catch (RuntimeException e) {
+            env.log("ייבוא כלים: " + e);
+            return Reply.fail("לא הצלחתי לקרוא את קובץ הכלים.");
+        }
+    }
+
     public synchronized boolean isContinue(String raw) {
         if (listItems != null) return true;
         return article != null && articlePos < article.paragraphs.size() && MORE.matcher(Txt.normalize(raw)).matches();
@@ -576,7 +611,7 @@ public final class Brain {
         List<String> out = new ArrayList<>();
         java.util.Set<String> names = knownNames();
         // תיקון לא בטוח שדומה לבקשה מוכרת - ההצעה הראשונה (אם יבחרו בה, תילמד)
-        for (Fix.Candidate c : Fix.candidates(t, names, 6)) {
+        for (Fix.Candidate c : Fix.candidates(t, names, tools.words(), 6)) {
             if (c.sure) continue;
             List<Sim.Hit> ch = Sim.rank(c.text);
             if (!ch.isEmpty() && ch.get(0).score >= 0.5) {
@@ -614,6 +649,7 @@ public final class Brain {
                 + "• סיכום יומי: \"בוקר טוב\" - תאריך, פרשה, חגים קרובים, זמנים, יומן וסוללה\n"
                 + "• כינויים: \"תשמור את רחל כהן בתור אמא\" ואז \"תתקשר לאמא\"\n"
                 + "• פקודות שלי: \"כשאני אומר רדיו תפתח את אפליקציית הרדיו\", \"הפקודות שלי\", \"הפעל מאקרו לילה\"\n"
+                + "• כלים: קובץ כלים שנפתח עם העוזר מוסיף בקשות חדשות; \"הכלים שלי\"\n"
                 + "• חירום: \"חירום\" - הודעה עם המיקום לאיש הקשר שבהגדרות (רק באישור), וחיוג למד״א, משטרה וכבאות");
         r.title = "מה אפשר לבקש";
         r.icon = "help";

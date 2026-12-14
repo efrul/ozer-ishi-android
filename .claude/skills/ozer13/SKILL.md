@@ -46,6 +46,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | הגדרה | `sys/Prefs` + `ui/SettingsActivity` + `ozer13/README.md` |
 | ניווט / אפליקציית מפות | `core/NavApps` + `ui/Actions.navIntent` - קודם `references/navigation.md` |
 | פרוטוקול MacroDroid | `sys/Macro` + `macro_help` ב-strings + README |
+| פורמט כרטיסי כלים / יכולת חדשה בלי קוד | `core/Tools` (פענוח, בדיקות הרשאה), `core/ToolSkills` (הפעלה), README "כלים", `ToolsTest`. יכולת שמתאימה לכרטיס - עדיף כרטיס לדוגמה מאשר כלל חדש |
 
 ## לקחים שחשוב לזכור (המלא ב-`references/lessons.md`)
 - **`cd` לתת-תיקייה משנה את תיקיית העבודה של הסשן.** נתיבים מלאים או `git -C`. קרה כמה פעמים.

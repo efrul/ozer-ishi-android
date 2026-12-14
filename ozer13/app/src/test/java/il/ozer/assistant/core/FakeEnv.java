@@ -174,4 +174,12 @@ class FakeEnv implements Env {
         macros.add(name + "|" + text + "|" + replyId);
         return null;
     }
+
+    /** כרטיסי כלים מ"אפליקציות": {חבילה, שם, JSON}. */
+    final List<String[]> appTools = new ArrayList<>();
+
+    @Override
+    public List<String[]> appTools() {
+        return new ArrayList<>(appTools);
+    }
 }
