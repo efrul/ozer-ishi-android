@@ -7,14 +7,16 @@
 (ביקורת) - האם הובנה. החלקים רצים ברצף על אותו מוח, כמו שיחה: הנכונים (gold) והמפוצלים (split,
 compound_split.py). בקבוצה שמספר החלקים המפוצלים בה שווה למספר הנכונים - חלק i מנוקד מול התווית של חלק i.
 תחזיות מודל (nlu_finetune.py עם NLU_EXTRA): "כללים ואז מודל" על החלקים - חלק שהכללים לא הבינו מקבל את
-תווית המודל אם ההסתברות מעל הסף.
+תווית המודל אם ההסתברות מעל הסף; כוונה של MASSIVE נחשבת נכונה אם אחד מהכישורים שהיא ממופה אליהם הוא הצפוי
+(nlu_data.to_ozer - כמו במבחן הרגיל; באפליקציה צריך עוד לבחור ביניהם).
 """
 import collections
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from corpus_score import acted, load, ok, predict, proposed  # noqa: E402
+from corpus_score import EQUIV, acted, load, ok, predict, proposed  # noqa: E402
+from nlu_data import ACTION, to_ozer  # noqa: E402
 
 STOP = {"את", "לי", "של", "על", "עם", "מה", "לך", "אותו", "אותה", "זה", "אני", "יש"}
 KINDS = (("pair", "זוג"), ("chain", "שרשרת"), ("routine", "שגרה"), ("single", "ביקורת: בקשה אחת"))
@@ -55,8 +57,12 @@ def part_outcome(r, expect, model, th):
         return "nu", p
     if ok(p, expect):
         return "right", p
-    if src == "model":  # מה שהמודל יציע: בסף - פעולה, כמו "כללים ואז מודל" במבחן הרגיל
-        return "acted", p
+    if src == "model":  # כמו judge ב-nlu_data: כוונה של MASSIVE = קבוצת הכישורים שהיא ממופה אליהם
+        exp = set(expect.split("|"))
+        for e in list(exp):
+            exp |= EQUIV.get(e, set())
+        got = to_ozer(p)
+        return ("right" if got & exp else "acted" if got & ACTION else "wrong"), p
     if acted(r):
         return "acted", p
     if proposed(r):
@@ -139,12 +145,15 @@ def main():
     md += ["", "## החלקים ברצף, כמו שיחה", "",
            "בכל שורה: חלקים נכונים; קבוצות שכל החלקים שלהן נכונים; \"לא הבנתי\"; פעולה שגויה (בוצעה או הוצעה). "
            "בחלקים המפוצלים - רק קבוצות שמספר החלקים בהן נכון; השאר נספרות כקבוצה שלא הושלמה.", "",
-           "| מה רץ | חלקים | נכון | כל הבקשה הושלמה | לא הבנתי | פעולה שגויה |", "|---|---|---|---|---|---|"]
+           "\"הושלמה\" = הכישור הנכון לכל חלק; הפרטים לא נבדקו, ובשרשרת החלק השני צריך מידע מהראשון (\"תמחק אותו\", "
+           "\"תשים טיימר לזה\") - שהכללים לא מעבירים, כך שבשרשרת זה חסם עליון.", "",
+           "| מה רץ | חלקים | נכון | כל הבקשה הושלמה | זוג / שרשרת / שגרה | לא הבנתי | פעולה שגויה |", "|---|---|---|---|---|---|---|"]
     fails = []
     for th in ths:
         for src in ("gold", "split"):
             c = collections.Counter()
             parts = done = 0
+            byk = collections.Counter()
             for g in with_gold:
                 prs = g[src]
                 if src == "split" and len(prs) != len(g["gold"]):
@@ -159,9 +168,12 @@ def main():
                         if th is None or th == ths[-1]:
                             fails.append((src, th, g["full"]["id"], r["text"], gold["expect"], p, o))
                 done += allok
+                byk[g["kind"]] += allok
             name = ("החלקים הנכונים" if src == "gold" else "החלקים המפוצלים") + \
                 (", כללים" if th is None else f", כללים ואז dictabert-tiny (סף {th})")
-            md.append(f"| {name} | {parts} | {pct(c['right'], parts)} | {done} מתוך {len(with_gold)} | {pct(c['nu'], parts)} | "
+            nk = collections.Counter(g["kind"] for g in with_gold)
+            kk = " / ".join(f"{byk[k]}/{nk[k]}" for k in ("pair", "chain", "routine"))
+            md.append(f"| {name} | {parts} | {pct(c['right'], parts)} | {done} מתוך {len(with_gold)} | {kk} | {pct(c['nu'], parts)} | "
                       f"{pct(c['acted'] + c['propose'], parts)} |")
     if model is not None:
         md += ["", "### dictabert-tiny על הבקשה כולה (בוחר תווית אחת)", "", "| סוג | בקשות | אחד הצעדים | אחר | הסתברות חציונית |", "|---|---|---|---|---|"]
