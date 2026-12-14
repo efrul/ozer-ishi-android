@@ -304,6 +304,22 @@ class TransitTest {
         assertTrue(r.toString(), r.error && r.text.contains("אפליקציות מחוברות"))
     }
 
+    // ------------------------------------------------------------ עזרה
+
+    /** כל דוגמה בשורת התחבורה שב"מה אפשר לבקש" מגיעה למובידוס ונענית - שהעזרה לא תבטיח מה שלא עובד. */
+    @Test
+    fun helpTransitExamplesWork() {
+        val line = brain.help().text.lines().first { it.startsWith("• תחבורה ציבורית") }
+        val examples = Regex("\"([^\"]+)\"").findAll(line).map { it.groupValues[1] }.toList()
+        assertTrue(line, examples.size >= 4)
+        for (e in examples) {
+            setUp()
+            val r = say(e)
+            assertTrue("\"$e\" לא נשלח למובידוס: $r", env.moovidosQueries.isNotEmpty())
+            assertFalse("\"$e\": $r", r.error)
+        }
+    }
+
     // ------------------------------------------------------------ לא גונבים בקשות
 
     @Test
