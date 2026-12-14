@@ -1,0 +1,300 @@
+package il.ozer.assistant.core;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * תיקון שגיאות הקלדה והכתבה במילים, לפי אוצר המילים שהכללים מכירים ({@link Vocab}).
+ * לא משנה בקשה לבד: {@link #candidates} מחזיר גרסאות מתוקנות לפי הסדר (הזולה קודם), ו-Brain מריץ
+ * כל גרסה שוב דרך הכללים ולוקח את הראשונה שהובנה - ורק אחרי שאף כלל לא הבין את המקור, כך שתיקון
+ * לא "גונב" בקשה שכבר הובנה, ומילה בתוכן ("תזכיר לי לקנות...") נשארת כמו שהיא אם התיקון שלה לא נדרש.
+ * עלות כל שגיאה: אם קריאה (ו/י) חסרה או מיותרת, אות שהוקלדה פעמיים, ואותיות שנשמעות או נכתבות
+ * דומה (ט/ת, כ/ח, ק/כ, א/ע/ה, ס/ש, ב/ו) - חצי; מקשים סמוכים במקלדת העברית ושתי אותיות שהתחלפו -
+ * שלושה רבעים; כל השאר - 1. מילה של 3-4 אותיות מתוקנת עד עלות 1, 5-7 עד 1.5, וארוכה יותר עד 2.
+ */
+public final class Fix {
+    private Fix() {
+    }
+
+    /** אותיות שימוש שיכולות לבוא לפני מילה מוכרת ("והפנס", "לרשימת"). */
+    private static final String PREFIXES = "והבכלמש";
+    /** אותיות שנשמעות או נכתבות דומה - כל זוג רצוף. */
+    private static final String[] SOUND = {"טת", "כח", "קכ", "אע", "אה", "עה", "סש", "בו", "סצ"};
+    /** המקלדת העברית, שורה אחרי שורה (עמודות מקבילות למקשים הלטיניים). */
+    private static final String[] KEYS = {"  קראטוןםפ", "שדגכעיחלךף", "זסבהנמצתץ "};
+    private static final int MAX_WORDS = 3;
+
+    /** גרסה מתוקנת של משפט, עם העלות הכוללת. */
+    public static final class Candidate {
+        public final String text;
+        public final double cost;
+        /** כל התיקונים בו בטוחים: אפשר לבצע בלי לשאול. אחרת - רק להציע ("אולי התכוונת ל..."). */
+        public final boolean sure;
+
+        Candidate(String text, double cost, boolean sure) {
+            this.text = text;
+            this.cost = cost;
+            this.sure = sure;
+        }
+
+        @Override
+        public String toString() {
+            return text + " (" + cost + ")";
+        }
+    }
+
+    /** תיקון של מילה אחת במקום i. */
+    private static final class Edit {
+        final int index;
+        final String word;
+        final double cost;
+        /**
+         * טעות זולה (אם קריאה, אות כפולה, צליל דומה, מקש סמוך, היפוך), או אות אחת שנשמטה/נוספה במילה ארוכה.
+         * החלפה של אות באות אחרת ("תשלם" -> "תצלם", "מכינים" -> "מנינים") היא בדרך כלל מילה אמיתית אחרת - רק הצעה.
+         */
+        final boolean sure;
+
+        Edit(int index, String word, double cost, String from) {
+            this.index = index;
+            this.word = word;
+            this.cost = cost;
+            int a = HebText.fold(from).length(), b = HebText.fold(word).replace(" ", "").length();
+            this.sure = cost < 0.95 || (cost < 1.15 && b >= 5 && a != b);
+        }
+    }
+
+    /**
+     * גרסאות מתוקנות של המשפט (מילה אחת מתוקנת, ואז שתיים ושלוש), מהזולה ליקרה, עד max.
+     * known - מילים שאסור "לתקן" (שמות אנשי קשר, אפליקציות, כינויים ופקודות), בנוסף לאוצר המילים.
+     */
+    public static List<Candidate> candidates(String t, Set<String> known, int max) {
+        String[] words = t.split(" ");
+        Set<String> knownF = new HashSet<>();
+        if (known != null) for (String k : known) for (String w : k.split("\\s+")) if (!w.isEmpty()) knownF.add(HebText.fold(w));
+        // לכל מילה לא מוכרת: עד 3 תיקונים בעלות הקרובה לטובה ביותר (תיקו לא נפסל - הכללים יכריעו)
+        List<List<Edit>> alts = new ArrayList<>();
+        for (int i = 0; i < words.length && alts.size() < 6; i++) {
+            List<Edit> e = best(i, words[i], knownF);
+            if (!e.isEmpty()) alts.add(e);
+        }
+        List<Candidate> out = new ArrayList<>();
+        // כל תת-קבוצה של עד MAX_WORDS מילים מתוקנות (רוב המשפטים: 1-2 מילים לא מוכרות)
+        int n = alts.size();
+        for (int mask = 1; mask < (1 << n); mask++) {
+            if (Integer.bitCount(mask) > MAX_WORDS) continue;
+            List<Edit> chosen = new ArrayList<>();
+            combine(words, alts, mask, 0, chosen, out);
+        }
+        Collections.sort(out, (a, b) -> Double.compare(a.cost, b.cost));
+        List<Candidate> uniq = new ArrayList<>();
+        for (Candidate c : out) {
+            boolean dup = false;
+            for (Candidate u : uniq) dup |= u.text.equals(c.text);
+            if (!dup) uniq.add(c);
+            if (uniq.size() >= max) break;
+        }
+        return uniq;
+    }
+
+    private static void combine(String[] words, List<List<Edit>> alts, int mask, int b, List<Edit> chosen, List<Candidate> out) {
+        if (b == alts.size()) {
+            String[] w = words.clone();
+            double cost = 0;
+            boolean sure = true;
+            for (Edit e : chosen) {
+                w[e.index] = e.word;
+                cost += e.cost;
+                sure &= e.sure;
+            }
+            // יותר מילים מתוקנות = פחות בטוח, גם אם כל אחת זולה
+            cost += 0.25 * (chosen.size() - 1);
+            out.add(new Candidate(String.join(" ", w).replaceAll("\\s+", " ").trim(), cost, sure));
+            return;
+        }
+        if ((mask & (1 << b)) == 0) {
+            combine(words, alts, mask, b + 1, chosen, out);
+            return;
+        }
+        for (Edit e : alts.get(b)) {
+            chosen.add(e);
+            combine(words, alts, mask, b + 1, chosen, out);
+            chosen.remove(chosen.size() - 1);
+        }
+    }
+
+    /** המשפט עם התיקון הזול ביותר, או null. */
+    public static String correct(String t, Set<String> known) {
+        List<Candidate> c = candidates(t, known, 1);
+        return c.isEmpty() ? null : c.get(0).text;
+    }
+
+    /** האם המילה מוכרת: באוצר המילים, ברשימה הנוספת, או אחרי הורדת אות שימוש אחת או שתיים. */
+    static boolean known(String w, Set<String> knownF) {
+        String f = HebText.fold(w);
+        if (f.length() < 3 || !hasHebrew(f)) return true;
+        Set<String> v = Vocab.folded();
+        for (int p = 0; p <= 2 && p < f.length() - 1; p++) {
+            if (p > 0 && PREFIXES.indexOf(f.charAt(p - 1)) < 0) break;
+            String rest = f.substring(p);
+            if (v.contains(rest) || knownF.contains(rest)) return true;
+        }
+        return false;
+    }
+
+    private static boolean hasHebrew(String s) {
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c >= 'א' && c <= 'ת') return true;
+        }
+        return false;
+    }
+
+    private static boolean onlyHebrew(String s) {
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c < 'א' || c > 'ת') return false;
+        }
+        return true;
+    }
+
+    private static double limit(int len) {
+        return len <= 4 ? 1 : len <= 7 ? 1.5 : 2;
+    }
+
+    /** התיקונים הטובים למילה לא מוכרת: עד 3, בעלות של עד 0.3 מעל הטוב ביותר (הזול קודם). */
+    private static List<Edit> best(int index, String w, Set<String> knownF) {
+        List<Edit> out = new ArrayList<>();
+        if (!onlyHebrew(w) || known(w, knownF)) return out;
+        String f = HebText.fold(w);
+        double lim = limit(f.length());
+        // הוראה כמו שהיא, או אחרי אות שימוש אחת/שתיים (שנשארות לפני המילה המתוקנת)
+        for (int p = 0; p <= 2 && p < f.length() - 2; p++) {
+            if (p > 0 && PREFIXES.indexOf(f.charAt(p - 1)) < 0) break;
+            String rest = f.substring(p);
+            String[] vocab = Vocab.list(), vocabF = Vocab.foldedList();
+            for (int k = 0; k < vocab.length; k++) {
+                String v = vocab[k], vf = vocabF[k];
+                if (vf.length() < 3 || Math.abs(vf.length() - rest.length()) > 2) continue;
+                double c = distance(rest, vf, lim);
+                if (c > lim) continue;
+                // הורדת אות שימוש: קנס קטן, כדי שמילה שלמה תקדם בתיקו
+                add(out, new Edit(index, w.substring(0, p) + v, c + 0.05 * p, w));
+            }
+        }
+        // שתי מילים שנכתבו צמוד: "תזכירלי" -> "תזכיר לי"
+        if (f.length() >= 5) {
+            for (int i = 2; i <= f.length() - 2; i++) {
+                String a = f.substring(0, i), b = f.substring(i);
+                if (inVocab(a) && inVocab(b) && (a.length() >= 3 || b.length() >= 3)) {
+                    add(out, new Edit(index, HebText.finalizeWord(w.substring(0, i)) + " " + w.substring(i), 0.5, w));
+                    break;
+                }
+            }
+        }
+        Collections.sort(out, (a, b) -> Double.compare(a.cost, b.cost));
+        List<Edit> top = new ArrayList<>();
+        for (Edit e : out) if (top.size() < 3 && e.cost <= out.get(0).cost + 0.3) top.add(e);
+        return top;
+    }
+
+    /** הוספה בלי כפילויות (לפי הצורה המקופלת), עם העלות הנמוכה מביניהן. */
+    private static void add(List<Edit> l, Edit e) {
+        String k = HebText.fold(e.word);
+        for (int i = 0; i < l.size(); i++) {
+            if (HebText.fold(l.get(i).word).equals(k)) {
+                if (e.cost < l.get(i).cost) l.set(i, e);
+                return;
+            }
+        }
+        l.add(e);
+    }
+
+    private static boolean inVocab(String folded) {
+        return Vocab.folded().contains(folded) || SHORT.contains(folded);
+    }
+
+    /** מילים קצרות שמותר לפצל אליהן ("תזכירלי"). */
+    private static final Set<String> SHORT = new HashSet<>(java.util.Arrays.asList("לי", "את", "של", "על", "לו", "לה", "מה", "זה", "יש"));
+
+    // ---------- מרחק עריכה משוקלל ----------
+
+    static boolean sameSound(char a, char b) {
+        for (String p : SOUND) {
+            if (p.indexOf(a) >= 0 && p.indexOf(b) >= 0) return true;
+        }
+        return false;
+    }
+
+    private static int[] pos(char c) {
+        for (int r = 0; r < KEYS.length; r++) {
+            int i = KEYS[r].indexOf(c);
+            if (i >= 0 && c != ' ') return new int[]{r, i};
+        }
+        return null;
+    }
+
+    static boolean adjacentKeys(char a, char b) {
+        int[] pa = pos(a), pb = pos(b);
+        if (pa == null || pb == null) {
+            // אות סופית שקופלה: גם המקום של הסופית
+            return false;
+        }
+        int dr = Math.abs(pa[0] - pb[0]), dc = pb[1] - pa[1];
+        if (dr == 0) return Math.abs(dc) == 1;
+        if (dr == 1) return dc == 0 || (pb[0] > pa[0] ? dc == -1 : dc == 1);
+        return false;
+    }
+
+    private static double sub(char a, char b) {
+        if (a == b) return 0;
+        if (sameSound(a, b)) return 0.5;
+        if (adjacentKeys(a, b) || adjacentKeys(finalOf(a), b) || adjacentKeys(a, finalOf(b))) return 0.75;
+        return 1;
+    }
+
+    private static char finalOf(char c) {
+        switch (c) {
+            case 'כ': return 'ך';
+            case 'מ': return 'ם';
+            case 'נ': return 'ן';
+            case 'פ': return 'ף';
+            case 'צ': return 'ץ';
+            default: return c;
+        }
+    }
+
+    /** עלות הוספה/השמטה של c כשלידו prev/next: אם קריאה ואות כפולה - חצי. */
+    private static double indel(char c, char prev, char next) {
+        if (c == 'ו' || c == 'י') return 0.5;
+        if (c == prev || c == next) return 0.5;
+        return 1;
+    }
+
+    /** מרחק Damerau-Levenshtein משוקלל (בלי תת-מחרוזות חוזרות), עם יציאה מוקדמת מעל limit. */
+    static double distance(String a, String b, double limit) {
+        int n = a.length(), m = b.length();
+        double[][] d = new double[n + 1][m + 1];
+        for (int i = 1; i <= n; i++) d[i][0] = d[i - 1][0] + indel(a.charAt(i - 1), i > 1 ? a.charAt(i - 2) : 0, i < n ? a.charAt(i) : 0);
+        for (int j = 1; j <= m; j++) d[0][j] = d[0][j - 1] + indel(b.charAt(j - 1), j > 1 ? b.charAt(j - 2) : 0, j < m ? b.charAt(j) : 0);
+        for (int i = 1; i <= n; i++) {
+            double rowMin = Double.MAX_VALUE;
+            char ca = a.charAt(i - 1);
+            for (int j = 1; j <= m; j++) {
+                char cb = b.charAt(j - 1);
+                double best = d[i - 1][j - 1] + sub(ca, cb);
+                best = Math.min(best, d[i - 1][j] + indel(ca, i > 1 ? a.charAt(i - 2) : 0, j <= m ? cb : 0));
+                best = Math.min(best, d[i][j - 1] + indel(cb, j > 1 ? b.charAt(j - 2) : 0, ca));
+                if (i > 1 && j > 1 && ca == b.charAt(j - 2) && a.charAt(i - 2) == cb && ca != cb) {
+                    best = Math.min(best, d[i - 2][j - 2] + 0.75);
+                }
+                d[i][j] = best;
+                rowMin = Math.min(rowMin, best);
+            }
+            if (rowMin > limit + 1) return rowMin;
+        }
+        return d[n][m];
+    }
+}

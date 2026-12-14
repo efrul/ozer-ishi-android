@@ -53,6 +53,16 @@ public final class Brain {
     /** עומק הפעלה של פקודה שהיא בקשה לעוזר, והפקודות שרצות עכשיו - נגד לולאות. */
     int commandDepth;
     final List<Long> runningCmds = new ArrayList<>();
+    /** עומק "הצלה" של בקשה שלא הובנה (תיקון/למידה/דמיון): בתוך הרצה חוזרת לא מנחשים ולא עונים "לא הבנתי". */
+    int rescueDepth;
+    /** לבדיקות: בלי תיקון שגיאות ודמיון, כדי לבדוק את הכללים עצמם. */
+    boolean noRescue;
+    /** הבקשה האחרונה שלא הובנה וההצעות שניתנו לה - כדי ללמוד מהבחירה ({@link Learned}). */
+    String lastFailed;
+    List<String> lastFailedChoices;
+    long lastFailedAt;
+    /** השמות המוכרים לבקשה הנוכחית (אנשי קשר ואפליקציות נקראים פעם אחת לבקשה). */
+    private java.util.Set<String> knownCache;
 
     public Brain(Env env) {
         this.env = env;
@@ -85,6 +95,8 @@ public final class Brain {
         Reply r;
         // בהכתבה וברשימה "הקרא..." הוא טקסט שנכתב, לא בקשה לשמוע
         boolean modal = listItems != null || dictMode;
+        knownCache = null;
+        learnChoice(t, modal);
         try {
             r = handleInner(raw, t);
         } catch (RuntimeException e) {
@@ -186,9 +198,82 @@ public final class Brain {
         // שם של פקודה עם שגיאת הכתבה קטנה - כשאף כלל לא הבין, לפני ניחוש ערך מהמשפט כולו
         Reply near = cmds.fuzzyCommand(t);
         if (near != null) return near;
+        // בתוך הרצה חוזרת של בקשה מתוקנת: לא לנחש ערך ולא לענות "לא הבנתי" - שהגרסה הבאה תנסה
+        if (rescueDepth > 0) return null;
+        Reply saved = rescue(t);
+        if (saved != null) return saved;
         Reply guess = know.lookup(t, false);
         if (guess != null) return guess;
         return notUnderstood(t);
+    }
+
+    /**
+     * בקשה שאף כלל לא הבין: (1) ניסוח שהמשתמש כבר בחר לו הצעה, (2) גרסאות עם תיקון של שגיאות הקלדה
+     * והכתבה ({@link Fix}) - כל גרסה רצה שוב דרך הכללים, והראשונה שהובנה זוכה, (3) דמיון גבוה מאוד
+     * לדוגמה של כישור בלי פרטים ({@link Sim#direct}). null = לא נמצא.
+     */
+    Reply rescue(String t) {
+        if (noRescue) return null;
+        rescueDepth++;
+        try {
+            String learned = Learned.get(env, t);
+            if (learned != null) {
+                Reply r = handleInner(learned, Txt.normalize(learned));
+                if (r != null) return r;
+            }
+            for (Fix.Candidate c : Fix.candidates(t, knownNames(), 12)) {
+                if (!c.sure) continue;   // יוצע ב"אולי התכוונת ל..."
+                Reply r = handleInner(c.text, c.text);
+                if (r != null) {
+                    env.log("תיקון: \"" + t + "\" -> \"" + c.text + "\"");
+                    return r;
+                }
+            }
+            Sim.Hit h = Sim.direct(t);
+            if (h != null) {
+                Reply r = handleInner(h.skill.tap, h.skill.tap);
+                if (r != null) {
+                    env.log("דמיון: \"" + t + "\" -> " + h);
+                    return r;
+                }
+            }
+            return null;
+        } finally {
+            rescueDepth--;
+        }
+    }
+
+    /** מילים שאסור "לתקן" לאוצר המילים: שמות אנשי קשר, אפליקציות, כינויים ופקודות של המשתמש. */
+    java.util.Set<String> knownNames() {
+        if (knownCache != null) return knownCache;
+        java.util.Set<String> out = new java.util.HashSet<>();
+        try {
+            for (Env.Contact c : env.contacts()) if (c.name != null) out.add(c.name);
+            for (Env.App a : env.apps()) if (a.label != null) out.add(a.label);
+            out.addAll(People.nicknames(env).keySet());
+            out.addAll(Commands.allNames(Commands.load(env)));
+        } catch (RuntimeException e) {
+            env.log("knownNames: " + e);
+        }
+        knownCache = out;
+        return out;
+    }
+
+    /** בחירה באחת ההצעות של "לא הבנתי" (תוך 3 דקות) - נשמרת, והפעם הבאה הבקשה המקורית תרוץ כמוה. */
+    void learnChoice(String t, boolean modal) {
+        if (lastFailed == null) return;
+        String failed = lastFailed;
+        List<String> choices = lastFailedChoices;
+        boolean fresh = env.elapsed() - lastFailedAt <= Learned.WINDOW_MS;
+        lastFailed = null;
+        lastFailedChoices = null;
+        if (modal || !fresh || choices == null) return;
+        for (String c : choices) {
+            if (Txt.normalize(c).equals(t) && !c.equals("עזרה")) {
+                Learned.add(env, failed, c);
+                return;
+            }
+        }
     }
 
     private static final String NOTE_CALL_GUARD = "^(תזכיר|הזכר|תזכורת|תזכירי|תעשה לי תזכורת|קבע תזכורת|תקבע תזכורת|רשום|תרשום|תרשמי|רשמי|פתק|תכתוב|כתוב|"
@@ -461,7 +546,12 @@ public final class Brain {
 
     /** "לא הבנתי" עם 2-3 הצעות לבקשות דומות (כפתורים). */
     Reply notUnderstood(String t) {
-        List<String> near = Suggest.closest(t, 3, Commands.allNames(Commands.load(env)));
+        List<String> near = suggestions(t);
+        if (!near.isEmpty()) {
+            lastFailed = t;
+            lastFailedChoices = near;
+            lastFailedAt = env.elapsed();
+        }
         Reply r;
         if (near.isEmpty()) {
             r = Reply.fail("לא הבנתי את הבקשה. אפשר לנסות ניסוח אחר, או לומר \"עזרה\".");
@@ -474,6 +564,32 @@ public final class Brain {
         if (!near.contains("עזרה")) r.act(Action.SAY, "עזרה", "עזרה", "help");
         r.title = "לא הבנתי";
         return r;
+    }
+
+    /**
+     * 2-3 הצעות ל"לא הבנתי": קודם כישור שהבקשה דומה מאוד לדוגמה שלו ({@link Sim}), אחר כך מילים משותפות
+     * ({@link Suggest}) - גם לגרסה המתוקנת של הבקשה - ובסוף כישורים בדמיון בינוני.
+     */
+    List<String> suggestions(String t) {
+        List<String> cmdNames = Commands.allNames(Commands.load(env));
+        List<Sim.Hit> hits = Sim.rank(t);
+        List<String> out = new ArrayList<>();
+        java.util.Set<String> names = knownNames();
+        // תיקון לא בטוח שדומה לבקשה מוכרת - ההצעה הראשונה (אם יבחרו בה, תילמד)
+        for (Fix.Candidate c : Fix.candidates(t, names, 6)) {
+            if (c.sure) continue;
+            List<Sim.Hit> ch = Sim.rank(c.text);
+            if (!ch.isEmpty() && ch.get(0).score >= 0.5) {
+                out.add(c.text);
+                break;
+            }
+        }
+        for (Sim.Hit h : hits) if (h.score >= 0.55 && h.skill.tap != null && !out.contains(h.skill.tap)) out.add(h.skill.tap);
+        for (String s : Suggest.closest(t, 3, cmdNames)) if (!out.contains(s)) out.add(s);
+        String fixed = Fix.correct(t, names);
+        if (fixed != null) for (String s : Suggest.closest(fixed, 3, cmdNames)) if (!out.contains(s)) out.add(s);
+        for (Sim.Hit h : hits) if (h.score >= 0.35 && h.skill.tap != null && !out.contains(h.skill.tap)) out.add(h.skill.tap);
+        return out.size() > 3 ? new ArrayList<>(out.subList(0, 3)) : out;
     }
 
     Reply help() {

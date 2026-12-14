@@ -514,7 +514,7 @@ final class PlanSkills {
     }
 
     Reply shopping(String t, String raw) {
-        if (!t.contains("רשימ") && !t.startsWith("קניתי")) return null;
+        if (!t.contains("רשימ") && !t.startsWith("קניתי") && !t.endsWith("קניות")) return null;
         String s = soft(raw);
         Matcher m;
         // רשימה חדשה עם פריטים: "תעשה לי רשימה: שני לחם, תבנית ביצים, גבינה"
@@ -539,6 +539,8 @@ final class PlanSkills {
         String what = null;
         if ((m = Pattern.compile(verbs + "\\s+(.+?)\\s+(אל |ל-|ל)" + LIST + "$").matcher(s)).find()) what = m.group(3);
         else if ((m = Pattern.compile(verbs + "\\s+(אל |ל-|ל)" + LIST + "\\s+(.+)$").matcher(s)).find()) what = m.group(5);
+        // "תוסיף לחם לקניות" - גם בלי המילה "רשימה", אבל רק עם פועל הוספה ("תרשום ללכת לקניות" הוא פתק)
+        else if ((m = Pattern.compile("^(תוסיף|הוסף|תוסיפי|הוסיפי|תכניס|הכנס|שים|תשים)( את)?\\s+(.+?)\\s+(אל |ל-|ל)(ה)?קניות$").matcher(s)).find()) what = m.group(3);
         if (what != null) {
             List<String> added = Notes.addShopping(env, Notes.split(what));
             int n = Notes.shopping(env).size();

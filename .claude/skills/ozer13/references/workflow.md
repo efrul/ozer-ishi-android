@@ -11,13 +11,14 @@
 
 ## 1. עקרונות
 - **אין בנייה מקומית**: לא Gradle, לא SDK, לא NDK, לא אמולטור מקומי. כל קומפילציה, בדיקה וצילום רצים ב-GitHub Actions (`.github/workflows/ozer13.yml`).
-- מקומית מותר: לקרוא קוד, לערוך, להריץ את בדיקות ה-javac בלי קומפילציה (`scripts/lint/check.sh`), ולנתח קבצים שהורדו (APK, artifacts).
+- מקומית מותר: לקרוא קוד, לערוך, להריץ את בדיקות ה-javac בלי קומפילציה (`scripts/lint/check.sh`), להריץ את בדיקות `core` ב-JVM (`scripts/lint/coretest.sh`: javac + JUnit על Java טהור בלי אנדרואיד - לא בנייה של האפליקציה, בלי Gradle ובלי SDK; ה-CI נשאר הקובע), ולנתח קבצים שהורדו (APK, artifacts).
 - כל קובצי `ozer13/` הם LF (אין צורך בהמרת CRLF כמו באפליקציה הישנה). פונטים - בינאריים.
 - הכלים שעובדים כאן מול GitHub: רק `gh api` (REST), על המאגר `efrul/ozer-ishi-android`.
 
 ## 2. מחזור שינוי אחד
 1. **עריכה.** כלל חדש במוח -> בדיקה ב-`BrainTest` (שהכלל עובד, ושהוא לא "גונב" בקשות של כללים אחרים). Java טהור ב-`core` בלבד - בלי import של אנדרואיד.
-2. **בדיקה מקומית**: `bash .claude/skills/ozer13/scripts/lint/check.sh` (אפס פלט חשוד = אפשר לדחוף). זה תופס את שגיאות ה-flow ש-javac מסתיר עד שאין שגיאות טיפוסים.
+2. **בדיקה מקומית**: `bash .claude/skills/ozer13/scripts/lint/check.sh` (אפס פלט חשוד = אפשר לדחוף). זה תופס את שגיאות ה-flow ש-javac מסתיר עד שאין שגיאות טיפוסים. ידוע: `ReplyBinder.java:61 e(Entry).icon` - התראת שווא (השדה public), קיימת גם לפני השינויים.
+   שינוי ב-`core` -> גם `bash .claude/skills/ozer13/scripts/lint/coretest.sh` (כל בדיקות core, כולל `ExamplesTest` עם שיעור הבנת שגיאות ההקלדה; `TAIL=200` כדי לראות אותו). אחרי שינוי בכלל: `coretest.sh --write-vocab`, אחרת `VocabTest` נכשל.
 3. **commit** בזהות `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit`, הודעה באנגלית בצורה `ozer13: <מה השתנה>`, ובסוף שורות הייחוס שה-system prompt של הסשן נותן (Co-Authored-By ו-Claude-Session). בלי שם מודל בהודעה או בקוד.
    - שינוי שנראה במסך -> להוסיף `[shots]` להודעה (מפעיל את job הצילומים, כ-6 דקות נוספות).
 4. **push**: `git push -u origin <הענף של הסשן>`; כשל רשת -> לנסות שוב עד 4 פעמים עם המתנה גדלה. לא לדחוף כשריצה קודמת עוד רצה על אותו ענף: ה-concurrency מבטל אותה, ותוצאותיה (וצילומיה) אובדות.

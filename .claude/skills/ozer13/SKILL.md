@@ -30,7 +30,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 
 ## מחזור שינוי (פירוט ב-`references/workflow.md`)
 1. **עריכה**, ולכל כלל חדש במוח - בדיקה ב-`BrainTest` (שהוא עובד ושלא "גונב" בקשות של כללים אחרים).
-2. **בדיקות javac בלי קומפילציה**: `bash .claude/skills/ozer13/scripts/lint/check.sh`. javac ב-CI מדווח על שגיאות flow רק אחרי שאין שגיאות טיפוסים, כך שבלי זה כל תיקון עולה ריצה נוספת.
+2. **בדיקות javac בלי קומפילציה**: `bash .claude/skills/ozer13/scripts/lint/check.sh`. javac ב-CI מדווח על שגיאות flow רק אחרי שאין שגיאות טיפוסים, כך שבלי זה כל תיקון עולה ריצה נוספת. שינוי ב-`core` - גם **בדיקות core ב-JVM**: `bash .claude/skills/ozer13/scripts/lint/coretest.sh` (javac + JUnit על Java טהור, כ-10 שניות; לא Gradle ולא SDK). שינוי בכלל -> `coretest.sh --write-vocab` (אוצר המילים של תיקון השגיאות).
 3. **commit** (`git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit`), הודעה `ozer13: <מה>`, עם `[shots]` כששינוי נראה במסך, ושורות הייחוס שה-system prompt נותן. באותו commit (או מיד אחריו) - **עדכון הסקיל** (ההוק דורש; ראו למטה).
 4. **push** עם ניסיונות חוזרים; לא כשריצה עוד רצה על אותו ענף (ה-concurrency מבטל אותה).
 5. **מעקב ברקע**: `scripts/ci/watch.sh`; כישלון -> `scripts/ci/log.sh <run> test|apk|shots` (429 מ-Maven Central או כשל רשת = `rerun-failed-jobs`, לא שינוי קוד); צילומים -> `scripts/ci/fetch.sh <run> ozer13-shots <תיקייה>` ולראות את ה-PNG עם Read (`crash.txt` ריק).
@@ -39,7 +39,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 ## איפה מוסיפים מה
 | מה | איפה |
 |---|---|
-| בקשה / כלל חדש | `core/*Skills.java`, המקום בסדר ב-`Brain.handleInner`, בדיקה ב-`BrainTest` |
+| בקשה / כלל חדש | `core/*Skills.java`, המקום בסדר ב-`Brain.handleInner`, בדיקה ב-`BrainTest`, 2-4 ניסוחים ב-`core/Examples` (נבדקים שמגיעים לכלל, ומשמשים ל"התכוונת ל..."), ואז `coretest.sh --write-vocab` |
 | פעולה במכשיר | `core/Action` (סוג חדש) + ביצוע ב-`ui/Actions.run`; Intent לאפליקציה אחרת -> גם `<queries>` במניפסט |
 | יכולת טלפון שהמוח צריך | שיטה ב-`core/Env` + מימוש ב-`sys/AndroidEnv` + `FakeEnv` בבדיקות (ה-`core` בלי import של אנדרואיד) |
 | מסך / רכיב | `ui/` + layout + dimens (קודם לטלפון קטן) + מחרוזות; צילום חדש ב-`ozer13/tools/shots.sh` |
@@ -59,6 +59,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | סקריפט | מה |
 |---|---|
 | `scripts/lint/check.sh [נתיבים]` | בדיקות javac בלי קומפילציה: לכידה בלמבדה, return חסר, משתנה כפול (tree-sitter), וגישה בין חבילות לשדה/שיטה שאינם public (`visibility.py`). מתקין tree-sitter אם חסר |
+| `scripts/lint/coretest.sh [מחלקות] \| --write-vocab` | בדיקות `core` ב-JVM מקומי (javac + JUnit; הספריות מ-Maven Central למטמון). `--write-vocab` כותב מחדש את `core/Vocab.java`. בדיקה זמנית: `EXTRA=/path/Probe.java`; טקסט עברי - מקובץ, לא ב-`-D` |
 | `scripts/ci/watch.sh [sha] [ענף]` | ברקע בלבד: מחכה לריצה, מדווח על jobs, בסוף artifacts |
 | `scripts/ci/log.sh <run> <job> [regex]` | לוג job לקובץ + שורות שגיאה |
 | `scripts/ci/fetch.sh <run> <artifact> <תיקייה>` | הורדת artifact ופתיחה (ניסיונות חוזרים) |
@@ -81,6 +82,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `references/gemini.md` | עיצוב החלון המהיר, הצעות לפי מסך, אוזניות, מצב שיחה, כרטיסי פעולה |
 | `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי"; איך מגיעים לקוד הישן בהיסטוריה |
 | `references/research/report.md` | תכנון: אינטגרציות (Tasker/MacroDroid/Automate, API, VIS), שכבת הבנה, קול, מודל במכשיר, רישוי, מפת דרכים |
+| `references/research/report-tools.md` | (14.12.2026) עמידות לניסוח ושגיאות, כלים נטענים בלי אימון (כרטיסי כלים), מאגרי פעולות, כללים מורכבים ("X חצי שעה אחרי Y"), רוט ופתקים, המלצות API למובידוס, סדר יישום. המקורות: `research/tools-understanding-automation.md` |
 | `references/research/*.md` | הרשימות המפורטות של המחקר עם המקורות: `offline-voice-stack`, `skills-intents-architectures`, `on-device-llm-tool-calling`, `android-automation-interop`, `android-assistant-platform-apis` (גדולים - לחפש בהם עם grep) |
 
 ## לשמור את הסקיל מעודכן
