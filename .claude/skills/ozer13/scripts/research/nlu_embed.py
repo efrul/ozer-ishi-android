@@ -19,6 +19,7 @@ PREFIX = {  # מה מוסיפים לפני כל משפט, לפי מה שהמוד
     "intfloat__multilingual-e5-small": "query: ",
     "intfloat__multilingual-e5-base": "query: ",
     "Qwen__Qwen3-Embedding-0.6B": "Instruct: Classify the intent of this Hebrew voice-assistant request\nQuery: ",
+    "google__embeddinggemma-2": "task: classification | query: ",  # מ-config_sentence_transformers.json של המודל
 }
 
 

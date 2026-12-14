@@ -19,6 +19,7 @@
 - **`py_compile` יוצר `__pycache__`** ליד הסקריפט - למחוק, לא להכניס ל-commit.
 - **שרשרת ברקע עם `cd` ו-`&`** (`cd dir && curl ... & curl ... &`): רק הפקודה הראשונה רצה בתיקייה; האחרות כתבו קבצים לשורש המאגר. תמיד `-o` עם נתיב מלא, ולבדוק `-w "%{http_code}"` - דף 404 דרס פעם קובץ מקור שהורד.
 - **Monitor פג אחרי 30 דקות**; להמתנה ארוכה - סקריפט עם `run_in_background` (עם timeout מתאים).
+- **זיכרון משותף: ‏14.3GB לכל הפקודות יחד** (cgroup `claude-code-bash`, `memory.limit_in_bytes`), כולל מה שרץ ברקע. שתי הרצות מודל כבדות במקביל -> ה-kernel הורג תהליכים, ולא בהכרח את זה שהתחיל: ב-14.12.2026 בדיקה של Gemma 4 במקביל לאימון DictaBERT הרגה את שניהם (האימון היה באמצע). הרצות מודלים - בשרשרת אחת, אחת אחרי השנייה; תהליך שנעלם בלי שגיאה (exit 137) - `dmesg | grep -i killed`.
 - **Read קוטע קבצים עם הרבה עברית** בסביבות 25 אלף טוקנים - לקרוא עם offset/limit או לחפש עם grep. regex מורכב לרשימת שיטות החזיר כלום; תבניות פשוטות עבדו.
 - **סיווג אוטומטי של פעולות** (auto mode) דחה פעמיים, ובצדק: grep על תיקיית קובצי העיצוב האסורים של הישנה, ופנייה ל-API של אתר הורדות עם כותרות לקוח מזויפות. לא לנסות שוב בדרך אחרת - לוותר או לשאול.
 - **SVG לתמונה**: ל-ImageMagick כאן אין SVG; `scripts/design/render.js` (Playwright ו-Chromium מותקנים מראש).
@@ -76,6 +77,7 @@
 - **רישוי במחקר**: hassil ותבניות העברית של Home Assistant (CC BY 4.0), קבועי Locale (Apache-2.0), Silero VAD (MIT), Kõnele (Apache-2.0), Transcribro (ISC) - מותר לנייד עם הודעת רישיון. Dicio (GPL-3.0), הספרייה של joaomgcd ל-Tasker (GPL-3.0), FUTO ("Source First"), TEN VAD (תנאים נגד מתחרים של Agora), קולות עבריים פתוחים (לא מסחריים) - רק ללמוד.
 - **Gemini היא מעטפת**: הכול באפליקציית Google (`robin` = ממשק Gemini, `floaty` = החלון הצף, conversation mode = לייב). שם לחפש פריסות ומחרוזות.
 - **אוזניות** (נבדק בקוד המערכת): לחיצה ארוכה כשהמסך פתוח - `android.speech.action.WEB_SEARCH`; נעול/כבוי - `VOICE_SEARCH_HANDS_FREE`; בלוטות' - `VOICE_COMMAND`.
+- **מודלים מ-Hugging Face** (`scripts/research/dl_models.py`): רק safetensors, הגדרות, טוקנייזר ו-`*.jinja`. תבנית השיחה של DictaLM-3.0 ושל Gemma 4 רק ב-`chat_template.jinja` - בלי הקובץ `apply_chat_template` נכשל. Gemma 4 E2B בגרסת QAT לטלפון (`-qat-mobile-transformers`): המשקלות ארוזים ב-2/4/8 סיביות ו-transformers פורס את כולם בכל צעד (שניות למילה במעבד); `nlu_llm.py` פורס פעם אחת ל-bf16 (`unpack_qat`) ודורש ~10.5GB - לבד. ובהנחיה קבועה ארוכה - `logits_to_keep=1`, אחרת נשמרת מטריצה של אורך x אוצר המילים (‏262K ב-Gemma).
 - **מחקר ארוך**: דוחות ורשימות נשמרים בתוך הסקיל (`references/research/`), לא בתיקיות `reports/` ו-`research_notes/` שבשורש (מוחרגות מ-git ונעלמות עם הסשן).
 
 ## 6. עבודה מול המשתמש

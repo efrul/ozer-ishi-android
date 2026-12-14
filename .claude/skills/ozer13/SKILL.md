@@ -69,7 +69,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `scripts/research/urlcheck.py <report> <notes>` | כל קישור בדוח מחקר מופיע ברשימות |
 | `scripts/research/corpus_gen.py` | יוצר את "מבחן העוזר" - `ozer13/app/src/test/resources/corpus/ozer.tsv` (בקשה + התווית הצפויה, dev/test) ו-`dialogs.tsv` (תרחישי שיחה). `CorpusEval` מריץ אותם ב-CI (ועוד MASSIVE he-IL) ל-`corpus/out-*.tsv` ב-artifact `ozer13-test-report` |
 | `scripts/research/corpus_score.py <corpus> <out.md> [fails.tsv]` | ניקוד "מבחן העוזר" מה-artifact: תשובה -> תווית (`predict`), נכון/לא הבנתי/שגוי/פעולה שגויה, לפי תווית, MASSIVE לפי כוונה, שיחות, זמן. המיפוי של MASSIVE ב-`corpus_labels.py` |
-| `scripts/research/nlu_*.py` | השוואת שיטות הבנה על אותו מבחן (צריך venv עם torch/transformers/sentence-transformers, מודלים מ-HF רק safetensors): `nlu_embed.py` (וקטורים: k-NN ומסווג), `nlu_finetune.py` (אימון מקודד), `nlu_llm.py` (מודל שפה קטן כמנתב). כולן כותבות שורות טבלה, כולל "כללים ואז מודל" |
+| `scripts/research/nlu_*.py` | השוואת שיטות הבנה על אותו מבחן (צריך venv עם torch/transformers/sentence-transformers, מודלים מ-HF רק safetensors): `nlu_embed.py` (וקטורים: k-NN ומסווג), `nlu_finetune.py` (אימון מקודד), `nlu_llm.py` (מודל שפה קטן כמנתב; פורס גם Gemma 4 QAT). כולן כותבות שורות טבלה, כולל "כללים ואז מודל". הורדת המודלים: `dl_models.py`. מודל כבד אחד בכל פעם - הזיכרון משותף (`references/lessons.md` §1) |
 | `scripts/research/origin.py <new-root> <old-dir>` | אילו קבצים הגיעו מ"עוזר אישי" (חלק השורות הזהות) והאם יש להם שורת `// מקור:`; איך לחלץ את הקוד הישן בלי קובצי העיצוב - בראש הסקריפט |
 
 ## הידע שנאסף

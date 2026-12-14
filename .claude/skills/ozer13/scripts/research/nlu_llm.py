@@ -1,7 +1,7 @@
 """שלב 2: מודל שפה קטן כמנתב כוונות (zero-shot, עם דוגמה עברית אחת לכל כישור מה-dev) - על מדגם מהמבחן.
 
 שימוש (venv עם torch, transformers):
-  python -I nlu_llm.py <תיקיית corpus> <תיקיית מודל> <שם בטבלה> <פלט.md> [גודל מדגם MASSIVE לכל קבוצה]
+  python -I nlu_llm.py <תיקיית corpus> <תיקיית מודל> <שם בטבלה> <פלט.md> [גודל מדגם MASSIVE לכל קבוצה] [כמה מה-test שלנו; 0 = כולו]
 המודל מקבל רשימת כישורים (שם + תיאור באנגלית + דוגמה בעברית) ומחזיר שם אחד, או oos. פענוח חמדני (greedy).
 הזמן נמדד על המעבד הזה (לא טלפון), עם שמירת החלק הקבוע של ההנחיה (prefix cache).
 """
@@ -54,14 +54,86 @@ def build_prompt(examples):
     return "\n".join(lines)
 
 
+def unpack_qat(model):
+    """גרסת QAT לטלפון (Gemma 4 mobile): המשקלות ארוזים ב-2/4/8 סיביות, ו-transformers פורס את כולם מחדש
+    בכל צעד - שניות למילה במעבד. כאן פורסים פעם אחת ל-bf16 (רק במודל השפה ובראש; לא בשמע ובתמונה)
+    ומשאירים את עיגול ההפעלות (SRQ) כמו שהוא. מחזיר כמה שכבות נפרסו (0 = לא מודל כזה)."""
+    try:
+        from transformers.integrations.gemma_quant import QuantizedLinear, _unpack_int2, _unpack_int4, apply_srq
+    except ImportError:
+        return 0
+    import ctypes
+    import types
+    import torch.nn.functional as F
+
+    def deq(m, rows=2048):
+        # כמו QuantizedLinear._dequantize_weights(bf16), אבל בחלקים: פריסה של כל הראש (‏400M ערכים) בבת אחת
+        # מחזיקה כמה GB זמניים, ובפעם הראשונה זה הפיל את הבדיקה בזיכרון
+        out = torch.empty(m.out_features, m.in_features, dtype=torch.bfloat16)
+        for i in range(0, m.out_features, rows):
+            w = m.weight[i:i + rows]
+            iw = (_unpack_int2(w, m.in_features) if m.num_bits == 2 else
+                  _unpack_int4(w, m.in_features) if m.num_bits == 4 else w)
+            out[i:i + rows] = iw.to(torch.bfloat16) * m.weight_scale[i:i + rows].to(torch.bfloat16)
+        return out
+
+    def fwd(self, x):
+        x = apply_srq(x, self.input_activation_scale)
+        out = F.linear(x.to(torch.bfloat16), self.w16, None if self.bias is None else self.bias.to(torch.bfloat16))
+        return apply_srq(out.to(x.dtype), self.output_activation_scale)
+
+    n = 0
+    for name, m in list(model.named_modules()):
+        if isinstance(m, QuantizedLinear) and ("language_model" in name or name.endswith("lm_head")):
+            m.register_buffer("w16", deq(m), persistent=False)
+            m.n_params = m.in_features * m.out_features
+            m.weight = torch.nn.Parameter(torch.empty(0, dtype=torch.uint8), requires_grad=False)  # לשחרר את הארוז
+            m.forward = types.MethodType(fwd, m)
+            n += 1
+    if n:
+        try:  # להחזיר למערכת את הזיכרון הזמני של הפריסה
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+        except OSError:
+            pass
+    return n
+
+
+def count_params(model):
+    """מספר הפרמטרים האמיתי: בשכבות ארוזות סופרים ערכים, לא בתים."""
+    total, seen = 0, set()
+    for m in model.modules():
+        if hasattr(m, "n_params"):
+            total += m.n_params
+            continue
+        if type(m).__name__ == "QuantizedLinear":
+            total += m.in_features * m.out_features
+            continue
+        if type(m).__name__ == "QuantizedEmbedding":
+            total += m.num_embeddings * m.embedding_dim
+            continue
+        for p in m.parameters(recurse=False):
+            if id(p) not in seen:  # משקלות משותפים (הטבעה = ראש) - פעם אחת, כמו model.parameters()
+                seen.add(id(p))
+                total += p.numel()
+    return total
+
+
 def main():
     corpus, path, name, out_md = sys.argv[1:5]
     per_group = int(sys.argv[5]) if len(sys.argv) > 5 else 100
+    ours_n = int(sys.argv[6]) if len(sys.argv) > 6 else 0  # 0 = כל ה-test שלנו
     torch.set_num_threads(4)
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(path)
-    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.float32)
+    from transformers import AutoConfig
+    qc = getattr(AutoConfig.from_pretrained(path), "quantization_config", None) or {}
+    qat = (qc.get("quant_method") if isinstance(qc, dict) else getattr(qc, "quant_method", None)) == "gemma"
+    # מודל ארוז (QAT): הכול ב-bf16 - בחצי זיכרון, והמעבד הזה מכפיל bf16 בחומרה (AMX). שאר המודלים: fp32 כמו קודם
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16 if qat else torch.float32)
     model.eval()
+    unpacked = unpack_qat(model)
+    if unpacked:
+        print(f"unpacked {unpacked} quantized layers to bf16", flush=True)
     train, test = splits(corpus)
     examples = {}
     for r in train:
@@ -69,6 +141,8 @@ def main():
             examples[r["label"]] = r["text"]
     rnd = random.Random(13)
     sample = [r for r in test if r["src"] == "ozer"]
+    if ours_n and ours_n < len(sample):  # מדגם נפרד, כדי שמדגם MASSIVE יישאר זהה לשאר המודלים
+        sample = random.Random(7).sample(sample, ours_n)
     by = collections.defaultdict(list)
     for r in test:
         if r["src"] == "massive":
@@ -81,7 +155,9 @@ def main():
     pre, post = full.split("@@@")
     pre_ids = tok(pre, return_tensors="pt", add_special_tokens=False)["input_ids"]
     with torch.no_grad():
-        cache = model(pre_ids, use_cache=True).past_key_values
+        # רק הלוגיטים של הטוקן האחרון: בלי זה נשמרת מטריצה של אורך ההנחיה x אוצר המילים
+        # (ב-Gemma 4: ‏262K מילים -> כמה GB, וזה מה שהפיל אותו בזיכרון)
+        cache = model(pre_ids, use_cache=True, logits_to_keep=1).past_key_values
     labels = set(DESC) | {"oos"}
     preds, times, raw = [], [], []
     for i, r in enumerate(sample):
@@ -98,9 +174,9 @@ def main():
         if i % 50 == 0:
             print(f"{i}/{len(sample)} {sum(times) / len(times):.2f}s/req", flush=True)
     ms = 1000 * sorted(times)[len(times) // 2]
-    params = sum(p.numel() for p in model.parameters()) / 1e6
+    params = count_params(model) / 1e6
     with open(out_md, "a", encoding="utf-8") as f:
-        f.write(f"\n### {name} - מדגם: {len(sample)} בקשות (כל ה-test שלנו + {per_group} מכל קבוצה של MASSIVE test)\n\n")
+        f.write(f"\n### {name} - מדגם: {len(sample)} בקשות ({'כל ה-test שלנו' if not ours_n else f'{ours_n} מה-test שלנו'} + {per_group} מכל קבוצה של MASSIVE test)\n\n")
         from nlu_data import HEADER, SEP
         f.write(HEADER + " זמן לבקשה (ms, מעבד שולחני, חציון) | פרמטרים |\n" + SEP + "---|---|\n")
         f.write(summarize("כללים - על אותו מדגם", [r["rules"] for r in sample], sample, " 0.4 | - |") + "\n")
