@@ -51,6 +51,8 @@
     <queries>
         <package android:name="com.meir.minyanimkrovim" />
         <package android:name="com.arlosoft.macrodroid" />
+        <!-- מובידוס: שאלות על תחבורה ציבורית (sys/MoovidosBridge) וקישורי moovidos:// -->
+        <package android:name="ari.moovidos.com" />
         <package android:name="com.waze" />
         <package android:name="com.tranzmate" />
         <package android:name="com.google.android.apps.maps" />

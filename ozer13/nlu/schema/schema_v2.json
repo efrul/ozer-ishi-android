@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "notes": [
+    "OPEN_TRANSIT_SCREEN removed as an intent: whether to speak the answer or open a Moovidos screen is the slot 'display' (voice|screen), set by rules on every transit intent.",
+    "Slot values that start with '@' are references resolved at runtime: @HERE (current location), @HOME, @WORK (saved places), @CONTEXT (the line/stop/contact mentioned last in the conversation).",
+    "time: 'H:MM' when AM/PM is unknown, 'HH:MM' (24h) when it is known. date: today|tomorrow|day_after|sun..sat|YYYY-MM-DD. in: seconds from now. duration: seconds."
+  ],
+  "domains": {
+    "transit": ["GET_DEPARTURES", "FIND_ROUTE", "NEARBY_STOPS", "SEARCH_STOP", "LINE_INFO", "LINE_SCHEDULE", "TRANSIT_DIAL"],
+    "device": ["OPEN_APP", "MAKE_CALL", "SEND_SMS", "SET_ALARM", "SET_REMINDER", "SET_TIMER", "GET_TIME_DATE", "TOGGLE_WIFI", "TOGGLE_BLUETOOTH", "SET_VOLUME", "FLASHLIGHT", "BATTERY_STATUS", "WEATHER_QUERY", "WEB_SEARCH"],
+    "other": ["OUT_OF_SCOPE"]
+  },
+  "intents": {
+    "GET_DEPARTURES": {
+      "he": "זמני היציאה הקרובים בתחנה",
+      "slots": {"stop": "text|@HERE|@CONTEXT", "stop_code": "digits", "line": "line id", "direction": "text", "time": "time", "date": "date", "count": "1-10", "realtime": "bool", "display": "voice|screen"},
+      "required": [["stop", "stop_code"]],
+      "if_missing": "stop -> @HERE when location is available, otherwise ask",
+      "moovidos": {"query": "stop (after resolve/search when the stop is text)", "link": "moovidos://stop/<code>"}
+    },
+    "FIND_ROUTE": {
+      "he": "תכנון מסלול",
+      "slots": {"to": "text|@HOME|@WORK", "from": "text|@HERE|@HOME|@WORK", "time": "time", "date": "date", "arrive_by": "bool", "display": "voice|screen"},
+      "required": [["to"]],
+      "if_missing": "from -> @HERE",
+      "moovidos": {"query": "route", "link": "moovidos://route?from=&to=&time=&date=&arrive_by="}
+    },
+    "NEARBY_STOPS": {
+      "he": "תחנות קרובות",
+      "slots": {"place": "text|@HERE|@HOME|@WORK", "display": "voice|screen"},
+      "required": [],
+      "if_missing": "place -> @HERE",
+      "moovidos": {"query": "nearby (after resolve when the place is text)", "link": "moovidos://nearby?lat=&lon=&name="}
+    },
+    "SEARCH_STOP": {
+      "he": "חיפוש תחנה לפי שם או קוד",
+      "slots": {"stop": "text|@CONTEXT", "stop_code": "digits", "display": "voice|screen"},
+      "required": [["stop", "stop_code"]],
+      "moovidos": {"query": "search tab=lines / resolve", "link": "moovidos://stop/<code> or moovidos://search?q="}
+    },
+    "LINE_INFO": {
+      "he": "מידע על קו: כיוונים, תחנות, האם עובר ב...",
+      "slots": {"line": "line id|@CONTEXT", "direction": "text", "via": "text", "display": "voice|screen"},
+      "required": [["line"]],
+      "moovidos": {"query": "line, then line_stops", "link": "moovidos://line/<n>?agency_id= or moovidos://line_stops?variant_id="}
+    },
+    "LINE_SCHEDULE": {
+      "he": "לוח זמנים: האוטובוס הראשון / האחרון / כל היום",
+      "slots": {"line": "line id|@CONTEXT", "direction": "text", "stop": "text|@HERE", "stop_code": "digits", "date": "date", "which": "first|last|all", "display": "voice|screen"},
+      "required": [["line", "stop", "stop_code"]],
+      "moovidos": {"query": "schedule (variant from line/search; stop optional)", "link": "moovidos://line_stops?variant_id=&stop="}
+    },
+    "TRANSIT_DIAL": {
+      "he": "חיוג למוקד הקווים של תחנה",
+      "slots": {"stop": "text|@HERE|@CONTEXT", "stop_code": "digits", "line": "line id"},
+      "required": [["stop", "stop_code"]],
+      "if_missing": "stop -> @HERE when location is available, otherwise ask",
+      "moovidos": {"query": "dial", "android": "ACTION_DIAL with dial.uri"}
+    },
+    "OPEN_APP": {"he": "פתיחת אפליקציה", "slots": {"app": "app id or free text"}, "required": [["app"]], "android": "launch intent; app=moovidos -> ari.moovidos.com"},
+    "MAKE_CALL": {"he": "שיחת טלפון", "slots": {"contact": "text|@HOME|@CONTEXT", "phone": "digits"}, "required": [["contact", "phone"]], "android": "ACTION_DIAL / ACTION_CALL"},
+    "SEND_SMS": {"he": "שליחת הודעה", "slots": {"contact": "text|@CONTEXT", "phone": "digits", "message": "text"}, "required": [["contact", "phone"]], "android": "ACTION_SENDTO smsto: with sms_body"},
+    "SET_ALARM": {"he": "שעון מעורר", "slots": {"time": "time", "in": "seconds", "date": "date"}, "required": [["time", "in"]], "android": "AlarmClock.ACTION_SET_ALARM"},
+    "SET_REMINDER": {"he": "תזכורת", "slots": {"task": "text", "time": "time", "in": "seconds", "date": "date"}, "required": [["task"]], "android": "app reminder / calendar insert"},
+    "SET_TIMER": {"he": "טיימר", "slots": {"duration": "seconds"}, "required": [["duration"]], "android": "AlarmClock.ACTION_SET_TIMER"},
+    "GET_TIME_DATE": {"he": "שעה / תאריך / יום", "slots": {"what": "time|date|weekday|hebrew_date", "date": "date"}, "required": [], "android": "local clock and calendar"},
+    "TOGGLE_WIFI": {"he": "Wi-Fi", "slots": {"state": "on|off"}, "required": [], "android": "Settings.Panel.ACTION_WIFI (API 29+)"},
+    "TOGGLE_BLUETOOTH": {"he": "Bluetooth", "slots": {"state": "on|off"}, "required": [], "android": "BluetoothAdapter.ACTION_REQUEST_ENABLE / Settings.ACTION_BLUETOOTH_SETTINGS"},
+    "SET_VOLUME": {"he": "עוצמת קול", "slots": {"vol_dir": "up|down|mute|vibrate|max|set", "level": "0-100", "stream": "media|ring|notification|alarm"}, "required": [], "android": "AudioManager"},
+    "FLASHLIGHT": {"he": "פנס", "slots": {"state": "on|off"}, "required": [], "android": "CameraManager.setTorchMode"},
+    "BATTERY_STATUS": {"he": "מצב סוללה", "slots": {}, "required": [], "android": "BatteryManager"},
+    "WEATHER_QUERY": {"he": "מזג אוויר", "slots": {"place": "text", "when": "now|today|tonight|tomorrow|weekend|sun..sat"}, "required": [], "android": "needs a weather source (internet)"},
+    "WEB_SEARCH": {"he": "חיפוש באינטרנט", "slots": {"query": "text"}, "required": [["query"]], "android": "Intent.ACTION_WEB_SEARCH"},
+    "OUT_OF_SCOPE": {"he": "מחוץ לתחום / שיחת חולין", "slots": {}, "required": []}
+  }
+}

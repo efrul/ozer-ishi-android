@@ -1,0 +1,249 @@
+# Hand-written training sentences, transit intents. Format: INTENT | text
+GET_DEPARTURES | מתי האוטובוס הבא
+GET_DEPARTURES | מתי הקו הבא מגיע
+GET_DEPARTURES | עוד כמה דקות האוטובוס פה
+GET_DEPARTURES | כמה זמן עד שהאוטובוס מגיע לתחנה הזאת
+GET_DEPARTURES | יש משהו שמגיע עכשיו
+GET_DEPARTURES | מתי יש אוטובוס לכיוון מרכז העיר
+GET_DEPARTURES | באיזו שעה יוצא האוטובוס הבא מכאן
+GET_DEPARTURES | תבדוק לי זמנים של 74 בתחנה פה
+GET_DEPARTURES | מה הזמנים של הקווים בתחנה הזאת
+GET_DEPARTURES | מתי מגיע ה-18
+GET_DEPARTURES | מתי עובר הקו לכיוון התחנה המרכזית
+GET_DEPARTURES | תקריא לי מתי האוטובוסים הבאים
+GET_DEPARTURES | אני ממהר, מתי יש 71
+GET_DEPARTURES | פספסתי את האוטובוס, מתי הבא
+GET_DEPARTURES | מתי יוצא האוטובוס הבא מהתחנה ליד הבית שלי
+GET_DEPARTURES | עוד כמה זמן מגיע קו 5 לתחנת גאולה
+GET_DEPARTURES | יש אוטובוס לרמות בחצי שעה הקרובה
+GET_DEPARTURES | מתי הקו מגיע לתחנה שלי
+GET_DEPARTURES | תגיד לי מתי יש קו 3 מהרצל
+GET_DEPARTURES | מתי יש רכבת קלה מהתחנה הזאת
+GET_DEPARTURES | אני רוצה לדעת מתי מגיע הקו הבא
+GET_DEPARTURES | כמה זמן לחכות פה
+GET_DEPARTURES | מתי האוטובוס של קו 9 עובר בכיכר ציון
+GET_DEPARTURES | תן לי את היציאות הבאות מהתחנה
+GET_DEPARTURES | מתי יוצא מכאן משהו לגילה
+GET_DEPARTURES | באיזו שעה יש את ה-71 הבא
+GET_DEPARTURES | תראה זמני הגעה לתחנה
+GET_DEPARTURES | מה הזמן של האוטובוס הקרוב
+GET_DEPARTURES | מתי מגיע האוטובוס לכיוון הקניון
+GET_DEPARTURES | האוטובוס מאחר? מתי הוא אמור להגיע
+GET_DEPARTURES | האם הקו כבר עבר בתחנה
+GET_DEPARTURES | איפה האוטובוס עכשיו, מתי הוא מגיע
+GET_DEPARTURES | יש עוד אוטובוסים הערב מהתחנה הזאת
+GET_DEPARTURES | מתי עובר כאן אוטובוס בשמונה בערב
+GET_DEPARTURES | מתי יש 18 מחר בבוקר מהתחנה של הבית
+GET_DEPARTURES | מתי היציאה הבאה של קו 480 לתל אביב
+GET_DEPARTURES | תבדקי מתי מגיע הקו
+GET_DEPARTURES | תגידי לי עוד כמה זמן יש אוטובוס
+GET_DEPARTURES | מתי יגיע האוטובוס
+GET_DEPARTURES | מה עם האוטובוס, מתי הוא בא
+GET_DEPARTURES | לבדוק זמני יציאה בתחנה
+GET_DEPARTURES | זמני הגעה בתחנת הרצל
+GET_DEPARTURES | האוטובוס הבא לכיוון הכותל
+GET_DEPARTURES | מתי מגיע 74 לתחנה ברחוב יפו
+GET_DEPARTURES | יש קו 1 בעשר דקות הקרובות
+GET_DEPARTURES | מתי יוצאת הרכבת הקלה הבאה לכיוון הר הרצל
+GET_DEPARTURES | כמה דקות נשארו עד ה-480
+GET_DEPARTURES | מתי בא הקו שלי
+FIND_ROUTE | איך אני מגיע לאוניברסיטה העברית
+FIND_ROUTE | איך מגיעים מכאן לקניון
+FIND_ROUTE | תכנן מסלול מהבית לשוק
+FIND_ROUTE | איך נוסעים לתל אביב באוטובוס
+FIND_ROUTE | מה הדרך הכי מהירה לבית החולים
+FIND_ROUTE | איזה קו לוקח אותי לגילה
+FIND_ROUTE | באיזה אוטובוס אני מגיע לכותל
+FIND_ROUTE | אני צריך להגיע לבני ברק עד עשר
+FIND_ROUTE | תמצא לי נסיעה לבית שמש
+FIND_ROUTE | איך להגיע לתחנה המרכזית מפה
+FIND_ROUTE | תראה לי איך מגיעים לעבודה
+FIND_ROUTE | מסלול בתחבורה ציבורית לנתניה
+FIND_ROUTE | אני רוצה לנסוע מרמות לגאולה
+FIND_ROUTE | איך מגיעים מהר נוף למרכז העיר
+FIND_ROUTE | תכנני לי נסיעה הביתה
+FIND_ROUTE | באיזה קווים נוסעים לחיפה
+FIND_ROUTE | אני רוצה להגיע לשם עד השעה תשע
+FIND_ROUTE | איך אני חוזר הביתה מכאן
+FIND_ROUTE | יש קו ישיר לפסגת זאב
+FIND_ROUTE | כמה החלפות יש עד אשדוד
+FIND_ROUTE | תמצא דרך להגיע לקופת חולים ברחוב יפו
+FIND_ROUTE | איך מגיעים בלי לעשות החלפה למודיעין עילית
+FIND_ROUTE | אני רוצה לצאת בשמונה מהבית ולהגיע לעבודה
+FIND_ROUTE | מה האוטובוס שמגיע לביתר עילית
+FIND_ROUTE | איך נוסעים לאלעד מירושלים
+FIND_ROUTE | נווט אותי בתחבורה ציבורית לכותל
+FIND_ROUTE | איך אני מגיע לאולמי הכתר בגבעת מרדכי
+FIND_ROUTE | תוכנית נסיעה מירושלים לצפת
+FIND_ROUTE | איך מגיעים מתחנת הרכבת לעירייה
+FIND_ROUTE | אני צריך להיות בבית חולים הדסה עד אחת עשרה
+FIND_ROUTE | מה הכי טוב לנסוע לרמת בית שמש
+FIND_ROUTE | איך אני מגיע למשרד מהתחנה המרכזית
+FIND_ROUTE | באיזה קו אני יכול להגיע לקריית ספר
+FIND_ROUTE | תחשב לי מסלול לבאר שבע מחר בבוקר
+FIND_ROUTE | איך לנסוע לשדה התעופה
+FIND_ROUTE | איך מגיעים לשם באוטובוס
+FIND_ROUTE | תמצא לי את הדרך לתחנת הרכבת
+FIND_ROUTE | מסלול מהבית לבית הכנסת הגדול
+FIND_ROUTE | איך מגיעים לבני ברק עם הכי מעט הליכה
+FIND_ROUTE | אני רוצה להגיע לכותל לפני השקיעה
+FIND_ROUTE | איך נוסעים מפה לירושלים
+FIND_ROUTE | דרך לחזור מהעבודה
+FIND_ROUTE | איזה אוטובוסים מגיעים לרמות
+FIND_ROUTE | איך מגיעים לתחנת קריית משה
+FIND_ROUTE | תמצאי לי איך להגיע לחתונה בשמונה בערב
+FIND_ROUTE | מה הנסיעה הכי קצרה מהבית לעבודה
+NEARBY_STOPS | איפה התחנה הכי קרובה
+NEARBY_STOPS | תחנות לידי
+NEARBY_STOPS | מה יש פה מבחינת אוטובוסים
+NEARBY_STOPS | איפה אני יכול לתפוס אוטובוס פה
+NEARBY_STOPS | תראה לי את התחנות באזור
+NEARBY_STOPS | יש תחנה במרחק של כמה דקות הליכה
+NEARBY_STOPS | תחנות סביב המיקום הנוכחי
+NEARBY_STOPS | איזה קווים עוברים באזור שלי
+NEARBY_STOPS | איפה עולים על אוטובוס ליד הבית
+NEARBY_STOPS | תחנה קרובה לבית הכנסת
+NEARBY_STOPS | תמצא לי תחנה בסביבה
+NEARBY_STOPS | איפה התחנה הקרובה לבית החולים
+NEARBY_STOPS | אילו תחנות יש ליד הקניון
+NEARBY_STOPS | תחנות אוטובוס ליד המקום שאני נמצא בו
+NEARBY_STOPS | אני צריך תחנה קרובה
+NEARBY_STOPS | מה התחנה הכי קרובה לעבודה שלי
+NEARBY_STOPS | איפה עוצר אוטובוס הכי קרוב
+NEARBY_STOPS | תציג תחנות בסביבה הקרובה
+NEARBY_STOPS | תחנות ברדיוס של מאתיים מטר
+NEARBY_STOPS | יש פה איזה תחנה
+NEARBY_STOPS | איפה יש תחנת רכבת קלה קרובה
+NEARBY_STOPS | איפה עוצרים כאן אוטובוסים
+NEARBY_STOPS | תחנות שליד שוק מחנה יהודה
+NEARBY_STOPS | מה קרוב אליי מבחינת תחבורה ציבורית
+NEARBY_STOPS | איפה יש פה תחנת אוטובוס
+NEARBY_STOPS | אילו תחנות יש ברחוב שלי
+NEARBY_STOPS | תמצאי תחנות קרובות לכותל
+NEARBY_STOPS | תחנות בקרבת מקום
+NEARBY_STOPS | איפה התחנה הקרובה לגן הילדים
+NEARBY_STOPS | מה התחנות סביב התחנה המרכזית
+NEARBY_STOPS | תחנה ליד העבודה
+NEARBY_STOPS | אני בפארק, איפה תחנה קרובה
+SEARCH_STOP | איפה תחנת הרצל
+SEARCH_STOP | חפש תחנה בשם בית ישראל
+SEARCH_STOP | תמצא את תחנת גאולה
+SEARCH_STOP | מה הכתובת של תחנת שערי צדק
+SEARCH_STOP | איפה זה תחנת מלכי ישראל
+SEARCH_STOP | תאתר את התחנה שנקראת כיכר ציון
+SEARCH_STOP | אני מחפש את התחנה ברחוב בר אילן
+SEARCH_STOP | תחנה מספר 4127 איפה היא
+SEARCH_STOP | מה הקוד של תחנת סילבר
+SEARCH_STOP | תראה במפה את תחנת זכרון משה
+SEARCH_STOP | איפה נמצאת תחנת הרכבת הקלה יפו מרכז
+SEARCH_STOP | תמצא לי תחנה בשם קניון רמות
+SEARCH_STOP | באיזה רחוב תחנת הנביאים
+SEARCH_STOP | תחפש את התחנה של הדסה
+SEARCH_STOP | איך קוראים לתחנה שליד הבנק
+SEARCH_STOP | תאתר תחנה 5402
+SEARCH_STOP | תמצא בבקשה את תחנת שבטי ישראל
+SEARCH_STOP | חפשי לי את התחנה בכנפי נשרים
+SEARCH_STOP | תחנת סילבר נמצאת באיזה צד
+SEARCH_STOP | מה המיקום של תחנת המשביר
+SEARCH_STOP | תראה לי את תחנת יפו פינת שמואל הנביא
+SEARCH_STOP | איפה התחנה שנקראת אגריפס
+SEARCH_STOP | אני רוצה למצוא את תחנת מוצא
+SEARCH_STOP | תביא לי את הפרטים של תחנה 4127
+SEARCH_STOP | חפש תחנה לפי השם פנים מאירות
+SEARCH_STOP | איפה בדיוק נמצאת תחנת בית הכרם
+SEARCH_STOP | תציג את תחנת הבנקים במפה
+SEARCH_STOP | מה הכתובת של התחנה בשם מעלות דפנה
+SEARCH_STOP | תאתרי לי את התחנה בגבעת מרדכי
+SEARCH_STOP | תפתח במובידוס את תחנת הרצל
+SEARCH_STOP | תעביר אותי למסך של תחנת גאולה
+LINE_INFO | לאן נוסע ה-71
+LINE_INFO | מה התחנות של קו 18
+LINE_INFO | תן לי פרטים על קו 3
+LINE_INFO | מאיפה יוצא קו 480
+LINE_INFO | איפה נגמר קו 5
+LINE_INFO | באילו תחנות עוצר קו 74
+LINE_INFO | קו 1 עובר בכיכר ציון?
+LINE_INFO | האם 18 עובר ליד הקניון
+LINE_INFO | מה המסלול של 71
+LINE_INFO | לאן הולך הקו הזה
+LINE_INFO | מה הכיוון השני של 74
+LINE_INFO | אילו שכונות עובר קו 13
+LINE_INFO | קו 32 מגיע לגבעת שאול?
+LINE_INFO | מי החברה של קו 480
+LINE_INFO | תקריא לי את התחנות של קו 9
+LINE_INFO | מה תחנת המוצא של קו 1
+LINE_INFO | כמה תחנות יש בקו 18
+LINE_INFO | איפה הקו הזה מסתיים
+LINE_INFO | תפרט את המסלול של הקו
+LINE_INFO | מה הכיוונים של קו שמונה עשרה
+LINE_INFO | לאן אפשר להגיע עם קו 74
+LINE_INFO | קו 3 עוצר בתחנה המרכזית?
+LINE_INFO | מה התחנה הסופית של 13
+LINE_INFO | קו 71 נוסע דרך גילה?
+LINE_INFO | פרטים על ה-480
+LINE_INFO | באיזה רחובות עובר קו 1
+LINE_INFO | מה המסלול של האוטובוס הזה
+LINE_INFO | לאן נוסע קו 5א
+LINE_INFO | תסביר לי את המסלול של קו 32
+LINE_INFO | מה התחנה הראשונה של קו 74
+LINE_INFO | תפתח את מסך הקו של 71
+LINE_INFO | תראה במובידוס את קו 3
+LINE_SCHEDULE | מתי האוטובוס האחרון
+LINE_SCHEDULE | מתי הקו האחרון לגילה
+LINE_SCHEDULE | מתי יוצא האוטובוס הראשון בבוקר
+LINE_SCHEDULE | מה לוח הזמנים של 74
+LINE_SCHEDULE | תן לי את כל השעות של קו 71 היום
+LINE_SCHEDULE | עד איזה שעה יש קו 18
+LINE_SCHEDULE | מאיזה שעה מתחיל קו 1
+LINE_SCHEDULE | מתי הנסיעה האחרונה ממרכז העיר הביתה
+LINE_SCHEDULE | כל כמה זמן יוצא קו 3
+LINE_SCHEDULE | מה התדירות של קו 480
+LINE_SCHEDULE | מתי הראשון של 71 במוצאי שבת
+LINE_SCHEDULE | מתי האחרון של 18 ביום שישי
+LINE_SCHEDULE | תקריא את לוח הזמנים של הקו מהתחנה הזאת
+LINE_SCHEDULE | מתי מפסיקים האוטובוסים הלילה
+LINE_SCHEDULE | עד מתי עובד הקו לרמות
+LINE_SCHEDULE | מה השעות של קו 13 מחר
+LINE_SCHEDULE | יש אוטובוס אחרון אחרי חצות
+LINE_SCHEDULE | מתי הנסיעה הראשונה של קו 74 ביום ראשון
+LINE_SCHEDULE | באיזה שעות נוסע קו 5 בשישי
+LINE_SCHEDULE | לוח זמנים של קו 1 לכיוון הר הרצל
+LINE_SCHEDULE | מתי האוטובוס האחרון לבני ברק היום
+LINE_SCHEDULE | מה הזמנים של 480 לתל אביב מחר
+LINE_SCHEDULE | מתי יוצא הקו האחרון מהתחנה המרכזית
+LINE_SCHEDULE | מתי אני יכול לתפוס את האחרון הביתה
+LINE_SCHEDULE | כמה פעמים ביום יוצא קו 32
+LINE_SCHEDULE | באיזו שעה הנסיעה הראשונה של 18 מחר
+LINE_SCHEDULE | מתי מתחילים האוטובוסים במוצאי שבת
+LINE_SCHEDULE | מה לוח הזמנים של הרכבת הקלה בשישי
+LINE_SCHEDULE | תראה לי את כל היציאות של 71 מסילבר היום
+LINE_SCHEDULE | מתי האחרון שעובר פה הלילה
+LINE_SCHEDULE | עד כמה מאוחר יש אוטובוסים לבית שמש
+LINE_SCHEDULE | מה השעה הראשונה של הקו ביום שישי
+TRANSIT_DIAL | תחייג לתחנה
+TRANSIT_DIAL | תחייג לבירור זמני הגעה
+TRANSIT_DIAL | חייג למוקד הקווים
+TRANSIT_DIAL | תתקשר לתחנה 4127
+TRANSIT_DIAL | אני רוצה לשמוע בטלפון מתי מגיע האוטובוס
+TRANSIT_DIAL | תחייג למוקד עם קוד התחנה
+TRANSIT_DIAL | תוציא שיחה לבירור קווים בתחנה הזאת
+TRANSIT_DIAL | תחייג לשמוע זמנים של קו 74
+TRANSIT_DIAL | חייג למוקד של הקווים בשביל תחנת הרצל
+TRANSIT_DIAL | תתקשר לשמוע מתי ה-18 מגיע
+TRANSIT_DIAL | תחייג את התחנה שלי
+TRANSIT_DIAL | חיוג למוקד התחבורה של התחנה
+TRANSIT_DIAL | תעשה לי חיוג לקו 71 בתחנה פה
+TRANSIT_DIAL | אפשר להתקשר לשמוע זמני אמת
+TRANSIT_DIAL | תחייגי לתחנה הקרובה
+TRANSIT_DIAL | תתקשר לבירור זמני הקו
+TRANSIT_DIAL | חייג לקוד תחנה 5402 קו 3
+TRANSIT_DIAL | אני רוצה לחייג ולשמוע מתי האוטובוס בא
+TRANSIT_DIAL | תחייג לתחנה של הבית
+TRANSIT_DIAL | תוציא שיחה למוקד עם מספר התחנה
+TRANSIT_DIAL | תחייג לשירות זמני ההגעה
+TRANSIT_DIAL | תתקשר למוקד ותשמיע לי את זמני ה-480
+TRANSIT_DIAL | חייג לתחנת גאולה
+TRANSIT_DIAL | תחייג לבירור על קו 13
+TRANSIT_DIAL | אני רוצה חיוג לתחנה עם כל הקווים
+TRANSIT_DIAL | תחייג למספר של התחנה הזאת
+TRANSIT_DIAL | לחייג לתחנה ולשמוע את הזמנים

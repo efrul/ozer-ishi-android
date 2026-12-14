@@ -1,0 +1,4 @@
+# נוצרים מקומית בהרצת הכלים (build/, .gradle/ ו-__pycache__/ כבר ב-.gitignore שבשורש)
+cli/.kotlin/
+data/cache_norm_train.json
+.venv/

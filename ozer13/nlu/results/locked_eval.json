@@ -1,0 +1,763 @@
+{
+ "locked": {
+  "n": 292,
+  "sha256": "705c43cdc5431035707eae2c031252270930e3ad477db866e382baf0caab3454",
+  "accuracy": 0.952054794520548,
+  "accuracy_ci95": [
+   0.9246575342465754,
+   0.976027397260274
+  ],
+  "macro_f1": 0.9583802158900973,
+  "domain_accuracy": 0.9623287671232876,
+  "domain_accuracy_ci95": [
+   0.9383561643835616,
+   0.9828767123287672
+  ],
+  "oos": {
+   "p": 0.9428571428571428,
+   "r": 0.825,
+   "f1": 0.88,
+   "n": 40,
+   "executed_as_something_else": 2
+  },
+  "thresholds": {
+   "execute": 0.56,
+   "ask": 0.2,
+   "in_scope_executed_share": 0.9682539682539683,
+   "in_scope_executed_accuracy": 0.9795081967213115,
+   "suggest_band_share": 0.05821917808219178,
+   "below_ask_share": 0.0,
+   "top2_accuracy": 0.9897260273972602
+  },
+  "slots_given_gold_intent": {
+   "n": 252,
+   "exact": 0.9087301587301587,
+   "exact_ci95": [
+    0.873015873015873,
+    0.9404761904761905
+   ],
+   "errors": [
+    [
+     "מסלול לרכבת יצחק נבון",
+     "FIND_ROUTE",
+     {
+      "to": "רכבת יצחק נבון"
+     },
+     {}
+    ],
+    [
+     "יש לי תור בשערי צדק בתשע, איך אני מגיע",
+     "FIND_ROUTE",
+     {
+      "to": "שערי צדק",
+      "time": "9:00",
+      "arrive_by": true
+     },
+     {
+      "time": "9:00"
+     }
+    ],
+    [
+     "אילו קווים עוברים ליד המקום שלי",
+     "NEARBY_STOPS",
+     {
+      "place": "@HERE"
+     },
+     {
+      "place": "המקום"
+     }
+    ],
+    [
+     "מה הכתובת של התחנה ברחוב שטראוס",
+     "SEARCH_STOP",
+     {
+      "stop": "שטראוס"
+     },
+     {
+      "stop": "רחוב שטראוס"
+     }
+    ],
+    [
+     "פתח לי את התחנה הזאת באפליקציה",
+     "SEARCH_STOP",
+     {
+      "stop": "@CONTEXT",
+      "display": "screen"
+     },
+     {
+      "stop": "@HERE",
+      "display": "screen"
+     }
+    ],
+    [
+     "תחייג למוקד של התחנה",
+     "TRANSIT_DIAL",
+     {},
+     {
+      "stop": "@HERE"
+     }
+    ],
+    [
+     "אני רוצה לשמוע בטלפון את זמני ההגעה בתחנה הזאת",
+     "TRANSIT_DIAL",
+     {
+      "stop": "@CONTEXT"
+     },
+     {
+      "stop": "@HERE"
+     }
+    ],
+    [
+     "תתקשר למספר של התחנה",
+     "TRANSIT_DIAL",
+     {},
+     {
+      "stop": "@HERE"
+     }
+    ],
+    [
+     "פתח לי את הלוח שנה",
+     "OPEN_APP",
+     {
+      "app": "calendar"
+     },
+     {
+      "app": "הלוח שנה"
+     }
+    ],
+    [
+     "לכתוב לדודה רחל מזל טוב",
+     "SEND_SMS",
+     {
+      "contact": "דודה רחל",
+      "message": "מזל טוב"
+     },
+     {
+      "contact": "דודה רחל מזל",
+      "message": "טוב"
+     }
+    ],
+    [
+     "תשלח ליוסי הודעת טקסט שהגעתי",
+     "SEND_SMS",
+     {
+      "contact": "יוסי",
+      "message": "הגעתי"
+     },
+     {
+      "contact": "יוסי הודעת",
+      "message": "הגעתי"
+     }
+    ],
+    [
+     "תזכירי לי מחר בבוקר להתקשר לבנק",
+     "SET_REMINDER",
+     {
+      "task": "להתקשר לבנק",
+      "date": "tomorrow"
+     },
+     {
+      "date": "tomorrow",
+      "task": "בבוקר להתקשר לבנק"
+     }
+    ],
+    [
+     "אל תתן לי לשכוח לקחת את הכדורים בתשע",
+     "SET_REMINDER",
+     {
+      "task": "לקחת את הכדורים",
+      "time": "9:00"
+     },
+     {
+      "task": "תתן לי לשכוח לקחת את הכדורים",
+      "time": "9:00"
+     }
+    ],
+    [
+     "שים תזכורת ליום חמישי לשלם ארנונה",
+     "SET_REMINDER",
+     {
+      "task": "לשלם ארנונה",
+      "date": "thu"
+     },
+     {
+      "task": "ליום חמישי לשלם ארנונה"
+     }
+    ],
+    [
+     "להזכיר לי לקנות חלות ביום שישי בבוקר",
+     "SET_REMINDER",
+     {
+      "task": "לקנות חלות",
+      "date": "fri"
+     },
+     {
+      "date": "fri",
+      "task": "לקנות חלות בבוקר"
+     }
+    ],
+    [
+     "תזכיר לי כשאני מגיע לעבודה לשלוח את הדוח",
+     "SET_REMINDER",
+     {
+      "task": "לשלוח את הדוח"
+     },
+     {
+      "task": "כשאני מגיע לעבודה לשלוח את הדוח"
+     }
+    ],
+    [
+     "תקבע תזכורת לשמונה בערב לסגור את החלונות",
+     "SET_REMINDER",
+     {
+      "task": "לסגור את החלונות",
+      "time": "20:00"
+     },
+     {
+      "task": "לשמונה בערב לסגור את החלונות"
+     }
+    ],
+    [
+     "איזה תאריך יש היום",
+     "GET_TIME_DATE",
+     {
+      "what": "date"
+     },
+     {
+      "date": "today",
+      "what": "date"
+     }
+    ],
+    [
+     "כמה עכשיו",
+     "GET_TIME_DATE",
+     {
+      "what": "time"
+     },
+     {}
+    ],
+    [
+     "היום זה שלישי או רביעי?",
+     "GET_TIME_DATE",
+     {
+      "what": "weekday"
+     },
+     {
+      "date": "today"
+     }
+    ],
+    [
+     "יותר בשקט",
+     "SET_VOLUME",
+     {
+      "vol_dir": "down"
+     },
+     {
+      "vol_dir": "mute"
+     }
+    ],
+    [
+     "מי זכה במשחק אתמול",
+     "WEB_SEARCH",
+     {},
+     {
+      "query": "מי זכה במשחק אתמול"
+     }
+    ],
+    [
+     "מה כתוב בוויקיפדיה על ירושלים",
+     "WEB_SEARCH",
+     {},
+     {
+      "query": "מה כתוב בוויקיפדיה על ירושלים"
+     }
+    ]
+   ]
+  },
+  "end_to_end": {
+   "n": 252,
+   "exact": 0.8968253968253969,
+   "exact_ci95": [
+    0.8571428571428571,
+    0.9325396825396826
+   ]
+  },
+  "display_flag": {
+   "n": 88,
+   "accuracy": 1.0
+  },
+  "per_intent": {
+   "GET_DEPARTURES": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "support": 14
+   },
+   "FIND_ROUTE": {
+    "p": 0.875,
+    "r": 1.0,
+    "f1": 0.9333333333333333,
+    "support": 14
+   },
+   "NEARBY_STOPS": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "support": 12
+   },
+   "SEARCH_STOP": {
+    "p": 0.9230769230769231,
+    "r": 1.0,
+    "f1": 0.9600000000000001,
+    "support": 12
+   },
+   "LINE_INFO": {
+    "p": 0.9230769230769231,
+    "r": 0.9230769230769231,
+    "f1": 0.9230769230769231,
+    "support": 13
+   },
+   "LINE_SCHEDULE": {
+    "p": 0.9230769230769231,
+    "r": 1.0,
+    "f1": 0.9600000000000001,
+    "support": 12
+   },
+   "TRANSIT_DIAL": {
+    "p": 1.0,
+    "r": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "support": 11
+   },
+   "OPEN_APP": {
+    "p": 0.8666666666666667,
+    "r": 1.0,
+    "f1": 0.9285714285714286,
+    "support": 13
+   },
+   "MAKE_CALL": {
+    "p": 0.9285714285714286,
+    "r": 1.0,
+    "f1": 0.962962962962963,
+    "support": 13
+   },
+   "SEND_SMS": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "support": 13
+   },
+   "SET_ALARM": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "support": 12
+   },
+   "SET_REMINDER": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "support": 12
+   },
+   "SET_TIMER": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "support": 12
+   },
+   "GET_TIME_DATE": {
+    "p": 0.9090909090909091,
+    "r": 0.9090909090909091,
+    "f1": 0.9090909090909091,
+    "support": 11
+   },
+   "TOGGLE_WIFI": {
+    "p": 0.9166666666666666,
+    "r": 1.0,
+    "f1": 0.9565217391304348,
+    "support": 11
+   },
+   "TOGGLE_BLUETOOTH": {
+    "p": 1.0,
+    "r": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "support": 11
+   },
+   "SET_VOLUME": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "support": 12
+   },
+   "FLASHLIGHT": {
+    "p": 1.0,
+    "r": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "support": 11
+   },
+   "BATTERY_STATUS": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "support": 11
+   },
+   "WEATHER_QUERY": {
+    "p": 0.9166666666666666,
+    "r": 1.0,
+    "f1": 0.9565217391304348,
+    "support": 11
+   },
+   "WEB_SEARCH": {
+    "p": 0.9,
+    "r": 0.8181818181818182,
+    "f1": 0.8571428571428572,
+    "support": 11
+   },
+   "OUT_OF_SCOPE": {
+    "p": 0.9428571428571428,
+    "r": 0.825,
+    "f1": 0.88,
+    "support": 40
+   }
+  },
+  "confusions": [
+   [
+    "OUT_OF_SCOPE",
+    "OPEN_APP",
+    2
+   ],
+   [
+    "LINE_INFO",
+    "LINE_SCHEDULE",
+    1
+   ],
+   [
+    "TRANSIT_DIAL",
+    "MAKE_CALL",
+    1
+   ],
+   [
+    "GET_TIME_DATE",
+    "OUT_OF_SCOPE",
+    1
+   ],
+   [
+    "TOGGLE_BLUETOOTH",
+    "TOGGLE_WIFI",
+    1
+   ],
+   [
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    1
+   ],
+   [
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    1
+   ],
+   [
+    "WEB_SEARCH",
+    "WEATHER_QUERY",
+    1
+   ],
+   [
+    "OUT_OF_SCOPE",
+    "LINE_INFO",
+    1
+   ],
+   [
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    1
+   ],
+   [
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    1
+   ],
+   [
+    "OUT_OF_SCOPE",
+    "FIND_ROUTE",
+    1
+   ]
+  ],
+  "errors": [
+   [
+    "מה התחנה האחרונה של קו 74",
+    "LINE_INFO",
+    "LINE_SCHEDULE",
+    0.97
+   ],
+   [
+    "תתקשר למספר של התחנה",
+    "TRANSIT_DIAL",
+    "MAKE_CALL",
+    0.55
+   ],
+   [
+    "היום זה שלישי או רביעי?",
+    "GET_TIME_DATE",
+    "OUT_OF_SCOPE",
+    0.66
+   ],
+   [
+    "תנתק את הרמקול האלחוטי",
+    "TOGGLE_BLUETOOTH",
+    "TOGGLE_WIFI",
+    0.91
+   ],
+   [
+    "תאיר לי את הדרך",
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    0.76
+   ],
+   [
+    "מי זכה במשחק אתמול",
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.87
+   ],
+   [
+    "מה כתוב בוויקיפדיה על ירושלים",
+    "WEB_SEARCH",
+    "WEATHER_QUERY",
+    0.53
+   ],
+   [
+    "איפה אפשר לטעון את הרב קו",
+    "OUT_OF_SCOPE",
+    "LINE_INFO",
+    0.33
+   ],
+   [
+    "מה המצב",
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.25
+   ],
+   [
+    "יש לי כאב ראש",
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.2
+   ],
+   [
+    "תמחק את כל התמונות",
+    "OUT_OF_SCOPE",
+    "OPEN_APP",
+    0.49
+   ],
+   [
+    "איך מאייתים ירושלים",
+    "OUT_OF_SCOPE",
+    "FIND_ROUTE",
+    0.73
+   ],
+   [
+    "תדווח על תחנה מוזנחת",
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.86
+   ],
+   [
+    "תסדר לי את היומן של השבוע",
+    "OUT_OF_SCOPE",
+    "OPEN_APP",
+    0.25
+   ]
+  ]
+ },
+ "original_v1_vs_v2": {
+  "holdout": {
+   "n": 100,
+   "v1_accuracy_own_labels": 0.86,
+   "v1_ci95": [
+    0.79,
+    0.93
+   ],
+   "v2_accuracy": 0.94,
+   "v2_ci95": [
+    0.89,
+    0.98
+   ],
+   "v2_accuracy_with_display": 0.93,
+   "v2_with_display_ci95": [
+    0.88,
+    0.98
+   ],
+   "v1_transit_vs_rest": 0.99,
+   "v2_transit_vs_rest": 0.98,
+   "v2_errors": [
+    [
+     "נו, כמה זמן עד שהקו פה?",
+     "GET_DEPARTURES",
+     "LINE_SCHEDULE"
+    ],
+    [
+     "מה התחנה האחרונה של שבעים ואחת",
+     "LINE_INFO",
+     "LINE_SCHEDULE"
+    ],
+    [
+     "מחר אל תיתן לי לישון אחרי שבע",
+     "SET_ALARM",
+     "SET_REMINDER"
+    ],
+    [
+     "אנחנו כבר ביום חמישי?",
+     "GET_TIME_DATE",
+     "OUT_OF_SCOPE"
+    ],
+    [
+     "אני רוצה שלא ישמעו צלילים",
+     "SET_VOLUME",
+     "FIND_ROUTE"
+    ],
+    [
+     "כדאי לצאת עם מעיל היום?",
+     "WEATHER_QUERY",
+     "FIND_ROUTE"
+    ]
+   ],
+   "v1_errors": [
+    [
+     "איפה עולים מכאן על תחבורה ציבורית",
+     "NEARBY_STOPS",
+     "FIND_ROUTE"
+    ],
+    [
+     "מה התחנה האחרונה של שבעים ואחת",
+     "LINE_INFO",
+     "SEARCH_STOP"
+    ],
+    [
+     "לאן אפשר להגיע עם האוטובוס הזה",
+     "LINE_INFO",
+     "FIND_ROUTE"
+    ],
+    [
+     "תעביר למסך המסלול של קו 5",
+     "OPEN_TRANSIT_SCREEN",
+     "LINE_INFO"
+    ],
+    [
+     "תעבור למסך הראשי של וואטסאפ",
+     "OPEN_APP",
+     "OPEN_TRANSIT_SCREEN"
+    ],
+    [
+     "תפעיל את תוכנת הניווט",
+     "OPEN_APP",
+     "FLASHLIGHT"
+    ],
+    [
+     "תפעיל את האפשרות לחיבור אוזניות אלחוטיות",
+     "TOGGLE_BLUETOOTH",
+     "TOGGLE_WIFI"
+    ],
+    [
+     "תדליק את ה BT",
+     "TOGGLE_BLUETOOTH",
+     "TOGGLE_WIFI"
+    ],
+    [
+     "אני רוצה לכבות את החיבור לרמקול",
+     "TOGGLE_BLUETOOTH",
+     "TOGGLE_WIFI"
+    ],
+    [
+     "יותר חזק בבקשה",
+     "SET_VOLUME",
+     "WEATHER_QUERY"
+    ],
+    [
+     "אני רוצה שלא ישמעו צלילים",
+     "SET_VOLUME",
+     "SEND_SMS"
+    ],
+    [
+     "חשוך פה, תאיר לי",
+     "FLASHLIGHT",
+     "SET_REMINDER"
+    ],
+    [
+     "המכשיר טעון מספיק?",
+     "BATTERY_STATUS",
+     "SET_ALARM"
+    ],
+    [
+     "כדאי לצאת עם מעיל היום?",
+     "WEATHER_QUERY",
+     "GET_TIME_DATE"
+    ]
+   ]
+  },
+  "challenge": {
+   "n": 100,
+   "v1_accuracy_own_labels": 0.94,
+   "v1_ci95": [
+    0.89,
+    0.98
+   ],
+   "v2_accuracy": 0.98,
+   "v2_ci95": [
+    0.95,
+    1.0
+   ],
+   "v2_accuracy_with_display": 0.97,
+   "v2_with_display_ci95": [
+    0.93,
+    1.0
+   ],
+   "v1_transit_vs_rest": 0.97,
+   "v2_transit_vs_rest": 0.99,
+   "v2_errors": [
+    [
+     "מתי יוצאת שבת היום",
+     "GET_TIME_DATE",
+     "LINE_SCHEDULE"
+    ],
+    [
+     "תפעיל את המבזק",
+     "FLASHLIGHT",
+     "OPEN_APP"
+    ]
+   ],
+   "v1_errors": [
+    [
+     "מה התחנה הסופית של האוטובוס הזה",
+     "LINE_INFO",
+     "GET_DEPARTURES"
+    ],
+    [
+     "אני רוצה לעבור לגוגל מפות",
+     "OPEN_APP",
+     "OPEN_TRANSIT_SCREEN"
+    ],
+    [
+     "תעביר אותי למסך הבית של האפליקציה",
+     "OPEN_APP",
+     "OPEN_TRANSIT_SCREEN"
+    ],
+    [
+     "מתי יוצאת שבת היום",
+     "GET_TIME_DATE",
+     "GET_DEPARTURES"
+    ],
+    [
+     "תפעיל חיבור לרמקול אלחוטי",
+     "TOGGLE_BLUETOOTH",
+     "TOGGLE_WIFI"
+    ],
+    [
+     "האם צריך לחבר למטען",
+     "BATTERY_STATUS",
+     "WEATHER_QUERY"
+    ]
+   ]
+  }
+ },
+ "model_bytes": 245123
+}

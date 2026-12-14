@@ -17,6 +17,11 @@ public final class NavApps {
     public static final String GOOGLE = "com.google.android.apps.maps";
     public static final String WAZE = "com.waze";
     public static final String MOOVIT = "com.tranzmate";
+    /**
+     * מובידוס: תחבורה ציבורית בלי אינטרנט. moovidos://route?from=&to= - מוצא ויעד כ-"lat,lon" או טקסט, בלי from מהמיקום
+     * הנוכחי (INTENT_API.md שלה, §2). geo: פותח בה תחנות קרובות ולא מסלול - לכן קישור משלה. את השאלות עצמן עונה TransitSkills.
+     */
+    public static final String MOOVIDOS = "ari.moovidos.com";
     /** תחילית: net.osmand (חינמית) ו-net.osmand.plus. osmand.api://navigate - מוצא ויעד בקואורדינטות, או חיפוש של היעד. */
     public static final String OSMAND = "net.osmand";
     /** om://route - מוצא ויעד, שניהם בקואורדינטות. */
@@ -29,6 +34,7 @@ public final class NavApps {
             {WAZE, "Waze", "וייז", "וייז|ווייז|וויז|ווז|waze"},
             {GOOGLE, "מפות Google", "מפות גוגל", "גוגל מפות|מפות גוגל|מפות|המפות|גוגל|גוגל מאפס|google maps|google|maps"},
             {MOOVIT, "Moovit", "מוביט", "מוביט|מובית|moovit"},
+            {MOOVIDOS, "מובידוס", "מובידוס", "מובידוס|מובי דוס|moovidos"},
             {OSMAND, "OsmAnd", "אוסמנד", "אוסמנד|אוסמאנד|אוסם אנד|osmand"},
             {ORGANIC, "Organic Maps", "אורגניק מאפס", "אורגניק מאפס|אורגניק מפס|אורגניק|organic maps|organic"},
             {"com.here.app.maps", "HERE WeGo", "הייר", "הייר|היר|הייר וויגו|here wego|here"},
@@ -95,6 +101,7 @@ public final class NavApps {
         if (GOOGLE.equals(pkg)) return true;
         if (WAZE.equals(pkg)) return !hasFrom && (mode.isEmpty() || "d".equals(mode));
         if (MOOVIT.equals(pkg)) return toLL && (!hasFrom || fromLL) && (mode.isEmpty() || transit || "w".equals(mode));
+        if (MOOVIDOS.equals(pkg)) return mode.isEmpty() || transit || "w".equals(mode);
         // תחבורה ציבורית - עדיף Moovit או Google; בשם מפורש עדיין עובר
         if (isOsmAnd(pkg)) return !transit && (!hasFrom || fromLL);
         if (isOrganic(pkg)) return !transit && (!hasFrom || fromLL && toLL);
@@ -107,7 +114,7 @@ public final class NavApps {
         if (n != null) return n;
         Env.App d = installed(def, apps);
         if (d != null && able(d.pkg, mode, hasFrom, toLL, fromLL)) return d;
-        String[] order = "transit".equals(mode) ? new String[]{MOOVIT, GOOGLE}
+        String[] order = "transit".equals(mode) ? new String[]{MOOVIDOS, MOOVIT, GOOGLE}
                 : hasFrom || "w".equals(mode) || "b".equals(mode) ? new String[]{GOOGLE, MOOVIT}
                 : new String[]{WAZE, GOOGLE};
         for (String p : order) {
@@ -132,6 +139,8 @@ public final class NavApps {
         } else if (MOOVIT.equals(pkg)) {
             if (!toLL) out.add("את היעד המדויק בוחרים בתוך Moovit.");
             else if (hasFrom && !fromLL) out.add("את נקודת המוצא בוחרים בתוך Moovit.");
+        } else if (MOOVIDOS.equals(pkg)) {
+            if ("d".equals(mode) || "b".equals(mode)) out.add("למובידוס אני מעביר רק מסלול בתחבורה ציבורית.");
         } else if (isOsmAnd(pkg)) {
             if (hasFrom && !fromLL) out.add("ל-" + label + " אני מעביר נקודת מוצא רק כשהיא עיר מוכרת - הפעם הניווט יתחיל מהמיקום הנוכחי.");
             if ("transit".equals(mode)) out.add("אם המסלול לא נבנה - צריך להפעיל ב-" + label + " את הפרופיל \"תחבורה ציבורית\".");
@@ -148,11 +157,11 @@ public final class NavApps {
     /** אפליקציה להצגת מקום או חיפוש במפה: הקבועה (אם היא מפה), מפות Google, או הראשונה. "" - אין. */
     static String mapApp(List<Env.App> apps, String def) {
         Env.App d = installed(def, apps);
-        if (d != null && !WAZE.equals(d.pkg) && !MOOVIT.equals(d.pkg)) return d.pkg;
+        if (d != null && !WAZE.equals(d.pkg) && !MOOVIT.equals(d.pkg) && !MOOVIDOS.equals(d.pkg)) return d.pkg;
         Env.App g = installed(GOOGLE, apps);
         if (g != null) return g.pkg;
         if (d != null) return d.pkg;
-        for (Env.App a : apps) if (!MOOVIT.equals(a.pkg)) return a.pkg;
+        for (Env.App a : apps) if (!MOOVIT.equals(a.pkg) && !MOOVIDOS.equals(a.pkg)) return a.pkg;
         return "";
     }
 }

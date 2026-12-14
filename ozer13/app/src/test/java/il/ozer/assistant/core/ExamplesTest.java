@@ -183,42 +183,55 @@ public class ExamplesTest {
         assertTrue(r.title, r.title.contains("אבי"));
     }
 
+    /** מה שאין לעוזר מקור בשבילו - רק הצעה לחפש בדפדפן ({@link NluFallback}), בלי לבצע כלום. */
+    private static boolean offersBrowserOnly(Reply r) {
+        boolean web = false;
+        for (Action a : r.actions) {
+            if (!Action.WEB.equals(a.kind)) return false;
+            web = true;
+        }
+        return web;
+    }
+
     @Test
     public void unrelatedStaysNotUnderstood() {
-        assertEquals("לא הבנתי", ask("מה מזג האוויר בפריז").title);
+        // מזג אוויר ו"איך מכינים..." - המסווג מזהה ומציע חיפוש בדפדפן; העיקר שלא יהפכו לפקודה
+        assertTrue(offersBrowserOnly(ask("מה מזג האוויר בפריז")));
         assertEquals("לא הבנתי", ask("תזמין פיצה").title);
         // מילה אמיתית שאינה באוצר המילים לא "מתוקנת" לפקודה
         assertEquals("לא הבנתי", ask("תשלם את החשבון").title);     // לא "תצלם"
-        assertEquals("לא הבנתי", ask("איך מכינים חביתה").title);   // לא "מנינים"
+        assertTrue(offersBrowserOnly(ask("איך מכינים חביתה")));    // לא "מנינים"
     }
 
     @Test
     public void unsureFixIsOnlySuggested() {
-        // החלפת אות באות אחרת (לא מקש סמוך ולא צליל דומה): לא מבצעים, מציעים
-        Reply r = ask("כמה סולגה");
+        // החלפת אות באות אחרת (לא מקש סמוך ולא צליל דומה): לא מבצעים, מציעים.
+        // ("כמה סולגה" כבר לא מתאים כאן: המסווג בטוח שזו סוללה ומבצע - NluFallback)
+        Reply r = ask("מתי השקיגה");
         assertEquals("לא הבנתי", r.title);
-        assertEquals("כמה סוללה", r.actions.get(0).arg);
+        assertEquals("מתי השקיעה", r.actions.get(0).arg);
     }
 
     @Test
     public void learnsFromChosenSuggestion() {
         FakeEnv e = env();
         Brain b = new Brain(e);
-        Reply r = b.handle("כמה אחוזים נשארו");
+        // ניסוח שאף כלל לא מכיר וגם המסווג לא בטוח בו ("כמה אחוזים נשארו" - המסווג כבר מבין כסוללה)
+        Reply r = b.handle("על מה מדברים בתורה השבוע");
         assertEquals("לא הבנתי", r.title);
         Action pick = null;
-        for (Action a : r.actions) if (Action.SAY.equals(a.kind) && "כמה סוללה".equals(a.arg)) pick = a;
-        assertNotNull("הצעה לסוללה: " + r.actions, pick);
-        assertEquals("battery", b.handle(pick.arg).icon);
+        for (Action a : r.actions) if (Action.SAY.equals(a.kind) && "מה פרשת השבוע".equals(a.arg)) pick = a;
+        assertNotNull("הצעה לפרשה: " + r.actions, pick);
+        assertEquals("book", b.handle(pick.arg).icon);
         // מעכשיו אותו ניסוח מובן בלי לשאול
-        assertEquals("battery", b.handle("כמה אחוזים נשארו").icon);
-        assertEquals("כמה סוללה", Learned.get(e, "כמה אחוזים נשארו"));
+        assertEquals("book", b.handle("על מה מדברים בתורה השבוע").icon);
+        assertEquals("מה פרשת השבוע", Learned.get(e, "על מה מדברים בתורה השבוע"));
         // בקשה אחרת (לא אחת ההצעות) אחרי "לא הבנתי" לא נלמדת
-        Reply r2 = b.handle("כמה זמן נשאר לסוף");
+        Reply r2 = b.handle("כמה זמן עד החושך");
         assertEquals("לא הבנתי", r2.title);
         for (Action a : r2.actions) assertNotEquals("תדליק פנס", a.arg);
         b.handle("תדליק פנס");
-        assertNull(Learned.get(e, "כמה זמן נשאר לסוף"));
+        assertNull(Learned.get(e, "כמה זמן עד החושך"));
         // "תרשום ללכת לקניות" נשאר פתק, לא פריט ברשימת הקניות
         assertEquals("note", b.handle("תרשום ללכת לקניות").icon);
     }

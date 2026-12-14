@@ -21,6 +21,10 @@ public final class Brain {
     final CommandSkills cmds;
     final ToolSkills tools;
     final RuleSkills rules;
+    /** תחבורה ציבורית דרך מובידוס (Kotlin; המסווג ב-il.ozer.assistant.nlu). */
+    final TransitSkills transit;
+    /** שכבת ההבנה הסטטיסטית: ניסוח מובן כשאף כלל לא תפס, והצעות ל"לא הבנתי". */
+    final NluFallback nlu;
 
     // ---------- הקשר שיחה ----------
     Encyclopedia.Article article;
@@ -82,6 +86,8 @@ public final class Brain {
         cmds = new CommandSkills(this);
         tools = new ToolSkills(this);
         rules = new RuleSkills(this);
+        transit = new TransitSkills(this);
+        nlu = new NluFallback(this);
     }
 
     private static final Pattern REPEAT_THAT = Pattern.compile(
@@ -220,6 +226,9 @@ public final class Brain {
         if (rescueDepth > 0) return null;
         Reply saved = rescue(t);
         if (saved != null) return saved;
+        // המסווג: כוונה ברורה בניסוח שהכללים לא מכירים -> אותה בקשה בניסוח שהם מכירים
+        Reply understood = nlu.handle(raw, t);
+        if (understood != null) return understood;
         Reply guess = know.lookup(t, false);
         if (guess != null) return guess;
         return notUnderstood(t);
@@ -322,12 +331,18 @@ public final class Brain {
             return comm.sms(m.group(4), raw);
         }
         // תזכורת/פתק/חיוג - הטקסט שלהם יכול להכיל כל מילה ("תזכיר לי לבדוק את הסוללה"): לא לבצע את המילים שבתוכם
-        if (t.matches(NOTE_CALL_GUARD)) return null;
+        if (t.matches(NOTE_CALL_GUARD)) {
+            // חוץ מחיוג למוקד הקווים של תחנה ("חייג למוקד של תחנה 2186") - דרך מובידוס, לא לאיש קשר
+            if (TransitSkills.isDialRequest(t) && (r = transit.handle(t, raw)) != null) return r;
+            return null;
+        }
         // "מה זה פנס" / "מי היה..." - שאלה לאנציקלופדיה; רק תרגיל חשבון נבדק כאן
         if (t.matches("^(מי |מה זה|מה זאת|מה זו|מה פירוש|מה הפירוש|מה המשמעות).*")) {
             if ((m = Pattern.compile("^(מה זה|מה זאת|מה זו)\\s+(.+)$").matcher(t)).find()) return know.calc(m.group(2));
             return null;
         }
+        // תחבורה ציבורית (מובידוס): לפני הכללים הרחבים של תאריכים וניווט; המסווג מחליט, ורק עם עוגן במשפט
+        if ((r = transit.handle(t, raw)) != null) return r;
         if ((r = moreTools(t)) != null) return r;
         if ((r = device.controls(t, raw)) != null) return r;
         // לוח עברי: עומר, ראש חודש, חגים
@@ -556,6 +571,7 @@ public final class Brain {
 
     /** תשובה למיקום שנמצא (פעולת LOCATE). loc = {רוחב, אורך, דיוק, זמן} או null. */
     public synchronized Reply located(double[] loc) {
+        if (transit.waitingForLocation()) return transit.located(loc);
         return device.located(loc);
     }
 
@@ -613,8 +629,9 @@ public final class Brain {
     }
 
     /**
-     * 2-3 הצעות ל"לא הבנתי": קודם כישור שהבקשה דומה מאוד לדוגמה שלו ({@link Sim}), אחר כך מילים משותפות
-     * ({@link Suggest}) - גם לגרסה המתוקנת של הבקשה - ובסוף כישורים בדמיון בינוני.
+     * 2-3 הצעות ל"לא הבנתי": תיקון לא בטוח של הבקשה, הכוונות שהמסווג מעריך ({@link NluFallback#suggestions}),
+     * כישור שהבקשה דומה מאוד לדוגמה שלו ({@link Sim}), אחר כך מילים משותפות ({@link Suggest}) - גם לגרסה
+     * המתוקנת של הבקשה - ובסוף כישורים בדמיון בינוני.
      */
     List<String> suggestions(String t) {
         List<String> cmdNames = Commands.allNames(Commands.load(env));
@@ -630,6 +647,8 @@ public final class Brain {
                 break;
             }
         }
+        // הכוונות הסבירות לפי המסווג, בניסוח שהכללים מכירים ועם הפרטים מהבקשה ("תתקשר למשה")
+        for (String s : nlu.suggestions(t)) if (!out.contains(s)) out.add(s);
         for (Sim.Hit h : hits) if (h.score >= 0.55 && h.skill.tap != null && !out.contains(h.skill.tap)) out.add(h.skill.tap);
         for (String s : Suggest.closest(t, 3, cmdNames)) if (!out.contains(s)) out.add(s);
         String fixed = Fix.correct(t, names);
@@ -656,6 +675,7 @@ public final class Brain {
                 + "• מסך: \"צילום מסך\", \"חזור אחורה\", \"מסך הבית\", \"נעל את המסך\", \"מה כתוב על המסך\"\n"
                 + "• מצלמה והקלטה: \"צלם תמונה\", \"צלם סלפי\", \"תקליט\", \"השמע את ההקלטה האחרונה\"\n"
                 + "• ניווט ומפה: \"נווט מתל אביב לירושלים\", \"נווט לכותל ברגל\", \"וייז הביתה\", \"נווט לחיפה עם מוביט\", \"מעכשיו תנווט עם וייז\", \"איפה תחנת הדלק הקרובה\", \"הראה את צפת במפה\"\n"
+                + "• תחבורה ציבורית (דרך האפליקציה מובידוס): \"מתי האוטובוס הבא בתחנה 2186\", \"מתי מגיע 74\", \"איך מגיעים באוטובוס לכותל\", \"מה התחנה הקרובה\", \"לאן נוסע קו 74\", \"מתי האוטובוס האחרון של קו 71\"\n"
                 + "• עוד: \"איפה אני\", \"מה העתקתי\", \"חזור על זה\", \"הפעל מצב לילה\", \"דבר לאט יותר\"\n"
                 + "• סיכום יומי: \"בוקר טוב\" - תאריך, פרשה, חגים קרובים, זמנים, יומן וסוללה\n"
                 + "• כינויים: \"תשמור את רחל כהן בתור אמא\" ואז \"תתקשר לאמא\"\n"
@@ -668,6 +688,7 @@ public final class Brain {
         r.speech = "אפשר לשאול על השעה, התאריך, פרשת השבוע, זמני היום והחגים. להתקשר ולשלוח הודעות, "
                 + "לקבוע שעון מעורר, טיימר ותזכורות, לרשום פתקים ורשימות, לחשב, לשאול מי היה או מה זה, "
                 + "ולשלוט בפנס, בצלצול, בעוצמה, במוזיקה ובמסך. לשאול מי התקשר, לקרוא הודעות והתראות, לצלם ולהקליט. "
+                + "עם האפליקציה מובידוס אפשר לשאול מתי מגיע האוטובוס ואיך מגיעים בתחבורה ציבורית. "
                 + "אפשר גם לומר בוקר טוב לסיכום יומי, ולהגדיר פקודות משלך. במצב חירום אומרים חירום.";
         r.act(Action.SAY, "מה השעה", "מה השעה").act(Action.SAY, "בוקר טוב", "בוקר טוב").act(Action.SAY, "זמני היום", "זמני היום");
         return r;

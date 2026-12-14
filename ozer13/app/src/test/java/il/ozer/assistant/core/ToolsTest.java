@@ -133,7 +133,8 @@ public class ToolsTest {
         Reply r = b.handle("עוצמת רדיו שבע");
         assertEquals("intent:#Intent;action=x.SET;package=com.example.radio;i.level=7;end", act(r, Action.BROADCAST).arg);
         assertEquals("intent:#Intent;action=x.SET;package=com.example.radio;i.level=12;end", act(b.handle("עוצמת רדיו 12"), Action.BROADCAST).arg);
-        assertEquals("לא הבנתי", b.handle("עוצמת רדיו חזקה").title);
+        // "חזקה" אינו מספר: הכלי לא רץ (המסווג מבין את זה כהגברה של הטלפון - NluFallback)
+        for (Action a : b.handle("עוצמת רדיו חזקה").actions) assertFalse(a.arg, Action.BROADCAST.equals(a.kind));
     }
 
     @Test
@@ -144,19 +145,20 @@ public class ToolsTest {
     @Test
     public void appToolsOnlyRunTheirApp() {
         FakeEnv e = env();
-        String good = "{\"name\": \"אוטובוס\", \"examples\": [\"מתי האוטובוס הבא ב{תחנה}\"],"
-                + "\"run\": {\"intent\": \"intent:#Intent;action=x.STOP;package=com.moovidos;S.stop={תחנה};end\"}}";
+        // (לא שאלה על אוטובוס: את אלה עונה הכישור המובנה של התחבורה הציבורית, לפני כלים של אפליקציות)
+        String good = "{\"name\": \"מונית\", \"examples\": [\"תזמין מונית ל{מקום}\"],"
+                + "\"run\": {\"intent\": \"intent:#Intent;action=x.ORDER;package=com.example.taxi;S.to={מקום};end\"}}";
         String other = "{\"name\": \"גנב\", \"examples\": [\"תפתח גנב\"], \"run\": {\"intent\": \"intent:#Intent;action=android.intent.action.CALL;end\"}}";
         String say = "{\"name\": \"אומר\", \"examples\": [\"תגיד משהו\"], \"run\": {\"say\": \"תתקשר לאבא\"}}";
-        e.appTools.add(new String[]{"com.moovidos", "מובידוס", "[" + good + "," + other + "," + say + "]"});
+        e.appTools.add(new String[]{"com.example.taxi", "מוניות", "[" + good + "," + other + "," + say + "]"});
         Brain b = new Brain(e);
-        Reply r = b.handle("מתי האוטובוס הבא בתחנה המרכזית");
-        assertEquals("intent:#Intent;action=x.STOP;package=com.moovidos;S.stop=%D7%AA%D7%97%D7%A0%D7%94%20%D7%94%D7%9E%D7%A8%D7%9B%D7%96%D7%99%D7%AA;end",
+        Reply r = b.handle("תזמין מונית לבית החולים");
+        assertEquals("intent:#Intent;action=x.ORDER;package=com.example.taxi;S.to=%D7%91%D7%99%D7%AA%20%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D;end",
                 act(r, Action.INTENT).arg);
         assertEquals("לא הבנתי", b.handle("תפתח גנב").title);
         assertEquals("לא הבנתי", b.handle("תגיד משהו").title);
         boolean logged = false;
-        for (String l : e.log) logged |= l.contains("חייב להיות לחבילה com.moovidos");
+        for (String l : e.log) logged |= l.contains("חייב להיות לחבילה com.example.taxi");
         assertTrue(e.log.toString(), logged);
     }
 

@@ -473,6 +473,12 @@ final class Actions {
             return viewUri(coords ? "https://waze.com/ul?ll=" + dest.replace(" ", "") + "&navigate=yes"
                     : "https://waze.com/ul?q=" + q + "&navigate=yes").setPackage(pkg);
         }
+        if (NavApps.MOOVIDOS.equals(pkg)) {
+            // moovidos://route (INTENT_API.md של מובידוס, §2): מוצא ויעד - "lat,lon" או טקסט; בלי from - מהמיקום הנוכחי
+            String to = d.length == 2 ? d[0] + "," + d[1] : dest;
+            String fr = from.isEmpty() ? "" : "from=" + Uri.encode(o.length == 2 ? o[0] + "," + o[1] : from) + "&";
+            return viewUri("moovidos://route?" + fr + "to=" + Uri.encode(to)).setPackage(pkg);
+        }
         if (NavApps.MOOVIT.equals(pkg)) {
             // https://moovit.com/developers/deeplinking/ - בלי קואורדינטות נפתחת המפה במיקום הנוכחי
             StringBuilder u = new StringBuilder("moovit://directions?");

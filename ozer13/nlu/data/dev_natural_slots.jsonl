@@ -1,0 +1,157 @@
+{"id": "DN0004", "text": "תגידי לי מתי מגיע הארבעים ושמונה לתחנה של רחוב יפו", "intent": "GET_DEPARTURES", "slots": {"line": "48", "stop": "רחוב יפו"}}
+{"id": "DN0005", "text": "עוד כמה זמן מגיע 13 לתחנה פה", "intent": "GET_DEPARTURES", "slots": {"line": "13", "stop": "@HERE"}}
+{"id": "DN0006", "text": "מתי יוצא האוטובוס הבא מקריית הממשלה", "intent": "GET_DEPARTURES", "slots": {"stop": "קריית הממשלה"}}
+{"id": "DN0007", "text": "תבדוק מתי עובר קו אחת עשרה בגבעת שאול", "intent": "GET_DEPARTURES", "slots": {"line": "11", "stop": "גבעת שאול"}}
+{"id": "DN0008", "text": "יש אוטובוס בקרוב מהתחנה הזאת?", "intent": "GET_DEPARTURES", "slots": {"stop": "@HERE"}}
+{"id": "DN0009", "text": "מה זמני היציאה בתחנה 21456", "intent": "GET_DEPARTURES", "slots": {"stop_code": "21456"}}
+{"id": "DN0010", "text": "מתי 39 מגיע לכיכר השבת", "intent": "GET_DEPARTURES", "slots": {"line": "39", "stop": "כיכר השבת"}}
+{"id": "DN0011", "text": "שלושת האוטובוסים הבאים מהשוק", "intent": "GET_DEPARTURES", "slots": {"count": "3", "stop": "השוק"}}
+{"id": "DN0012", "text": "האוטובוס הבא לכיוון רמות מתי יוצא", "intent": "GET_DEPARTURES", "slots": {"direction": "רמות"}}
+{"id": "DN0013", "text": "מתי יש 5א מבר אילן", "intent": "GET_DEPARTURES", "slots": {"line": "5א", "stop": "בר אילן"}}
+{"id": "DN0014", "text": "תגיד לי מתי יש 74 אחרי שמונה בבוקר מגאולה", "intent": "GET_DEPARTURES", "slots": {"line": "74", "time": "08:00", "stop": "גאולה"}}
+{"id": "DN0015", "text": "מתי הקו הזה מגיע לפה", "intent": "GET_DEPARTURES", "slots": {"line": "@CONTEXT", "stop": "@HERE"}}
+{"id": "DN0016", "text": "מתי מגיע הקו הבא לתחנה שלי", "intent": "GET_DEPARTURES", "slots": {"stop": "@HERE"}}
+{"id": "DN0017", "text": "האם 66 כבר עבר בתחנה של הדואר", "intent": "GET_DEPARTURES", "slots": {"line": "66", "stop": "הדואר", "realtime": true}}
+{"id": "DN0018", "text": "מתי יוצא קו שלושים ושתיים א מנווה יעקב מחר בבוקר", "intent": "GET_DEPARTURES", "slots": {"line": "32א", "stop": "נווה יעקב", "date": "tomorrow"}}
+{"id": "DN0019", "text": "כמה זמן עד ש-71 מגיע", "intent": "GET_DEPARTURES", "slots": {"line": "71"}}
+{"id": "DN0020", "text": "מתי האוטובוס של שבע ורבע יוצא מהתחנה המרכזית", "intent": "GET_DEPARTURES", "slots": {"time": "7:15", "stop": "התחנה המרכזית"}}
+{"id": "DN0021", "text": "תראי לי את היציאות הקרובות בתחנה בהר הצופים", "intent": "GET_DEPARTURES", "slots": {"stop": "הר הצופים"}}
+{"id": "DN0022", "text": "מתי מגיע 25 לכיוון גילה בתחנת דרך חברון", "intent": "GET_DEPARTURES", "slots": {"line": "25", "direction": "גילה", "stop": "דרך חברון"}}
+{"id": "DN0023", "text": "איזה אוטובוסים יוצאים עכשיו מהקניון", "intent": "GET_DEPARTURES", "slots": {"stop": "הקניון"}}
+{"id": "DN0024", "text": "איך אני מגיעה מהמשרד לגן סאקר", "intent": "FIND_ROUTE", "slots": {"from": "המשרד", "to": "גן סאקר"}}
+{"id": "DN0025", "text": "תמצאי לי דרך להגיע לשערי צדק עד תשע", "intent": "FIND_ROUTE", "slots": {"to": "שערי צדק", "time": "9:00", "arrive_by": true}}
+{"id": "DN0026", "text": "איך נוסעים מתל אביב לבית שמש בתחבורה ציבורית", "intent": "FIND_ROUTE", "slots": {"from": "תל אביב", "to": "בית שמש"}}
+{"id": "DN0027", "text": "מה הדרך הכי טובה לחזור הביתה", "intent": "FIND_ROUTE", "slots": {"to": "@HOME"}}
+{"id": "DN0028", "text": "אני צריך להגיע לרחוב הנביאים 12", "intent": "FIND_ROUTE", "slots": {"to": "רחוב הנביאים 12"}}
+{"id": "DN0029", "text": "איך להגיע לקניון הדר מכאן", "intent": "FIND_ROUTE", "slots": {"to": "קניון הדר", "from": "@HERE"}}
+{"id": "DN0030", "text": "תכנן לי נסיעה מחר בשמונה בבוקר מגילה לעין כרם", "intent": "FIND_ROUTE", "slots": {"date": "tomorrow", "time": "08:00", "from": "גילה", "to": "עין כרם"}}
+{"id": "DN0031", "text": "באיזה אוטובוס מגיעים להר הצופים", "intent": "FIND_ROUTE", "slots": {"to": "הר הצופים"}}
+{"id": "DN0032", "text": "אני רוצה לצאת מהבית בשבע ולהגיע לעבודה", "intent": "FIND_ROUTE", "slots": {"from": "@HOME", "time": "7:00", "to": "@WORK"}}
+{"id": "DN0033", "text": "איך מגיעים מהתחנה המרכזית לכותל", "intent": "FIND_ROUTE", "slots": {"from": "התחנה המרכזית", "to": "הכותל"}}
+{"id": "DN0034", "text": "מסלול לתיאטרון ירושלים", "intent": "FIND_ROUTE", "slots": {"to": "תיאטרון ירושלים"}}
+{"id": "DN0035", "text": "איך אני חוזר מהעבודה הביתה", "intent": "FIND_ROUTE", "slots": {"from": "@WORK", "to": "@HOME"}}
+{"id": "DN0036", "text": "תראה לי איך מגיעים לנתניה ביום שישי", "intent": "FIND_ROUTE", "slots": {"to": "נתניה", "date": "fri"}}
+{"id": "DN0037", "text": "אני צריכה להיות בהדסה עין כרם בעשר", "intent": "FIND_ROUTE", "slots": {"to": "הדסה עין כרם", "time": "10:00", "arrive_by": true}}
+{"id": "DN0038", "text": "איך מגיעים מרמות לגבעת רם לפני שמונה בבוקר", "intent": "FIND_ROUTE", "slots": {"from": "רמות", "to": "גבעת רם", "time": "08:00", "arrive_by": true}}
+{"id": "DN0039", "text": "כמה זמן לוקח להגיע לבני ברק", "intent": "FIND_ROUTE", "slots": {"to": "בני ברק"}}
+{"id": "DN0040", "text": "תפתח במובידוס מסלול לטדי", "intent": "FIND_ROUTE", "slots": {"to": "טדי", "display": "screen"}}
+{"id": "DN0041", "text": "איך מגיעים ממלחה לממילא", "intent": "FIND_ROUTE", "slots": {"from": "מלחה", "to": "ממילא"}}
+{"id": "DN0042", "text": "יש אוטובוס ישיר לים המלח?", "intent": "FIND_ROUTE", "slots": {"to": "ים המלח"}}
+{"id": "DN0043", "text": "איך מגיעים לבית החולים שערי צדק מתחנת הרכבת יצחק נבון", "intent": "FIND_ROUTE", "slots": {"to": "בית החולים שערי צדק", "from": "תחנת הרכבת יצחק נבון"}}
+{"id": "DN0044", "text": "איפה התחנה הכי קרובה אליי", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "DN0045", "text": "יש פה תחנת אוטובוס?", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "DN0046", "text": "תחנות ליד שוק הכרמל", "intent": "NEARBY_STOPS", "slots": {"place": "שוק הכרמל"}}
+{"id": "DN0047", "text": "איזה תחנות יש ליד הבית שלי", "intent": "NEARBY_STOPS", "slots": {"place": "@HOME"}}
+{"id": "DN0048", "text": "מה התחנה הקרובה לגן הפעמון", "intent": "NEARBY_STOPS", "slots": {"place": "גן הפעמון"}}
+{"id": "DN0049", "text": "תראי לי תחנות באזור של קניון מלחה", "intent": "NEARBY_STOPS", "slots": {"place": "קניון מלחה"}}
+{"id": "DN0050", "text": "איפה עוצר אוטובוס בסביבת הכנסת", "intent": "NEARBY_STOPS", "slots": {"place": "הכנסת"}}
+{"id": "DN0051", "text": "תחנות קרובות", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "DN0052", "text": "אני ליד מוזיאון ישראל איפה התחנה הכי קרובה", "intent": "NEARBY_STOPS", "slots": {"place": "מוזיאון ישראל"}}
+{"id": "DN0053", "text": "איפה אפשר לתפוס אוטובוס פה בסביבה", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "DN0054", "text": "איפה נמצאת תחנת שבטי ישראל", "intent": "SEARCH_STOP", "slots": {"stop": "שבטי ישראל"}}
+{"id": "DN0055", "text": "תמצאי לי את התחנה של בית הדפוס", "intent": "SEARCH_STOP", "slots": {"stop": "בית הדפוס"}}
+{"id": "DN0056", "text": "חפש תחנה 3847", "intent": "SEARCH_STOP", "slots": {"stop_code": "3847"}}
+{"id": "DN0057", "text": "מה הקוד של תחנת המשביר", "intent": "SEARCH_STOP", "slots": {"stop": "המשביר"}}
+{"id": "DN0058", "text": "תפתח את התחנה ברחוב אגריפס במובידוס", "intent": "SEARCH_STOP", "slots": {"stop": "רחוב אגריפס", "display": "screen"}}
+{"id": "DN0059", "text": "איפה התחנה שנקראת צומת פת", "intent": "SEARCH_STOP", "slots": {"stop": "צומת פת"}}
+{"id": "DN0060", "text": "אני מחפשת את תחנת קרן היסוד", "intent": "SEARCH_STOP", "slots": {"stop": "קרן היסוד"}}
+{"id": "DN0061", "text": "איפה זה תחנה מספר אחת שתיים שלוש ארבע", "intent": "SEARCH_STOP", "slots": {"stop_code": "1234"}}
+{"id": "DN0062", "text": "לאן נוסע קו 18", "intent": "LINE_INFO", "slots": {"line": "18"}}
+{"id": "DN0063", "text": "האם 32 עובר ליד הכנסת", "intent": "LINE_INFO", "slots": {"line": "32", "via": "הכנסת"}}
+{"id": "DN0064", "text": "באיזה תחנות עוצר שבעים ושלוש", "intent": "LINE_INFO", "slots": {"line": "73"}}
+{"id": "DN0065", "text": "מה המסלול של קו מאה ושבע", "intent": "LINE_INFO", "slots": {"line": "107"}}
+{"id": "DN0066", "text": "קו 6 מגיע לקניון מלחה?", "intent": "LINE_INFO", "slots": {"line": "6", "via": "קניון מלחה"}}
+{"id": "DN0067", "text": "איזה כיוונים יש לקו הזה", "intent": "LINE_INFO", "slots": {"line": "@CONTEXT"}}
+{"id": "DN0068", "text": "תראה לי את התחנות של 480 לכיוון תל אביב", "intent": "LINE_INFO", "slots": {"line": "480", "direction": "תל אביב"}}
+{"id": "DN0069", "text": "האם הקו עובר דרך רחוב הנביאים", "intent": "LINE_INFO", "slots": {"via": "רחוב הנביאים"}}
+{"id": "DN0070", "text": "מתי יוצא האוטובוס האחרון של 19", "intent": "LINE_SCHEDULE", "slots": {"which": "last", "line": "19"}}
+{"id": "DN0071", "text": "מאיזה שעה מתחיל קו 3 בבוקר", "intent": "LINE_SCHEDULE", "slots": {"which": "first", "line": "3"}}
+{"id": "DN0072", "text": "מה לוח הזמנים של קו 21 ביום ראשון", "intent": "LINE_SCHEDULE", "slots": {"which": "all", "line": "21", "date": "sun"}}
+{"id": "DN0073", "text": "עד מתי עובד קו 1 במוצאי שבת", "intent": "LINE_SCHEDULE", "slots": {"which": "last", "line": "1", "date": "sat"}}
+{"id": "DN0074", "text": "מתי הראשון של 56 מהר חומה", "intent": "LINE_SCHEDULE", "slots": {"which": "first", "line": "56", "stop": "הר חומה"}}
+{"id": "DN0075", "text": "כל כמה זמן יש 12", "intent": "LINE_SCHEDULE", "slots": {"which": "all", "line": "12"}}
+{"id": "DN0076", "text": "תראי לי את כל הזמנים של קו 9 מחר", "intent": "LINE_SCHEDULE", "slots": {"which": "all", "line": "9", "date": "tomorrow"}}
+{"id": "DN0077", "text": "מתי האוטובוס האחרון הלילה לגילה", "intent": "LINE_SCHEDULE", "slots": {"which": "last", "date": "today", "direction": "גילה"}}
+{"id": "DN0078", "text": "תחייג למוקד של התחנה הזאת", "intent": "TRANSIT_DIAL", "slots": {"stop": "@HERE"}}
+{"id": "DN0079", "text": "תתקשר לבירור קווים בתחנה 12345", "intent": "TRANSIT_DIAL", "slots": {"stop_code": "12345"}}
+{"id": "DN0080", "text": "אני רוצה לשמוע בטלפון מתי מגיע 15 לתחנה של קרן היסוד", "intent": "TRANSIT_DIAL", "slots": {"line": "15", "stop": "קרן היסוד"}}
+{"id": "DN0081", "text": "חייג לתחנת השוק", "intent": "TRANSIT_DIAL", "slots": {"stop": "השוק"}}
+{"id": "DN0082", "text": "תחייגי למידע קולי על קו 7", "intent": "TRANSIT_DIAL", "slots": {"line": "7"}}
+{"id": "DN0083", "text": "תתקשר לתחנה פה לשמוע זמנים", "intent": "TRANSIT_DIAL", "slots": {"stop": "@HERE"}}
+{"id": "DN0084", "text": "תפתחי לי את הוואטסאפ", "intent": "OPEN_APP", "slots": {"app": "whatsapp"}}
+{"id": "DN0085", "text": "תכנס למובידוס", "intent": "OPEN_APP", "slots": {"app": "moovidos"}}
+{"id": "DN0086", "text": "פתח את היומן שלי", "intent": "OPEN_APP", "slots": {"app": "calendar"}}
+{"id": "DN0087", "text": "אני רוצה את המצלמה", "intent": "OPEN_APP", "slots": {"app": "camera"}}
+{"id": "DN0088", "text": "תפעיל את ווייז", "intent": "OPEN_APP", "slots": {"app": "waze"}}
+{"id": "DN0089", "text": "תפתח את אפליקציית הבנק", "intent": "OPEN_APP", "slots": {"app": "הבנק"}}
+{"id": "DN0090", "text": "תתקשרי לאמא", "intent": "MAKE_CALL", "slots": {"contact": "אמא"}}
+{"id": "DN0091", "text": "חייג ליעקב כהן", "intent": "MAKE_CALL", "slots": {"contact": "יעקב כהן"}}
+{"id": "DN0092", "text": "תוציא שיחה ל-052-6667788", "intent": "MAKE_CALL", "slots": {"phone": "0526667788"}}
+{"id": "DN0093", "text": "תתקשר לאחותי בבקשה", "intent": "MAKE_CALL", "slots": {"contact": "אחותי"}}
+{"id": "DN0094", "text": "התקשר לרב פרידמן", "intent": "MAKE_CALL", "slots": {"contact": "הרב פרידמן"}}
+{"id": "DN0095", "text": "תצלצל הביתה", "intent": "MAKE_CALL", "slots": {"contact": "@HOME"}}
+{"id": "DN0096", "text": "אני צריך לדבר עם החשמלאי", "intent": "MAKE_CALL", "slots": {"contact": "החשמלאי"}}
+{"id": "DN0097", "text": "תחייג אפס חמש שתיים שלוש ארבע חמש שש שבע שמונה תשע", "intent": "MAKE_CALL", "slots": {"phone": "0523456789"}}
+{"id": "DN0098", "text": "תשלחי לאבא הודעה שאני אאחר קצת", "intent": "SEND_SMS", "slots": {"contact": "אבא", "message": "אני אאחר קצת"}}
+{"id": "DN0099", "text": "תכתוב ליוסי שהפגישה נדחתה", "intent": "SEND_SMS", "slots": {"contact": "יוסי", "message": "הפגישה נדחתה"}}
+{"id": "DN0100", "text": "שלח הודעה לרחל: תבואי מוקדם", "intent": "SEND_SMS", "slots": {"contact": "רחל", "message": "תבואי מוקדם"}}
+{"id": "DN0101", "text": "תודיע לשכן שהחבילה אצלי", "intent": "SEND_SMS", "slots": {"contact": "השכן", "message": "החבילה אצלי"}}
+{"id": "DN0102", "text": "תשלח למשה את המילים אני בחוץ", "intent": "SEND_SMS", "slots": {"contact": "משה", "message": "אני בחוץ"}}
+{"id": "DN0103", "text": "סמס לאשתי אני בדרך הביתה", "intent": "SEND_SMS", "slots": {"contact": "אשתי", "message": "אני בדרך הביתה"}}
+{"id": "DN0104", "text": "תשלח הודעה ל-054-1112233 שאני מחכה בכניסה", "intent": "SEND_SMS", "slots": {"phone": "0541112233", "message": "אני מחכה בכניסה"}}
+{"id": "DN0105", "text": "תעדכן את הבוס שאני חולה היום", "intent": "SEND_SMS", "slots": {"contact": "הבוס", "message": "אני חולה היום"}}
+{"id": "DN0106", "text": "תעירי אותי מחר בחמש וחצי", "intent": "SET_ALARM", "slots": {"date": "tomorrow", "time": "5:30"}}
+{"id": "DN0107", "text": "שעון מעורר לשש ורבע בבוקר", "intent": "SET_ALARM", "slots": {"time": "06:15"}}
+{"id": "DN0108", "text": "תעמיד לי שעון ל-7:45", "intent": "SET_ALARM", "slots": {"time": "7:45"}}
+{"id": "DN0109", "text": "תעיר אותי בעוד עשרים דקות", "intent": "SET_ALARM", "slots": {"in": "1200"}}
+{"id": "DN0110", "text": "השכמה ביום שני בשש", "intent": "SET_ALARM", "slots": {"date": "mon", "time": "6:00"}}
+{"id": "DN0111", "text": "תכווני לי שעון לשבע", "intent": "SET_ALARM", "slots": {"time": "7:00"}}
+{"id": "DN0112", "text": "תזכירי לי מחר לקנות מתנה לאמא", "intent": "SET_REMINDER", "slots": {"date": "tomorrow", "task": "לקנות מתנה לאמא"}}
+{"id": "DN0113", "text": "תזכיר לי בעוד שעה להוציא את העוגה מהתנור", "intent": "SET_REMINDER", "slots": {"in": "3600", "task": "להוציא את העוגה מהתנור"}}
+{"id": "DN0114", "text": "שלא אשכח לשלם ארנונה ביום חמישי", "intent": "SET_REMINDER", "slots": {"task": "לשלם ארנונה", "date": "thu"}}
+{"id": "DN0115", "text": "תזכורת בשמונה בערב להתקשר לסבתא", "intent": "SET_REMINDER", "slots": {"time": "20:00", "task": "להתקשר לסבתא"}}
+{"id": "DN0116", "text": "תזכיר לי שיש לי תור לרופא שיניים בשלוש", "intent": "SET_REMINDER", "slots": {"time": "3:00", "task": "יש לי תור לרופא שיניים"}}
+{"id": "DN0117", "text": "תוסיף תזכורת לאסוף את הכביסה מהניקוי היבש", "intent": "SET_REMINDER", "slots": {"task": "לאסוף את הכביסה מהניקוי היבש"}}
+{"id": "DN0118", "text": "אני צריך שתזכיר לי לקחת את התרופה בעשר בלילה", "intent": "SET_REMINDER", "slots": {"task": "לקחת את התרופה", "time": "22:00"}}
+{"id": "DN0119", "text": "תזכיר לי על הפגישה עם המנהל מחר בתשע", "intent": "SET_REMINDER", "slots": {"task": "הפגישה עם המנהל", "date": "tomorrow", "time": "9:00"}}
+{"id": "DN0120", "text": "טיימר לעשרים דקות", "intent": "SET_TIMER", "slots": {"duration": "1200"}}
+{"id": "DN0121", "text": "תפעילי טיימר של שלוש דקות וחצי", "intent": "SET_TIMER", "slots": {"duration": "210"}}
+{"id": "DN0122", "text": "שים טיימר לשעה ורבע", "intent": "SET_TIMER", "slots": {"duration": "4500"}}
+{"id": "DN0123", "text": "תספור לי ארבעים וחמש שניות", "intent": "SET_TIMER", "slots": {"duration": "45"}}
+{"id": "DN0124", "text": "טיימר 90 שניות", "intent": "SET_TIMER", "slots": {"duration": "90"}}
+{"id": "DN0125", "text": "תכוון טיימר לחצי שעה", "intent": "SET_TIMER", "slots": {"duration": "1800"}}
+{"id": "DN0126", "text": "כמה השעה עכשיו", "intent": "GET_TIME_DATE", "slots": {"what": "time"}}
+{"id": "DN0127", "text": "איזה תאריך היום", "intent": "GET_TIME_DATE", "slots": {"what": "date", "date": "today"}}
+{"id": "DN0128", "text": "מה התאריך העברי היום", "intent": "GET_TIME_DATE", "slots": {"what": "hebrew_date", "date": "today"}}
+{"id": "DN0129", "text": "איזה יום יוצא שלושים בדצמבר", "intent": "GET_TIME_DATE", "slots": {"what": "weekday", "date": "2026-12-30"}}
+{"id": "DN0130", "text": "מה השעה", "intent": "GET_TIME_DATE", "slots": {"what": "time"}}
+{"id": "DN0131", "text": "תדליקי את הוויפי", "intent": "TOGGLE_WIFI", "slots": {"state": "on"}}
+{"id": "DN0132", "text": "תנתק את האינטרנט האלחוטי", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}}
+{"id": "DN0133", "text": "וויי פיי כבוי בבקשה", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}}
+{"id": "DN0134", "text": "תחבר אותי לווייפיי", "intent": "TOGGLE_WIFI", "slots": {"state": "on"}}
+{"id": "DN0135", "text": "תפעיל בלוטוס", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "on"}}
+{"id": "DN0136", "text": "תכבי את הבלוטות'", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}}
+{"id": "DN0137", "text": "חבר את האוזניות בבלוטוס", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "on"}}
+{"id": "DN0138", "text": "בטל בלוטוס", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}}
+{"id": "DN0139", "text": "תגבירי קצת", "intent": "SET_VOLUME", "slots": {"vol_dir": "up"}}
+{"id": "DN0140", "text": "תוריד את הווליום לעשרים אחוז", "intent": "SET_VOLUME", "slots": {"vol_dir": "set", "level": "20"}}
+{"id": "DN0141", "text": "תשתיק את הטלפון", "intent": "SET_VOLUME", "slots": {"vol_dir": "mute"}}
+{"id": "DN0142", "text": "תעביר למצב רטט", "intent": "SET_VOLUME", "slots": {"vol_dir": "vibrate"}}
+{"id": "DN0143", "text": "צלצול על מקסימום", "intent": "SET_VOLUME", "slots": {"vol_dir": "max", "stream": "ring"}}
+{"id": "DN0144", "text": "יותר חלש המוזיקה", "intent": "SET_VOLUME", "slots": {"vol_dir": "down", "stream": "media"}}
+{"id": "DN0145", "text": "תדליק פנס", "intent": "FLASHLIGHT", "slots": {"state": "on"}}
+{"id": "DN0146", "text": "תכבי את הפנס", "intent": "FLASHLIGHT", "slots": {"state": "off"}}
+{"id": "DN0147", "text": "פנס בבקשה", "intent": "FLASHLIGHT", "slots": {}}
+{"id": "DN0148", "text": "תני אור", "intent": "FLASHLIGHT", "slots": {"state": "on"}}
+{"id": "DN0149", "text": "מה מזג האוויר מחר בצפת", "intent": "WEATHER_QUERY", "slots": {"when": "tomorrow", "place": "צפת"}}
+{"id": "DN0150", "text": "יהיה גשם היום?", "intent": "WEATHER_QUERY", "slots": {"when": "today"}}
+{"id": "DN0151", "text": "כמה מעלות בחוץ עכשיו", "intent": "WEATHER_QUERY", "slots": {"when": "now"}}
+{"id": "DN0152", "text": "מה התחזית לסוף השבוע באילת", "intent": "WEATHER_QUERY", "slots": {"when": "weekend", "place": "אילת"}}
+{"id": "DN0153", "text": "קר בלילה בירושלים?", "intent": "WEATHER_QUERY", "slots": {"when": "tonight", "place": "ירושלים"}}
+{"id": "DN0154", "text": "איך מזג האוויר בטבריה ביום שלישי", "intent": "WEATHER_QUERY", "slots": {"place": "טבריה", "when": "tue"}}
+{"id": "DN0155", "text": "תחפשי לי מתכון לפשטידת ירקות", "intent": "WEB_SEARCH", "slots": {"query": "מתכון לפשטידת ירקות"}}
+{"id": "DN0156", "text": "תגגל מי המציא את הטלפון", "intent": "WEB_SEARCH", "slots": {"query": "מי המציא את הטלפון"}}
+{"id": "DN0157", "text": "מה הבירה של אוסטרליה", "intent": "WEB_SEARCH", "slots": {"query": "מה הבירה של אוסטרליה"}}
+{"id": "DN0158", "text": "חפש באינטרנט שעות פתיחה של הבנק", "intent": "WEB_SEARCH", "slots": {"query": "שעות פתיחה של הבנק"}}
+{"id": "DN0159", "text": "תבדוק בגוגל כמה זמן מבשלים אורז", "intent": "WEB_SEARCH", "slots": {"query": "כמה זמן מבשלים אורז"}}
+{"id": "DN0160", "text": "איך קוראים לנשיא של צרפת", "intent": "WEB_SEARCH", "slots": {"query": "איך קוראים לנשיא של צרפת"}}
