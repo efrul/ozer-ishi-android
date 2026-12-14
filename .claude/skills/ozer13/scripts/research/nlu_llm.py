@@ -5,7 +5,10 @@
 constrained: הפענוח מוגבל לשמות הכישורים (ו-oos) - המודל רק בוחר, לא כותב חופשי. DictaLM-3.0 בלי זה ענה במשפט עברי
 ב-503 מתוך 554 בקשות ("אני...", "כמובן..."), כך שנמדד הפורמט ולא ההבנה. בטלפון: ORT GenAI תומך בפענוח מוגבל.
 tools: כל כישור הוא כלי (function) בתבנית השיחה של המודל עצמו (tools=..., ‏<tool_call> של Qwen/DictaLM) - הפורמט שהמודל
-אומן עליו. בלי קריאה לכלי (תשובה בטקסט) = לא הבנתי. עוצרים ברגע ששם הכלי נכתב.
+אומן עליו. בלי קריאה לכלי (תשובה בטקסט) = לא הבנתי. עד 64 טוקנים; עוצרים ברגע ששם הכלי נכתב. DictaLM-3.0 כותב קודם
+משפט בעברית ("אני אעזור לך להגדיר התראה...") ורק אחריו <tool_call> - לכן אין לעצור על טקסט.
+tools-forced: כמו tools, אבל תחילת התשובה כבר כתובה ('<tool_call>' ואז '{"name": "'), ויש כלי oos ל"אין כישור כזה":
+המודל רק משלים את השם - בלי המשפט שלפני, כך שזה מהיר כמו constrained. כך גם היה רץ בטלפון.
 NLU_BF16=1 בסביבה: המודל ב-bf16 (חצי זיכרון, ובמעבד עם AMX - מהיר יותר).
 המודל מקבל רשימת כישורים (שם + תיאור באנגלית + דוגמה בעברית) ומחזיר שם אחד, או oos. פענוח חמדני (greedy).
 הזמן נמדד על המעבד הזה (לא טלפון), עם שמירת החלק הקבוע של ההנחיה (prefix cache).
@@ -65,26 +68,32 @@ TOOLS_SYSTEM = ("You are an offline Hebrew voice assistant on an Android phone. 
                 "stocks, currency...), do not call a function: answer in one short Hebrew sentence.")
 
 
-def build_tools(examples):
+FORCED_SYSTEM = ("You are an offline Hebrew voice assistant on an Android phone. For each user request, call exactly one "
+                 "function: the one that does it. If no function fits (weather, news, email, smart home, ordering, jokes, "
+                 "chit-chat, music by name, stocks, currency...), call oos.")
+FORCED_START = '<tool_call>\n{"name": "'
+
+
+def build_tools(examples, with_oos=False):
     """כישור = כלי בלי פרמטרים: כאן נמדד רק הניתוב (איזה כלי), לא חילוץ הפרטים."""
+    items = list(DESC.items()) + ([("oos", "the request is something no other function can do: say it is not supported")]
+                                  if with_oos else [])
     return [{"type": "function", "function": {
         "name": lab, "description": d + (f" (e.g. {examples[lab]})" if lab in examples else ""),
-        "parameters": {"type": "object", "properties": {}}}} for lab, d in DESC.items()]
+        "parameters": {"type": "object", "properties": {}}}} for lab, d in items]
 
 
 NAME_RE = re.compile(r'"name"\s*:\s*"([^"]*)"')
 
 
-def tool_stop(tok, n0):
-    """לעצור כשהשם של הכלי נכתב, או מיד כשברור שהתשובה היא טקסט ולא קריאה לכלי."""
+def tool_stop(tok, n0, forced):
+    """לעצור כשהשם של הכלי נכתב (במאולץ: כשנסגרו המירכאות שאחרי השם)."""
     from transformers import StoppingCriteria
 
     class Stop(StoppingCriteria):
         def __call__(self, input_ids, scores, **kw):
-            txt = tok.decode(input_ids[0, n0:], skip_special_tokens=False).lstrip()
-            done = bool(NAME_RE.search(txt)) or (len(txt) >= 2 and not (
-                txt.startswith("<tool_call>") or "<tool_call>".startswith(txt) or txt.startswith("{")))
-            return torch.tensor([done])
+            txt = tok.decode(input_ids[0, n0:], skip_special_tokens=False)
+            return torch.tensor(['"' in txt if forced else bool(NAME_RE.search(txt))])
     return Stop()
 
 
@@ -168,7 +177,8 @@ def main():
     per_group = int(sys.argv[5]) if len(sys.argv) > 5 else 100
     ours_n = int(sys.argv[6]) if len(sys.argv) > 6 else 0  # 0 = כל ה-test שלנו
     mode_arg = sys.argv[7] if len(sys.argv) > 7 else ""
-    constrained, tools_mode = mode_arg == "constrained", mode_arg == "tools"
+    constrained, forced = mode_arg == "constrained", mode_arg == "tools-forced"
+    tools_mode = mode_arg == "tools" or forced
     torch.set_num_threads(4)
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(path)
@@ -199,13 +209,15 @@ def main():
         sample += rnd.sample(by[g], min(per_group, len(by[g])))
     tpl_kw = {}
     if tools_mode:
-        msgs = [{"role": "system", "content": TOOLS_SYSTEM}, {"role": "user", "content": "@@@"}]
-        tpl_kw["tools"] = build_tools(examples)
+        msgs = [{"role": "system", "content": FORCED_SYSTEM if forced else TOOLS_SYSTEM}, {"role": "user", "content": "@@@"}]
+        tpl_kw["tools"] = build_tools(examples, with_oos=forced)
     else:
         msgs = [{"role": "system", "content": build_prompt(examples)}, {"role": "user", "content": "@@@"}]
     full = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False, **tpl_kw)
     print(f"prompt prefix: {len(tok(full.split('@@@')[0], add_special_tokens=False)['input_ids'])} tokens", flush=True)
     pre, post = full.split("@@@")
+    if forced:
+        post += FORCED_START
     pre_ids = tok(pre, return_tensors="pt", add_special_tokens=False)["input_ids"]
     with torch.no_grad():
         # רק הלוגיטים של הטוקן האחרון: בלי זה נשמרת מטריצה של אורך ההנחיה x אוצר המילים
@@ -229,13 +241,17 @@ def main():
             n0 = ids.shape[1]
             gen_kw["prefix_allowed_tokens_fn"] = lambda b, x, n0=n0: sorted(trie.get(tuple(x[n0:].tolist()), eos_ids))
         if tools_mode:
-            gen_kw["stopping_criteria"] = [tool_stop(tok, ids.shape[1])]
+            gen_kw["stopping_criteria"] = [tool_stop(tok, ids.shape[1], forced)]
         t0 = time.time()
         with torch.no_grad():
-            out = model.generate(ids, past_key_values=copy.deepcopy(cache), max_new_tokens=24 if tools_mode else 8,
+            out = model.generate(ids, past_key_values=copy.deepcopy(cache), max_new_tokens=12 if forced else 64 if tools_mode else 8,
                                  do_sample=False, pad_token_id=tok.eos_token_id, **gen_kw)
         times.append(time.time() - t0)
-        if tools_mode:
+        if forced:
+            a = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=False).split('"')[0].strip()
+            raw.append(a)
+            preds.append(a if a in labels else "nu")
+        elif tools_mode:
             txt = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=False)
             m = NAME_RE.search(txt)
             a = m.group(1) if m else "text:" + "_".join(txt.split()[:2])
@@ -256,6 +272,7 @@ def main():
         f.write(HEADER + " זמן לבקשה (ms, מעבד שולחני, חציון) | פרמטרים |\n" + SEP + "---|---|\n")
         f.write(summarize("כללים - על אותו מדגם", [r["rules"] for r in sample], sample, " 0.4 | - |") + "\n")
         mode = ("zero-shot, מוגבל לשמות הכישורים" if constrained else
+                "zero-shot, קריאה מאולצת לכלי (כולל oos), בפורמט של המודל" if forced else
                 "zero-shot, קריאה לכלים בפורמט של המודל" if tools_mode else "zero-shot")
         if bf16:
             mode += ", bf16"
