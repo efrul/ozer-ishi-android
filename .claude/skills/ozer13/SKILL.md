@@ -81,6 +81,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `references/gemini.md` | עיצוב החלון המהיר, הצעות לפי מסך, אוזניות, מצב שיחה, כרטיסי פעולה |
 | `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי"; איך מגיעים לקוד הישן בהיסטוריה |
 | `references/research/report.md` | תכנון: אינטגרציות (Tasker/MacroDroid/Automate, API, VIS), שכבת הבנה, קול, מודל במכשיר, רישוי, מפת דרכים |
+| `references/research/plan-perfect.md` | תוכנית מחקר העומק "מה יהפוך את העוזר למושלם" (14.12.2026): כרטיס ציון, סט מבחן עברי ומדידת המוח, השוואת שיטות הבנה (כללים, מסווג, embeddings, מודל שפה). לקרוא לפני עבודה על ההבנה או המשך המחקר |
 | `references/research/*.md` | הרשימות המפורטות של המחקר עם המקורות: `offline-voice-stack`, `skills-intents-architectures`, `on-device-llm-tool-calling`, `android-automation-interop`, `android-assistant-platform-apis` (גדולים - לחפש בהם עם grep) |
 
 ## לשמור את הסקיל מעודכן
