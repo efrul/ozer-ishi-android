@@ -64,7 +64,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | סקריפט | מה |
 |---|---|
 | `scripts/lint/check.sh [נתיבים]` | בדיקות javac בלי קומפילציה: לכידה בלמבדה, return חסר, משתנה כפול (tree-sitter), וגישה בין חבילות לשדה/שיטה שאינם public (`visibility.py`). מתקין tree-sitter אם חסר |
-| `scripts/lint/coretest.sh [מחלקות] \| --write-vocab` | בדיקות `core` ב-JVM מקומי (javac + JUnit; הספריות מ-Maven Central למטמון). `--write-vocab` כותב מחדש את `core/Vocab.java`. בדיקה זמנית: `EXTRA=/path/Probe.java`; טקסט עברי - מקובץ, לא ב-`-D` |
+| `scripts/lint/coretest.sh [מחלקות] \| --write-vocab` | בדיקות `core` ו-`nlu` ב-JVM מקומי (מהדר Kotlin, javac ו-JUnit; הספריות מ-Maven Central למטמון, כ-20 שניות). `--write-vocab` כותב מחדש את `core/Vocab.java`. בדיקה זמנית: `EXTRA=/path/Probe.java`; טקסט עברי - מקובץ, לא ב-`-D` |
 | `scripts/ci/watch.sh [sha] [ענף]` | ברקע בלבד: מחכה לריצה, מדווח על jobs, בסוף artifacts |
 | `scripts/ci/log.sh <run> <job> [regex]` | לוג job לקובץ + שורות שגיאה |
 | `scripts/ci/fetch.sh <run> <artifact> <תיקייה>` | הורדת artifact ופתיחה (ניסיונות חוזרים) |
