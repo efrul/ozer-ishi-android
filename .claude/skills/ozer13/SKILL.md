@@ -70,6 +70,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `scripts/design/palette.py <seed> <res> <lib>` | צבעי `brand_*` מצבע בסיס (TonalSpot 2021); הבסיס הנוכחי `#1E6F7A` |
 | `scripts/design/render.js <svg/html> <png>` | תצוגה מקדימה כ-PNG (Playwright) |
 | `scripts/research/urlcheck.py <report> <notes>` | כל קישור בדוח מחקר מופיע ברשימות |
+| `scripts/research/mteb_he.py <clone>` | ציוני עברית של מודלי embeddings מתוך שכפול חלקי של `embeddings-benchmark/results` (GitHub - עובד גם בלי Hugging Face) |
 | `scripts/research/origin.py <new-root> <old-dir>` | אילו קבצים הגיעו מ"עוזר אישי" (חלק השורות הזהות) והאם יש להם שורת `// מקור:`; איך לחלץ את הקוד הישן בלי קובצי העיצוב - בראש הסקריפט |
 
 ## הידע שנאסף
@@ -85,6 +86,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי"; איך מגיעים לקוד הישן בהיסטוריה |
 | `references/research/report.md` | תכנון: אינטגרציות (Tasker/MacroDroid/Automate, API, VIS), שכבת הבנה, קול, מודל במכשיר, רישוי, מפת דרכים |
 | `references/research/report-tools.md` | (14.12.2026) עמידות לניסוח ושגיאות, כלים נטענים בלי אימון (כרטיסי כלים), מאגרי פעולות, כללים מורכבים ("X חצי שעה אחרי Y"), רוט ופתקים, המלצות API למובידוס, סדר יישום. המקורות: `research/tools-understanding-automation.md` |
+| `references/research/hebrew-embedders.md` | (14.12.2026) מודל קל להשוואת משפטים בעברית: ציוני עברית מ-MTEB (`scripts/research/mteb_he.py`), מועמדים, ומה נשאר למדוד (צריך Hugging Face) |
 | `references/research/*.md` | הרשימות המפורטות של המחקר עם המקורות: `offline-voice-stack`, `skills-intents-architectures`, `on-device-llm-tool-calling`, `android-automation-interop`, `android-assistant-platform-apis` (גדולים - לחפש בהם עם grep) |
 
 ## לשמור את הסקיל מעודכן
