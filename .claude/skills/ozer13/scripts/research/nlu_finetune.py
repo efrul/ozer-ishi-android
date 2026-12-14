@@ -49,7 +49,9 @@ def main():
     for r in train:
         data += [(prefix + r["text"], li[r["label"]])] * (10 if r["src"] == "ozer" else 1)
     model = Clf(path, len(labels))
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    # ראש הסיווג חדש: קצב למידה גבוה פי 20 (בלי זה ההסתברויות שטוחות - ב-e5-small המקסימום היה 0.42)
+    opt = torch.optim.AdamW([{"params": model.enc.parameters(), "lr": lr},
+                             {"params": model.head.parameters(), "lr": lr * 20}], weight_decay=0.01)
     bs = 32
     steps = epochs * math.ceil(len(data) / bs)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, s / (0.06 * steps)) * max(0.0, (steps - s) / steps))
@@ -91,7 +93,7 @@ def main():
     params = sum(p.numel() for p in model.parameters()) / 1e6
     extra = f" {one_ms:.1f} | {params:.0f}M |"
     lines = [summarize(f"{name} מאומן", preds, test, extra)]
-    for th in (0.5, 0.8, 0.95):
+    for th in (0.3, 0.5, 0.8):
         lines.append(summarize(f"{name} מאומן, סף {th}", [p if c >= th else "nu" for p, c in zip(preds, conf)], test, extra))
         casc = [r["rules"] if r["rules"] != "nu" else (p if c >= th else "nu") for p, c, r in zip(preds, conf, test)]
         lines.append(summarize(f"כללים, ואז {name} מאומן (סף {th})", casc, test, extra))
