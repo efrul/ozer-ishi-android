@@ -1,9 +1,12 @@
 """שלב 2: מודל שפה קטן כמנתב כוונות (zero-shot, עם דוגמה עברית אחת לכל כישור מה-dev) - על מדגם מהמבחן.
 
 שימוש (venv עם torch, transformers):
-  python -I nlu_llm.py <תיקיית corpus> <תיקיית מודל> <שם בטבלה> <פלט.md> [גודל מדגם MASSIVE לכל קבוצה] [כמה מה-test שלנו; 0 = כולו] [constrained]
+  python -I nlu_llm.py <תיקיית corpus> <תיקיית מודל> <שם בטבלה> <פלט.md> [גודל מדגם MASSIVE לכל קבוצה] [כמה מה-test שלנו; 0 = כולו] [constrained|tools]
 constrained: הפענוח מוגבל לשמות הכישורים (ו-oos) - המודל רק בוחר, לא כותב חופשי. DictaLM-3.0 בלי זה ענה במשפט עברי
 ב-503 מתוך 554 בקשות ("אני...", "כמובן..."), כך שנמדד הפורמט ולא ההבנה. בטלפון: ORT GenAI תומך בפענוח מוגבל.
+tools: כל כישור הוא כלי (function) בתבנית השיחה של המודל עצמו (tools=..., ‏<tool_call> של Qwen/DictaLM) - הפורמט שהמודל
+אומן עליו. בלי קריאה לכלי (תשובה בטקסט) = לא הבנתי. עוצרים ברגע ששם הכלי נכתב.
+NLU_BF16=1 בסביבה: המודל ב-bf16 (חצי זיכרון, ובמעבד עם AMX - מהיר יותר).
 המודל מקבל רשימת כישורים (שם + תיאור באנגלית + דוגמה בעברית) ומחזיר שם אחד, או oos. פענוח חמדני (greedy).
 הזמן נמדד על המעבד הזה (לא טלפון), עם שמירת החלק הקבוע של ההנחיה (prefix cache).
 """
@@ -11,6 +14,7 @@ import collections
 import copy
 import os
 import random
+import re
 import sys
 import time
 
@@ -54,6 +58,34 @@ def build_prompt(examples):
         ex = examples.get(lab)
         lines.append(f"{lab}: {d}" + (f" (e.g. {ex})" if ex else ""))
     return "\n".join(lines)
+
+
+TOOLS_SYSTEM = ("You are an offline Hebrew voice assistant on an Android phone. For each user request, call the one function "
+                "that does it. If no function fits (weather, news, email, smart home, ordering, jokes, chit-chat, music by name, "
+                "stocks, currency...), do not call a function: answer in one short Hebrew sentence.")
+
+
+def build_tools(examples):
+    """כישור = כלי בלי פרמטרים: כאן נמדד רק הניתוב (איזה כלי), לא חילוץ הפרטים."""
+    return [{"type": "function", "function": {
+        "name": lab, "description": d + (f" (e.g. {examples[lab]})" if lab in examples else ""),
+        "parameters": {"type": "object", "properties": {}}}} for lab, d in DESC.items()]
+
+
+NAME_RE = re.compile(r'"name"\s*:\s*"([^"]*)"')
+
+
+def tool_stop(tok, n0):
+    """לעצור כשהשם של הכלי נכתב, או מיד כשברור שהתשובה היא טקסט ולא קריאה לכלי."""
+    from transformers import StoppingCriteria
+
+    class Stop(StoppingCriteria):
+        def __call__(self, input_ids, scores, **kw):
+            txt = tok.decode(input_ids[0, n0:], skip_special_tokens=False).lstrip()
+            done = bool(NAME_RE.search(txt)) or (len(txt) >= 2 and not (
+                txt.startswith("<tool_call>") or "<tool_call>".startswith(txt) or txt.startswith("{")))
+            return torch.tensor([done])
+    return Stop()
 
 
 def unpack_qat(model):
@@ -135,7 +167,8 @@ def main():
     corpus, path, name, out_md = sys.argv[1:5]
     per_group = int(sys.argv[5]) if len(sys.argv) > 5 else 100
     ours_n = int(sys.argv[6]) if len(sys.argv) > 6 else 0  # 0 = כל ה-test שלנו
-    constrained = len(sys.argv) > 7 and sys.argv[7] == "constrained"
+    mode_arg = sys.argv[7] if len(sys.argv) > 7 else ""
+    constrained, tools_mode = mode_arg == "constrained", mode_arg == "tools"
     torch.set_num_threads(4)
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(path)
@@ -143,7 +176,8 @@ def main():
     qc = getattr(AutoConfig.from_pretrained(path), "quantization_config", None) or {}
     qat = (qc.get("quant_method") if isinstance(qc, dict) else getattr(qc, "quant_method", None)) == "gemma"
     # מודל ארוז (QAT): הכול ב-bf16 - בחצי זיכרון, והמעבד הזה מכפיל bf16 בחומרה (AMX). שאר המודלים: fp32 כמו קודם
-    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16 if qat else torch.float32)
+    bf16 = qat or os.environ.get("NLU_BF16") == "1"
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16 if bf16 else torch.float32)
     model.eval()
     unpacked = unpack_qat(model)
     if unpacked:
@@ -163,9 +197,14 @@ def main():
             by[r["group"]].append(r)
     for g in ("yes", "part", "no"):
         sample += rnd.sample(by[g], min(per_group, len(by[g])))
-    system = build_prompt(examples)
-    msgs = [{"role": "system", "content": system}, {"role": "user", "content": "@@@"}]
-    full = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    tpl_kw = {}
+    if tools_mode:
+        msgs = [{"role": "system", "content": TOOLS_SYSTEM}, {"role": "user", "content": "@@@"}]
+        tpl_kw["tools"] = build_tools(examples)
+    else:
+        msgs = [{"role": "system", "content": build_prompt(examples)}, {"role": "user", "content": "@@@"}]
+    full = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False, **tpl_kw)
+    print(f"prompt prefix: {len(tok(full.split('@@@')[0], add_special_tokens=False)['input_ids'])} tokens", flush=True)
     pre, post = full.split("@@@")
     pre_ids = tok(pre, return_tensors="pt", add_special_tokens=False)["input_ids"]
     with torch.no_grad():
@@ -189,15 +228,24 @@ def main():
         if constrained:
             n0 = ids.shape[1]
             gen_kw["prefix_allowed_tokens_fn"] = lambda b, x, n0=n0: sorted(trie.get(tuple(x[n0:].tolist()), eos_ids))
+        if tools_mode:
+            gen_kw["stopping_criteria"] = [tool_stop(tok, ids.shape[1])]
         t0 = time.time()
         with torch.no_grad():
-            out = model.generate(ids, past_key_values=copy.deepcopy(cache), max_new_tokens=8, do_sample=False,
-                                 pad_token_id=tok.eos_token_id, **gen_kw)
+            out = model.generate(ids, past_key_values=copy.deepcopy(cache), max_new_tokens=24 if tools_mode else 8,
+                                 do_sample=False, pad_token_id=tok.eos_token_id, **gen_kw)
         times.append(time.time() - t0)
-        ans = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip().split()[0:1]
-        a = ans[0].strip(".,:;\"'`") if ans else ""
-        raw.append(a)
-        preds.append(a if a in labels else "nu")
+        if tools_mode:
+            txt = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=False)
+            m = NAME_RE.search(txt)
+            a = m.group(1) if m else "text:" + "_".join(txt.split()[:2])
+            raw.append(a)
+            preds.append(a if m and a in DESC else "nu")  # oos לא כלי; טקסט = לא הבנתי
+        else:
+            ans = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip().split()[0:1]
+            a = ans[0].strip(".,:;\"'`") if ans else ""
+            raw.append(a)
+            preds.append(a if a in labels else "nu")
         if i % 50 == 0:
             print(f"{i}/{len(sample)} {sum(times) / len(times):.2f}s/req", flush=True)
     ms = 1000 * sorted(times)[len(times) // 2]
@@ -207,7 +255,10 @@ def main():
         from nlu_data import HEADER, SEP
         f.write(HEADER + " זמן לבקשה (ms, מעבד שולחני, חציון) | פרמטרים |\n" + SEP + "---|---|\n")
         f.write(summarize("כללים - על אותו מדגם", [r["rules"] for r in sample], sample, " 0.4 | - |") + "\n")
-        mode = "zero-shot, מוגבל לשמות הכישורים" if constrained else "zero-shot"
+        mode = ("zero-shot, מוגבל לשמות הכישורים" if constrained else
+                "zero-shot, קריאה לכלים בפורמט של המודל" if tools_mode else "zero-shot")
+        if bf16:
+            mode += ", bf16"
         f.write(summarize(f"{name} ({mode})", preds, sample, f" {ms:.0f} | {params:.0f}M |") + "\n")
         casc = [r["rules"] if r["rules"] != "nu" else p for p, r in zip(preds, sample)]
         f.write(summarize(f"כללים, ואז {name}", casc, sample, f" {ms:.0f} | {params:.0f}M |") + "\n")
