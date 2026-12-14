@@ -20,6 +20,7 @@ public final class Brain {
     final KnowSkills know;
     final CommandSkills cmds;
     final ToolSkills tools;
+    final RuleSkills rules;
 
     // ---------- הקשר שיחה ----------
     Encyclopedia.Article article;
@@ -43,6 +44,9 @@ public final class Brain {
     /** כלי שמחכה לאישור (התשובה המוכנה), קובץ כלים לייבוא, וקובץ כלים למחיקה. */
     java.util.function.Supplier<Reply> pendingTool;
     String pendingImportName, pendingImportJson, pendingRemoveTool;
+    /** כלל אוטומציה שמחכה לאישור שמירה / מספר כלל למחיקה (0 = אין). */
+    Rules.Rule pendingRule;
+    int pendingRemoveRule;
 
     // ---------- מצבים ----------
     /** מצב רשימה/הכתבה: כל משפט = פריט/קטע. null כשהמצב כבוי. */
@@ -77,6 +81,7 @@ public final class Brain {
         know = new KnowSkills(this);
         cmds = new CommandSkills(this);
         tools = new ToolSkills(this);
+        rules = new RuleSkills(this);
     }
 
     private static final Pattern REPEAT_THAT = Pattern.compile(
@@ -146,6 +151,8 @@ public final class Brain {
         // כלים מקובץ שהמשתמש ייבא ואישר - כמו הפקודות שלו, לפני הכללים המובנים
         if ((mine = tools.manage(t)) != null) return mine;
         if ((mine = tools.handle(raw, t, false)) != null) return mine;
+        // כללי אוטומציה ("כש...", "חצי שעה אחרי ש...") - לפני התזכורות, כי הפעולה עצמה יכולה להיות "תזכיר לי..."
+        if ((mine = rules.handle(t)) != null) return mine;
         if (DICT_START.matcher(t).matches()) return plan.listStart(false, null, true);
         if ((m = LIST_START.matcher(t)).find()
                 && (m.group(1) != null || m.group(2) != null || !m.group(3).equals("רשימה") || m.group(4) == null && m.group(6) == null)) {
@@ -474,6 +481,8 @@ public final class Brain {
             }
             if (pendingImportJson != null) return tools.confirmImport(pendingImportName, pendingImportJson);
             if (pendingRemoveTool != null) return tools.confirmRemove(pendingRemoveTool);
+            if (pendingRule != null) return rules.confirm(pendingRule);
+            if (pendingRemoveRule != 0) return rules.confirmRemove(pendingRemoveRule);
             if (pendingDeleteCmd != null) {
                 Commands.remove(env, pendingDeleteCmd.id);
                 return new Reply("הפקודה \"" + pendingDeleteCmd.name() + "\" נמחקה.").icon("commands");
@@ -496,6 +505,8 @@ public final class Brain {
         pendingDeleteCmd = null;
         pendingTool = null;
         pendingImportName = pendingImportJson = pendingRemoveTool = null;
+        pendingRule = null;
+        pendingRemoveRule = 0;
         namingId = 0;
     }
 
@@ -507,7 +518,7 @@ public final class Brain {
     boolean hasPending() {
         return pendingCall != null || pendingSmsNumber != null || pendingNotifKey != null || pendingClearNotes
                 || pendingClearReminders || pendingDeleteCmd != null || pendingTool != null || pendingImportJson != null
-                || pendingRemoveTool != null;
+                || pendingRemoveTool != null || pendingRule != null || pendingRemoveRule != 0;
     }
 
     static Reply confirmCard(String question, String yes) {
@@ -650,6 +661,7 @@ public final class Brain {
                 + "• כינויים: \"תשמור את רחל כהן בתור אמא\" ואז \"תתקשר לאמא\"\n"
                 + "• פקודות שלי: \"כשאני אומר רדיו תפתח את אפליקציית הרדיו\", \"הפקודות שלי\", \"הפעל מאקרו לילה\"\n"
                 + "• כלים: קובץ כלים שנפתח עם העוזר מוסיף בקשות חדשות; \"הכלים שלי\"\n"
+                + "• כללים: \"כשהטלפון מתחיל להיטען, אחרי חצי שעה תזכיר לי לנתק\", \"כשמגיעה הודעה מאמא תקריא אותה\", \"הכללים שלי\"\n"
                 + "• חירום: \"חירום\" - הודעה עם המיקום לאיש הקשר שבהגדרות (רק באישור), וחיוג למד״א, משטרה וכבאות");
         r.title = "מה אפשר לבקש";
         r.icon = "help";

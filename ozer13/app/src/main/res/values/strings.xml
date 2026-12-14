@@ -108,6 +108,10 @@
     <string name="ch_ready_desc">התראה קבועה כשהעוזר נשאר מוכן ברקע</string>
     <string name="ch_updates">עדכונים</string>
     <string name="ch_updates_desc">גרסה חדשה של העוזר</string>
+    <string name="ch_rules">כללים</string>
+    <string name="ch_rules_desc">כלל שפעל כשהאפליקציה לא פתוחה ("כשהטלפון מתחיל להיטען…")</string>
+    <string name="rule_title">כלל %1$d: %2$s</string>
+    <string name="rule_tap">לחיצה - כדי לבצע</string>
     <string name="ready_text">לחיצה פותחת הקשבה</string>
     <string name="ready_listen">הקשבה</string>
 

@@ -46,6 +46,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | הגדרה | `sys/Prefs` + `ui/SettingsActivity` + `ozer13/README.md` |
 | ניווט / אפליקציית מפות | `core/NavApps` + `ui/Actions.navIntent` - קודם `references/navigation.md` |
 | פרוטוקול MacroDroid | `sys/Macro` + `macro_help` ב-strings + README |
+| כללי אוטומציה (טריגר חדש, פעולה מהאירוע) | `core/Rules` (פענוח, `matches`, `eventReply`), `core/RuleSkills`, ובאנדרואיד `sys/RuleRunner` (מקור האירוע) + `Core.automation`; `RulesTest`, README "כללים". טריגר חדש = קבוע + תבנית ב-`Rules.trigger` + `when()` + מקור אירוע |
 | פורמט כרטיסי כלים / יכולת חדשה בלי קוד | `core/Tools` (פענוח, בדיקות הרשאה), `core/ToolSkills` (הפעלה), README "כלים", `ToolsTest`. יכולת שמתאימה לכרטיס - עדיף כרטיס לדוגמה מאשר כלל חדש |
 
 ## לקחים שחשוב לזכור (המלא ב-`references/lessons.md`)

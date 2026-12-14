@@ -86,6 +86,7 @@ public final class Examples {
             s("navigate", "navigation", null, false, "נווט לירושלים|נווט מתל אביב לירושלים|וייז הביתה|נווט לחיפה עם מוביט"),
             s("commands", "commands", "הפקודות שלי", true, "הפקודות שלי|מה הפקודות שלי"),
             s("tools", "commands", "הכלים שלי", true, "הכלים שלי|אילו כלים יש"),
+            s("rules", "commands", "הכללים שלי", true, "הכללים שלי|האוטומציות שלי"),
             s("help", "help", "עזרה", true, "עזרה|מה אתה יודע לעשות|במה אתה יכול לעזור"),
     };
 

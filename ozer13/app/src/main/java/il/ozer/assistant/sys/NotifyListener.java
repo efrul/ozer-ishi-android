@@ -15,10 +15,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import il.ozer.assistant.core.Env;
+import il.ozer.assistant.core.Rules;
 
 /**
  * גישה להתראות (באישור המשתמש): הקראת התראות ("מה ההתראות שלי"), תשובה להודעה מתוך ההתראה ("תענה לו ש..."),
- * וזיהוי הנגן הפעיל (שליטה במדיה). שום דבר לא נשמר.
+ * זיהוי הנגן הפעיל (שליטה במדיה), וכללים ("כשמגיעה הודעה מאמא..."). שום דבר לא נשמר. כל עוד הגישה פעילה התהליך חי,
+ * ולכן גם הכללים של המטען נרשמים מכאן.
  */
 public final class NotifyListener extends NotificationListenerService {
     private static volatile NotifyListener instance;
@@ -26,6 +28,31 @@ public final class NotifyListener extends NotificationListenerService {
     @Override
     public void onListenerConnected() {
         instance = this;
+        RuleRunner.listen(this);
+    }
+
+    @Override
+    public void onNotificationPosted(StatusBarNotification sbn) {
+        try {
+            if (sbn.getPackageName().equals(getPackageName()) || sbn.isOngoing()) return;
+            Notification n = sbn.getNotification();
+            if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;
+            if (Rules.load(new AndroidEnv(this)).isEmpty()) return;
+            Bundle x = n.extras;
+            String title = str(x.getCharSequence(Notification.EXTRA_TITLE));
+            if (title == null) title = str(x.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE));
+            String text = lastMessage(x);
+            if (text == null) text = str(x.getCharSequence(Notification.EXTRA_BIG_TEXT));
+            if (text == null) text = str(x.getCharSequence(Notification.EXTRA_TEXT));
+            if (title == null && text == null) return;
+            String app = new AndroidEnv(this).label(sbn.getPackageName());
+            // חבילה \n אפליקציה \n כותרת \n טקסט (Rules.event)
+            String data = sbn.getPackageName() + "\n" + (app == null ? sbn.getPackageName() : app) + "\n"
+                    + (title == null ? "" : title) + "\n" + (text == null ? "" : text);
+            RuleRunner.event(this, Rules.NOTIF, data);
+        } catch (Throwable e) {
+            Logs.w(this, "כללים: התראה: " + e);
+        }
     }
 
     @Override

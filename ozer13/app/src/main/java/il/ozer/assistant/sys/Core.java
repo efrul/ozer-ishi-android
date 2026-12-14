@@ -17,12 +17,15 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import il.ozer.assistant.core.Brain;
 import il.ozer.assistant.core.Reply;
+import il.ozer.assistant.core.Rules;
 import il.ozer.assistant.voice.Recognizer;
 import il.ozer.assistant.voice.Speaker;
 import il.ozer.assistant.voice.Speech;
@@ -91,6 +94,7 @@ public final class Core {
         brain = new Brain(env);
         load();
         Macro.listen(c, this::macroReply);
+        RuleRunner.listen(c);
     }
 
     // ---------- מאזינים ----------
@@ -190,6 +194,44 @@ public final class Core {
     /** קובץ כרטיסי כלים שנפתח עם העוזר: המוח בודק ושואל אם להוסיף ({@code Brain.offerTools}). מהתהליכון הראשי. */
     public void offerTools(String fileName, String json) {
         run(() -> brain.offerTools(fileName, json), false);
+    }
+
+    /** תשובות של כללים שפעלו בלי מסך ויש בהן פעולה שצריכה מסך: מזהה הכרטיס -> התשובה (עד הלחיצה על ההתראה). */
+    private final Map<Long, Reply> waiting = new HashMap<>();
+
+    /**
+     * כלל אוטומציה פעל ({@link RuleRunner}): תשובה מהאירוע עצמו ("תקריא אותה") או הבקשה של הכלל - במוח של השיחה,
+     * ונכנסת לשיחה כמו בקשה. מסך פתוח מקבל אותה כמו כל תשובה; בלי מסך - התראה, ופעולה שצריכה מסך (פתיחת אפליקציה,
+     * ניווט) מתבצעת בלחיצה עליה. באמצע רשימה/הכתבה הבקשה רצה במוח נפרד, כדי שלא תיכנס לרשימה. מהתהליכון הראשי.
+     */
+    public void automation(Rules.Rule rule, String data) {
+        worker.execute(() -> {
+            Reply direct = Rules.eventReply(rule, data);
+            Reply r = direct != null ? direct : (brain.mode() == null ? brain : new Brain(env)).handle(rule.action);
+            mode = brain.mode();
+            main.post(() -> {
+                add(Entry.user(nextId++, "כלל " + rule.id + ": " + rule.action, false));
+                boolean screen = top() != null;
+                apply(r, false, false);
+                if (screen) return;
+                Entry e = lastReply();
+                boolean auto = r.hasAuto() && e != null;
+                if (auto) {
+                    if (waiting.size() > 20) waiting.clear();
+                    waiting.put(e.id, r);
+                }
+                Notify.rule(app, rule, r, auto ? e.id : 0);
+            });
+        });
+    }
+
+    /** לחיצה על התראה של כלל: הפעולה שחיכתה למסך, ואם התהליך כבר התחלף - הבקשה של הכלל שוב. */
+    public void runWaiting(long entryId, String request, Listener l) {
+        Reply r = waiting.remove(entryId);
+        Entry e = null;
+        for (Entry x : history) if (x.id == entryId) e = x;
+        if (r != null && e != null) l.onReply(r, e, false);
+        else if (request != null && !request.isEmpty()) ask(request, false);
     }
 
     /** תשובה שנוצרה בממשק עצמו (הקלטה נשמרה, תמונה צולמה, הרשאה נדחתה) - נכנסת לשיחה כמו תשובה של העוזר. */

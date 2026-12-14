@@ -55,6 +55,8 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
     public static final String ACTION_LISTEN = "il.ozer.assistant.LISTEN";
     public static final String ACTION_ASK = "il.ozer.assistant.ASK";
     public static final String EXTRA_TEXT = "text";
+    /** לחיצה על התראה של כלל שפעל בלי מסך ({@code Notify.rule}): EXTRA_ENTRY = הכרטיס, EXTRA_TEXT = הבקשה של הכלל. */
+    public static final String ACTION_RULE = "il.ozer.assistant.RULE", EXTRA_ENTRY = "entry";
 
     private MaterialToolbar toolbar;
     private RecyclerView list;
@@ -64,6 +66,8 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
     private MenuItem speakItem;
     private int shown;
     private boolean listenOnResume;
+    private long ruleEntry;
+    private String ruleText;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
         @Override
@@ -154,6 +158,10 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         } else if (ACTION_ASK.equals(a)) {
             String t = i.getStringExtra(EXTRA_TEXT);
             if (t != null && !t.trim().isEmpty()) core.ask(t, false);
+        } else if (ACTION_RULE.equals(a)) {
+            // מתבצע ב-onResume, כשהמסך כבר רשום כמאזין
+            ruleEntry = i.getLongExtra(EXTRA_ENTRY, 0);
+            ruleText = i.getStringExtra(EXTRA_TEXT);
         } else if (Intent.ACTION_VIEW.equals(a) || Intent.ACTION_SEND.equals(a)) {
             // קובץ כרטיסי כלים (JSON) שנפתח או שותף עם העוזר
             Uri u = Intent.ACTION_SEND.equals(a) ? IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri.class) : i.getData();
@@ -214,7 +222,11 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         if (isFinishing()) return;
         core.preload();
         String ask = core.takeAskOnReturn();
-        if (ask != null) {
+        if (ruleText != null) {
+            String t = ruleText;
+            ruleText = null;
+            core.runWaiting(ruleEntry, t, this);
+        } else if (ask != null) {
             core.ask(ask, true);
         } else if (listenOnResume) {
             listenOnResume = false;

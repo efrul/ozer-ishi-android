@@ -22,7 +22,8 @@ public final class Notify {
     private Notify() {
     }
 
-    public static final String CH_REMINDERS = "reminders", CH_GUARD = "guard", CH_READY = "ready", CH_UPDATES = "updates";
+    public static final String CH_REMINDERS = "reminders", CH_GUARD = "guard", CH_READY = "ready", CH_UPDATES = "updates",
+            CH_RULES = "rules";
     public static final int ID_READY = 1, ID_GUARD = 2, ID_UPDATE = 3, ID_RECORD = 4;
     /** מזהה התראה של תזכורת = 1000 + מספר התזכורת. */
     public static int reminderId(int id) {
@@ -55,6 +56,9 @@ public final class Notify {
         nm.createNotificationChannel(guard);
         nm.createNotificationChannel(ready);
         nm.createNotificationChannel(upd);
+        NotificationChannel rules = new NotificationChannel(CH_RULES, c.getString(R.string.ch_rules), NotificationManager.IMPORTANCE_DEFAULT);
+        rules.setDescription(c.getString(R.string.ch_rules_desc));
+        nm.createNotificationChannel(rules);
     }
 
     static boolean allowed(Context c) {
@@ -111,6 +115,39 @@ public final class Notify {
         Notification n = b.build();
         n.flags |= Notification.FLAG_INSISTENT;
         if (allowed(c)) NotificationManagerCompat.from(c).notify(ID_GUARD, n);
+    }
+
+    /** מזהה התראה של כלל = 3000 + מספר הכלל (הפעלה חוזרת מחליפה את הקודמת). */
+    static int ruleId(int id) {
+        return 3000 + id;
+    }
+
+    /**
+     * כלל פעל בלי מסך פתוח: התשובה בהתראה. entryId != 0 - יש פעולה שצריכה מסך, והלחיצה מבצעת אותה (MainActivity);
+     * אחרת הלחיצה פותחת את השיחה.
+     */
+    @SuppressWarnings("MissingPermission")
+    static void rule(Context c, il.ozer.assistant.core.Rules.Rule rule, il.ozer.assistant.core.Reply r, long entryId) {
+        channels(c);
+        int nid = ruleId(rule.id);
+        StringBuilder body = new StringBuilder();
+        if (r.title != null) body.append(r.title);
+        if (r.hero != null) body.append(body.length() > 0 ? " " : "").append(r.hero);
+        if (r.text != null && !r.text.isEmpty()) body.append(body.length() > 0 ? "\n" : "").append(r.text);
+        if (entryId != 0) body.append("\n").append(c.getString(R.string.rule_tap));
+        Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        if (entryId != 0) {
+            open.setAction(MainActivity.ACTION_RULE).putExtra(MainActivity.EXTRA_ENTRY, entryId)
+                    .putExtra(MainActivity.EXTRA_TEXT, rule.action);
+        }
+        NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH_RULES)
+                .setSmallIcon(R.drawable.ic_wand)
+                .setContentTitle(c.getString(R.string.rule_title, rule.id, rule.action))
+                .setContentText(body.toString())
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(body.toString()))
+                .setAutoCancel(true)
+                .setContentIntent(PendingIntent.getActivity(c, nid, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        if (allowed(c)) NotificationManagerCompat.from(c).notify(nid, b.build());
     }
 
     public static void cancel(Context c, int nid) {
