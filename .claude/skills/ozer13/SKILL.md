@@ -1,11 +1,11 @@
 ---
 name: ozer13
-description: Knowledge base and working method for "עוזר" (ozer13/, package il.ozer.assistant) - the offline Hebrew voice assistant for Android 13 in this repo. Covers the user's standing rules (design built from scratch, what may be learned from Gemini, Hebrew-only communication, CI-only builds), the loop of edit, local javac checks, push, CI, screenshots and APK delivery with bundled scripts, where things live in the code, pitfalls that already cost time, navigation-app knowledge, the Gemini teardown, research on open-source assistants and integrations, and the prioritized backlog. Use it for ANY work that touches ozer13 or the new assistant app - features, Brain rules, UI, voice/ASR, navigation, CI failures, screenshots, APK delivery, releases, planning or research - even when the user only says "העוזר", "האפליקציה החדשה", "עוזר 13", "תמשיך מאיפה שהפסקנו" or asks what to do next. It is the repo's only app (on main); the old 4.4 app it is based on, Yair Daniel's il.ozerishi, is only in git history.
+description: Knowledge base and working method for "עוזר" (ozer13/, package il.ozer.assistant) - the offline Hebrew voice assistant for Android 13 in this repo. Covers the user's standing rules (design built from scratch, what may be learned from Gemini, Hebrew-only communication, CI-only builds), the loop of edit, local javac checks, push, CI, screenshots and APK delivery with bundled scripts, where things live in the code, the on-device intent model and its training project (ozer13/nlu), public transport through the Moovidos app, pitfalls that already cost time, navigation-app knowledge, the Gemini teardown, research on open-source assistants and integrations, and the prioritized backlog. Use it for ANY work that touches ozer13 or the new assistant app - features, Brain rules, the NLU model (training, data, locked test), Moovidos/transit, UI, voice/ASR, navigation, CI failures, screenshots, APK delivery, releases, planning or research - even when the user only says "העוזר", "האפליקציה החדשה", "עוזר 13", "תמשיך מאיפה שהפסקנו" or asks what to do next. It is the repo's only app (on main); the old 4.4 app it is based on, Yair Daniel's il.ozerishi, is only in git history.
 ---
 
 # עוזר (ozer13) - הידע והשיטה
 
-"עוזר" הוא עוזר קולי בעברית, אופליין, לאנדרואיד 13 (עובד מ-8): Java 17, Material 3, מימין לשמאל, מותאם גם למסכים קטנים. הבנה בכללים (`core/Brain`, בלי מודל שפה), הכתבה מובנית (zipformer של ivrit.ai על ONNX Runtime), פקודות משתמש, MacroDroid, נגישות, התראות, אריח, וידג'ט וחלון מהיר מעל כל אפליקציה. מבוסס על "עוזר אישי" של יאיר דניאל (אנדרואיד 4.4), ומ-9.12.2026 נמצא ב-main במקומו.
+"עוזר" הוא עוזר קולי בעברית, אופליין, לאנדרואיד 13 (עובד מ-8): Java 17 ו-Kotlin, Material 3, מימין לשמאל, מותאם גם למסכים קטנים. הבנה בכללים (`core/Brain`), ומאחוריהם מסווג כוונות קטן במכשיר (`nlu`, בלי מודל שפה; האימון ב-`ozer13/nlu`), תחבורה ציבורית דרך האפליקציה מובידוס, הכתבה מובנית (zipformer של ivrit.ai על ONNX Runtime), פקודות משתמש, MacroDroid, נגישות, התראות, אריח, וידג'ט וחלון מהיר מעל כל אפליקציה. מבוסס על "עוזר אישי" של יאיר דניאל (אנדרואיד 4.4), ומ-9.12.2026 נמצא ב-main במקומו.
 
 הסקיל הזה משלים את `ozer13/CLAUDE.md`: שם - מבנה הקוד, סדר הכללים, העיצוב והמלכודות של הבנייה; כאן - הכללים של המשתמש, שיטת העבודה, הכלים, מה שנלמד בדרך ומה הלאה. לקרוא את שניהם לפני שמתחילים.
 
@@ -16,7 +16,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 2. **מ-Gemini מותר להעתיק פריסה, אינטראקציה והתנהגות** - לא נכסי מותג של Google (הלוגו והנצנוץ, מעברי הצבע, Google Sans, אנימציות ותמונות) ולא קוד.
 3. **Material 3, עברית RTL, מסכים קטנים** (גם 320dp רוחב), ניצול יכולות של אנדרואיד 13.
 4. **מול המשתמש - עברית בלבד**, בניסוח ניטרלי מגדרית (שם פועל, רבים), פשוט ובלי ז'רגון. לומר מה נבדק ומה לא.
-5. **בנייה רק ב-CI.** לא Gradle, לא SDK/NDK, לא אמולטור מקומי.
+5. **בנייה רק ב-CI.** לא Gradle, לא SDK/NDK, לא אמולטור מקומי. (כלי האימון של `ozer13/nlu` - Python ו-jar קטן של JVM שמריץ את קוד ה-nlu - רצים מקומית; הם לא בניית האפליקציה. `references/decisions.md`, "הבנה ותחבורה".)
 6. **git**: רק לענף של הסשן; בלי PR אלא אם ביקשו; **לא ל-main בלי אישור מפורש** - מיזוג ל-main מפרסם Release (ראו `references/workflow.md` §6).
 7. **לא לטעון על יכולת של אפליקציה אחרת בלי לבדוק בתיעוד או בקוד שלה.** טענה שגויה על OsmAnd כבר תוקנה על ידי המשתמש ("זה לא נכון").
 8. **הורדות רק ממקורות ציבוריים, בלי התחזות** (לא User-Agent או מכשיר מזויף, לא API לא רשמי של חנות). לא להכניס למאגר APK, משאבים או קוד של אחרים.
@@ -45,6 +45,9 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | מסך / רכיב | `ui/` + layout + dimens (קודם לטלפון קטן) + מחרוזות; צילום חדש ב-`ozer13/tools/shots.sh` |
 | הגדרה | `sys/Prefs` + `ui/SettingsActivity` + `ozer13/README.md` |
 | ניווט / אפליקציית מפות | `core/NavApps` + `ui/Actions.navIntent` - קודם `references/navigation.md` |
+| שאלת תחבורה / תשובה של מובידוס | `core/TransitSkills.kt` + `nlu/Moovidos.kt`, בדיקה ב-`TransitTest` (`FakeMoovidos`); ה-API - `references/navigation.md` |
+| ניסוח שהמסווג לא מבין / כוונה חדשה | נתונים ואימון ב-`ozer13/nlu` (`README.md` שם), ואז `sync_app.py`; ביצוע - `core/NluFallback.canonical` או `TransitSkills` |
+| משבצת (קו, תחנה, שעה, איש קשר) | `nlu/SlotExtractor.kt`, `nlu/Utt.kt`; אחרי שינוי - `eval_slots.py` על קובצי ה-dev ו-`NluTest` |
 | פרוטוקול MacroDroid | `sys/Macro` + `macro_help` ב-strings + README |
 
 ## לקחים שחשוב לזכור (המלא ב-`references/lessons.md`)
@@ -77,7 +80,8 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `references/backlog.md` | בתחילת סשן ובסופו (לעדכן!) |
 | `references/user.md` | בתחילת סשן: ההודעות של המשתמש מילה במילה, איך לעבוד איתו, שאלות פתוחות |
 | `references/decisions.md` | לפני שינוי מבני (Compose, גרסת ONNX Runtime, אריזה, מראה, ניווט, שחרור) - למה זה בנוי כך |
-| `references/navigation.md` | כל דבר שקשור לניווט, מפות ואפליקציות ניווט |
+| `references/navigation.md` | כל דבר שקשור לניווט, מפות ואפליקציות ניווט, וה-API של מובידוס |
+| `ozer13/nlu/README.md`, `ozer13/nlu/REPORT.md` | מודל ההבנה: איך מאמנים, הבדיקה הנעולה (לא לכוונן עליה), התוצאות, השגיאות והמגבלות |
 | `references/gemini.md` | עיצוב החלון המהיר, הצעות לפי מסך, אוזניות, מצב שיחה, כרטיסי פעולה |
 | `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי"; איך מגיעים לקוד הישן בהיסטוריה |
 | `references/research/report.md` | תכנון: אינטגרציות (Tasker/MacroDroid/Automate, API, VIS), שכבת הבנה, קול, מודל במכשיר, רישוי, מפת דרכים |

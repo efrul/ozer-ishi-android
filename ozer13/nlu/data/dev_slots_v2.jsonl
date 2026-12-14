@@ -1,0 +1,141 @@
+{"text": "מתי יוצא שבעים ושלושה מפנים מאירות", "intent": "GET_DEPARTURES", "slots": {"line": "73", "stop": "פנים מאירות"}, "group": "tpl:GET_DEPARTURES:3", "source": "template", "id": "DV0000"}
+{"text": "מתי יוצא 480 מקריית ספר", "intent": "GET_DEPARTURES", "slots": {"line": "480", "stop": "קריית ספר"}, "group": "tpl:GET_DEPARTURES:3", "source": "template", "id": "DV0001"}
+{"text": "מתי יוצא 21 מכנפי נשרים", "intent": "GET_DEPARTURES", "slots": {"line": "21", "stop": "כנפי נשרים"}, "group": "tpl:GET_DEPARTURES:3", "source": "template", "id": "DV0002"}
+{"text": "מתי יוצא 1 מסילבר", "intent": "GET_DEPARTURES", "slots": {"line": "1", "stop": "סילבר"}, "group": "tpl:GET_DEPARTURES:3", "source": "template", "id": "DV0003"}
+{"text": "מתי יוצא קו שישה מבית הכרם ביום שלישי בשש וחצי", "intent": "GET_DEPARTURES", "slots": {"line": "6", "stop": "בית הכרם", "date": "tue", "time": "6:30"}, "group": "tpl:GET_DEPARTURES:7", "source": "template", "id": "DV0004"}
+{"text": "מתי יוצא קו 99 ממלכי ישראל במוצאי שבת בשש וחצי", "intent": "GET_DEPARTURES", "slots": {"line": "99", "stop": "מלכי ישראל", "date": "sat", "time": "6:30"}, "group": "tpl:GET_DEPARTURES:7", "source": "template", "id": "DV0005"}
+{"text": "מתי יוצא קו 250 מגבעת שאול היום בעשר ורבע בערב", "intent": "GET_DEPARTURES", "slots": {"line": "250", "stop": "גבעת שאול", "date": "today", "time": "22:15"}, "group": "tpl:GET_DEPARTURES:7", "source": "template", "id": "DV0006"}
+{"text": "מתי יוצא קו 1 מפסגת זאב במוצאי שבת בשבע ורבע", "intent": "GET_DEPARTURES", "slots": {"line": "1", "stop": "פסגת זאב", "date": "sat", "time": "7:15"}, "group": "tpl:GET_DEPARTURES:7", "source": "template", "id": "DV0007"}
+{"text": "מתי עובר פה 416", "intent": "GET_DEPARTURES", "slots": {"line": "416", "stop": "@HERE"}, "group": "tpl:GET_DEPARTURES:11", "source": "template", "id": "DV0008"}
+{"text": "מתי עובר פה 412", "intent": "GET_DEPARTURES", "slots": {"line": "412", "stop": "@HERE"}, "group": "tpl:GET_DEPARTURES:11", "source": "template", "id": "DV0009"}
+{"text": "מתי עובר פה 32", "intent": "GET_DEPARTURES", "slots": {"line": "32", "stop": "@HERE"}, "group": "tpl:GET_DEPARTURES:11", "source": "template", "id": "DV0010"}
+{"text": "מתי עובר פה 2", "intent": "GET_DEPARTURES", "slots": {"line": "2", "stop": "@HERE"}, "group": "tpl:GET_DEPARTURES:11", "source": "template", "id": "DV0011"}
+{"text": "זמני הגעה בתחנת הכנסת", "intent": "GET_DEPARTURES", "slots": {"stop": "הכנסת"}, "group": "tpl:GET_DEPARTURES:15", "source": "template", "id": "DV0012"}
+{"text": "זמני הגעה בתחנת בית הכרם", "intent": "GET_DEPARTURES", "slots": {"stop": "בית הכרם"}, "group": "tpl:GET_DEPARTURES:15", "source": "template", "id": "DV0013"}
+{"text": "זמני הגעה בתחנת שבטי ישראל", "intent": "GET_DEPARTURES", "slots": {"stop": "שבטי ישראל"}, "group": "tpl:GET_DEPARTURES:15", "source": "template", "id": "DV0014"}
+{"text": "זמני הגעה בתחנת בית וגן", "intent": "GET_DEPARTURES", "slots": {"stop": "בית וגן"}, "group": "tpl:GET_DEPARTURES:15", "source": "template", "id": "DV0015"}
+{"text": "איך נוסעים למעלה אדומים", "intent": "FIND_ROUTE", "slots": {"to": "מעלה אדומים"}, "group": "tpl:FIND_ROUTE:3", "source": "template", "id": "DV0016"}
+{"text": "איך נוסעים לחיפה", "intent": "FIND_ROUTE", "slots": {"to": "חיפה"}, "group": "tpl:FIND_ROUTE:3", "source": "template", "id": "DV0017"}
+{"text": "איך נוסעים לנתיבות", "intent": "FIND_ROUTE", "slots": {"to": "נתיבות"}, "group": "tpl:FIND_ROUTE:3", "source": "template", "id": "DV0018"}
+{"text": "איך נוסעים לבני ברק", "intent": "FIND_ROUTE", "slots": {"to": "בני ברק"}, "group": "tpl:FIND_ROUTE:3", "source": "template", "id": "DV0019"}
+{"text": "איזה אוטובוס לוקחים לרמות", "intent": "FIND_ROUTE", "slots": {"to": "רמות"}, "group": "tpl:FIND_ROUTE:7", "source": "template", "id": "DV0020"}
+{"text": "איזה אוטובוס לוקחים לבית הכנסת הגדול", "intent": "FIND_ROUTE", "slots": {"to": "בית הכנסת הגדול"}, "group": "tpl:FIND_ROUTE:7", "source": "template", "id": "DV0021"}
+{"text": "איזה אוטובוס לוקחים לספרייה הלאומית", "intent": "FIND_ROUTE", "slots": {"to": "הספרייה הלאומית"}, "group": "tpl:FIND_ROUTE:7", "source": "template", "id": "DV0022"}
+{"text": "איזה אוטובוס לוקחים לקופת חולים מאוחדת", "intent": "FIND_ROUTE", "slots": {"to": "קופת חולים מאוחדת"}, "group": "tpl:FIND_ROUTE:7", "source": "template", "id": "DV0023"}
+{"text": "איך מגיעים לעבודה מהבית", "intent": "FIND_ROUTE", "slots": {"from": "@HOME", "to": "@WORK"}, "group": "tpl:FIND_ROUTE:11", "source": "template", "id": "DV0024"}
+{"text": "באיזה קו נוסעים לערד", "intent": "FIND_ROUTE", "slots": {"to": "ערד"}, "group": "tpl:FIND_ROUTE:15", "source": "template", "id": "DV0025"}
+{"text": "באיזה קו נוסעים לפתח תקווה", "intent": "FIND_ROUTE", "slots": {"to": "פתח תקווה"}, "group": "tpl:FIND_ROUTE:15", "source": "template", "id": "DV0026"}
+{"text": "באיזה קו נוסעים לכפר סבא", "intent": "FIND_ROUTE", "slots": {"to": "כפר סבא"}, "group": "tpl:FIND_ROUTE:15", "source": "template", "id": "DV0027"}
+{"text": "באיזה קו נוסעים לרחובות", "intent": "FIND_ROUTE", "slots": {"to": "רחובות"}, "group": "tpl:FIND_ROUTE:15", "source": "template", "id": "DV0028"}
+{"text": "איפה יש תחנה קרובה להר הרצל", "intent": "NEARBY_STOPS", "slots": {"place": "הר הרצל"}, "group": "tpl:NEARBY_STOPS:3", "source": "template", "id": "DV0029"}
+{"text": "איפה יש תחנה קרובה לאוניברסיטה העברית", "intent": "NEARBY_STOPS", "slots": {"place": "האוניברסיטה העברית"}, "group": "tpl:NEARBY_STOPS:3", "source": "template", "id": "DV0030"}
+{"text": "איפה יש תחנה קרובה לקניון ביג", "intent": "NEARBY_STOPS", "slots": {"place": "קניון ביג"}, "group": "tpl:NEARBY_STOPS:3", "source": "template", "id": "DV0031"}
+{"text": "איפה יש תחנה קרובה לבית החולים הדסה", "intent": "NEARBY_STOPS", "slots": {"place": "בית החולים הדסה"}, "group": "tpl:NEARBY_STOPS:3", "source": "template", "id": "DV0032"}
+{"text": "יש תחנה ליד העבודה", "intent": "NEARBY_STOPS", "slots": {"place": "@WORK"}, "group": "tpl:NEARBY_STOPS:7", "source": "template", "id": "DV0033"}
+{"text": "איזה תחנות יש פה בסביבה", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}, "group": "tpl:NEARBY_STOPS:11", "source": "template", "id": "DV0034"}
+{"text": "מה הכתובת של תחנת הר חומה", "intent": "SEARCH_STOP", "slots": {"stop": "הר חומה"}, "group": "tpl:SEARCH_STOP:3", "source": "template", "id": "DV0035"}
+{"text": "מה הכתובת של תחנת נווה יעקב", "intent": "SEARCH_STOP", "slots": {"stop": "נווה יעקב"}, "group": "tpl:SEARCH_STOP:3", "source": "template", "id": "DV0036"}
+{"text": "מה הכתובת של תחנת יפו מרכז", "intent": "SEARCH_STOP", "slots": {"stop": "יפו מרכז"}, "group": "tpl:SEARCH_STOP:3", "source": "template", "id": "DV0037"}
+{"text": "מה הכתובת של תחנת הבנקים", "intent": "SEARCH_STOP", "slots": {"stop": "הבנקים"}, "group": "tpl:SEARCH_STOP:3", "source": "template", "id": "DV0038"}
+{"text": "תציג במובידוס את תחנת הר נוף", "intent": "SEARCH_STOP", "slots": {"stop": "הר נוף", "display": "screen"}, "group": "tpl:SEARCH_STOP:7", "source": "template", "id": "DV0039"}
+{"text": "תציג במובידוס את תחנת מלכי ישראל", "intent": "SEARCH_STOP", "slots": {"stop": "מלכי ישראל", "display": "screen"}, "group": "tpl:SEARCH_STOP:7", "source": "template", "id": "DV0040"}
+{"text": "אני מחפש את התחנה ביפו מרכז", "intent": "SEARCH_STOP", "slots": {"stop": "יפו מרכז"}, "group": "tpl:SEARCH_STOP:11", "source": "template", "id": "DV0041"}
+{"text": "אני מחפש את התחנה במשביר", "intent": "SEARCH_STOP", "slots": {"stop": "המשביר"}, "group": "tpl:SEARCH_STOP:11", "source": "template", "id": "DV0042"}
+{"text": "אני מחפש את התחנה בפנים מאירות", "intent": "SEARCH_STOP", "slots": {"stop": "פנים מאירות"}, "group": "tpl:SEARCH_STOP:11", "source": "template", "id": "DV0043"}
+{"text": "אני מחפש את התחנה בבית וגן", "intent": "SEARCH_STOP", "slots": {"stop": "בית וגן"}, "group": "tpl:SEARCH_STOP:11", "source": "template", "id": "DV0044"}
+{"text": "האם קו 75 עובר במשרד", "intent": "LINE_INFO", "slots": {"line": "75", "via": "המשרד"}, "group": "tpl:LINE_INFO:3", "source": "template", "id": "DV0045"}
+{"text": "האם קו 19 עובר בתחנת הרכבת יצחק נבון", "intent": "LINE_INFO", "slots": {"line": "19", "via": "תחנת הרכבת יצחק נבון"}, "group": "tpl:LINE_INFO:3", "source": "template", "id": "DV0046"}
+{"text": "האם קו 34 עובר בפסגת זאב", "intent": "LINE_INFO", "slots": {"line": "34", "via": "פסגת זאב"}, "group": "tpl:LINE_INFO:3", "source": "template", "id": "DV0047"}
+{"text": "האם קו אחד עשר עובר בדואר המרכזי", "intent": "LINE_INFO", "slots": {"line": "11", "via": "הדואר המרכזי"}, "group": "tpl:LINE_INFO:3", "source": "template", "id": "DV0048"}
+{"text": "קו 12 עוצר ברוממה?", "intent": "LINE_INFO", "slots": {"line": "12", "via": "רוממה"}, "group": "tpl:LINE_INFO:11", "source": "template", "id": "DV0049"}
+{"text": "קו אחד עוצר ברבי עקיבא?", "intent": "LINE_INFO", "slots": {"line": "1", "via": "רבי עקיבא"}, "group": "tpl:LINE_INFO:11", "source": "template", "id": "DV0050"}
+{"text": "קו 1א עוצר בגבעת שאול?", "intent": "LINE_INFO", "slots": {"line": "1א", "via": "גבעת שאול"}, "group": "tpl:LINE_INFO:11", "source": "template", "id": "DV0051"}
+{"text": "קו 6 עוצר בהר נוף?", "intent": "LINE_INFO", "slots": {"line": "6", "via": "הר נוף"}, "group": "tpl:LINE_INFO:11", "source": "template", "id": "DV0052"}
+{"text": "עד איזה שעה יש 21 להר נוף", "intent": "LINE_SCHEDULE", "slots": {"line": "21", "direction": "הר נוף", "which": "last"}, "group": "tpl:LINE_SCHEDULE:3", "source": "template", "id": "DV0053"}
+{"text": "עד איזה שעה יש שמונה עשרה לפסגת זאב", "intent": "LINE_SCHEDULE", "slots": {"line": "18", "direction": "פסגת זאב", "which": "last"}, "group": "tpl:LINE_SCHEDULE:3", "source": "template", "id": "DV0054"}
+{"text": "עד איזה שעה יש 52 לרמות", "intent": "LINE_SCHEDULE", "slots": {"line": "52", "direction": "רמות", "which": "last"}, "group": "tpl:LINE_SCHEDULE:3", "source": "template", "id": "DV0055"}
+{"text": "עד איזה שעה יש מאה שמונים ותשע לקריית יובל", "intent": "LINE_SCHEDULE", "slots": {"line": "189", "direction": "קריית יובל", "which": "last"}, "group": "tpl:LINE_SCHEDULE:3", "source": "template", "id": "DV0056"}
+{"text": "מתי האחרון לכיוון גילה ביום שני", "intent": "LINE_SCHEDULE", "slots": {"direction": "גילה", "which": "last", "date": "mon"}, "group": "tpl:LINE_SCHEDULE:7", "source": "template", "id": "DV0057"}
+{"text": "מתי האחרון לכיוון רמות מחרתיים", "intent": "LINE_SCHEDULE", "slots": {"direction": "רמות", "which": "last", "date": "day_after"}, "group": "tpl:LINE_SCHEDULE:7", "source": "template", "id": "DV0058"}
+{"text": "מתי האחרון לכיוון הדסה עין כרם בשבת", "intent": "LINE_SCHEDULE", "slots": {"direction": "הדסה עין כרם", "which": "last", "date": "sat"}, "group": "tpl:LINE_SCHEDULE:7", "source": "template", "id": "DV0059"}
+{"text": "מתי האחרון לכיוון נווה יעקב הלילה", "intent": "LINE_SCHEDULE", "slots": {"direction": "נווה יעקב", "which": "last", "date": "today"}, "group": "tpl:LINE_SCHEDULE:7", "source": "template", "id": "DV0060"}
+{"text": "מה הזמנים של קו תשע מאות ארבעים ושבע ביום חמישי", "intent": "LINE_SCHEDULE", "slots": {"line": "947", "which": "all", "date": "thu"}, "group": "tpl:LINE_SCHEDULE:11", "source": "template", "id": "DV0061"}
+{"text": "מה הזמנים של קו 18 במוצאי שבת", "intent": "LINE_SCHEDULE", "slots": {"line": "18", "which": "all", "date": "sat"}, "group": "tpl:LINE_SCHEDULE:11", "source": "template", "id": "DV0062"}
+{"text": "מה הזמנים של קו תשעה במוצאי שבת", "intent": "LINE_SCHEDULE", "slots": {"line": "9", "which": "all", "date": "sat"}, "group": "tpl:LINE_SCHEDULE:11", "source": "template", "id": "DV0063"}
+{"text": "מה הזמנים של קו 97 בשבת", "intent": "LINE_SCHEDULE", "slots": {"line": "97", "which": "all", "date": "sat"}, "group": "tpl:LINE_SCHEDULE:11", "source": "template", "id": "DV0064"}
+{"text": "חייג לתחנה 9717 עם קו 68", "intent": "TRANSIT_DIAL", "slots": {"stop_code": "9717", "line": "68"}, "group": "tpl:TRANSIT_DIAL:3", "source": "template", "id": "DV0065"}
+{"text": "חייג לתחנה 1065 עם קו 9", "intent": "TRANSIT_DIAL", "slots": {"stop_code": "1065", "line": "9"}, "group": "tpl:TRANSIT_DIAL:3", "source": "template", "id": "DV0066"}
+{"text": "חייג לתחנה 8402 עם קו ארבע מאות ושמונים", "intent": "TRANSIT_DIAL", "slots": {"stop_code": "8402", "line": "480"}, "group": "tpl:TRANSIT_DIAL:3", "source": "template", "id": "DV0067"}
+{"text": "חייג לתחנה 81073 עם קו 4", "intent": "TRANSIT_DIAL", "slots": {"stop_code": "81073", "line": "4"}, "group": "tpl:TRANSIT_DIAL:3", "source": "template", "id": "DV0068"}
+{"text": "אני רוצה לשמוע בטלפון מתי מגיע שתיים", "intent": "TRANSIT_DIAL", "slots": {"line": "2"}, "group": "tpl:TRANSIT_DIAL:7", "source": "template", "id": "DV0069"}
+{"text": "אני רוצה לשמוע בטלפון מתי מגיע 110", "intent": "TRANSIT_DIAL", "slots": {"line": "110"}, "group": "tpl:TRANSIT_DIAL:7", "source": "template", "id": "DV0070"}
+{"text": "אני רוצה לשמוע בטלפון מתי מגיע 250", "intent": "TRANSIT_DIAL", "slots": {"line": "250"}, "group": "tpl:TRANSIT_DIAL:7", "source": "template", "id": "DV0071"}
+{"text": "אני רוצה לשמוע בטלפון מתי מגיע 29", "intent": "TRANSIT_DIAL", "slots": {"line": "29"}, "group": "tpl:TRANSIT_DIAL:7", "source": "template", "id": "DV0072"}
+{"text": "תעלה לי את לוח השנה", "intent": "OPEN_APP", "slots": {"app": "calendar"}, "group": "tpl:OPEN_APP:3", "source": "template", "id": "DV0073"}
+{"text": "תעלה לי את whatsapp", "intent": "OPEN_APP", "slots": {"app": "whatsapp"}, "group": "tpl:OPEN_APP:3", "source": "template", "id": "DV0074"}
+{"text": "תעלה לי את הפתקים", "intent": "OPEN_APP", "slots": {"app": "notes"}, "group": "tpl:OPEN_APP:3", "source": "template", "id": "DV0075"}
+{"text": "תעלה לי את המפות", "intent": "OPEN_APP", "slots": {"app": "maps"}, "group": "tpl:OPEN_APP:3", "source": "template", "id": "DV0076"}
+{"text": "תפתח בבקשה את השעון", "intent": "OPEN_APP", "slots": {"app": "clock"}, "group": "tpl:OPEN_APP:7", "source": "template", "id": "DV0077"}
+{"text": "תפתח בבקשה את גוגל מפות", "intent": "OPEN_APP", "slots": {"app": "maps"}, "group": "tpl:OPEN_APP:7", "source": "template", "id": "DV0078"}
+{"text": "תפתח בבקשה את זום", "intent": "OPEN_APP", "slots": {"app": "zoom"}, "group": "tpl:OPEN_APP:7", "source": "template", "id": "DV0079"}
+{"text": "תפתח בבקשה את הגלריה", "intent": "OPEN_APP", "slots": {"app": "gallery"}, "group": "tpl:OPEN_APP:7", "source": "template", "id": "DV0080"}
+{"text": "אני רוצה לדבר עם עמית", "intent": "MAKE_CALL", "slots": {"contact": "עמית"}, "group": "tpl:MAKE_CALL:3", "source": "template", "id": "DV0081"}
+{"text": "תעשה שיחה לנתן בבקשה", "intent": "MAKE_CALL", "slots": {"contact": "נתן"}, "group": "tpl:MAKE_CALL:7", "source": "template", "id": "DV0082"}
+{"text": "תעשה שיחה לבן שלי בבקשה", "intent": "MAKE_CALL", "slots": {"contact": "הבן שלי"}, "group": "tpl:MAKE_CALL:7", "source": "template", "id": "DV0083"}
+{"text": "תעשה שיחה ליעקב בבקשה", "intent": "MAKE_CALL", "slots": {"contact": "יעקב"}, "group": "tpl:MAKE_CALL:7", "source": "template", "id": "DV0084"}
+{"text": "תעשה שיחה לעמית בבקשה", "intent": "MAKE_CALL", "slots": {"contact": "עמית"}, "group": "tpl:MAKE_CALL:7", "source": "template", "id": "DV0085"}
+{"text": "תסמס לרות שאני מחכה למטה", "intent": "SEND_SMS", "slots": {"contact": "רות", "message": "אני מחכה למטה"}, "group": "tpl:SEND_SMS:3", "source": "template", "id": "DV0086"}
+{"text": "תסמס למשה ששבת שלום", "intent": "SEND_SMS", "slots": {"contact": "משה", "message": "שבת שלום"}, "group": "tpl:SEND_SMS:3", "source": "template", "id": "DV0087"}
+{"text": "תסמס לדודה שולה שהאוטובוס מאחר", "intent": "SEND_SMS", "slots": {"contact": "דודה שולה", "message": "האוטובוס מאחר"}, "group": "tpl:SEND_SMS:3", "source": "template", "id": "DV0088"}
+{"text": "תסמס לארי שמזל טוב", "intent": "SEND_SMS", "slots": {"contact": "ארי", "message": "מזל טוב"}, "group": "tpl:SEND_SMS:3", "source": "template", "id": "DV0089"}
+{"text": "תכתוב הודעה לאלי", "intent": "SEND_SMS", "slots": {"contact": "אלי"}, "group": "tpl:SEND_SMS:7", "source": "template", "id": "DV0090"}
+{"text": "תכתוב הודעה לאליהו", "intent": "SEND_SMS", "slots": {"contact": "אליהו"}, "group": "tpl:SEND_SMS:7", "source": "template", "id": "DV0091"}
+{"text": "תכתוב הודעה ליהודה", "intent": "SEND_SMS", "slots": {"contact": "יהודה"}, "group": "tpl:SEND_SMS:7", "source": "template", "id": "DV0092"}
+{"text": "תכתוב הודעה לרופא", "intent": "SEND_SMS", "slots": {"contact": "הרופא"}, "group": "tpl:SEND_SMS:7", "source": "template", "id": "DV0093"}
+{"text": "תעיר אותי מחרתיים בשתים עשרה", "intent": "SET_ALARM", "slots": {"time": "12:00", "date": "day_after"}, "group": "tpl:SET_ALARM:3", "source": "template", "id": "DV0094"}
+{"text": "תעיר אותי ביום שני בשמונה בערב", "intent": "SET_ALARM", "slots": {"time": "20:00", "date": "mon"}, "group": "tpl:SET_ALARM:3", "source": "template", "id": "DV0095"}
+{"text": "תעיר אותי ביום רביעי בעשר ורבע בערב", "intent": "SET_ALARM", "slots": {"time": "22:15", "date": "wed"}, "group": "tpl:SET_ALARM:3", "source": "template", "id": "DV0096"}
+{"text": "שים שעון מעורר לשתים עשרה", "intent": "SET_ALARM", "slots": {"time": "12:00"}, "group": "tpl:SET_ALARM:7", "source": "template", "id": "DV0097"}
+{"text": "שים שעון מעורר ל-5:50", "intent": "SET_ALARM", "slots": {"time": "5:50"}, "group": "tpl:SET_ALARM:7", "source": "template", "id": "DV0098"}
+{"text": "שים שעון מעורר לשמונה וחצי בבוקר", "intent": "SET_ALARM", "slots": {"time": "08:30"}, "group": "tpl:SET_ALARM:7", "source": "template", "id": "DV0099"}
+{"text": "שים שעון מעורר ל-18:30", "intent": "SET_ALARM", "slots": {"time": "18:30"}, "group": "tpl:SET_ALARM:7", "source": "template", "id": "DV0100"}
+{"text": "שים תזכורת לכבות את המזגן", "intent": "SET_REMINDER", "slots": {"task": "לכבות את המזגן"}, "group": "tpl:SET_REMINDER:3", "source": "template", "id": "DV0101"}
+{"text": "שים תזכורת לקבוע תור לרופא", "intent": "SET_REMINDER", "slots": {"task": "לקבוע תור לרופא"}, "group": "tpl:SET_REMINDER:3", "source": "template", "id": "DV0102"}
+{"text": "שים תזכורת לשלם חשבון חשמל", "intent": "SET_REMINDER", "slots": {"task": "לשלם חשבון חשמל"}, "group": "tpl:SET_REMINDER:3", "source": "template", "id": "DV0103"}
+{"text": "שים תזכורת להתפלל מנחה", "intent": "SET_REMINDER", "slots": {"task": "להתפלל מנחה"}, "group": "tpl:SET_REMINDER:3", "source": "template", "id": "DV0104"}
+{"text": "אני צריך תזכורת להכין אוכל לשבת בשמונה בערב", "intent": "SET_REMINDER", "slots": {"task": "להכין אוכל לשבת", "time": "20:00"}, "group": "tpl:SET_REMINDER:7", "source": "template", "id": "DV0105"}
+{"text": "אני צריך תזכורת לקחת תרופה בארבע וחצי לפנות בוקר", "intent": "SET_REMINDER", "slots": {"task": "לקחת תרופה", "time": "04:30"}, "group": "tpl:SET_REMINDER:7", "source": "template", "id": "DV0106"}
+{"text": "אני צריך תזכורת לקנות כרטיסים ב-18:30", "intent": "SET_REMINDER", "slots": {"task": "לקנות כרטיסים", "time": "18:30"}, "group": "tpl:SET_REMINDER:7", "source": "template", "id": "DV0107"}
+{"text": "אני צריך תזכורת להחזיר את הספרים לספרייה ברבע לשמונה", "intent": "SET_REMINDER", "slots": {"task": "להחזיר את הספרים לספרייה", "time": "7:45"}, "group": "tpl:SET_REMINDER:7", "source": "template", "id": "DV0108"}
+{"text": "תמדוד לי שתי דקות", "intent": "SET_TIMER", "slots": {"duration": "120"}, "group": "tpl:SET_TIMER:3", "source": "template", "id": "DV0109"}
+{"text": "תמדוד לי שלושים שניות", "intent": "SET_TIMER", "slots": {"duration": "30"}, "group": "tpl:SET_TIMER:3", "source": "template", "id": "DV0110"}
+{"text": "תמדוד לי דקה וחצי", "intent": "SET_TIMER", "slots": {"duration": "90"}, "group": "tpl:SET_TIMER:3", "source": "template", "id": "DV0111"}
+{"text": "תמדוד לי שעה וחצי", "intent": "SET_TIMER", "slots": {"duration": "5400"}, "group": "tpl:SET_TIMER:3", "source": "template", "id": "DV0112"}
+{"text": "אני צריך טיימר של 45 שניות", "intent": "SET_TIMER", "slots": {"duration": "45"}, "group": "tpl:SET_TIMER:7", "source": "template", "id": "DV0113"}
+{"text": "אני צריך טיימר של דקה וחצי", "intent": "SET_TIMER", "slots": {"duration": "90"}, "group": "tpl:SET_TIMER:7", "source": "template", "id": "DV0114"}
+{"text": "אני צריך טיימר של שלוש דקות וחצי", "intent": "SET_TIMER", "slots": {"duration": "210"}, "group": "tpl:SET_TIMER:7", "source": "template", "id": "DV0115"}
+{"text": "אני צריך טיימר של שלושים שניות", "intent": "SET_TIMER", "slots": {"duration": "30"}, "group": "tpl:SET_TIMER:7", "source": "template", "id": "DV0116"}
+{"text": "מה התאריך העברי ביום חמישי", "intent": "GET_TIME_DATE", "slots": {"what": "hebrew_date", "date": "thu"}, "group": "tpl:GET_TIME_DATE:3", "source": "template", "id": "DV0117"}
+{"text": "מה התאריך העברי הלילה", "intent": "GET_TIME_DATE", "slots": {"what": "hebrew_date", "date": "today"}, "group": "tpl:GET_TIME_DATE:3", "source": "template", "id": "DV0118"}
+{"text": "מה התאריך העברי ביום רביעי", "intent": "GET_TIME_DATE", "slots": {"what": "hebrew_date", "date": "wed"}, "group": "tpl:GET_TIME_DATE:3", "source": "template", "id": "DV0119"}
+{"text": "תשבית לי את הווי פיי", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}, "group": "tpl:TOGGLE_WIFI:3", "source": "template", "id": "DV0120"}
+{"text": "תסגור לי את Wi-Fi", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}, "group": "tpl:TOGGLE_WIFI:3", "source": "template", "id": "DV0121"}
+{"text": "תנתק לי את הוויפי", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}, "group": "tpl:TOGGLE_WIFI:3", "source": "template", "id": "DV0122"}
+{"text": "תסגור לי את ה-BT", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}, "group": "tpl:TOGGLE_BLUETOOTH:3", "source": "template", "id": "DV0123"}
+{"text": "תסגור לי את הבלוטוס", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}, "group": "tpl:TOGGLE_BLUETOOTH:3", "source": "template", "id": "DV0124"}
+{"text": "תכבי לי את הבלוטות'", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}, "group": "tpl:TOGGLE_BLUETOOTH:3", "source": "template", "id": "DV0125"}
+{"text": "לכבות התאורה האחורית בבקשה", "intent": "FLASHLIGHT", "slots": {"state": "off"}, "group": "tpl:FLASHLIGHT:3", "source": "template", "id": "DV0126"}
+{"text": "כבה התאורה האחורית בבקשה", "intent": "FLASHLIGHT", "slots": {"state": "off"}, "group": "tpl:FLASHLIGHT:3", "source": "template", "id": "DV0127"}
+{"text": "תכבה התאורה האחורית בבקשה", "intent": "FLASHLIGHT", "slots": {"state": "off"}, "group": "tpl:FLASHLIGHT:3", "source": "template", "id": "DV0128"}
+{"text": "תשבית פנס בבקשה", "intent": "FLASHLIGHT", "slots": {"state": "off"}, "group": "tpl:FLASHLIGHT:3", "source": "template", "id": "DV0129"}
+{"text": "תשתיק את הקול", "intent": "SET_VOLUME", "slots": {"vol_dir": "mute"}, "group": "tpl:SET_VOLUME:3", "source": "template", "id": "DV0130"}
+{"text": "תשתיק את הווליום", "intent": "SET_VOLUME", "slots": {"vol_dir": "mute"}, "group": "tpl:SET_VOLUME:3", "source": "template", "id": "DV0131"}
+{"text": "תשתיק את עוצמת הקול", "intent": "SET_VOLUME", "slots": {"vol_dir": "mute"}, "group": "tpl:SET_VOLUME:3", "source": "template", "id": "DV0132"}
+{"text": "כמה מעלות יש עכשיו בפתח תקווה", "intent": "WEATHER_QUERY", "slots": {"place": "פתח תקווה", "when": "now"}, "group": "tpl:WEATHER_QUERY:3", "source": "template", "id": "DV0133"}
+{"text": "כמה מעלות יש עכשיו במעלה אדומים", "intent": "WEATHER_QUERY", "slots": {"place": "מעלה אדומים", "when": "now"}, "group": "tpl:WEATHER_QUERY:3", "source": "template", "id": "DV0134"}
+{"text": "כמה מעלות יש עכשיו בחיפה", "intent": "WEATHER_QUERY", "slots": {"place": "חיפה", "when": "now"}, "group": "tpl:WEATHER_QUERY:3", "source": "template", "id": "DV0135"}
+{"text": "כמה מעלות יש עכשיו בערד", "intent": "WEATHER_QUERY", "slots": {"place": "ערד", "when": "now"}, "group": "tpl:WEATHER_QUERY:3", "source": "template", "id": "DV0136"}
+{"text": "תמצא לי מידע על מה זה בינה מלאכותית", "intent": "WEB_SEARCH", "slots": {"query": "מה זה בינה מלאכותית"}, "group": "tpl:WEB_SEARCH:3", "source": "template", "id": "DV0137"}
+{"text": "תמצא לי מידע על תוצאות המשחק", "intent": "WEB_SEARCH", "slots": {"query": "תוצאות המשחק"}, "group": "tpl:WEB_SEARCH:3", "source": "template", "id": "DV0138"}
+{"text": "תמצא לי מידע על האתר של משרד הפנים", "intent": "WEB_SEARCH", "slots": {"query": "האתר של משרד הפנים"}, "group": "tpl:WEB_SEARCH:3", "source": "template", "id": "DV0139"}
+{"text": "תמצא לי מידע על טלפונים כשרים חדשים", "intent": "WEB_SEARCH", "slots": {"query": "טלפונים כשרים חדשים"}, "group": "tpl:WEB_SEARCH:3", "source": "template", "id": "DV0140"}

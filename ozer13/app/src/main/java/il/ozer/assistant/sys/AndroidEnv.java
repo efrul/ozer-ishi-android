@@ -513,7 +513,7 @@ public final class AndroidEnv implements Env {
             }
         } catch (Throwable ignored) {
         }
-        for (String pkg : new String[]{NavApps.MOOVIT, NavApps.WAZE, NavApps.GOOGLE}) {
+        for (String pkg : new String[]{NavApps.MOOVIT, NavApps.MOOVIDOS, NavApps.WAZE, NavApps.GOOGLE}) {
             if (out.containsKey(pkg)) continue;
             try {
                 if (pm.getLaunchIntentForPackage(pkg) != null) {
@@ -698,6 +698,16 @@ public final class AndroidEnv implements Env {
     @Override
     public String sendMacro(String name, String text, String replyId) {
         return Macro.send(c, name, text, replyId);
+    }
+
+    @Override
+    public boolean moovidosApp() {
+        return MoovidosBridge.available(c);
+    }
+
+    @Override
+    public String moovidos(String query) {
+        return MoovidosBridge.query(c, query);
     }
 
     boolean installed(String pkg) {

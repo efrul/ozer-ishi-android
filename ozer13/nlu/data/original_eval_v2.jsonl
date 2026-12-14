@@ -1,0 +1,200 @@
+{"id": "GET_DEPARTURES_test_01", "text": "נו, כמה זמן עד שהקו פה?", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "holdout"}
+{"id": "GET_DEPARTURES_test_02", "text": "מתי אמור לחלוף האוטובוס בתחנה הזאת", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "holdout"}
+{"id": "GET_DEPARTURES_test_03", "text": "תציג את שלוש היציאות הבאות מהרצל", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "holdout"}
+{"id": "GET_DEPARTURES_test_04", "text": "האם יש נסיעה בשעה הקרובה מהתחנה שלי", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "holdout"}
+{"id": "GET_DEPARTURES_test_05", "text": "מתי האוטובוס הבא לכיוון מרכז העיר עובר כאן", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "holdout"}
+{"id": "FIND_ROUTE_test_01", "text": "תביא לי את הדרך מהתחנה לבית החולים", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "holdout"}
+{"id": "FIND_ROUTE_test_02", "text": "איך אני מגיע בלי רכב לשוק מחנה יהודה", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "holdout"}
+{"id": "FIND_ROUTE_test_03", "text": "אני צריך להגיע מפתח תקווה לתל אביב בתחבורה ציבורית", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "holdout"}
+{"id": "FIND_ROUTE_test_04", "text": "מה המסלול הכי נוח מפה לקניון", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "holdout"}
+{"id": "FIND_ROUTE_test_05", "text": "תמצא נסיעה מהבית שלי לאוניברסיטה", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "holdout"}
+{"id": "NEARBY_STOPS_test_01", "text": "תאתר לי נקודת אוטובוס ליד איפה שאני עומד", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "holdout"}
+{"id": "NEARBY_STOPS_test_02", "text": "איפה עולים מכאן על תחבורה ציבורית", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "holdout"}
+{"id": "NEARBY_STOPS_test_03", "text": "תציג תחנות במרחק קטן ממני", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "holdout"}
+{"id": "NEARBY_STOPS_test_04", "text": "איזה תחנות יש מסביב למיקום הנוכחי", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "holdout"}
+{"id": "NEARBY_STOPS_test_05", "text": "אני צריך תחנת אוטובוס באזור הזה", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "holdout"}
+{"id": "SEARCH_STOP_test_01", "text": "תמצא במפה את התחנה שנקראת ממילא", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "holdout"}
+{"id": "SEARCH_STOP_test_02", "text": "מה הכתובת של תחנת הנביאים", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "holdout"}
+{"id": "SEARCH_STOP_test_03", "text": "אני מנסה לאתר תחנה בשם גבעת התחמושת", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "holdout"}
+{"id": "SEARCH_STOP_test_04", "text": "תראה איפה נמצאת תחנת בן יהודה", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "holdout"}
+{"id": "SEARCH_STOP_test_05", "text": "באיזה רחוב נמצאת תחנת התחנה המרכזית", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "holdout"}
+{"id": "LINE_INFO_test_01", "text": "מה התחנה האחרונה של שבעים ואחת", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "holdout"}
+{"id": "LINE_INFO_test_02", "text": "תראה את כל התחנות שבהן עוצר קו 5", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "holdout"}
+{"id": "LINE_INFO_test_03", "text": "מאיזה אזור לאיזה אזור נוסע הקו", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "holdout"}
+{"id": "LINE_INFO_test_04", "text": "האם קו 71 עובר דרך גילה", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "holdout"}
+{"id": "LINE_INFO_test_05", "text": "לאן אפשר להגיע עם האוטובוס הזה", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "holdout"}
+{"id": "OPEN_TRANSIT_SCREEN_test_01", "text": "קח אותי למסך של התחנה במובידוס", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "SEARCH_STOP", "display": "screen", "split": "holdout"}
+{"id": "OPEN_TRANSIT_SCREEN_test_02", "text": "אני רוצה לעיין בפרטי הקו באפליקציה", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "LINE_INFO", "display": "screen", "split": "holdout"}
+{"id": "OPEN_TRANSIT_SCREEN_test_03", "text": "תציג בתוך מובידוס את התחנה הזאת", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "SEARCH_STOP", "display": "screen", "split": "holdout"}
+{"id": "OPEN_TRANSIT_SCREEN_test_04", "text": "תעביר למסך המסלול של קו 5", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "LINE_INFO", "display": "screen", "split": "holdout"}
+{"id": "OPEN_TRANSIT_SCREEN_test_05", "text": "תעלה לי את עמוד התחבורה הציבורית", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "OPEN_APP", "display": "voice", "split": "holdout"}
+{"id": "OPEN_APP_test_01", "text": "תעלה לי את התמונות", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "holdout"}
+{"id": "OPEN_APP_test_02", "text": "בא לי להיכנס לכרום", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "holdout"}
+{"id": "OPEN_APP_test_03", "text": "תעבור למסך הראשי של וואטסאפ", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "holdout"}
+{"id": "OPEN_APP_test_04", "text": "תפעיל את תוכנת הניווט", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "holdout"}
+{"id": "OPEN_APP_test_05", "text": "תפתח את האפליקציה של הבנק", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "holdout"}
+{"id": "MAKE_CALL_test_01", "text": "אפשר להתקשר לדוד?", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "holdout"}
+{"id": "MAKE_CALL_test_02", "text": "תחייג בבקשה לאורית", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "holdout"}
+{"id": "MAKE_CALL_test_03", "text": "אני רוצה לעשות שיחה לאשתי", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "holdout"}
+{"id": "MAKE_CALL_test_04", "text": "תתקשר לאיש קשר שנקרא אלי", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "holdout"}
+{"id": "MAKE_CALL_test_05", "text": "צלצל למספר 0547654321", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "holdout"}
+{"id": "SEND_SMS_test_01", "text": "תודיע לארי בהודעה שאני מתעכב", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "holdout"}
+{"id": "SEND_SMS_test_02", "text": "שלח לאמא מסר שאני כבר מגיע", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "holdout"}
+{"id": "SEND_SMS_test_03", "text": "תכתוב לדוד שאני מחכה לו למטה", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "holdout"}
+{"id": "SEND_SMS_test_04", "text": "תעביר לאשתי SMS קצר", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "holdout"}
+{"id": "SEND_SMS_test_05", "text": "תשלח הודעה למספר 0521112233", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "holdout"}
+{"id": "SET_ALARM_test_01", "text": "מחר אל תיתן לי לישון אחרי שבע", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "holdout"}
+{"id": "SET_ALARM_test_02", "text": "אני רוצה לקום בשש ועשרים", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "holdout"}
+{"id": "SET_ALARM_test_03", "text": "תכוון השכמה ליום שישי בשמונה", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "holdout"}
+{"id": "SET_ALARM_test_04", "text": "שים לי שעון לבוקר בשעה 7:10", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "holdout"}
+{"id": "SET_ALARM_test_05", "text": "תעיר אותי בעוד שעתיים", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "holdout"}
+{"id": "SET_REMINDER_test_01", "text": "תדאג להזכיר לי לדבר עם המורה מחר", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "holdout"}
+{"id": "SET_REMINDER_test_02", "text": "אל תשכח להזכיר לי את התור ביום שני", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "holdout"}
+{"id": "SET_REMINDER_test_03", "text": "אני צריך שתזכיר לי לקנות מתנה", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "holdout"}
+{"id": "SET_REMINDER_test_04", "text": "תוסיף לי משימה עם תזכורת לשש בערב", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "holdout"}
+{"id": "SET_REMINDER_test_05", "text": "תזכיר לי כשאגיע הביתה להתקשר", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "holdout"}
+{"id": "SET_TIMER_test_01", "text": "תספור עשרים דקות מהעכשיו", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "holdout"}
+{"id": "SET_TIMER_test_02", "text": "תפעיל לי ספירה לאחור של 45 שניות", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "holdout"}
+{"id": "SET_TIMER_test_03", "text": "אני צריך למדוד חמש דקות", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "holdout"}
+{"id": "SET_TIMER_test_04", "text": "תתחיל שעון לזמן קצר של עשר דקות", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "holdout"}
+{"id": "SET_TIMER_test_05", "text": "תשים טיימר לפסטה לשבע דקות", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "holdout"}
+{"id": "GET_TIME_DATE_test_01", "text": "רק תאמר לי מה השעה", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "holdout"}
+{"id": "GET_TIME_DATE_test_02", "text": "אנחנו כבר ביום חמישי?", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "holdout"}
+{"id": "GET_TIME_DATE_test_03", "text": "מהו התאריך הלועזי היום", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "holdout"}
+{"id": "GET_TIME_DATE_test_04", "text": "כמה מראה השעון כרגע", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "holdout"}
+{"id": "GET_TIME_DATE_test_05", "text": "איזה יום יוצא מחר", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_WIFI_test_01", "text": "אין לי חיבור אלחוטי, תדליק אותו", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_WIFI_test_02", "text": "תפסיק את הווי פיי", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_WIFI_test_03", "text": "תפעיל את הרשת בלי כבל", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_WIFI_test_04", "text": "בא לי לכבות את האינטרנט האלחוטי", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_WIFI_test_05", "text": "תשאיר את ה Wi-Fi דלוק", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_BLUETOOTH_test_01", "text": "תפעיל את האפשרות לחיבור אוזניות אלחוטיות", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_BLUETOOTH_test_02", "text": "תסגור בלוטוס", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_BLUETOOTH_test_03", "text": "תדליק את ה BT", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_BLUETOOTH_test_04", "text": "אני רוצה לכבות את החיבור לרמקול", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "holdout"}
+{"id": "TOGGLE_BLUETOOTH_test_05", "text": "אפשר להפעיל את הבלוטות'", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "holdout"}
+{"id": "SET_VOLUME_test_01", "text": "יותר חזק בבקשה", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "holdout"}
+{"id": "SET_VOLUME_test_02", "text": "תעשה לי ווליום נמוך", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "holdout"}
+{"id": "SET_VOLUME_test_03", "text": "תעביר את המכשיר לרטט בלבד", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "holdout"}
+{"id": "SET_VOLUME_test_04", "text": "אני רוצה שלא ישמעו צלילים", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "holdout"}
+{"id": "SET_VOLUME_test_05", "text": "תעלה את עוצמת השמע של המדיה", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "holdout"}
+{"id": "FLASHLIGHT_test_01", "text": "חשוך פה, תאיר לי", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "holdout"}
+{"id": "FLASHLIGHT_test_02", "text": "תכבה את האור שבגב המכשיר", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "holdout"}
+{"id": "FLASHLIGHT_test_03", "text": "אפשר אור מהנייד", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "holdout"}
+{"id": "FLASHLIGHT_test_04", "text": "תפעיל את התאורה האחורית", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "holdout"}
+{"id": "FLASHLIGHT_test_05", "text": "תסגור את הפלאש עכשיו", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "holdout"}
+{"id": "BATTERY_STATUS_test_01", "text": "אני יכול לצאת בלי מטען? כמה נשאר בנייד", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "holdout"}
+{"id": "BATTERY_STATUS_test_02", "text": "תראה אם נשארה לי הרבה בטרייה", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "holdout"}
+{"id": "BATTERY_STATUS_test_03", "text": "המכשיר טעון מספיק?", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "holdout"}
+{"id": "BATTERY_STATUS_test_04", "text": "מה אחוז הכוח שנותר בסוללה", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "holdout"}
+{"id": "BATTERY_STATUS_test_05", "text": "האם אני כרגע בטעינה", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "holdout"}
+{"id": "WEATHER_QUERY_test_01", "text": "כדאי לצאת עם מעיל היום?", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "holdout"}
+{"id": "WEATHER_QUERY_test_02", "text": "מה צפוי מבחינת גשם בערב", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "holdout"}
+{"id": "WEATHER_QUERY_test_03", "text": "כמה חם בחוץ כרגע", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "holdout"}
+{"id": "WEATHER_QUERY_test_04", "text": "תבדוק אם יהיה נעים מחר", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "holdout"}
+{"id": "WEATHER_QUERY_test_05", "text": "האם צריך מטרייה לדרך", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "holdout"}
+{"id": "WEB_SEARCH_test_01", "text": "תאתר לי מקורות ברשת בנושא הזה", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "holdout"}
+{"id": "WEB_SEARCH_test_02", "text": "תבדוק מה כתבו באתרי החדשות", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "holdout"}
+{"id": "WEB_SEARCH_test_03", "text": "אני מחפש דף אינטרנט על Android 14", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "holdout"}
+{"id": "WEB_SEARCH_test_04", "text": "תעשה גוגל על השם הזה", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "holdout"}
+{"id": "WEB_SEARCH_test_05", "text": "תמצא לי כתבות בנושא תחבורה ציבורית", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "holdout"}
+{"id": "CH000", "text": "מתי אמור לעבור פה האוטובוס הבא", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "challenge"}
+{"id": "CH001", "text": "תבדוק לי עוד כמה זמן מגיע הקו לתחנה", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "challenge"}
+{"id": "CH002", "text": "יש משהו שיוצא מהתחנה בדקות הקרובות", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "challenge"}
+{"id": "CH003", "text": "מתי האוטובוס אמור להיות בסילבר", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "challenge"}
+{"id": "CH004", "text": "כמה זמן נשאר עד שהקו מגיע", "label_v1": "GET_DEPARTURES", "intent": "GET_DEPARTURES", "display": "voice", "split": "challenge"}
+{"id": "CH005", "text": "תכנן לי נסיעה מכאן לבית החולים", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "challenge"}
+{"id": "CH006", "text": "מה הדרך בתחבורה ציבורית עד שוק מחנה יהודה", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "challenge"}
+{"id": "CH007", "text": "אני צריך להגיע ממרכז העיר לגילה", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "challenge"}
+{"id": "CH008", "text": "תמצא איך נוסעים מהתחנה לכותל", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "challenge"}
+{"id": "CH009", "text": "איך אפשר להגיע באוטובוסים לנתניה", "label_v1": "FIND_ROUTE", "intent": "FIND_ROUTE", "display": "voice", "split": "challenge"}
+{"id": "CH010", "text": "תראה לי איפה אפשר לעלות באזור הזה", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "challenge"}
+{"id": "CH011", "text": "אילו תחנות נמצאות במרחק הליכה ממני", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "challenge"}
+{"id": "CH012", "text": "תציג את התחנות שסביב המיקום שלי", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "challenge"}
+{"id": "CH013", "text": "איפה יש תחנה לא רחוק מכאן", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "challenge"}
+{"id": "CH014", "text": "חפש נקודות איסוף של אוטובוסים בסביבה", "label_v1": "NEARBY_STOPS", "intent": "NEARBY_STOPS", "display": "voice", "split": "challenge"}
+{"id": "CH015", "text": "חפש במאגר את תחנת ממילא", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "challenge"}
+{"id": "CH016", "text": "תאתר לי את תחנת האוטובוס ליד העירייה", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "challenge"}
+{"id": "CH017", "text": "אני צריך את המיקום של תחנת הר הרצל", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "challenge"}
+{"id": "CH018", "text": "תמצא את התחנה שנקראת שער יפו", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "challenge"}
+{"id": "CH019", "text": "איפה על המפה מופיעה תחנת סילבר", "label_v1": "SEARCH_STOP", "intent": "SEARCH_STOP", "display": "voice", "split": "challenge"}
+{"id": "CH020", "text": "תן לי פרטים על המסלול של שבעים ואחת", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "challenge"}
+{"id": "CH021", "text": "באילו תחנות קו 18 עוצר", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "challenge"}
+{"id": "CH022", "text": "מה הכיוון של הקו הזה", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "challenge"}
+{"id": "CH023", "text": "תראה את כל התחנות שבהן עובר קו 5", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "challenge"}
+{"id": "CH024", "text": "מה התחנה הסופית של האוטובוס הזה", "label_v1": "LINE_INFO", "intent": "LINE_INFO", "display": "voice", "split": "challenge"}
+{"id": "CH025", "text": "תעביר אותי לפרטי התחנה במובידוס", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "SEARCH_STOP", "display": "screen", "split": "challenge"}
+{"id": "CH026", "text": "תציג את קו 18 בתוך האפליקציה", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "LINE_INFO", "display": "screen", "split": "challenge"}
+{"id": "CH027", "text": "תפתח את עמוד התחנה", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "SEARCH_STOP", "display": "screen", "split": "challenge"}
+{"id": "CH028", "text": "קח אותי למסך התחבורה הציבורית", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "OPEN_APP", "display": "voice", "split": "challenge"}
+{"id": "CH029", "text": "תראה את פרטי הקו באפליקציית מובידוס", "label_v1": "OPEN_TRANSIT_SCREEN", "intent": "LINE_INFO", "display": "screen", "split": "challenge"}
+{"id": "CH030", "text": "תעלה לי את וואטסאפ", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "challenge"}
+{"id": "CH031", "text": "תפעיל את אפליקציית המצלמה", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "challenge"}
+{"id": "CH032", "text": "אני רוצה לעבור לגוגל מפות", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "challenge"}
+{"id": "CH033", "text": "תפתח את היומן בטלפון", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "challenge"}
+{"id": "CH034", "text": "תעביר אותי למסך הבית של האפליקציה", "label_v1": "OPEN_APP", "intent": "OPEN_APP", "display": "voice", "split": "challenge"}
+{"id": "CH035", "text": "חייג לאמא שלי", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "challenge"}
+{"id": "CH036", "text": "תרים שיחה לארי", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "challenge"}
+{"id": "CH037", "text": "אני רוצה לדבר בטלפון עם דני", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "challenge"}
+{"id": "CH038", "text": "תתקשר למספר של הבית", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "challenge"}
+{"id": "CH039", "text": "תחבר אותי לאיש קשר בשם יוסי", "label_v1": "MAKE_CALL", "intent": "MAKE_CALL", "display": "voice", "split": "challenge"}
+{"id": "CH040", "text": "תכתוב לאמא שאני בדרך", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "challenge"}
+{"id": "CH041", "text": "שלח לארי הודעה שאגיע מאוחר", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "challenge"}
+{"id": "CH042", "text": "תסמס לדני שאני מחכה למטה", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "challenge"}
+{"id": "CH043", "text": "תודיע לאשתי שאספתי את הילד", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "challenge"}
+{"id": "CH044", "text": "שלח הודעת טקסט למספר הזה", "label_v1": "SEND_SMS", "intent": "SEND_SMS", "display": "voice", "split": "challenge"}
+{"id": "CH045", "text": "תעיר אותי מחר בשש", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "challenge"}
+{"id": "CH046", "text": "כוון שעון לבוקר בשבע ורבע", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "challenge"}
+{"id": "CH047", "text": "אני צריך לקום בשעה חמש וחצי", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "challenge"}
+{"id": "CH048", "text": "שים התראה לשעה 06:30", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "challenge"}
+{"id": "CH049", "text": "תגדיר השכמה ליום ראשון", "label_v1": "SET_ALARM", "intent": "SET_ALARM", "display": "voice", "split": "challenge"}
+{"id": "CH050", "text": "תזכיר לי בערב להתקשר לאמא", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "challenge"}
+{"id": "CH051", "text": "אל תשכח להזכיר לי לקנות לחם", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "challenge"}
+{"id": "CH052", "text": "שים לי תזכורת לפגישה מחר", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "challenge"}
+{"id": "CH053", "text": "תזכיר לי לקחת תרופה בשמונה", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "challenge"}
+{"id": "CH054", "text": "אני רוצה לזכור להביא מחר מסמכים", "label_v1": "SET_REMINDER", "intent": "SET_REMINDER", "display": "voice", "split": "challenge"}
+{"id": "CH055", "text": "תפעיל ספירה לאחור של חמש דקות", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "challenge"}
+{"id": "CH056", "text": "שים טיימר לעשרים שניות", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "challenge"}
+{"id": "CH057", "text": "תמדוד לי רבע שעה", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "challenge"}
+{"id": "CH058", "text": "תתחיל שעון עצר לעשר דקות", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "challenge"}
+{"id": "CH059", "text": "אני צריך טיימר לבישול", "label_v1": "SET_TIMER", "intent": "SET_TIMER", "display": "voice", "split": "challenge"}
+{"id": "CH060", "text": "איזה יום היום בשבוע", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "challenge"}
+{"id": "CH061", "text": "מה התאריך העברי היום", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "challenge"}
+{"id": "CH062", "text": "תגיד לי מה השעה עכשיו", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "challenge"}
+{"id": "CH063", "text": "מתי יוצאת שבת היום", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "challenge"}
+{"id": "CH064", "text": "באיזה תאריך אנחנו", "label_v1": "GET_TIME_DATE", "intent": "GET_TIME_DATE", "display": "voice", "split": "challenge"}
+{"id": "CH065", "text": "תכבה את הרשת האלחוטית", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "challenge"}
+{"id": "CH066", "text": "אפשר להפעיל Wi-Fi", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "challenge"}
+{"id": "CH067", "text": "תנתק אותי מהאינטרנט האלחוטי", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "challenge"}
+{"id": "CH068", "text": "תדליק וויי פיי בטלפון", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "challenge"}
+{"id": "CH069", "text": "תכבה את הווי פיי", "label_v1": "TOGGLE_WIFI", "intent": "TOGGLE_WIFI", "display": "voice", "split": "challenge"}
+{"id": "CH070", "text": "תנתק את הבלוטות", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "challenge"}
+{"id": "CH071", "text": "תפעיל חיבור לרמקול אלחוטי", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "challenge"}
+{"id": "CH072", "text": "אפשר לכבות Bluetooth", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "challenge"}
+{"id": "CH073", "text": "תחבר את הטלפון לאוזניות בבלוטוס", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "challenge"}
+{"id": "CH074", "text": "תדליק את תקשורת הבלוטות", "label_v1": "TOGGLE_BLUETOOTH", "intent": "TOGGLE_BLUETOOTH", "display": "voice", "split": "challenge"}
+{"id": "CH075", "text": "תנמיך את הצליל", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "challenge"}
+{"id": "CH076", "text": "תגביר את השמע בטלפון", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "challenge"}
+{"id": "CH077", "text": "שים את הטלפון על שקט", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "challenge"}
+{"id": "CH078", "text": "תעשה שהמוזיקה תהיה חלשה יותר", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "challenge"}
+{"id": "CH079", "text": "תעלה את עוצמת הצלצול", "label_v1": "SET_VOLUME", "intent": "SET_VOLUME", "display": "voice", "split": "challenge"}
+{"id": "CH080", "text": "תדליק את האור של המכשיר", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "challenge"}
+{"id": "CH081", "text": "אני לא רואה בחושך, תפעיל פנס", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "challenge"}
+{"id": "CH082", "text": "תכבה את התאורה מאחורה", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "challenge"}
+{"id": "CH083", "text": "תאיר לי את החדר עם הטלפון", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "challenge"}
+{"id": "CH084", "text": "תפעיל את המבזק", "label_v1": "FLASHLIGHT", "intent": "FLASHLIGHT", "display": "voice", "split": "challenge"}
+{"id": "CH085", "text": "כמה אחוז נשאר בסוללה", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "challenge"}
+{"id": "CH086", "text": "הטלפון עומד להיכבות?", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "challenge"}
+{"id": "CH087", "text": "בדוק לי את מצב הטעינה", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "challenge"}
+{"id": "CH088", "text": "כמה חשמל נשאר במכשיר", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "challenge"}
+{"id": "CH089", "text": "האם צריך לחבר למטען", "label_v1": "BATTERY_STATUS", "intent": "BATTERY_STATUS", "display": "voice", "split": "challenge"}
+{"id": "CH090", "text": "הולך להיות קר הערב?", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "challenge"}
+{"id": "CH091", "text": "תן תחזית למחר בבוקר", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "challenge"}
+{"id": "CH092", "text": "יש סיכוי לגשם היום", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "challenge"}
+{"id": "CH093", "text": "כמה מעלות יהיו באשקלון", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "challenge"}
+{"id": "CH094", "text": "מה מזג האוויר בסוף השבוע", "label_v1": "WEATHER_QUERY", "intent": "WEATHER_QUERY", "display": "voice", "split": "challenge"}
+{"id": "CH095", "text": "תחפש באינטרנט מי כתב את הספר הזה", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "challenge"}
+{"id": "CH096", "text": "תמצא לי מידע על שעות פתיחה של מוזיאון", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "challenge"}
+{"id": "CH097", "text": "חפש ברשת את האתר הרשמי", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "challenge"}
+{"id": "CH098", "text": "תבדוק בגוגל מה פירוש המילה הזאת", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "challenge"}
+{"id": "CH099", "text": "תמצא כתבות על הנושא הזה", "label_v1": "WEB_SEARCH", "intent": "WEB_SEARCH", "display": "voice", "split": "challenge"}

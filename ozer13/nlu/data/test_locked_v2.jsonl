@@ -1,0 +1,292 @@
+{"id": "LT0005", "text": "נו מתי כבר מגיע הקו לפה", "intent": "GET_DEPARTURES", "slots": {"stop": "@HERE"}}
+{"id": "LT0006", "text": "תגיד לי מתי עובר 71 בסילבר", "intent": "GET_DEPARTURES", "slots": {"line": "71", "stop": "סילבר"}}
+{"id": "LT0007", "text": "עוד כמה זמן יש שבעים וארבע לרמות", "intent": "GET_DEPARTURES", "slots": {"line": "74", "direction": "רמות"}}
+{"id": "LT0008", "text": "תבדקי מתי האוטובוס הבא יוצא מהתחנה המרכזית", "intent": "GET_DEPARTURES", "slots": {"stop": "התחנה המרכזית"}}
+{"id": "LT0009", "text": "אני עומד בתחנה של שער יפו, מתי יש משהו", "intent": "GET_DEPARTURES", "slots": {"stop": "שער יפו"}}
+{"id": "LT0010", "text": "מתי הקו הבא לכיוון הר נוף", "intent": "GET_DEPARTURES", "slots": {"direction": "הר נוף"}}
+{"id": "LT0011", "text": "יש אוטובוס בעשר דקות הקרובות מהתחנה שלי", "intent": "GET_DEPARTURES", "slots": {"stop": "@HERE"}}
+{"id": "LT0012", "text": "מתי מגיע קו 18 לתחנת גבעת שאול", "intent": "GET_DEPARTURES", "slots": {"line": "18", "stop": "גבעת שאול"}}
+{"id": "LT0013", "text": "תן לי את שלוש היציאות הבאות של 74 בסילבר", "intent": "GET_DEPARTURES", "slots": {"line": "74", "stop": "סילבר", "count": "3"}}
+{"id": "LT0014", "text": "מתי יוצא קו 480 מהתחנה המרכזית מחר בשבע בבוקר", "intent": "GET_DEPARTURES", "slots": {"line": "480", "stop": "התחנה המרכזית", "date": "tomorrow", "time": "07:00"}}
+{"id": "LT0015", "text": "הקו הזה עובר פה בקרוב?", "intent": "GET_DEPARTURES", "slots": {"line": "@CONTEXT", "stop": "@HERE"}}
+{"id": "LT0016", "text": "מתי עובר הקו בתחנה 2186", "intent": "GET_DEPARTURES", "slots": {"stop_code": "2186"}}
+{"id": "LT0017", "text": "האוטובוס כבר עבר או שאני עוד מחכה", "intent": "GET_DEPARTURES", "slots": {"realtime": true}}
+{"id": "LT0018", "text": "מתי מגיע האוטבוס לתחנה בכיכר השבת", "intent": "GET_DEPARTURES", "slots": {"stop": "כיכר השבת"}}
+{"id": "LT0019", "text": "איך אני מגיע מפה לשוק מחנה יהודה", "intent": "FIND_ROUTE", "slots": {"from": "@HERE", "to": "שוק מחנה יהודה"}}
+{"id": "LT0020", "text": "תכנני לי דרך מגבעת שאול להדסה עין כרם", "intent": "FIND_ROUTE", "slots": {"from": "גבעת שאול", "to": "הדסה עין כרם"}}
+{"id": "LT0021", "text": "בא לי לנסוע לבני ברק, מה הכי מהר", "intent": "FIND_ROUTE", "slots": {"to": "בני ברק"}}
+{"id": "LT0022", "text": "אני צריך להיות בכותל עד שמונה", "intent": "FIND_ROUTE", "slots": {"to": "הכותל", "time": "8:00", "arrive_by": true}}
+{"id": "LT0023", "text": "איזה אוטובוס לוקחים מהבית לעבודה", "intent": "FIND_ROUTE", "slots": {"from": "@HOME", "to": "@WORK"}}
+{"id": "LT0024", "text": "מסלול לרכבת יצחק נבון", "intent": "FIND_ROUTE", "slots": {"to": "רכבת יצחק נבון"}}
+{"id": "LT0025", "text": "איך נוסעים בתחבורה ציבורית מרמות לקניון מלחה", "intent": "FIND_ROUTE", "slots": {"from": "רמות", "to": "קניון מלחה"}}
+{"id": "LT0026", "text": "תמצא לי חיבור מבית שמש לירושלים שמגיע לפני עשר", "intent": "FIND_ROUTE", "slots": {"from": "בית שמש", "to": "ירושלים", "time": "10:00", "arrive_by": true}}
+{"id": "LT0027", "text": "אני רוצה להגיע הביתה", "intent": "FIND_ROUTE", "slots": {"to": "@HOME"}}
+{"id": "LT0028", "text": "מה הדרך הכי טובה להגיע מפה לקריית יובל", "intent": "FIND_ROUTE", "slots": {"from": "@HERE", "to": "קריית יובל"}}
+{"id": "LT0029", "text": "איך מגיעים להר הרצל", "intent": "FIND_ROUTE", "slots": {"to": "הר הרצל"}}
+{"id": "LT0030", "text": "תראה לי נסיעה מחר בבוקר לתל אביב", "intent": "FIND_ROUTE", "slots": {"to": "תל אביב", "date": "tomorrow"}}
+{"id": "LT0031", "text": "איך לנסוע מהתחנה המרכזית לגאולה", "intent": "FIND_ROUTE", "slots": {"from": "התחנה המרכזית", "to": "גאולה"}}
+{"id": "LT0032", "text": "יש לי תור בשערי צדק בתשע, איך אני מגיע", "intent": "FIND_ROUTE", "slots": {"to": "שערי צדק", "time": "9:00", "arrive_by": true}}
+{"id": "LT0033", "text": "איפה יש פה תחנה", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "LT0034", "text": "מה התחנות הכי קרובות אליי עכשיו", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "LT0035", "text": "תראי לי תחנות ליד הבית", "intent": "NEARBY_STOPS", "slots": {"place": "@HOME"}}
+{"id": "LT0036", "text": "יש תחנה באזור של קניון מלחה", "intent": "NEARBY_STOPS", "slots": {"place": "קניון מלחה"}}
+{"id": "LT0037", "text": "אני ליד העירייה, איפה עולים לאוטובוס", "intent": "NEARBY_STOPS", "slots": {"place": "העירייה"}}
+{"id": "LT0038", "text": "תחנות קרובות בבקשה", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "LT0039", "text": "מצא תחנה במרחק הליכה", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "LT0040", "text": "איפה האוטובוס הכי קרוב מכאן", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "LT0041", "text": "אילו קווים עוברים ליד המקום שלי", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "LT0042", "text": "תמצא תחנות סביב בית ישראל", "intent": "NEARBY_STOPS", "slots": {"place": "בית ישראל"}}
+{"id": "LT0043", "text": "איפה התחנה הקרובה לכותל", "intent": "NEARBY_STOPS", "slots": {"place": "הכותל"}}
+{"id": "LT0044", "text": "תחנת אוטובוס קרובה לפה?", "intent": "NEARBY_STOPS", "slots": {"place": "@HERE"}}
+{"id": "LT0045", "text": "איפה נמצאת התחנה של גבעת שאול", "intent": "SEARCH_STOP", "slots": {"stop": "גבעת שאול"}}
+{"id": "LT0046", "text": "חפשי את תחנת שמגר", "intent": "SEARCH_STOP", "slots": {"stop": "שמגר"}}
+{"id": "LT0047", "text": "מה הכתובת של התחנה ברחוב שטראוס", "intent": "SEARCH_STOP", "slots": {"stop": "שטראוס"}}
+{"id": "LT0048", "text": "תמצא לי את תחנה מספר 3519", "intent": "SEARCH_STOP", "slots": {"stop_code": "3519"}}
+{"id": "LT0049", "text": "איפה בדיוק התחנה של יד ושם", "intent": "SEARCH_STOP", "slots": {"stop": "יד ושם"}}
+{"id": "LT0050", "text": "אני מחפש תחנה שקוראים לה מלכי ישראל", "intent": "SEARCH_STOP", "slots": {"stop": "מלכי ישראל"}}
+{"id": "LT0051", "text": "תאתרי את התחנה בגשר המיתרים", "intent": "SEARCH_STOP", "slots": {"stop": "גשר המיתרים"}}
+{"id": "LT0052", "text": "באיזה צד של הרחוב נמצאת תחנת הדוידקה", "intent": "SEARCH_STOP", "slots": {"stop": "הדוידקה"}}
+{"id": "LT0053", "text": "תחפש תחנה בשם הנביאים פינת שטראוס", "intent": "SEARCH_STOP", "slots": {"stop": "הנביאים פינת שטראוס"}}
+{"id": "LT0054", "text": "איפה תחנת קרית משה", "intent": "SEARCH_STOP", "slots": {"stop": "קרית משה"}}
+{"id": "LT0055", "text": "תציג במובידוס את תחנת סילבר", "intent": "SEARCH_STOP", "slots": {"stop": "סילבר", "display": "screen"}}
+{"id": "LT0056", "text": "פתח לי את התחנה הזאת באפליקציה", "intent": "SEARCH_STOP", "slots": {"stop": "@CONTEXT", "display": "screen"}}
+{"id": "LT0057", "text": "לאן נוסע קו 13", "intent": "LINE_INFO", "slots": {"line": "13"}}
+{"id": "LT0058", "text": "מה הכיוונים של שבעים ושתיים", "intent": "LINE_INFO", "slots": {"line": "72"}}
+{"id": "LT0059", "text": "קו 1 עובר ליד הכותל?", "intent": "LINE_INFO", "slots": {"line": "1", "via": "הכותל"}}
+{"id": "LT0060", "text": "תפרטי לי את כל התחנות של 480", "intent": "LINE_INFO", "slots": {"line": "480"}}
+{"id": "LT0061", "text": "מה התחנה האחרונה של קו 74", "intent": "LINE_INFO", "slots": {"line": "74"}}
+{"id": "LT0062", "text": "איפה מתחיל הקו הזה", "intent": "LINE_INFO", "slots": {"line": "@CONTEXT"}}
+{"id": "LT0063", "text": "האם 71 מגיע עד גילה", "intent": "LINE_INFO", "slots": {"line": "71", "via": "גילה"}}
+{"id": "LT0064", "text": "באילו שכונות עובר קו 32", "intent": "LINE_INFO", "slots": {"line": "32"}}
+{"id": "LT0065", "text": "מה המסלול של קו 5א", "intent": "LINE_INFO", "slots": {"line": "5א"}}
+{"id": "LT0066", "text": "תפתח במובידוס את המסך של קו 18", "intent": "LINE_INFO", "slots": {"line": "18", "display": "screen"}}
+{"id": "LT0067", "text": "לאן הוא נוסע, הקו הזה?", "intent": "LINE_INFO", "slots": {"line": "@CONTEXT"}}
+{"id": "LT0068", "text": "קו שלושים ושש לאן", "intent": "LINE_INFO", "slots": {"line": "36"}}
+{"id": "LT0069", "text": "מי מפעיל את קו 71 ומה הכיוונים שלו", "intent": "LINE_INFO", "slots": {"line": "71"}}
+{"id": "LT0070", "text": "מתי האוטובוס האחרון של 71 הלילה", "intent": "LINE_SCHEDULE", "slots": {"line": "71", "which": "last", "date": "today"}}
+{"id": "LT0071", "text": "מתי יוצא הקו הראשון מחר בבוקר", "intent": "LINE_SCHEDULE", "slots": {"which": "first", "date": "tomorrow"}}
+{"id": "LT0072", "text": "תן לי את לוח הזמנים של קו 18", "intent": "LINE_SCHEDULE", "slots": {"line": "18", "which": "all"}}
+{"id": "LT0073", "text": "מה השעה של ה-74 האחרון לרמות", "intent": "LINE_SCHEDULE", "slots": {"line": "74", "direction": "רמות", "which": "last"}}
+{"id": "LT0074", "text": "מתי יש את הנסיעה האחרונה ביום שישי", "intent": "LINE_SCHEDULE", "slots": {"which": "last", "date": "fri"}}
+{"id": "LT0075", "text": "באיזה שעה מתחיל לעבוד קו 3 בבוקר", "intent": "LINE_SCHEDULE", "slots": {"line": "3", "which": "first"}}
+{"id": "LT0076", "text": "עד מתי יש אוטובוסים לגילה הלילה", "intent": "LINE_SCHEDULE", "slots": {"direction": "גילה", "which": "last", "date": "today"}}
+{"id": "LT0077", "text": "מה כל הזמנים של 71 מסילבר במוצאי שבת", "intent": "LINE_SCHEDULE", "slots": {"line": "71", "stop": "סילבר", "which": "all", "date": "sat"}}
+{"id": "LT0078", "text": "תקריא לי את לוח הזמנים של הקו לכיוון הר נוף", "intent": "LINE_SCHEDULE", "slots": {"direction": "הר נוף", "which": "all"}}
+{"id": "LT0079", "text": "מתי הראשון של 480 ביום ראשון", "intent": "LINE_SCHEDULE", "slots": {"line": "480", "which": "first", "date": "sun"}}
+{"id": "LT0080", "text": "אני רוצה לדעת עד איזה שעה עובד קו 13", "intent": "LINE_SCHEDULE", "slots": {"line": "13", "which": "last"}}
+{"id": "LT0081", "text": "מתי יוצאת הנסיעה הראשונה מהתחנה המרכזית", "intent": "LINE_SCHEDULE", "slots": {"stop": "התחנה המרכזית", "which": "first"}}
+{"id": "LT0082", "text": "תחייג למוקד של התחנה", "intent": "TRANSIT_DIAL", "slots": {}}
+{"id": "LT0083", "text": "תתקשר לשמוע מתי מגיע 71 לסילבר", "intent": "TRANSIT_DIAL", "slots": {"line": "71", "stop": "סילבר"}}
+{"id": "LT0084", "text": "חייג לתחנה 2186", "intent": "TRANSIT_DIAL", "slots": {"stop_code": "2186"}}
+{"id": "LT0085", "text": "אני רוצה לשמוע בטלפון את זמני ההגעה בתחנה הזאת", "intent": "TRANSIT_DIAL", "slots": {"stop": "@CONTEXT"}}
+{"id": "LT0086", "text": "תחייגי לבירור זמנים של קו 18", "intent": "TRANSIT_DIAL", "slots": {"line": "18"}}
+{"id": "LT0087", "text": "תוציא שיחה למוקד הקווים בשביל התחנה של שער יפו", "intent": "TRANSIT_DIAL", "slots": {"stop": "שער יפו"}}
+{"id": "LT0088", "text": "תחייג לשמוע זמני אמת לתחנה פה", "intent": "TRANSIT_DIAL", "slots": {"stop": "@HERE"}}
+{"id": "LT0089", "text": "תתקשר למספר של התחנה", "intent": "TRANSIT_DIAL", "slots": {}}
+{"id": "LT0090", "text": "חייג את קוד התחנה 3519 עם קו 74", "intent": "TRANSIT_DIAL", "slots": {"stop_code": "3519", "line": "74"}}
+{"id": "LT0091", "text": "אפשר לחייג לתחנה ולשמוע מתי האוטובוס", "intent": "TRANSIT_DIAL", "slots": {}}
+{"id": "LT0092", "text": "תעשה חיוג לתחנת גבעת שאול", "intent": "TRANSIT_DIAL", "slots": {"stop": "גבעת שאול"}}
+{"id": "LT0093", "text": "תפתחי לי את הווטסאפ", "intent": "OPEN_APP", "slots": {"app": "whatsapp"}}
+{"id": "LT0094", "text": "תיכנס למובידוס", "intent": "OPEN_APP", "slots": {"app": "moovidos"}}
+{"id": "LT0095", "text": "פתח את המחשבון בבקשה", "intent": "OPEN_APP", "slots": {"app": "calculator"}}
+{"id": "LT0096", "text": "תעלה לי את הגלריה", "intent": "OPEN_APP", "slots": {"app": "gallery"}}
+{"id": "LT0097", "text": "להפעיל את המצלמה", "intent": "OPEN_APP", "slots": {"app": "camera"}}
+{"id": "LT0098", "text": "תעביר אותי לאנשי הקשר", "intent": "OPEN_APP", "slots": {"app": "contacts"}}
+{"id": "LT0099", "text": "תפתח את ווייז", "intent": "OPEN_APP", "slots": {"app": "waze"}}
+{"id": "LT0100", "text": "פתח לי את הלוח שנה", "intent": "OPEN_APP", "slots": {"app": "calendar"}}
+{"id": "LT0101", "text": "תכנס ליוטיוב", "intent": "OPEN_APP", "slots": {"app": "youtube"}}
+{"id": "LT0102", "text": "תפעיל את הרשמקול", "intent": "OPEN_APP", "slots": {"app": "recorder"}}
+{"id": "LT0103", "text": "תפתח את האפליקציה של קופת חולים", "intent": "OPEN_APP", "slots": {"app": "קופת חולים"}}
+{"id": "LT0104", "text": "תעבור לכרום", "intent": "OPEN_APP", "slots": {"app": "chrome"}}
+{"id": "LT0105", "text": "תפתח את ההודעות", "intent": "OPEN_APP", "slots": {"app": "messages"}}
+{"id": "LT0106", "text": "תתקשרי לאמא שלי", "intent": "MAKE_CALL", "slots": {"contact": "אמא"}}
+{"id": "LT0107", "text": "חייג לשמעון", "intent": "MAKE_CALL", "slots": {"contact": "שמעון"}}
+{"id": "LT0108", "text": "תוציא שיחה הביתה", "intent": "MAKE_CALL", "slots": {"contact": "@HOME"}}
+{"id": "LT0109", "text": "אני רוצה לדבר עם הרב", "intent": "MAKE_CALL", "slots": {"contact": "הרב"}}
+{"id": "LT0110", "text": "תתקשר בבקשה ל-0527654321", "intent": "MAKE_CALL", "slots": {"phone": "0527654321"}}
+{"id": "LT0111", "text": "תחייג אפס חמש שתיים שלוש ארבע חמש שש שבע שמונה תשע", "intent": "MAKE_CALL", "slots": {"phone": "0523456789"}}
+{"id": "LT0112", "text": "צלצל לאחי", "intent": "MAKE_CALL", "slots": {"contact": "אחי"}}
+{"id": "LT0113", "text": "תעשה טלפון לדודה רחל", "intent": "MAKE_CALL", "slots": {"contact": "דודה רחל"}}
+{"id": "LT0114", "text": "להתקשר לבעלי", "intent": "MAKE_CALL", "slots": {"contact": "בעלי"}}
+{"id": "LT0115", "text": "תתקשר לאיש קשר בשם בנימין", "intent": "MAKE_CALL", "slots": {"contact": "בנימין"}}
+{"id": "LT0116", "text": "תרים טלפון לנחמה", "intent": "MAKE_CALL", "slots": {"contact": "נחמה"}}
+{"id": "LT0117", "text": "תתקשר לסבתא בבקשה", "intent": "MAKE_CALL", "slots": {"contact": "סבתא"}}
+{"id": "LT0118", "text": "אפשר לחייג לגיסי?", "intent": "MAKE_CALL", "slots": {"contact": "גיסי"}}
+{"id": "LT0119", "text": "תשלחי לאמא שאני בדרך הביתה", "intent": "SEND_SMS", "slots": {"contact": "אמא", "message": "אני בדרך הביתה"}}
+{"id": "LT0120", "text": "תכתוב לשמעון הודעה שהפגישה נדחתה", "intent": "SEND_SMS", "slots": {"contact": "שמעון", "message": "הפגישה נדחתה"}}
+{"id": "LT0121", "text": "שלח מסרון לבעלי: תקנה חלב", "intent": "SEND_SMS", "slots": {"contact": "בעלי", "message": "תקנה חלב"}}
+{"id": "LT0122", "text": "תודיע לרב שאני מאחר בעשר דקות", "intent": "SEND_SMS", "slots": {"contact": "הרב", "message": "אני מאחר בעשר דקות"}}
+{"id": "LT0123", "text": "תסמס לאחי: אני מחכה בתחנה", "intent": "SEND_SMS", "slots": {"contact": "אחי", "message": "אני מחכה בתחנה"}}
+{"id": "LT0124", "text": "שלח הודעה ל-0541234567 שאני מגיע", "intent": "SEND_SMS", "slots": {"phone": "0541234567", "message": "אני מגיע"}}
+{"id": "LT0125", "text": "לכתוב לדודה רחל מזל טוב", "intent": "SEND_SMS", "slots": {"contact": "דודה רחל", "message": "מזל טוב"}}
+{"id": "LT0126", "text": "תשלח ליוסי הודעת טקסט שהגעתי", "intent": "SEND_SMS", "slots": {"contact": "יוסי", "message": "הגעתי"}}
+{"id": "LT0127", "text": "תעביר לנחמה מסר שאני אחזור אחרי הצהריים", "intent": "SEND_SMS", "slots": {"contact": "נחמה", "message": "אני אחזור אחרי הצהריים"}}
+{"id": "LT0128", "text": "תכתבי לאשתי שאני קונה לחם", "intent": "SEND_SMS", "slots": {"contact": "אשתי", "message": "אני קונה לחם"}}
+{"id": "LT0129", "text": "שלח SMS לבנימין", "intent": "SEND_SMS", "slots": {"contact": "בנימין"}}
+{"id": "LT0130", "text": "תשלח הודעה למספר הזה", "intent": "SEND_SMS", "slots": {}}
+{"id": "LT0131", "text": "תענה לו בהודעה שאני לא יכול לדבר", "intent": "SEND_SMS", "slots": {"message": "אני לא יכול לדבר"}}
+{"id": "LT0132", "text": "תעירי אותי מחר בשש ורבע", "intent": "SET_ALARM", "slots": {"time": "6:15", "date": "tomorrow"}}
+{"id": "LT0133", "text": "שעון מעורר לחמש וחצי בבוקר", "intent": "SET_ALARM", "slots": {"time": "05:30"}}
+{"id": "LT0134", "text": "תכוון לי השכמה ל-6:40", "intent": "SET_ALARM", "slots": {"time": "6:40"}}
+{"id": "LT0135", "text": "אני חייב לקום מחר בשבע בדיוק", "intent": "SET_ALARM", "slots": {"time": "7:00", "date": "tomorrow"}}
+{"id": "LT0136", "text": "תעיר אותי בעוד ארבעים דקות", "intent": "SET_ALARM", "slots": {"in": "2400"}}
+{"id": "LT0137", "text": "שים שעון לשמונה בבוקר ביום ראשון", "intent": "SET_ALARM", "slots": {"time": "08:00", "date": "sun"}}
+{"id": "LT0138", "text": "להעיר אותי בעוד שעה וחצי", "intent": "SET_ALARM", "slots": {"in": "5400"}}
+{"id": "LT0139", "text": "תוסיף שעון מעורר לשעה 7:05", "intent": "SET_ALARM", "slots": {"time": "7:05"}}
+{"id": "LT0140", "text": "תכווני השכמה לארבע וחצי לפנות בוקר", "intent": "SET_ALARM", "slots": {"time": "04:30"}}
+{"id": "LT0141", "text": "תעשה לי מעורר לעשר בלילה", "intent": "SET_ALARM", "slots": {"time": "22:00"}}
+{"id": "LT0142", "text": "תעיר אותי בשבע ועשרים", "intent": "SET_ALARM", "slots": {"time": "7:20"}}
+{"id": "LT0143", "text": "תכוון התראה לשש בבוקר כל יום", "intent": "SET_ALARM", "slots": {"time": "06:00"}}
+{"id": "LT0144", "text": "תזכירי לי מחר בבוקר להתקשר לבנק", "intent": "SET_REMINDER", "slots": {"task": "להתקשר לבנק", "date": "tomorrow"}}
+{"id": "LT0145", "text": "תזכיר לי בעוד שעה לכבות את הדוד", "intent": "SET_REMINDER", "slots": {"task": "לכבות את הדוד", "in": "3600"}}
+{"id": "LT0146", "text": "אל תתן לי לשכוח לקחת את הכדורים בתשע", "intent": "SET_REMINDER", "slots": {"task": "לקחת את הכדורים", "time": "9:00"}}
+{"id": "LT0147", "text": "שים תזכורת ליום חמישי לשלם ארנונה", "intent": "SET_REMINDER", "slots": {"task": "לשלם ארנונה", "date": "thu"}}
+{"id": "LT0148", "text": "תרשום לי תזכורת: פגישה עם המנהל ב-4", "intent": "SET_REMINDER", "slots": {"task": "פגישה עם המנהל", "time": "4:00"}}
+{"id": "LT0149", "text": "להזכיר לי לקנות חלות ביום שישי בבוקר", "intent": "SET_REMINDER", "slots": {"task": "לקנות חלות", "date": "fri"}}
+{"id": "LT0150", "text": "אני צריך שתזכיר לי להחזיר את הספר", "intent": "SET_REMINDER", "slots": {"task": "להחזיר את הספר"}}
+{"id": "LT0151", "text": "תזכיר לי כשאני מגיע לעבודה לשלוח את הדוח", "intent": "SET_REMINDER", "slots": {"task": "לשלוח את הדוח"}}
+{"id": "LT0152", "text": "תקבע תזכורת לשמונה בערב לסגור את החלונות", "intent": "SET_REMINDER", "slots": {"task": "לסגור את החלונות", "time": "20:00"}}
+{"id": "LT0153", "text": "תזכורת להשקות את הגינה", "intent": "SET_REMINDER", "slots": {"task": "להשקות את הגינה"}}
+{"id": "LT0154", "text": "תזכיר לי בעוד עשר דקות להוציא את העוגה", "intent": "SET_REMINDER", "slots": {"task": "להוציא את העוגה", "in": "600"}}
+{"id": "LT0155", "text": "תדאגי להזכיר לי את הבר מצווה של יוסי", "intent": "SET_REMINDER", "slots": {"task": "הבר מצווה של יוסי"}}
+{"id": "LT0156", "text": "טיימר לשבע דקות", "intent": "SET_TIMER", "slots": {"duration": "420"}}
+{"id": "LT0157", "text": "תפעילי ספירה לאחור של שלוש דקות וחצי", "intent": "SET_TIMER", "slots": {"duration": "210"}}
+{"id": "LT0158", "text": "שים טיימר לרבע שעה", "intent": "SET_TIMER", "slots": {"duration": "900"}}
+{"id": "LT0159", "text": "תמדוד לי ארבעים וחמש שניות", "intent": "SET_TIMER", "slots": {"duration": "45"}}
+{"id": "LT0160", "text": "תתחיל טיימר לשעה", "intent": "SET_TIMER", "slots": {"duration": "3600"}}
+{"id": "LT0161", "text": "אני צריך טיימר של 25 דקות לאורז", "intent": "SET_TIMER", "slots": {"duration": "1500"}}
+{"id": "LT0162", "text": "סטופר לעשר דקות בבקשה", "intent": "SET_TIMER", "slots": {"duration": "600"}}
+{"id": "LT0163", "text": "תספור לי חצי שעה", "intent": "SET_TIMER", "slots": {"duration": "1800"}}
+{"id": "LT0164", "text": "להפעיל טיימר לדקה וחצי", "intent": "SET_TIMER", "slots": {"duration": "90"}}
+{"id": "LT0165", "text": "תפעיל טיימר לשעתיים", "intent": "SET_TIMER", "slots": {"duration": "7200"}}
+{"id": "LT0166", "text": "שים טיימר", "intent": "SET_TIMER", "slots": {}}
+{"id": "LT0167", "text": "תעשה ספירה לאחור לשמונה דקות", "intent": "SET_TIMER", "slots": {"duration": "480"}}
+{"id": "LT0168", "text": "מה השעה בבקשה", "intent": "GET_TIME_DATE", "slots": {"what": "time"}}
+{"id": "LT0169", "text": "איזה תאריך יש היום", "intent": "GET_TIME_DATE", "slots": {"what": "date"}}
+{"id": "LT0170", "text": "תגידי לי איזה יום היום", "intent": "GET_TIME_DATE", "slots": {"what": "weekday"}}
+{"id": "LT0171", "text": "מה התאריך העברי", "intent": "GET_TIME_DATE", "slots": {"what": "hebrew_date"}}
+{"id": "LT0172", "text": "כמה עכשיו", "intent": "GET_TIME_DATE", "slots": {"what": "time"}}
+{"id": "LT0173", "text": "איזה יום יוצא ה-20 לחודש", "intent": "GET_TIME_DATE", "slots": {"what": "weekday"}}
+{"id": "LT0174", "text": "היום זה שלישי או רביעי?", "intent": "GET_TIME_DATE", "slots": {"what": "weekday"}}
+{"id": "LT0175", "text": "מה התאריך מחרתיים", "intent": "GET_TIME_DATE", "slots": {"what": "date", "date": "day_after"}}
+{"id": "LT0176", "text": "השעה כמה", "intent": "GET_TIME_DATE", "slots": {"what": "time"}}
+{"id": "LT0177", "text": "איזה תאריך עברי יהיה בשבת", "intent": "GET_TIME_DATE", "slots": {"what": "hebrew_date", "date": "sat"}}
+{"id": "LT0178", "text": "תגיד לי את השעה המדויקת", "intent": "GET_TIME_DATE", "slots": {"what": "time"}}
+{"id": "LT0179", "text": "תכבי את הוויפי", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}}
+{"id": "LT0180", "text": "תדליק את האינטרנט האלחוטי", "intent": "TOGGLE_WIFI", "slots": {"state": "on"}}
+{"id": "LT0181", "text": "תפעיל wifi בבקשה", "intent": "TOGGLE_WIFI", "slots": {"state": "on"}}
+{"id": "LT0182", "text": "תנתק את הרשת האלחוטית", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}}
+{"id": "LT0183", "text": "להדליק ויי פיי", "intent": "TOGGLE_WIFI", "slots": {"state": "on"}}
+{"id": "LT0184", "text": "תסגור את הווי-פיי", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}}
+{"id": "LT0185", "text": "תחבר אותי לרשת האלחוטית", "intent": "TOGGLE_WIFI", "slots": {"state": "on"}}
+{"id": "LT0186", "text": "הוויפי דלוק? אם לא תדליק", "intent": "TOGGLE_WIFI", "slots": {"state": "on"}}
+{"id": "LT0187", "text": "תכבה Wi-Fi", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}}
+{"id": "LT0188", "text": "תעביר את הוויי פיי למצב כבוי", "intent": "TOGGLE_WIFI", "slots": {"state": "off"}}
+{"id": "LT0189", "text": "תפעילי את הרשת בלי חוטים", "intent": "TOGGLE_WIFI", "slots": {"state": "on"}}
+{"id": "LT0190", "text": "תדליקי בלוטוס", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "on"}}
+{"id": "LT0191", "text": "תכבה את הבלוטות'", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}}
+{"id": "LT0192", "text": "אני רוצה לחבר את האוזניות האלחוטיות", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "on"}}
+{"id": "LT0193", "text": "תפעיל את הבלו טוס", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "on"}}
+{"id": "LT0194", "text": "תנתק את הרמקול האלחוטי", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}}
+{"id": "LT0195", "text": "להפעיל Bluetooth", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "on"}}
+{"id": "LT0196", "text": "תכבה את ה-BT", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}}
+{"id": "LT0197", "text": "תחבר את הטלפון לרמקול", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "on"}}
+{"id": "LT0198", "text": "תשבית את הבלוטוס", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}}
+{"id": "LT0199", "text": "תדליק את החיבור לאוזניות", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "on"}}
+{"id": "LT0200", "text": "בלוטות' כבוי בבקשה", "intent": "TOGGLE_BLUETOOTH", "slots": {"state": "off"}}
+{"id": "LT0201", "text": "תגביר קצת", "intent": "SET_VOLUME", "slots": {"vol_dir": "up"}}
+{"id": "LT0202", "text": "תנמיכי את המוזיקה", "intent": "SET_VOLUME", "slots": {"vol_dir": "down", "stream": "media"}}
+{"id": "LT0203", "text": "שים על שקט", "intent": "SET_VOLUME", "slots": {"vol_dir": "mute"}}
+{"id": "LT0204", "text": "תעביר לרטט", "intent": "SET_VOLUME", "slots": {"vol_dir": "vibrate"}}
+{"id": "LT0205", "text": "חזק יותר בבקשה, אני לא שומע", "intent": "SET_VOLUME", "slots": {"vol_dir": "up"}}
+{"id": "LT0206", "text": "תוריד את הצלצול", "intent": "SET_VOLUME", "slots": {"vol_dir": "down", "stream": "ring"}}
+{"id": "LT0207", "text": "ווליום על מקסימום", "intent": "SET_VOLUME", "slots": {"vol_dir": "max"}}
+{"id": "LT0208", "text": "תעלה את עוצמת השמע ל-70 אחוז", "intent": "SET_VOLUME", "slots": {"vol_dir": "set", "level": "70"}}
+{"id": "LT0209", "text": "תשתיק את הטלפון", "intent": "SET_VOLUME", "slots": {"vol_dir": "mute"}}
+{"id": "LT0210", "text": "יותר בשקט", "intent": "SET_VOLUME", "slots": {"vol_dir": "down"}}
+{"id": "LT0211", "text": "תגבירי את ההתראות", "intent": "SET_VOLUME", "slots": {"vol_dir": "up", "stream": "notification"}}
+{"id": "LT0212", "text": "תוריד את הקול לחצי", "intent": "SET_VOLUME", "slots": {"vol_dir": "set", "level": "50"}}
+{"id": "LT0213", "text": "פנס", "intent": "FLASHLIGHT", "slots": {}}
+{"id": "LT0214", "text": "תדליקי את הפנס", "intent": "FLASHLIGHT", "slots": {"state": "on"}}
+{"id": "LT0215", "text": "תכבה את הפנס", "intent": "FLASHLIGHT", "slots": {"state": "off"}}
+{"id": "LT0216", "text": "אני צריך אור, חשוך פה", "intent": "FLASHLIGHT", "slots": {"state": "on"}}
+{"id": "LT0217", "text": "תפעיל את הפלאש של המצלמה", "intent": "FLASHLIGHT", "slots": {"state": "on"}}
+{"id": "LT0218", "text": "להדליק פנס", "intent": "FLASHLIGHT", "slots": {"state": "on"}}
+{"id": "LT0219", "text": "תסגור את האור מאחורה", "intent": "FLASHLIGHT", "slots": {"state": "off"}}
+{"id": "LT0220", "text": "תאיר לי את הדרך", "intent": "FLASHLIGHT", "slots": {"state": "on"}}
+{"id": "LT0221", "text": "כבה את התאורה של הטלפון", "intent": "FLASHLIGHT", "slots": {"state": "off"}}
+{"id": "LT0222", "text": "פנס בבקשה", "intent": "FLASHLIGHT", "slots": {}}
+{"id": "LT0223", "text": "תדליק פלאשלייט", "intent": "FLASHLIGHT", "slots": {"state": "on"}}
+{"id": "LT0224", "text": "כמה אחוז יש לי", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0225", "text": "הסוללה עוד מחזיקה?", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0226", "text": "מתי אני צריך להטעין", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0227", "text": "כמה זמן הבטריה תחזיק", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0228", "text": "הטלפון בטעינה עכשיו?", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0229", "text": "כמה נשאר לי בבטרייה", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0230", "text": "מה מצב הסוללה של הנייד", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0231", "text": "יש לי מספיק סוללה עד הערב?", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0232", "text": "הבטרייה חלשה?", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0233", "text": "תבדקי כמה טעינה יש", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0234", "text": "סוללה", "intent": "BATTERY_STATUS", "slots": {}}
+{"id": "LT0235", "text": "מה התחזית למחר בירושלים", "intent": "WEATHER_QUERY", "slots": {"place": "ירושלים", "when": "tomorrow"}}
+{"id": "LT0236", "text": "יורד גשם עכשיו בחוץ?", "intent": "WEATHER_QUERY", "slots": {"when": "now"}}
+{"id": "LT0237", "text": "כמה מעלות יהיה בשבת", "intent": "WEATHER_QUERY", "slots": {"when": "sat"}}
+{"id": "LT0238", "text": "צריך מעיל היום?", "intent": "WEATHER_QUERY", "slots": {"when": "today"}}
+{"id": "LT0239", "text": "האם יהיה שרב מחר", "intent": "WEATHER_QUERY", "slots": {"when": "tomorrow"}}
+{"id": "LT0240", "text": "מזג האוויר בבני ברק", "intent": "WEATHER_QUERY", "slots": {"place": "בני ברק"}}
+{"id": "LT0241", "text": "יהיה קר בלילה?", "intent": "WEATHER_QUERY", "slots": {"when": "tonight"}}
+{"id": "LT0242", "text": "תגידי לי אם יהיה גשם בסוף השבוע", "intent": "WEATHER_QUERY", "slots": {"when": "weekend"}}
+{"id": "LT0243", "text": "כמה חם עכשיו בתל אביב", "intent": "WEATHER_QUERY", "slots": {"place": "תל אביב", "when": "now"}}
+{"id": "LT0244", "text": "מה מזג האוויר צפוי להיות ביום ראשון", "intent": "WEATHER_QUERY", "slots": {"when": "sun"}}
+{"id": "LT0245", "text": "יש רוחות חזקות היום?", "intent": "WEATHER_QUERY", "slots": {"when": "today"}}
+{"id": "LT0246", "text": "תחפשי בגוגל מתכון לעוגת שמרים", "intent": "WEB_SEARCH", "slots": {"query": "מתכון לעוגת שמרים"}}
+{"id": "LT0247", "text": "תבדוק ברשת מה שעות הפתיחה של הדואר", "intent": "WEB_SEARCH", "slots": {"query": "מה שעות הפתיחה של הדואר"}}
+{"id": "LT0248", "text": "חפש באינטרנט את הטלפון של קופת חולים", "intent": "WEB_SEARCH", "slots": {"query": "הטלפון של קופת חולים"}}
+{"id": "LT0249", "text": "תמצא לי מידע על הר הבית", "intent": "WEB_SEARCH", "slots": {"query": "הר הבית"}}
+{"id": "LT0250", "text": "מי זכה במשחק אתמול", "intent": "WEB_SEARCH", "slots": {}}
+{"id": "LT0251", "text": "תעשה חיפוש על שעון חכם לילדים", "intent": "WEB_SEARCH", "slots": {"query": "שעון חכם לילדים"}}
+{"id": "LT0252", "text": "לחפש ברשת חדשות על הבחירות", "intent": "WEB_SEARCH", "slots": {"query": "חדשות על הבחירות"}}
+{"id": "LT0253", "text": "תגגל את המילה אפוטרופוס", "intent": "WEB_SEARCH", "slots": {"query": "המילה אפוטרופוס"}}
+{"id": "LT0254", "text": "תבדקי באינטרנט כמה עולה מקרר", "intent": "WEB_SEARCH", "slots": {"query": "כמה עולה מקרר"}}
+{"id": "LT0255", "text": "מה כתוב בוויקיפדיה על ירושלים", "intent": "WEB_SEARCH", "slots": {}}
+{"id": "LT0256", "text": "חפש לי סרטונים של שירי חנוכה", "intent": "WEB_SEARCH", "slots": {"query": "סרטונים של שירי חנוכה"}}
+{"id": "LT0257", "text": "מה שלומך היום", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0258", "text": "ספר לי בדיחה טובה", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0259", "text": "אתה רובוט?", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0260", "text": "תודה רבה לך", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0261", "text": "אני משועמם", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0262", "text": "תזמין לי מונית", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0263", "text": "כמה עולה כרטיס לאוטובוס", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0264", "text": "הנהג של 71 לא עצר לי", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0265", "text": "איפה אפשר לטעון את הרב קו", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0266", "text": "תשמיע לי שיר של אברהם פריד", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0267", "text": "כמה זה שבע כפול שמונה", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0268", "text": "תתרגם לאנגלית את המילה שלום", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0269", "text": "מה המצב", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0270", "text": "בוקר טוב", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0271", "text": "אני לא בטוח", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0272", "text": "רגע רגע", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0273", "text": "תשכח מזה", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0274", "text": "האוטובוס היה מלא היום", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0275", "text": "יש לי כאב ראש", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0276", "text": "תקרא לי את ההודעה האחרונה", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0277", "text": "תמחק את כל התמונות", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0278", "text": "תשלם לי את החשבון", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0279", "text": "כמה צעדים הלכתי היום", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0280", "text": "תנעל את הטלפון", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0281", "text": "תצלם צילום מסך", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0282", "text": "אהלן", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0283", "text": "לא משנה", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0284", "text": "תגיד משהו מצחיק", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0285", "text": "מה אתה יודע לעשות", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0286", "text": "איך מאייתים ירושלים", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0287", "text": "תקנה לי כרטיס לרכבת", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0288", "text": "תדווח על תחנה מוזנחת", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0289", "text": "אני אוהב אותך", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0290", "text": "תעשה לי קפה", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0291", "text": "תשנה את הרינגטון", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0292", "text": "תגביר את הבהירות של המסך", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0293", "text": "תפעיל מצב טיסה", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0294", "text": "תפעיל נקודה חמה", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0295", "text": "מה הדולר היום", "intent": "OUT_OF_SCOPE", "slots": {}}
+{"id": "LT0296", "text": "תסדר לי את היומן של השבוע", "intent": "OUT_OF_SCOPE", "slots": {}}

@@ -1,0 +1,73 @@
+[    15s] nw1md1  cwb25      acc=0.9301 mF1=0.9367 oos=0.769 dom=0.9699 F=9758
+[    31s] nw1md1  cwb24      acc=0.9266 mF1=0.9332 oos=0.759 dom=0.9685 F=6446
+[    47s] nw1md1  cwb15      acc=0.9315 mF1=0.9383 oos=0.772 dom=0.9709 F=9802
+[    62s] nw1md1  cwb26      acc=0.9325 mF1=0.9382 oos=0.796 dom=0.9744 F=12211
+[    81s] nw1md1  c25        acc=0.9221 mF1=0.9301 oos=0.768 dom=0.9702 F=18286
+[    94s] nw1md1  w12+cwb25  acc=0.9225 mF1=0.9314 oos=0.740 dom=0.9692 F=14584
+[   110s] nw1md0  cwb25      acc=0.9273 mF1=0.9331 oos=0.812 dom=0.9747 F=10905
+[   125s] nw1md0  cwb24      acc=0.9218 mF1=0.9277 oos=0.798 dom=0.9702 F=7324
+[   141s] nw1md0  cwb15      acc=0.9263 mF1=0.9319 oos=0.806 dom=0.9730 F=10957
+[   157s] nw1md0  cwb26      acc=0.9297 mF1=0.9348 oos=0.826 dom=0.9785 F=13545
+[   179s] nw1md0  c25        acc=0.9190 mF1=0.9261 oos=0.807 dom=0.9754 F=20918
+[   195s] nw1md0  w12+cwb25  acc=0.9259 mF1=0.9321 oos=0.798 dom=0.9747 F=16101
+[   211s] nw0md1  cwb25      acc=0.9259 mF1=0.9333 oos=0.766 dom=0.9685 F=10029
+[   223s] nw0md1  cwb24      acc=0.9235 mF1=0.9311 oos=0.755 dom=0.9668 F=6584
+[   235s] nw0md1  cwb15      acc=0.9263 mF1=0.9332 oos=0.768 dom=0.9692 F=10073
+[   247s] nw0md1  cwb26      acc=0.9263 mF1=0.9332 oos=0.780 dom=0.9706 F=12600
+[   267s] nw0md1  c25        acc=0.9204 mF1=0.9289 oos=0.761 dom=0.9699 F=19016
+[   281s] nw0md1  w12+cwb25  acc=0.9176 mF1=0.9265 oos=0.743 dom=0.9671 F=15215
+[   296s] nw0md0  cwb25      acc=0.9245 mF1=0.9310 oos=0.800 dom=0.9720 F=11161
+[   307s] nw0md0  cwb24      acc=0.9190 mF1=0.9268 oos=0.778 dom=0.9682 F=7449
+[   322s] nw0md0  cwb15      acc=0.9232 mF1=0.9298 oos=0.794 dom=0.9702 F=11213
+[   336s] nw0md0  cwb26      acc=0.9242 mF1=0.9302 oos=0.806 dom=0.9740 F=13919
+[   358s] nw0md0  c25        acc=0.9159 mF1=0.9236 oos=0.791 dom=0.9730 F=20954
+[   374s] nw0md0  w12+cwb25  acc=0.9204 mF1=0.9273 oos=0.784 dom=0.9713 F=16648
+[   385s] nw1md1  cwb15      C=3.0   min_df=1 cw=None     acc=0.9086 mF1=0.9181 oos=0.703 F=9802
+[   395s] nw1md1  cwb15      C=3.0   min_df=1 cw=balanced acc=0.9083 mF1=0.9184 oos=0.657 F=9802
+[   407s] nw1md1  cwb15      C=3.0   min_df=2 cw=None     acc=0.9079 mF1=0.9177 oos=0.711 F=6850
+[   416s] nw1md1  cwb15      C=3.0   min_df=2 cw=balanced acc=0.9069 mF1=0.9166 oos=0.657 F=6850
+[   428s] nw1md1  cwb15      C=10.0  min_df=1 cw=None     acc=0.9315 mF1=0.9383 oos=0.772 F=9802
+[   438s] nw1md1  cwb15      C=10.0  min_df=1 cw=balanced acc=0.9301 mF1=0.9380 oos=0.735 F=9802
+[   448s] nw1md1  cwb15      C=10.0  min_df=2 cw=None     acc=0.9273 mF1=0.9360 oos=0.755 F=6850
+[   458s] nw1md1  cwb15      C=10.0  min_df=2 cw=balanced acc=0.9280 mF1=0.9365 oos=0.751 F=6850
+[   469s] nw1md1  cwb15      C=30.0  min_df=1 cw=None     acc=0.9346 mF1=0.9417 oos=0.780 F=9802
+[   485s] nw1md1  cwb15      C=30.0  min_df=1 cw=balanced acc=0.9339 mF1=0.9403 oos=0.773 F=9802
+[   496s] nw1md1  cwb15      C=30.0  min_df=2 cw=None     acc=0.9342 mF1=0.9412 oos=0.783 F=6850
+[   504s] nw1md1  cwb15      C=30.0  min_df=2 cw=balanced acc=0.9349 mF1=0.9424 oos=0.776 F=6850
+[   516s] nw1md1  cwb15      C=100.0 min_df=1 cw=None     acc=0.9360 mF1=0.9424 oos=0.784 F=9802
+[   527s] nw1md1  cwb15      C=100.0 min_df=1 cw=balanced acc=0.9370 mF1=0.9429 oos=0.787 F=9802
+[   535s] nw1md1  cwb15      C=100.0 min_df=2 cw=None     acc=0.9373 mF1=0.9431 oos=0.797 F=6850
+[   541s] nw1md1  cwb15      C=100.0 min_df=2 cw=balanced acc=0.9367 mF1=0.9425 oos=0.784 F=6850
+[   555s] nw1md1  cwb26      C=3.0   min_df=1 cw=None     acc=0.9145 mF1=0.9213 oos=0.757 F=12211
+[   565s] nw1md1  cwb26      C=3.0   min_df=1 cw=balanced acc=0.9107 mF1=0.9201 oos=0.670 F=12211
+[   580s] nw1md1  cwb26      C=3.0   min_df=2 cw=None     acc=0.9062 mF1=0.9155 oos=0.723 F=8254
+[   589s] nw1md1  cwb26      C=3.0   min_df=2 cw=balanced acc=0.9086 mF1=0.9183 oos=0.654 F=8254
+[   619s] nw1md1  cwb26      C=10.0  min_df=1 cw=None     acc=0.9325 mF1=0.9382 oos=0.796 F=12211
+[   633s] nw1md1  cwb26      C=10.0  min_df=1 cw=balanced acc=0.9339 mF1=0.9408 oos=0.776 F=12211
+[   648s] nw1md1  cwb26      C=10.0  min_df=2 cw=None     acc=0.9277 mF1=0.9349 oos=0.773 F=8254
+[   661s] nw1md1  cwb26      C=10.0  min_df=2 cw=balanced acc=0.9259 mF1=0.9349 oos=0.736 F=8254
+[   673s] nw1md1  cwb26      C=30.0  min_df=1 cw=None     acc=0.9328 mF1=0.9395 oos=0.787 F=12211
+[   684s] nw1md1  cwb26      C=30.0  min_df=1 cw=balanced acc=0.9353 mF1=0.9416 oos=0.780 F=12211
+[   697s] nw1md1  cwb26      C=30.0  min_df=2 cw=None     acc=0.9328 mF1=0.9394 oos=0.789 F=8254
+[   707s] nw1md1  cwb26      C=30.0  min_df=2 cw=balanced acc=0.9304 mF1=0.9390 oos=0.753 F=8254
+[   720s] nw1md1  cwb26      C=100.0 min_df=1 cw=None     acc=0.9363 mF1=0.9419 oos=0.801 F=12211
+[   736s] nw1md1  cwb26      C=100.0 min_df=1 cw=balanced acc=0.9346 mF1=0.9410 oos=0.775 F=12211
+[   750s] nw1md1  cwb26      C=100.0 min_df=2 cw=None     acc=0.9322 mF1=0.9384 oos=0.788 F=8254
+[   759s] nw1md1  cwb26      C=100.0 min_df=2 cw=balanced acc=0.9339 mF1=0.9412 oos=0.782 F=8254
+[   770s] nw1md1  cwb25      C=3.0   min_df=1 cw=None     acc=0.9114 mF1=0.9197 oos=0.737 F=9758
+[   779s] nw1md1  cwb25      C=3.0   min_df=1 cw=balanced acc=0.9117 mF1=0.9212 oos=0.670 F=9758
+[   786s] nw1md1  cwb25      C=3.0   min_df=2 cw=None     acc=0.9055 mF1=0.9157 oos=0.708 F=6808
+[   800s] nw1md1  cwb25      C=3.0   min_df=2 cw=balanced acc=0.9069 mF1=0.9170 oos=0.649 F=6808
+[   824s] nw1md1  cwb25      C=10.0  min_df=1 cw=None     acc=0.9301 mF1=0.9367 oos=0.769 F=9758
+[   839s] nw1md1  cwb25      C=10.0  min_df=1 cw=balanced acc=0.9342 mF1=0.9411 oos=0.777 F=9758
+[   848s] nw1md1  cwb25      C=10.0  min_df=2 cw=None     acc=0.9256 mF1=0.9338 oos=0.749 F=6808
+[   858s] nw1md1  cwb25      C=10.0  min_df=2 cw=balanced acc=0.9273 mF1=0.9361 oos=0.740 F=6808
+[   868s] nw1md1  cwb25      C=30.0  min_df=1 cw=None     acc=0.9384 mF1=0.9446 oos=0.798 F=9758
+[   880s] nw1md1  cwb25      C=30.0  min_df=1 cw=balanced acc=0.9353 mF1=0.9415 oos=0.781 F=9758
+[   894s] nw1md1  cwb25      C=30.0  min_df=2 cw=None     acc=0.9339 mF1=0.9412 oos=0.779 F=6808
+[   920s] nw1md1  cwb25      C=30.0  min_df=2 cw=balanced acc=0.9322 mF1=0.9405 oos=0.759 F=6808
+[   934s] nw1md1  cwb25      C=100.0 min_df=1 cw=None     acc=0.9380 mF1=0.9446 oos=0.792 F=9758
+[   945s] nw1md1  cwb25      C=100.0 min_df=1 cw=balanced acc=0.9363 mF1=0.9429 oos=0.785 F=9758
+[   956s] nw1md1  cwb25      C=100.0 min_df=2 cw=None     acc=0.9335 mF1=0.9391 oos=0.802 F=6808
+[   965s] nw1md1  cwb25      C=100.0 min_df=2 cw=balanced acc=0.9353 mF1=0.9427 oos=0.774 F=6808
+chosen: {'acc': 0.9352717203184493, 'macro_f1': 0.9426903252800521, 'oos_f1': 0.7740492170022372, 'domain_acc': 0.9730010384215991, 'n_features': 6808, 'norm': 'nw1md1', 'feat': 'cwb25', 'C': 100.0, 'min_df': 2, 'cw': 'balanced'}

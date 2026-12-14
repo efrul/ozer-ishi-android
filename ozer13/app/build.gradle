@@ -1,5 +1,6 @@
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
 }
 
 // גרסה: ב-CI מועברים -PvCode=<מספר הריצה> -PvName=v1.N (לפי מספר התגיות ozer13-v1.* הקיימות)
@@ -87,6 +88,13 @@ android {
     lint {
         abortOnError false
         checkReleaseBuilds false
+    }
+}
+
+// קוטלין מקומפל ל-Java 17, כמו ה-Java של האפליקציה (קוד Java קורא לקוטלין ולהפך באותה חבילה)
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 

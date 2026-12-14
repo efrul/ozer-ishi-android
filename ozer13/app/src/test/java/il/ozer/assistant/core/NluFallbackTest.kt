@@ -1,0 +1,116 @@
+package il.ozer.assistant.core
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.BeforeClass
+import org.junit.Test
+import java.util.Calendar
+import java.util.TimeZone
+
+/** הגיבוי הסטטיסטי: ניסוחים שהכללים לא מכירים מגיעים לכלל הנכון, והניסוח הקנוני של כל כוונה מובן לכללים. */
+class NluFallbackTest {
+    private lateinit var env: FakeEnv
+    private lateinit var brain: Brain
+
+    companion object {
+        @BeforeClass
+        @JvmStatic
+        fun israel() {
+            TimeZone.setDefault(TimeZone.getTimeZone("Asia/Jerusalem"))
+        }
+    }
+
+    @Before
+    fun setUp() {
+        env = FakeEnv(2026, Calendar.DECEMBER, 9, 8, 0) // יום רביעי, 8:00
+        env.contacts.add(Env.Contact("משה כהן", "050-1234567"))
+        env.apps.add(Env.App("WhatsApp", "com.whatsapp"))
+        brain = Brain(env)
+    }
+
+    private fun say(s: String): Reply {
+        val r = brain.handle(s)
+        println(s + " -> " + r + "  {" + r.speakText() + "}")
+        assertNotNull(r)
+        return r
+    }
+
+    private fun understood(r: Reply) = !(r.error && r.title == "לא הבנתי")
+
+    /** כל ניסוח שהגיבוי מייצר - הכללים מבינים אותו. */
+    @Test
+    fun canonicalFormsAreUnderstood() {
+        val forms = listOf(
+            "תעיר אותי בעוד 15 דקות", "תעיר אותי ב-7:00", "תעיר אותי ב-6:30", "תעיר אותי מחר ב-7:00", "תעיר אותי ביום שלישי ב-7:00",
+            "תעיר אותי ב-7:00 בבוקר", "תעיר אותי ב-2:00 בלילה", "תעיר אותי ב-12:00 בצהריים", "תעיר אותי ב-19:30",
+            "תעיר אותי בעוד דקה", "תעיר אותי בעוד 90 דקות",
+            "טיימר ל-5 דקות", "טיימר ל-45 שניות", "טיימר ל-90 דקות", "טיימר לדקה",
+            "תזכיר לי בעוד 10 דקות לכבות את הגז", "תזכיר לי מחר ב-9:00 להתקשר לרופא", "תזכיר לי מחר לשלם חשבון",
+            "תזכיר לי לקנות חלב",
+            "תתקשר למשה", "תתקשר ל-0501234567", "שלח הודעה למשה אני מאחר",
+            "מה השעה", "מה התאריך", "מה התאריך העברי", "כמה סוללה", "הדלק פנס", "כבה פנס",
+            "הגבר את הקול", "הנמך את הקול", "השתק", "מצב רטט", "עוצמה מקסימלית", "עוצמה 30 אחוז",
+            "הגדרות WiFi", "הגדרות בלוטות׳", "פתח את וואטסאפ", "פתח את המצלמה",
+        )
+        val bad = forms.filter { !understood(say(it)) }
+        assertTrue("לא הובנו: $bad", bad.isEmpty())
+    }
+
+    @Test
+    fun paraphrasesReachTheRules() {
+        val r1 = say("שים לי תזכורת לעוד עשר דקות להוציא את הכביסה")
+        assertTrue(r1.toString(), r1.title?.startsWith("אזכיר") == true)
+
+        val r2 = say("אני צריך שתעיר אותי בעוד חצי שעה")
+        assertNotNull(r2.toString(), r2.find(Action.ALARM))
+
+        val r3 = say("תכין לי טיימר של רבע שעה")
+        assertEquals(r3.toString(), "900|", r3.find(Action.TIMER)?.arg)
+
+        val r4 = say("אפשר להנמיך קצת את הווליום")
+        assertEquals(r4.toString(), 40, env.volume)
+
+        val r5 = say("אני רוצה לדבר עם משה בטלפון")
+        assertTrue(r5.toString(), r5.ask && r5.title.contains("משה כהן"))
+
+        // מתחת לסף הביצוע (0.47 < 0.56) - רק הצעה, בכפתור
+        val r6 = say("בא לי לדבר עם משה")
+        assertTrue(r6.toString(), r6.actions.any { it.kind == Action.SAY && it.arg == "תתקשר למשה" })
+    }
+
+    /** שעה מפורשת נשארת מפורשת: "בשבע בבוקר" ב-8:00 - מחר ב-7:00, לא היום ב-19:00. */
+    @Test
+    fun explicitMorningStaysMorning() {
+        val r = say("אני צריך שתעיר אותי בשבע בבוקר")
+        assertEquals(r.toString(), "7|0|", r.find(Action.ALARM)?.arg)
+        val r2 = say("שים לי תזכורת לשבע וחצי בערב להתקשר לאמא")
+        assertTrue(r2.toString(), r2.title?.contains("19:30") == true)
+    }
+
+    @Test
+    fun canonicalPhrasing() {
+        val nlu = NluFallback(brain)
+        fun slots(vararg kv: Pair<String, String>) = il.ozer.assistant.nlu.SlotResult().also { r -> kv.forEach { r[it.first] = it.second } }
+        assertEquals("תעיר אותי ב-7:00 בבוקר", nlu.canonical("SET_ALARM", slots("time" to "7:00")))
+        assertEquals("תעיר אותי ב-7:00", nlu.canonical("SET_ALARM", slots("time" to "7:00").also { it.meta["time_ambiguous"] = "true" }))
+        assertEquals("תעיר אותי מחר ב-0:30 בלילה", nlu.canonical("SET_ALARM", slots("time" to "0:30", "date" to "tomorrow")))
+        assertEquals("טיימר ל-90 דקות", nlu.canonical("SET_TIMER", slots("duration" to "5400")))
+        assertEquals("טיימר לדקה", nlu.canonical("SET_TIMER", slots("duration" to "60")))
+        assertEquals("תזכיר לי בעוד 10 דקות לצאת", nlu.canonical("SET_REMINDER", slots("in" to "600", "task" to "לצאת")))
+    }
+
+    @Test
+    fun weatherAndWebSearchOfferTheBrowser() {
+        val r = say("איך יהיה מזג האוויר מחר בתל אביב")
+        assertTrue(r.toString(), r.actions.any { it.kind == Action.WEB })
+    }
+
+    @Test
+    fun notUnderstoodSuggestsWhatTheClassifierGuessed() {
+        val r = say("משהו עם השעון של הבוקר")
+        assertFalse(r.toString(), understood(r))
+    }
+}

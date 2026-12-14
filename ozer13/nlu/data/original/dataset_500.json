@@ -1,0 +1,3090 @@
+{
+  "name": "Hebrew Mobile Assistant Intent Dataset",
+  "version": 1,
+  "language": "he",
+  "description": "Hand-authored synthetic exploratory dataset; 20 intents, 20 train + 5 held-out test utterances each.",
+  "intents": {
+    "GET_DEPARTURES": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "FIND_ROUTE": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "NEARBY_STOPS": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "SEARCH_STOP": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "LINE_INFO": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "OPEN_TRANSIT_SCREEN": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "OPEN_APP": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "MAKE_CALL": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "SEND_SMS": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "SET_ALARM": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "SET_REMINDER": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "SET_TIMER": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "GET_TIME_DATE": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "TOGGLE_WIFI": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "TOGGLE_BLUETOOTH": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "SET_VOLUME": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "FLASHLIGHT": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "BATTERY_STATUS": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "WEATHER_QUERY": {
+      "train_count": 20,
+      "test_count": 5
+    },
+    "WEB_SEARCH": {
+      "train_count": 20,
+      "test_count": 5
+    }
+  },
+  "examples": [
+    {
+      "text": "מתי מגיע האוטובוס לתחנה",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_01"
+    },
+    {
+      "text": "תבדוק מתי הקו הבא עובר בסילבר",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_02"
+    },
+    {
+      "text": "עוד כמה דקות מגיע קו 71 לתחנה",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_03"
+    },
+    {
+      "text": "מה השעה של האוטובוס הבא",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_04"
+    },
+    {
+      "text": "יש אוטובוס בקרוב בתחנה שלי",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_05"
+    },
+    {
+      "text": "מתי יוצאת הנסיעה הבאה מכאן",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_06"
+    },
+    {
+      "text": "תראה לי את היציאות הקרובות בתחנת הרצל",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_07"
+    },
+    {
+      "text": "כמה זמן נשאר עד שהאוטובוס מגיע",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_08"
+    },
+    {
+      "text": "באיזו שעה עובר קו 18 פה",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_09"
+    },
+    {
+      "text": "אני רוצה לדעת מתי מגיע הקו לתחנה המרכזית",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_10"
+    },
+    {
+      "text": "יש משהו שיוצא עוד מעט מסילבר",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_11"
+    },
+    {
+      "text": "מתי האוטובוס אמור לבוא לתחנה",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_12"
+    },
+    {
+      "text": "תבדוק זמני יציאה של קו 74 בתחנה",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_13"
+    },
+    {
+      "text": "מתי עובר האוטובוס הבא ליד הבית",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_14"
+    },
+    {
+      "text": "כמה זמן לחכות לקו הבא בתחנה הזאת",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_15"
+    },
+    {
+      "text": "הקו כבר עבר או שהוא עוד בדרך",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_16"
+    },
+    {
+      "text": "תן לי את הזמנים הקרובים של האוטובוסים פה",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_17"
+    },
+    {
+      "text": "מתי יוצא קו 5 מהתחנה המרכזית",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_18"
+    },
+    {
+      "text": "מתי מגיעה הנסיעה הבאה לכיוון גילה",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_19"
+    },
+    {
+      "text": "תבדוק מתי יש אוטובוס בתחנת סילבר",
+      "label": "GET_DEPARTURES",
+      "split": "train",
+      "id": "GET_DEPARTURES_train_20"
+    },
+    {
+      "text": "נו, כמה זמן עד שהקו פה?",
+      "label": "GET_DEPARTURES",
+      "split": "test",
+      "id": "GET_DEPARTURES_test_01"
+    },
+    {
+      "text": "מתי אמור לחלוף האוטובוס בתחנה הזאת",
+      "label": "GET_DEPARTURES",
+      "split": "test",
+      "id": "GET_DEPARTURES_test_02"
+    },
+    {
+      "text": "תציג את שלוש היציאות הבאות מהרצל",
+      "label": "GET_DEPARTURES",
+      "split": "test",
+      "id": "GET_DEPARTURES_test_03"
+    },
+    {
+      "text": "האם יש נסיעה בשעה הקרובה מהתחנה שלי",
+      "label": "GET_DEPARTURES",
+      "split": "test",
+      "id": "GET_DEPARTURES_test_04"
+    },
+    {
+      "text": "מתי האוטובוס הבא לכיוון מרכז העיר עובר כאן",
+      "label": "GET_DEPARTURES",
+      "split": "test",
+      "id": "GET_DEPARTURES_test_05"
+    },
+    {
+      "text": "איך מגיעים לכותל",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_01"
+    },
+    {
+      "text": "תמצא לי מסלול מתל אביב לירושלים",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_02"
+    },
+    {
+      "text": "איך אני נוסע מהבית לתחנה המרכזית",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_03"
+    },
+    {
+      "text": "תכנן לי נסיעה לרחוב יפו",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_04"
+    },
+    {
+      "text": "מה הדרך הכי טובה להגיע לבית חולים",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_05"
+    },
+    {
+      "text": "איך אפשר להגיע מכאן לשוק מחנה יהודה",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_06"
+    },
+    {
+      "text": "אני צריך מסלול מרחוב הרצל לקניון",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_07"
+    },
+    {
+      "text": "תראה לי איך להגיע לאוניברסיטה",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_08"
+    },
+    {
+      "text": "מה המסלול באוטובוס לכותל",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_09"
+    },
+    {
+      "text": "איך נוסעים מכאן לתחנת רכבת",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_10"
+    },
+    {
+      "text": "אני רוצה להגיע מירושלים לגילה",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_11"
+    },
+    {
+      "text": "תכנן מסלול בתחבורה ציבורית",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_12"
+    },
+    {
+      "text": "מה הדרך להגיע לכתובת הזאת",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_13"
+    },
+    {
+      "text": "איך מגיעים מכאן לבית",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_14"
+    },
+    {
+      "text": "מצא לי נסיעה לנתניה",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_15"
+    },
+    {
+      "text": "אני צריך להגיע לשדה התעופה",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_16"
+    },
+    {
+      "text": "תראה לי מסלול מהעבודה הביתה",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_17"
+    },
+    {
+      "text": "באיזה אוטובוסים נוסעים לכותל",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_18"
+    },
+    {
+      "text": "תכנן לי דרך מכאן למרכז העיר",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_19"
+    },
+    {
+      "text": "איך אפשר לנסוע לגילה",
+      "label": "FIND_ROUTE",
+      "split": "train",
+      "id": "FIND_ROUTE_train_20"
+    },
+    {
+      "text": "תביא לי את הדרך מהתחנה לבית החולים",
+      "label": "FIND_ROUTE",
+      "split": "test",
+      "id": "FIND_ROUTE_test_01"
+    },
+    {
+      "text": "איך אני מגיע בלי רכב לשוק מחנה יהודה",
+      "label": "FIND_ROUTE",
+      "split": "test",
+      "id": "FIND_ROUTE_test_02"
+    },
+    {
+      "text": "אני צריך להגיע מפתח תקווה לתל אביב בתחבורה ציבורית",
+      "label": "FIND_ROUTE",
+      "split": "test",
+      "id": "FIND_ROUTE_test_03"
+    },
+    {
+      "text": "מה המסלול הכי נוח מפה לקניון",
+      "label": "FIND_ROUTE",
+      "split": "test",
+      "id": "FIND_ROUTE_test_04"
+    },
+    {
+      "text": "תמצא נסיעה מהבית שלי לאוניברסיטה",
+      "label": "FIND_ROUTE",
+      "split": "test",
+      "id": "FIND_ROUTE_test_05"
+    },
+    {
+      "text": "איפה התחנה הקרובה אליי",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_01"
+    },
+    {
+      "text": "תראה לי תחנות אוטובוס בסביבה",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_02"
+    },
+    {
+      "text": "מה התחנות שנמצאות לידי",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_03"
+    },
+    {
+      "text": "מצא תחנת אוטובוס קרובה",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_04"
+    },
+    {
+      "text": "אילו תחנות יש באזור שלי",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_05"
+    },
+    {
+      "text": "מה יש ליד המיקום שלי מבחינת תחנות",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_06"
+    },
+    {
+      "text": "תציג תחנות קרובות",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_07"
+    },
+    {
+      "text": "תחנות אוטובוס באזור",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_08"
+    },
+    {
+      "text": "איפה אפשר לעלות על אוטובוס קרוב לכאן",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_09"
+    },
+    {
+      "text": "מה התחנה הכי קרובה",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_10"
+    },
+    {
+      "text": "יש תחנה ליד הבית",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_11"
+    },
+    {
+      "text": "תראה לי תחנות בסביבה הקרובה",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_12"
+    },
+    {
+      "text": "מצא לי תחנות ליד המקום הזה",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_13"
+    },
+    {
+      "text": "אני מחפש תחנת אוטובוס באזור",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_14"
+    },
+    {
+      "text": "איפה יש תחבורה ציבורית קרוב אליי",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_15"
+    },
+    {
+      "text": "תן לי תחנות מסביבי",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_16"
+    },
+    {
+      "text": "תבדוק אילו תחנות יש פה ליד",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_17"
+    },
+    {
+      "text": "איפה נקודת העלייה הקרובה",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_18"
+    },
+    {
+      "text": "תראה את התחנות שבמרחק הליכה",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_19"
+    },
+    {
+      "text": "יש תחנה ממש בסביבה",
+      "label": "NEARBY_STOPS",
+      "split": "train",
+      "id": "NEARBY_STOPS_train_20"
+    },
+    {
+      "text": "תאתר לי נקודת אוטובוס ליד איפה שאני עומד",
+      "label": "NEARBY_STOPS",
+      "split": "test",
+      "id": "NEARBY_STOPS_test_01"
+    },
+    {
+      "text": "איפה עולים מכאן על תחבורה ציבורית",
+      "label": "NEARBY_STOPS",
+      "split": "test",
+      "id": "NEARBY_STOPS_test_02"
+    },
+    {
+      "text": "תציג תחנות במרחק קטן ממני",
+      "label": "NEARBY_STOPS",
+      "split": "test",
+      "id": "NEARBY_STOPS_test_03"
+    },
+    {
+      "text": "איזה תחנות יש מסביב למיקום הנוכחי",
+      "label": "NEARBY_STOPS",
+      "split": "test",
+      "id": "NEARBY_STOPS_test_04"
+    },
+    {
+      "text": "אני צריך תחנת אוטובוס באזור הזה",
+      "label": "NEARBY_STOPS",
+      "split": "test",
+      "id": "NEARBY_STOPS_test_05"
+    },
+    {
+      "text": "איפה נמצאת תחנת סילבר",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_01"
+    },
+    {
+      "text": "חפש תחנת אוטובוס בשם סילבר",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_02"
+    },
+    {
+      "text": "מה הכתובת של תחנת הרצל",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_03"
+    },
+    {
+      "text": "מצא לי את תחנת הכותל",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_04"
+    },
+    {
+      "text": "אני מחפש את תחנת סילבר מרגולין",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_05"
+    },
+    {
+      "text": "איך קוראים לתחנה ליד העירייה",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_06"
+    },
+    {
+      "text": "תאתר תחנה בשם מרכזית",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_07"
+    },
+    {
+      "text": "באיזה מקום נמצאת תחנת שוק",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_08"
+    },
+    {
+      "text": "תראה לי את המיקום של התחנה הזאת",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_09"
+    },
+    {
+      "text": "אני רוצה למצוא תחנת אוטובוס מסוימת",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_10"
+    },
+    {
+      "text": "חפש את התחנה ברחוב יפו",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_11"
+    },
+    {
+      "text": "איפה תחנת הרכבת הקלה העירייה",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_12"
+    },
+    {
+      "text": "מה המיקום של תחנת סילבר",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_13"
+    },
+    {
+      "text": "מצא את תחנת האוטובוס ברחוב הרצל",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_14"
+    },
+    {
+      "text": "תחנת סילבר איפה היא",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_15"
+    },
+    {
+      "text": "תן לי כתובת של תחנה בשם גאולה",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_16"
+    },
+    {
+      "text": "תאתר את תחנת המלך ג'ורג'",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_17"
+    },
+    {
+      "text": "איך מגיעים לתחנת קריית משה",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_18"
+    },
+    {
+      "text": "איפה התחנה שנקראת כיכר השבת",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_19"
+    },
+    {
+      "text": "חפש לי תחנה לפי השם שלה",
+      "label": "SEARCH_STOP",
+      "split": "train",
+      "id": "SEARCH_STOP_train_20"
+    },
+    {
+      "text": "תמצא במפה את התחנה שנקראת ממילא",
+      "label": "SEARCH_STOP",
+      "split": "test",
+      "id": "SEARCH_STOP_test_01"
+    },
+    {
+      "text": "מה הכתובת של תחנת הנביאים",
+      "label": "SEARCH_STOP",
+      "split": "test",
+      "id": "SEARCH_STOP_test_02"
+    },
+    {
+      "text": "אני מנסה לאתר תחנה בשם גבעת התחמושת",
+      "label": "SEARCH_STOP",
+      "split": "test",
+      "id": "SEARCH_STOP_test_03"
+    },
+    {
+      "text": "תראה איפה נמצאת תחנת בן יהודה",
+      "label": "SEARCH_STOP",
+      "split": "test",
+      "id": "SEARCH_STOP_test_04"
+    },
+    {
+      "text": "באיזה רחוב נמצאת תחנת התחנה המרכזית",
+      "label": "SEARCH_STOP",
+      "split": "test",
+      "id": "SEARCH_STOP_test_05"
+    },
+    {
+      "text": "לאן קו 71 נוסע",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_01"
+    },
+    {
+      "text": "מה הכיוונים של קו 71",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_02"
+    },
+    {
+      "text": "אילו תחנות יש בקו 18",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_03"
+    },
+    {
+      "text": "תראה לי את המסלול של קו 71",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_04"
+    },
+    {
+      "text": "מאיפה ולאן נוסע קו 5",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_05"
+    },
+    {
+      "text": "מה התחנות של קו 74",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_06"
+    },
+    {
+      "text": "קו 71 מגיע לגילה",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_07"
+    },
+    {
+      "text": "איזה קווים מגיעים לרמות",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_08"
+    },
+    {
+      "text": "מה היעד של קו 18",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_09"
+    },
+    {
+      "text": "אני רוצה לדעת איפה עובר קו 71",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_10"
+    },
+    {
+      "text": "באיזה כיוון נוסע האוטובוס",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_11"
+    },
+    {
+      "text": "תן לי מידע על קו 71",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_12"
+    },
+    {
+      "text": "מה המסלול של האוטובוס הזה",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_13"
+    },
+    {
+      "text": "לאן אפשר לנסוע בקו 74",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_14"
+    },
+    {
+      "text": "תראה לי את התחנות לאורך הקו",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_15"
+    },
+    {
+      "text": "איפה קו 5 מתחיל ואיפה הוא מסיים",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_16"
+    },
+    {
+      "text": "מה הכיוון השני של קו 71",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_17"
+    },
+    {
+      "text": "תפרט את התחנות של קו 18",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_18"
+    },
+    {
+      "text": "איזה מסלולים יש לקו הזה",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_19"
+    },
+    {
+      "text": "לאילו שכונות מגיע קו 74",
+      "label": "LINE_INFO",
+      "split": "train",
+      "id": "LINE_INFO_train_20"
+    },
+    {
+      "text": "מה התחנה האחרונה של שבעים ואחת",
+      "label": "LINE_INFO",
+      "split": "test",
+      "id": "LINE_INFO_test_01"
+    },
+    {
+      "text": "תראה את כל התחנות שבהן עוצר קו 5",
+      "label": "LINE_INFO",
+      "split": "test",
+      "id": "LINE_INFO_test_02"
+    },
+    {
+      "text": "מאיזה אזור לאיזה אזור נוסע הקו",
+      "label": "LINE_INFO",
+      "split": "test",
+      "id": "LINE_INFO_test_03"
+    },
+    {
+      "text": "האם קו 71 עובר דרך גילה",
+      "label": "LINE_INFO",
+      "split": "test",
+      "id": "LINE_INFO_test_04"
+    },
+    {
+      "text": "לאן אפשר להגיע עם האוטובוס הזה",
+      "label": "LINE_INFO",
+      "split": "test",
+      "id": "LINE_INFO_test_05"
+    },
+    {
+      "text": "תפתח לי את התחנה במובידוס",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_01"
+    },
+    {
+      "text": "פתח את מסך קו 71",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_02"
+    },
+    {
+      "text": "תציג את התחנה באפליקציה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_03"
+    },
+    {
+      "text": "אני רוצה לפתוח את התחנה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_04"
+    },
+    {
+      "text": "תעבור למסך התחנה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_05"
+    },
+    {
+      "text": "פתח במובידוס את הקו הזה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_06"
+    },
+    {
+      "text": "תראה לי את התחנה על המפה באפליקציה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_07"
+    },
+    {
+      "text": "פתח את מסך התחבורה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_08"
+    },
+    {
+      "text": "תציג לי את פרטי התחנה באפליקציה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_09"
+    },
+    {
+      "text": "פתח את הקישור של התחנה במובידוס",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_10"
+    },
+    {
+      "text": "אני רוצה לעבור למסך של קו 71",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_11"
+    },
+    {
+      "text": "תפתח את התחנה הזאת",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_12"
+    },
+    {
+      "text": "תעביר אותי לעמוד של התחנה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_13"
+    },
+    {
+      "text": "תראה את הקו בתוך מובידוס",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_14"
+    },
+    {
+      "text": "תפתח את פרטי קו 18 באפליקציה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_15"
+    },
+    {
+      "text": "אני רוצה לראות את התחנה במובידוס",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_16"
+    },
+    {
+      "text": "פתח לי את המסך של המסלול",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_17"
+    },
+    {
+      "text": "תציג את מסך התחנה בטלפון",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_18"
+    },
+    {
+      "text": "תעבור למובידוס ותראה את הקו",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_19"
+    },
+    {
+      "text": "פתח את עמוד הקו",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "train",
+      "id": "OPEN_TRANSIT_SCREEN_train_20"
+    },
+    {
+      "text": "קח אותי למסך של התחנה במובידוס",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "test",
+      "id": "OPEN_TRANSIT_SCREEN_test_01"
+    },
+    {
+      "text": "אני רוצה לעיין בפרטי הקו באפליקציה",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "test",
+      "id": "OPEN_TRANSIT_SCREEN_test_02"
+    },
+    {
+      "text": "תציג בתוך מובידוס את התחנה הזאת",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "test",
+      "id": "OPEN_TRANSIT_SCREEN_test_03"
+    },
+    {
+      "text": "תעביר למסך המסלול של קו 5",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "test",
+      "id": "OPEN_TRANSIT_SCREEN_test_04"
+    },
+    {
+      "text": "תעלה לי את עמוד התחבורה הציבורית",
+      "label": "OPEN_TRANSIT_SCREEN",
+      "split": "test",
+      "id": "OPEN_TRANSIT_SCREEN_test_05"
+    },
+    {
+      "text": "תפתח את המצלמה",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_01"
+    },
+    {
+      "text": "פתח לי את וואטסאפ",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_02"
+    },
+    {
+      "text": "אני רוצה להיכנס להגדרות",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_03"
+    },
+    {
+      "text": "תפעיל את אפליקציית המפות",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_04"
+    },
+    {
+      "text": "תעלה את ג'ימייל",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_05"
+    },
+    {
+      "text": "פתח את יומן גוגל",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_06"
+    },
+    {
+      "text": "תעבור לאפליקציית התמונות",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_07"
+    },
+    {
+      "text": "תפתח לי את הדפדפן",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_08"
+    },
+    {
+      "text": "בא לי לפתוח את מובידוס",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_09"
+    },
+    {
+      "text": "תפעיל את אפליקציית הטלפון",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_10"
+    },
+    {
+      "text": "תיכנס לאנשי קשר",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_11"
+    },
+    {
+      "text": "פתח את המחשבון",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_12"
+    },
+    {
+      "text": "תעלה את אפליקציית השעון",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_13"
+    },
+    {
+      "text": "אני צריך לפתוח את ההגדרות של הטלפון",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_14"
+    },
+    {
+      "text": "תעביר אותי ליוטיוב",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_15"
+    },
+    {
+      "text": "פתח את הגלריה",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_16"
+    },
+    {
+      "text": "תפעיל את אפליקציית ההודעות",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_17"
+    },
+    {
+      "text": "תפתח את הקבצים שלי",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_18"
+    },
+    {
+      "text": "תיכנס לחנות האפליקציות",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_19"
+    },
+    {
+      "text": "פתח את אפליקציית ההקלטה",
+      "label": "OPEN_APP",
+      "split": "train",
+      "id": "OPEN_APP_train_20"
+    },
+    {
+      "text": "תעלה לי את התמונות",
+      "label": "OPEN_APP",
+      "split": "test",
+      "id": "OPEN_APP_test_01"
+    },
+    {
+      "text": "בא לי להיכנס לכרום",
+      "label": "OPEN_APP",
+      "split": "test",
+      "id": "OPEN_APP_test_02"
+    },
+    {
+      "text": "תעבור למסך הראשי של וואטסאפ",
+      "label": "OPEN_APP",
+      "split": "test",
+      "id": "OPEN_APP_test_03"
+    },
+    {
+      "text": "תפעיל את תוכנת הניווט",
+      "label": "OPEN_APP",
+      "split": "test",
+      "id": "OPEN_APP_test_04"
+    },
+    {
+      "text": "תפתח את האפליקציה של הבנק",
+      "label": "OPEN_APP",
+      "split": "test",
+      "id": "OPEN_APP_test_05"
+    },
+    {
+      "text": "תתקשר לארי",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_01"
+    },
+    {
+      "text": "חייג לאמא",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_02"
+    },
+    {
+      "text": "תתקשר לאבא שלי",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_03"
+    },
+    {
+      "text": "תעשה שיחה לדני",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_04"
+    },
+    {
+      "text": "אני רוצה לדבר עם יוסי בטלפון",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_05"
+    },
+    {
+      "text": "תחייג למספר 0501234567",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_06"
+    },
+    {
+      "text": "תתקשר לאיש קשר בשם דנה",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_07"
+    },
+    {
+      "text": "תרים טלפון למשרד",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_08"
+    },
+    {
+      "text": "תתקשר הביתה",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_09"
+    },
+    {
+      "text": "חייג לאשתי",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_10"
+    },
+    {
+      "text": "תתקשר למספר הזה",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_11"
+    },
+    {
+      "text": "תבצע שיחת טלפון לאח שלי",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_12"
+    },
+    {
+      "text": "תתקשר לרופא",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_13"
+    },
+    {
+      "text": "אפשר לחייג למשה",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_14"
+    },
+    {
+      "text": "תעשה לי שיחה עם יעל",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_15"
+    },
+    {
+      "text": "תתקשר לאיש קשר האחרון",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_16"
+    },
+    {
+      "text": "תחייג לאורי מהעבודה",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_17"
+    },
+    {
+      "text": "אני צריך להתקשר למוקד",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_18"
+    },
+    {
+      "text": "תתקשר למספר 03-1234567",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_19"
+    },
+    {
+      "text": "תרים שיחה לאבא",
+      "label": "MAKE_CALL",
+      "split": "train",
+      "id": "MAKE_CALL_train_20"
+    },
+    {
+      "text": "אפשר להתקשר לדוד?",
+      "label": "MAKE_CALL",
+      "split": "test",
+      "id": "MAKE_CALL_test_01"
+    },
+    {
+      "text": "תחייג בבקשה לאורית",
+      "label": "MAKE_CALL",
+      "split": "test",
+      "id": "MAKE_CALL_test_02"
+    },
+    {
+      "text": "אני רוצה לעשות שיחה לאשתי",
+      "label": "MAKE_CALL",
+      "split": "test",
+      "id": "MAKE_CALL_test_03"
+    },
+    {
+      "text": "תתקשר לאיש קשר שנקרא אלי",
+      "label": "MAKE_CALL",
+      "split": "test",
+      "id": "MAKE_CALL_test_04"
+    },
+    {
+      "text": "צלצל למספר 0547654321",
+      "label": "MAKE_CALL",
+      "split": "test",
+      "id": "MAKE_CALL_test_05"
+    },
+    {
+      "text": "שלח SMS לארי",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_01"
+    },
+    {
+      "text": "תשלח הודעת טקסט לאמא",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_02"
+    },
+    {
+      "text": "כתוב לאבא שאני מאחר",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_03"
+    },
+    {
+      "text": "שלח לדני הודעה שאני בדרך",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_04"
+    },
+    {
+      "text": "תשלח למספר 0501234567 את המילים אני מגיע",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_05"
+    },
+    {
+      "text": "תכתוב לאשתי שאחזור מאוחר",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_06"
+    },
+    {
+      "text": "שלח הודעה ליוסי",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_07"
+    },
+    {
+      "text": "אני רוצה לשלוח מסרון למשה",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_08"
+    },
+    {
+      "text": "תעביר לאורית הודעת טקסט",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_09"
+    },
+    {
+      "text": "שלח לאחי שאני מחכה בחוץ",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_10"
+    },
+    {
+      "text": "תכתוב לאיש קשר דנה מזל טוב",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_11"
+    },
+    {
+      "text": "שלח SMS למשרד",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_12"
+    },
+    {
+      "text": "תשלח הודעה למספר הזה",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_13"
+    },
+    {
+      "text": "תכתוב לאמא שאני אוהב אותה",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_14"
+    },
+    {
+      "text": "תשלח לדני אני מאחר בעשר דקות",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_15"
+    },
+    {
+      "text": "שלח לאבא הודעה שאגיע בשבע",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_16"
+    },
+    {
+      "text": "תנסח הודעת טקסט ליעל",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_17"
+    },
+    {
+      "text": "שלח מסרון לאשתי",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_18"
+    },
+    {
+      "text": "תכתוב לאורי מהעבודה שאני מתקשר עוד מעט",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_19"
+    },
+    {
+      "text": "העבר הודעה לאיש קשר בשם רוני",
+      "label": "SEND_SMS",
+      "split": "train",
+      "id": "SEND_SMS_train_20"
+    },
+    {
+      "text": "תודיע לארי בהודעה שאני מתעכב",
+      "label": "SEND_SMS",
+      "split": "test",
+      "id": "SEND_SMS_test_01"
+    },
+    {
+      "text": "שלח לאמא מסר שאני כבר מגיע",
+      "label": "SEND_SMS",
+      "split": "test",
+      "id": "SEND_SMS_test_02"
+    },
+    {
+      "text": "תכתוב לדוד שאני מחכה לו למטה",
+      "label": "SEND_SMS",
+      "split": "test",
+      "id": "SEND_SMS_test_03"
+    },
+    {
+      "text": "תעביר לאשתי SMS קצר",
+      "label": "SEND_SMS",
+      "split": "test",
+      "id": "SEND_SMS_test_04"
+    },
+    {
+      "text": "תשלח הודעה למספר 0521112233",
+      "label": "SEND_SMS",
+      "split": "test",
+      "id": "SEND_SMS_test_05"
+    },
+    {
+      "text": "תעיר אותי בשבע בבוקר",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_01"
+    },
+    {
+      "text": "שים שעון מעורר לשש וחצי",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_02"
+    },
+    {
+      "text": "תגדיר התראה למחר בשעה 7:00",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_03"
+    },
+    {
+      "text": "אני צריך לקום בחמש",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_04"
+    },
+    {
+      "text": "תפעיל שעון מעורר לשעה שמונה",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_05"
+    },
+    {
+      "text": "תכוון לי השכמה למחר בבוקר",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_06"
+    },
+    {
+      "text": "תגדיר שעון לשבע ורבע",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_07"
+    },
+    {
+      "text": "שים לי התראה לקימה בשש",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_08"
+    },
+    {
+      "text": "תעיר אותי ביום ראשון בשעה שבע",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_09"
+    },
+    {
+      "text": "תכוון שעון מעורר לעוד שעה",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_10"
+    },
+    {
+      "text": "אני רוצה השכמה בשעה 06:30",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_11"
+    },
+    {
+      "text": "תיצור שעון מעורר לשמונה בבוקר",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_12"
+    },
+    {
+      "text": "תגדיר לי קימה למחר בשש וחצי",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_13"
+    },
+    {
+      "text": "שים שעון לחמש וחצי בבוקר",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_14"
+    },
+    {
+      "text": "אני צריך שעון מעורר ליום שני",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_15"
+    },
+    {
+      "text": "תפעיל השכמה בשעה תשע",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_16"
+    },
+    {
+      "text": "תכוון את השעון ל 7 בבוקר",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_17"
+    },
+    {
+      "text": "תעיר אותי בעוד שלושים דקות",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_18"
+    },
+    {
+      "text": "תוסיף שעון מעורר לשעה 5:45",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_19"
+    },
+    {
+      "text": "תגדיר התראת השכמה",
+      "label": "SET_ALARM",
+      "split": "train",
+      "id": "SET_ALARM_train_20"
+    },
+    {
+      "text": "מחר אל תיתן לי לישון אחרי שבע",
+      "label": "SET_ALARM",
+      "split": "test",
+      "id": "SET_ALARM_test_01"
+    },
+    {
+      "text": "אני רוצה לקום בשש ועשרים",
+      "label": "SET_ALARM",
+      "split": "test",
+      "id": "SET_ALARM_test_02"
+    },
+    {
+      "text": "תכוון השכמה ליום שישי בשמונה",
+      "label": "SET_ALARM",
+      "split": "test",
+      "id": "SET_ALARM_test_03"
+    },
+    {
+      "text": "שים לי שעון לבוקר בשעה 7:10",
+      "label": "SET_ALARM",
+      "split": "test",
+      "id": "SET_ALARM_test_04"
+    },
+    {
+      "text": "תעיר אותי בעוד שעתיים",
+      "label": "SET_ALARM",
+      "split": "test",
+      "id": "SET_ALARM_test_05"
+    },
+    {
+      "text": "תזכיר לי להתקשר לאמא בערב",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_01"
+    },
+    {
+      "text": "שים לי תזכורת לקנות חלב",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_02"
+    },
+    {
+      "text": "תזכיר לי מחר לקחת תרופות",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_03"
+    },
+    {
+      "text": "אני צריך תזכורת לפגישה בשלוש",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_04"
+    },
+    {
+      "text": "תוסיף תזכורת לשלם חשבון ביום ראשון",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_05"
+    },
+    {
+      "text": "תזכיר לי לשלוח מייל בערב",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_06"
+    },
+    {
+      "text": "קבע תזכורת ליום ההולדת של דני",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_07"
+    },
+    {
+      "text": "תזכיר לי לאסוף את הילד מהגן",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_08"
+    },
+    {
+      "text": "תעשה לי תזכורת להתקשר לרופא",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_09"
+    },
+    {
+      "text": "שים תזכורת לעוד שעה",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_10"
+    },
+    {
+      "text": "אני רוצה לזכור לקנות לחם, תזכיר לי",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_11"
+    },
+    {
+      "text": "תוסיף תזכורת למחר בבוקר לפגישה",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_12"
+    },
+    {
+      "text": "תזכיר לי להוציא כביסה בשמונה",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_13"
+    },
+    {
+      "text": "קבע לי תזכורת לפגישה עם יוסי",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_14"
+    },
+    {
+      "text": "תזכיר לי ביום חמישי לבדוק משהו",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_15"
+    },
+    {
+      "text": "אל תשכח להזכיר לי לקחת מפתח",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_16"
+    },
+    {
+      "text": "תיצור תזכורת להחזיר ספר לספרייה",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_17"
+    },
+    {
+      "text": "תזכיר לי לשלוח את המסמך",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_18"
+    },
+    {
+      "text": "אני צריך תזכורת להשקות עציצים",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_19"
+    },
+    {
+      "text": "שים לי תזכורת בערב",
+      "label": "SET_REMINDER",
+      "split": "train",
+      "id": "SET_REMINDER_train_20"
+    },
+    {
+      "text": "תדאג להזכיר לי לדבר עם המורה מחר",
+      "label": "SET_REMINDER",
+      "split": "test",
+      "id": "SET_REMINDER_test_01"
+    },
+    {
+      "text": "אל תשכח להזכיר לי את התור ביום שני",
+      "label": "SET_REMINDER",
+      "split": "test",
+      "id": "SET_REMINDER_test_02"
+    },
+    {
+      "text": "אני צריך שתזכיר לי לקנות מתנה",
+      "label": "SET_REMINDER",
+      "split": "test",
+      "id": "SET_REMINDER_test_03"
+    },
+    {
+      "text": "תוסיף לי משימה עם תזכורת לשש בערב",
+      "label": "SET_REMINDER",
+      "split": "test",
+      "id": "SET_REMINDER_test_04"
+    },
+    {
+      "text": "תזכיר לי כשאגיע הביתה להתקשר",
+      "label": "SET_REMINDER",
+      "split": "test",
+      "id": "SET_REMINDER_test_05"
+    },
+    {
+      "text": "שים טיימר לעשר דקות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_01"
+    },
+    {
+      "text": "תפעיל שעון עצר לחמש דקות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_02"
+    },
+    {
+      "text": "תספור לי לאחור שתי דקות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_03"
+    },
+    {
+      "text": "תגדיר טיימר לחצי שעה",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_04"
+    },
+    {
+      "text": "שים טיימר לעוד 90 שניות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_05"
+    },
+    {
+      "text": "תפעיל ספירה לאחור של רבע שעה",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_06"
+    },
+    {
+      "text": "אני צריך טיימר לעשרים דקות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_07"
+    },
+    {
+      "text": "התחל טיימר של דקה",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_08"
+    },
+    {
+      "text": "שים שעון לחמש דקות מהעכשיו",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_09"
+    },
+    {
+      "text": "תפעיל טיימר בישול לשמונה דקות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_10"
+    },
+    {
+      "text": "תמדוד עשר דקות לאחור",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_11"
+    },
+    {
+      "text": "תעשה ספירה לאחור לשלוש דקות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_12"
+    },
+    {
+      "text": "שים טיימר לשעה ורבע",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_13"
+    },
+    {
+      "text": "תפעיל טיימר לעוד שתי דקות וחצי",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_14"
+    },
+    {
+      "text": "אני רוצה שעון עצר של 30 שניות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_15"
+    },
+    {
+      "text": "תתחיל ספירה לאחור",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_16"
+    },
+    {
+      "text": "תכוון טיימר ל 12 דקות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_17"
+    },
+    {
+      "text": "שים לי טיימר למקלחת",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_18"
+    },
+    {
+      "text": "תפעיל טיימר לעשרים וחמש דקות",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_19"
+    },
+    {
+      "text": "תן לי התראה בסוף הטיימר",
+      "label": "SET_TIMER",
+      "split": "train",
+      "id": "SET_TIMER_train_20"
+    },
+    {
+      "text": "תספור עשרים דקות מהעכשיו",
+      "label": "SET_TIMER",
+      "split": "test",
+      "id": "SET_TIMER_test_01"
+    },
+    {
+      "text": "תפעיל לי ספירה לאחור של 45 שניות",
+      "label": "SET_TIMER",
+      "split": "test",
+      "id": "SET_TIMER_test_02"
+    },
+    {
+      "text": "אני צריך למדוד חמש דקות",
+      "label": "SET_TIMER",
+      "split": "test",
+      "id": "SET_TIMER_test_03"
+    },
+    {
+      "text": "תתחיל שעון לזמן קצר של עשר דקות",
+      "label": "SET_TIMER",
+      "split": "test",
+      "id": "SET_TIMER_test_04"
+    },
+    {
+      "text": "תשים טיימר לפסטה לשבע דקות",
+      "label": "SET_TIMER",
+      "split": "test",
+      "id": "SET_TIMER_test_05"
+    },
+    {
+      "text": "מה השעה עכשיו",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_01"
+    },
+    {
+      "text": "איזה יום היום",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_02"
+    },
+    {
+      "text": "מה התאריך של היום",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_03"
+    },
+    {
+      "text": "תגיד לי מה השעה",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_04"
+    },
+    {
+      "text": "באיזה יום בשבוע אנחנו",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_05"
+    },
+    {
+      "text": "מה התאריך מחר",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_06"
+    },
+    {
+      "text": "כמה השעה כרגע",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_07"
+    },
+    {
+      "text": "מה היום בחודש",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_08"
+    },
+    {
+      "text": "תבדוק מה השעה בישראל",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_09"
+    },
+    {
+      "text": "איזה תאריך היום בלוח האזרחי",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_10"
+    },
+    {
+      "text": "מה השעה אצלנו",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_11"
+    },
+    {
+      "text": "מתי היום יום ראשון",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_12"
+    },
+    {
+      "text": "תגיד לי את התאריך",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_13"
+    },
+    {
+      "text": "מה השעה המדויקת",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_14"
+    },
+    {
+      "text": "איזה יום יהיה מחר",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_15"
+    },
+    {
+      "text": "מה התאריך ביום שישי",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_16"
+    },
+    {
+      "text": "אפשר לדעת מה השעה",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_17"
+    },
+    {
+      "text": "תציג לי שעון",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_18"
+    },
+    {
+      "text": "כמה זמן עכשיו",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_19"
+    },
+    {
+      "text": "מה היום והתאריך",
+      "label": "GET_TIME_DATE",
+      "split": "train",
+      "id": "GET_TIME_DATE_train_20"
+    },
+    {
+      "text": "רק תאמר לי מה השעה",
+      "label": "GET_TIME_DATE",
+      "split": "test",
+      "id": "GET_TIME_DATE_test_01"
+    },
+    {
+      "text": "אנחנו כבר ביום חמישי?",
+      "label": "GET_TIME_DATE",
+      "split": "test",
+      "id": "GET_TIME_DATE_test_02"
+    },
+    {
+      "text": "מהו התאריך הלועזי היום",
+      "label": "GET_TIME_DATE",
+      "split": "test",
+      "id": "GET_TIME_DATE_test_03"
+    },
+    {
+      "text": "כמה מראה השעון כרגע",
+      "label": "GET_TIME_DATE",
+      "split": "test",
+      "id": "GET_TIME_DATE_test_04"
+    },
+    {
+      "text": "איזה יום יוצא מחר",
+      "label": "GET_TIME_DATE",
+      "split": "test",
+      "id": "GET_TIME_DATE_test_05"
+    },
+    {
+      "text": "תדליק את הוויי פיי",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_01"
+    },
+    {
+      "text": "תכבה את ה WiFi",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_02"
+    },
+    {
+      "text": "תפעיל לי רשת אלחוטית",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_03"
+    },
+    {
+      "text": "תנתק את הווי פיי בטלפון",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_04"
+    },
+    {
+      "text": "אפשר להפעיל אינטרנט אלחוטי",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_05"
+    },
+    {
+      "text": "כבה את ה Wi-Fi",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_06"
+    },
+    {
+      "text": "תדליק wifi",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_07"
+    },
+    {
+      "text": "תשבית את הרשת האלחוטית",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_08"
+    },
+    {
+      "text": "תפעיל מחדש את הווי פיי",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_09"
+    },
+    {
+      "text": "אני רוצה לכבות את הוויפיי",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_10"
+    },
+    {
+      "text": "תדליק את החיבור האלחוטי",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_11"
+    },
+    {
+      "text": "כבה לי את הווי פיי בבקשה",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_12"
+    },
+    {
+      "text": "תפעיל את ה wifi במכשיר",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_13"
+    },
+    {
+      "text": "תנתק רשת אלחוטית",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_14"
+    },
+    {
+      "text": "תפעיל WiFi עכשיו",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_15"
+    },
+    {
+      "text": "תכבה את החיבור לאינטרנט האלחוטי",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_16"
+    },
+    {
+      "text": "אני צריך להדליק את הוויפיי",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_17"
+    },
+    {
+      "text": "תשנה את מצב ה WiFi לכבוי",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_18"
+    },
+    {
+      "text": "תעביר את הווי פיי למצב פועל",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_19"
+    },
+    {
+      "text": "תסגור את הרשת האלחוטית",
+      "label": "TOGGLE_WIFI",
+      "split": "train",
+      "id": "TOGGLE_WIFI_train_20"
+    },
+    {
+      "text": "אין לי חיבור אלחוטי, תדליק אותו",
+      "label": "TOGGLE_WIFI",
+      "split": "test",
+      "id": "TOGGLE_WIFI_test_01"
+    },
+    {
+      "text": "תפסיק את הווי פיי",
+      "label": "TOGGLE_WIFI",
+      "split": "test",
+      "id": "TOGGLE_WIFI_test_02"
+    },
+    {
+      "text": "תפעיל את הרשת בלי כבל",
+      "label": "TOGGLE_WIFI",
+      "split": "test",
+      "id": "TOGGLE_WIFI_test_03"
+    },
+    {
+      "text": "בא לי לכבות את האינטרנט האלחוטי",
+      "label": "TOGGLE_WIFI",
+      "split": "test",
+      "id": "TOGGLE_WIFI_test_04"
+    },
+    {
+      "text": "תשאיר את ה Wi-Fi דלוק",
+      "label": "TOGGLE_WIFI",
+      "split": "test",
+      "id": "TOGGLE_WIFI_test_05"
+    },
+    {
+      "text": "תדליק בלוטות",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_01"
+    },
+    {
+      "text": "כבה את הבלוטות בטלפון",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_02"
+    },
+    {
+      "text": "תפעיל Bluetooth",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_03"
+    },
+    {
+      "text": "תנתק את הבלוטוס",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_04"
+    },
+    {
+      "text": "תפעיל לי חיבור בלוטות אלחוטי",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_05"
+    },
+    {
+      "text": "תכבה את Bluetooth",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_06"
+    },
+    {
+      "text": "אני רוצה לחבר אוזניות בבלוטות",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_07"
+    },
+    {
+      "text": "תדליק את הבלוטוס בבקשה",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_08"
+    },
+    {
+      "text": "תשבית בלוטות",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_09"
+    },
+    {
+      "text": "תפעיל מחדש את הבלוטות",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_10"
+    },
+    {
+      "text": "כבה את החיבור למכשירים בלוטות",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_11"
+    },
+    {
+      "text": "תעביר את הבלוטות למצב פועל",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_12"
+    },
+    {
+      "text": "תכבה לי את הבלוטוס",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_13"
+    },
+    {
+      "text": "אפשר להדליק Bluetooth",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_14"
+    },
+    {
+      "text": "תשנה את ה Bluetooth לכבוי",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_15"
+    },
+    {
+      "text": "אני צריך להפעיל בלוטות כדי לחבר רמקול",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_16"
+    },
+    {
+      "text": "תנתק את החיבור האלחוטי לאוזניות",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_17"
+    },
+    {
+      "text": "תפעיל בלוטוס במכשיר",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_18"
+    },
+    {
+      "text": "כבה בלוטות עכשיו",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_19"
+    },
+    {
+      "text": "תאפשר חיבור Bluetooth",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "train",
+      "id": "TOGGLE_BLUETOOTH_train_20"
+    },
+    {
+      "text": "תפעיל את האפשרות לחיבור אוזניות אלחוטיות",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "test",
+      "id": "TOGGLE_BLUETOOTH_test_01"
+    },
+    {
+      "text": "תסגור בלוטוס",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "test",
+      "id": "TOGGLE_BLUETOOTH_test_02"
+    },
+    {
+      "text": "תדליק את ה BT",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "test",
+      "id": "TOGGLE_BLUETOOTH_test_03"
+    },
+    {
+      "text": "אני רוצה לכבות את החיבור לרמקול",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "test",
+      "id": "TOGGLE_BLUETOOTH_test_04"
+    },
+    {
+      "text": "אפשר להפעיל את הבלוטות'",
+      "label": "TOGGLE_BLUETOOTH",
+      "split": "test",
+      "id": "TOGGLE_BLUETOOTH_test_05"
+    },
+    {
+      "text": "תגביר את הווליום",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_01"
+    },
+    {
+      "text": "תנמיך את עוצמת הקול",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_02"
+    },
+    {
+      "text": "שים את הצלצול על שקט",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_03"
+    },
+    {
+      "text": "תגביר את הקול עד הסוף",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_04"
+    },
+    {
+      "text": "תוריד את הווליום לחצי",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_05"
+    },
+    {
+      "text": "תעשה שהטלפון יהיה שקט",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_06"
+    },
+    {
+      "text": "תעלה את עוצמת השמע",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_07"
+    },
+    {
+      "text": "תנמיך את הצליל",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_08"
+    },
+    {
+      "text": "שים ווליום על 30 אחוז",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_09"
+    },
+    {
+      "text": "תשתיק את המכשיר",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_10"
+    },
+    {
+      "text": "תגביר קצת את הרמקול",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_11"
+    },
+    {
+      "text": "תוריד את עוצמת המדיה",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_12"
+    },
+    {
+      "text": "אני לא שומע, תגביר",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_13"
+    },
+    {
+      "text": "תעביר למצב רטט",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_14"
+    },
+    {
+      "text": "תעלה את הצלצול",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_15"
+    },
+    {
+      "text": "תנמיך את המוזיקה",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_16"
+    },
+    {
+      "text": "שים את הטלפון על מצב שקט",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_17"
+    },
+    {
+      "text": "תגביר את עוצמת ההתראות",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_18"
+    },
+    {
+      "text": "תנמיך את כל הצלילים",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_19"
+    },
+    {
+      "text": "תשתיק את הצלצול",
+      "label": "SET_VOLUME",
+      "split": "train",
+      "id": "SET_VOLUME_train_20"
+    },
+    {
+      "text": "יותר חזק בבקשה",
+      "label": "SET_VOLUME",
+      "split": "test",
+      "id": "SET_VOLUME_test_01"
+    },
+    {
+      "text": "תעשה לי ווליום נמוך",
+      "label": "SET_VOLUME",
+      "split": "test",
+      "id": "SET_VOLUME_test_02"
+    },
+    {
+      "text": "תעביר את המכשיר לרטט בלבד",
+      "label": "SET_VOLUME",
+      "split": "test",
+      "id": "SET_VOLUME_test_03"
+    },
+    {
+      "text": "אני רוצה שלא ישמעו צלילים",
+      "label": "SET_VOLUME",
+      "split": "test",
+      "id": "SET_VOLUME_test_04"
+    },
+    {
+      "text": "תעלה את עוצמת השמע של המדיה",
+      "label": "SET_VOLUME",
+      "split": "test",
+      "id": "SET_VOLUME_test_05"
+    },
+    {
+      "text": "תדליק את הפנס",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_01"
+    },
+    {
+      "text": "כבה את הפנס בטלפון",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_02"
+    },
+    {
+      "text": "אני צריך אור, תפעיל פנס",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_03"
+    },
+    {
+      "text": "תפעיל את הפלאש",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_04"
+    },
+    {
+      "text": "תכבה את האור מאחורה",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_05"
+    },
+    {
+      "text": "אפשר להדליק את התאורה של המצלמה",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_06"
+    },
+    {
+      "text": "תדליק לי פנס עכשיו",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_07"
+    },
+    {
+      "text": "כבה את הפלאש",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_08"
+    },
+    {
+      "text": "תפעיל את הפנס האחורי",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_09"
+    },
+    {
+      "text": "תעשה אור מהטלפון",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_10"
+    },
+    {
+      "text": "תכבה את התאורה",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_11"
+    },
+    {
+      "text": "אני רוצה להאיר את החדר עם הטלפון",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_12"
+    },
+    {
+      "text": "הפעל פנס",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_13"
+    },
+    {
+      "text": "כבה פנס בבקשה",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_14"
+    },
+    {
+      "text": "תדליק את האור של המכשיר",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_15"
+    },
+    {
+      "text": "תפסיק את הפנס",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_16"
+    },
+    {
+      "text": "תפעיל flashlight",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_17"
+    },
+    {
+      "text": "תבטל את הפלאש של הטלפון",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_18"
+    },
+    {
+      "text": "תן לי אור",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_19"
+    },
+    {
+      "text": "סגור את הפנס",
+      "label": "FLASHLIGHT",
+      "split": "train",
+      "id": "FLASHLIGHT_train_20"
+    },
+    {
+      "text": "חשוך פה, תאיר לי",
+      "label": "FLASHLIGHT",
+      "split": "test",
+      "id": "FLASHLIGHT_test_01"
+    },
+    {
+      "text": "תכבה את האור שבגב המכשיר",
+      "label": "FLASHLIGHT",
+      "split": "test",
+      "id": "FLASHLIGHT_test_02"
+    },
+    {
+      "text": "אפשר אור מהנייד",
+      "label": "FLASHLIGHT",
+      "split": "test",
+      "id": "FLASHLIGHT_test_03"
+    },
+    {
+      "text": "תפעיל את התאורה האחורית",
+      "label": "FLASHLIGHT",
+      "split": "test",
+      "id": "FLASHLIGHT_test_04"
+    },
+    {
+      "text": "תסגור את הפלאש עכשיו",
+      "label": "FLASHLIGHT",
+      "split": "test",
+      "id": "FLASHLIGHT_test_05"
+    },
+    {
+      "text": "כמה סוללה נשארה לי",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_01"
+    },
+    {
+      "text": "מה אחוזי הסוללה",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_02"
+    },
+    {
+      "text": "תבדוק מצב בטרייה",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_03"
+    },
+    {
+      "text": "כמה אחוז טעינה יש בטלפון",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_04"
+    },
+    {
+      "text": "הטלפון עומד להיגמר?",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_05"
+    },
+    {
+      "text": "מה מצב הסוללה כרגע",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_06"
+    },
+    {
+      "text": "כמה זמן סוללה נשאר",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_07"
+    },
+    {
+      "text": "תראה לי את אחוז הבטריה",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_08"
+    },
+    {
+      "text": "האם אני צריך להטעין",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_09"
+    },
+    {
+      "text": "כמה חשמל נשאר במכשיר",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_10"
+    },
+    {
+      "text": "תבדוק אם הסוללה חלשה",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_11"
+    },
+    {
+      "text": "מה רמת הטעינה",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_12"
+    },
+    {
+      "text": "כמה אחוזים יש לי",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_13"
+    },
+    {
+      "text": "האם הטלפון מחובר לטעינה",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_14"
+    },
+    {
+      "text": "תציג מצב סוללה",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_15"
+    },
+    {
+      "text": "כמה סוללה נשארה במכשיר",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_16"
+    },
+    {
+      "text": "מה מצב הטעינה עכשיו",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_17"
+    },
+    {
+      "text": "האם הבטרייה כמעט ריקה",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_18"
+    },
+    {
+      "text": "תבדוק את אחוזי החשמל",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_19"
+    },
+    {
+      "text": "כמה טעינה נשארה לי",
+      "label": "BATTERY_STATUS",
+      "split": "train",
+      "id": "BATTERY_STATUS_train_20"
+    },
+    {
+      "text": "אני יכול לצאת בלי מטען? כמה נשאר בנייד",
+      "label": "BATTERY_STATUS",
+      "split": "test",
+      "id": "BATTERY_STATUS_test_01"
+    },
+    {
+      "text": "תראה אם נשארה לי הרבה בטרייה",
+      "label": "BATTERY_STATUS",
+      "split": "test",
+      "id": "BATTERY_STATUS_test_02"
+    },
+    {
+      "text": "המכשיר טעון מספיק?",
+      "label": "BATTERY_STATUS",
+      "split": "test",
+      "id": "BATTERY_STATUS_test_03"
+    },
+    {
+      "text": "מה אחוז הכוח שנותר בסוללה",
+      "label": "BATTERY_STATUS",
+      "split": "test",
+      "id": "BATTERY_STATUS_test_04"
+    },
+    {
+      "text": "האם אני כרגע בטעינה",
+      "label": "BATTERY_STATUS",
+      "split": "test",
+      "id": "BATTERY_STATUS_test_05"
+    },
+    {
+      "text": "מה מזג האוויר היום",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_01"
+    },
+    {
+      "text": "האם ירד גשם מחר",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_02"
+    },
+    {
+      "text": "כמה מעלות עכשיו בירושלים",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_03"
+    },
+    {
+      "text": "תבדוק תחזית מזג אוויר",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_04"
+    },
+    {
+      "text": "יהיה קר בערב",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_05"
+    },
+    {
+      "text": "מה הטמפרטורה בתל אביב",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_06"
+    },
+    {
+      "text": "צריך לקחת מטרייה היום",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_07"
+    },
+    {
+      "text": "מה התחזית לסוף השבוע",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_08"
+    },
+    {
+      "text": "האם צפוי גשם בירושלים",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_09"
+    },
+    {
+      "text": "איך מזג האוויר בחוץ",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_10"
+    },
+    {
+      "text": "תן לי תחזית למחר בבוקר",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_11"
+    },
+    {
+      "text": "יהיה חם היום",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_12"
+    },
+    {
+      "text": "מה מזג האוויר בפתח תקווה",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_13"
+    },
+    {
+      "text": "כמה מעלות יהיו בלילה",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_14"
+    },
+    {
+      "text": "יש סיכוי לגשם אחר הצהריים",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_15"
+    },
+    {
+      "text": "תבדוק אם יש רוח חזקה",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_16"
+    },
+    {
+      "text": "איך יהיה מזג האוויר מחר",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_17"
+    },
+    {
+      "text": "מה הטמפרטורה כרגע בחוץ",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_18"
+    },
+    {
+      "text": "האם צפוי להיות מעונן",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_19"
+    },
+    {
+      "text": "מה התחזית השבוע",
+      "label": "WEATHER_QUERY",
+      "split": "train",
+      "id": "WEATHER_QUERY_train_20"
+    },
+    {
+      "text": "כדאי לצאת עם מעיל היום?",
+      "label": "WEATHER_QUERY",
+      "split": "test",
+      "id": "WEATHER_QUERY_test_01"
+    },
+    {
+      "text": "מה צפוי מבחינת גשם בערב",
+      "label": "WEATHER_QUERY",
+      "split": "test",
+      "id": "WEATHER_QUERY_test_02"
+    },
+    {
+      "text": "כמה חם בחוץ כרגע",
+      "label": "WEATHER_QUERY",
+      "split": "test",
+      "id": "WEATHER_QUERY_test_03"
+    },
+    {
+      "text": "תבדוק אם יהיה נעים מחר",
+      "label": "WEATHER_QUERY",
+      "split": "test",
+      "id": "WEATHER_QUERY_test_04"
+    },
+    {
+      "text": "האם צריך מטרייה לדרך",
+      "label": "WEATHER_QUERY",
+      "split": "test",
+      "id": "WEATHER_QUERY_test_05"
+    },
+    {
+      "text": "תחפש באינטרנט מידע על רכבת ישראל",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_01"
+    },
+    {
+      "text": "תמצא לי באינטרנט שעות פתיחה של מוזיאון",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_02"
+    },
+    {
+      "text": "חפש ברשת חדשות על התחבורה",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_03"
+    },
+    {
+      "text": "תעשה חיפוש בגוגל על מסעדות בירושלים",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_04"
+    },
+    {
+      "text": "תבדוק באינטרנט מי ראש העיר",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_05"
+    },
+    {
+      "text": "חפש לי מידע ברשת על אנדרואיד",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_06"
+    },
+    {
+      "text": "תמצא כתבה על הנושא הזה",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_07"
+    },
+    {
+      "text": "תעשה חיפוש באינטרנט",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_08"
+    },
+    {
+      "text": "תחפש לי אתר רשמי של משרד התחבורה",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_09"
+    },
+    {
+      "text": "מה כתוב ברשת על מובידוס",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_10"
+    },
+    {
+      "text": "תמצא מקורות על הנושא",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_11"
+    },
+    {
+      "text": "תחפש באינטרנט ביקורות על הטלפון",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_12"
+    },
+    {
+      "text": "תבדוק באתרי חדשות מה קרה היום",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_13"
+    },
+    {
+      "text": "חפש בגוגל את הכתובת הזאת",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_14"
+    },
+    {
+      "text": "אני רוצה מידע מהאינטרנט על מזג אוויר",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_15"
+    },
+    {
+      "text": "תמצא לי דף באתר של העירייה",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_16"
+    },
+    {
+      "text": "חפש מאמרים על בינה מלאכותית",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_17"
+    },
+    {
+      "text": "תבדוק ברשת כמה עולה המוצר",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_18"
+    },
+    {
+      "text": "תמצא באינטרנט הוראות הפעלה",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_19"
+    },
+    {
+      "text": "חפש באינטרנט את מספר הטלפון של העסק",
+      "label": "WEB_SEARCH",
+      "split": "train",
+      "id": "WEB_SEARCH_train_20"
+    },
+    {
+      "text": "תאתר לי מקורות ברשת בנושא הזה",
+      "label": "WEB_SEARCH",
+      "split": "test",
+      "id": "WEB_SEARCH_test_01"
+    },
+    {
+      "text": "תבדוק מה כתבו באתרי החדשות",
+      "label": "WEB_SEARCH",
+      "split": "test",
+      "id": "WEB_SEARCH_test_02"
+    },
+    {
+      "text": "אני מחפש דף אינטרנט על Android 14",
+      "label": "WEB_SEARCH",
+      "split": "test",
+      "id": "WEB_SEARCH_test_03"
+    },
+    {
+      "text": "תעשה גוגל על השם הזה",
+      "label": "WEB_SEARCH",
+      "split": "test",
+      "id": "WEB_SEARCH_test_04"
+    },
+    {
+      "text": "תמצא לי כתבות בנושא תחבורה ציבורית",
+      "label": "WEB_SEARCH",
+      "split": "test",
+      "id": "WEB_SEARCH_test_05"
+    }
+  ]
+}

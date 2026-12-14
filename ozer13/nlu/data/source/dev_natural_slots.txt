@@ -1,0 +1,160 @@
+# Natural-phrasing slot development set (hand-written, not templates). Used to develop the slot rules.
+# It is NOT the locked test and does not reuse its sentences or its held-out entities.
+# Format: INTENT | text | slot=value; slot=value
+GET_DEPARTURES | תגידי לי מתי מגיע הארבעים ושמונה לתחנה של רחוב יפו | line=48; stop=רחוב יפו
+GET_DEPARTURES | עוד כמה זמן מגיע 13 לתחנה פה | line=13; stop=@HERE
+GET_DEPARTURES | מתי יוצא האוטובוס הבא מקריית הממשלה | stop=קריית הממשלה
+GET_DEPARTURES | תבדוק מתי עובר קו אחת עשרה בגבעת שאול | line=11; stop=גבעת שאול
+GET_DEPARTURES | יש אוטובוס בקרוב מהתחנה הזאת? | stop=@HERE
+GET_DEPARTURES | מה זמני היציאה בתחנה 21456 | stop_code=21456
+GET_DEPARTURES | מתי 39 מגיע לכיכר השבת | line=39; stop=כיכר השבת
+GET_DEPARTURES | שלושת האוטובוסים הבאים מהשוק | count=3; stop=השוק
+GET_DEPARTURES | האוטובוס הבא לכיוון רמות מתי יוצא | direction=רמות
+GET_DEPARTURES | מתי יש 5א מבר אילן | line=5א; stop=בר אילן
+GET_DEPARTURES | תגיד לי מתי יש 74 אחרי שמונה בבוקר מגאולה | line=74; time=08:00; stop=גאולה
+GET_DEPARTURES | מתי הקו הזה מגיע לפה | line=@CONTEXT; stop=@HERE
+GET_DEPARTURES | מתי מגיע הקו הבא לתחנה שלי | stop=@HERE
+GET_DEPARTURES | האם 66 כבר עבר בתחנה של הדואר | line=66; stop=הדואר; realtime=true
+GET_DEPARTURES | מתי יוצא קו שלושים ושתיים א מנווה יעקב מחר בבוקר | line=32א; stop=נווה יעקב; date=tomorrow
+GET_DEPARTURES | כמה זמן עד ש-71 מגיע | line=71
+GET_DEPARTURES | מתי האוטובוס של שבע ורבע יוצא מהתחנה המרכזית | time=7:15; stop=התחנה המרכזית
+GET_DEPARTURES | תראי לי את היציאות הקרובות בתחנה בהר הצופים | stop=הר הצופים
+GET_DEPARTURES | מתי מגיע 25 לכיוון גילה בתחנת דרך חברון | line=25; direction=גילה; stop=דרך חברון
+GET_DEPARTURES | איזה אוטובוסים יוצאים עכשיו מהקניון | stop=הקניון
+FIND_ROUTE | איך אני מגיעה מהמשרד לגן סאקר | from=המשרד; to=גן סאקר
+FIND_ROUTE | תמצאי לי דרך להגיע לשערי צדק עד תשע | to=שערי צדק; time=9:00; arrive_by=true
+FIND_ROUTE | איך נוסעים מתל אביב לבית שמש בתחבורה ציבורית | from=תל אביב; to=בית שמש
+FIND_ROUTE | מה הדרך הכי טובה לחזור הביתה | to=@HOME
+FIND_ROUTE | אני צריך להגיע לרחוב הנביאים 12 | to=רחוב הנביאים 12
+FIND_ROUTE | איך להגיע לקניון הדר מכאן | to=קניון הדר; from=@HERE
+FIND_ROUTE | תכנן לי נסיעה מחר בשמונה בבוקר מגילה לעין כרם | date=tomorrow; time=08:00; from=גילה; to=עין כרם
+FIND_ROUTE | באיזה אוטובוס מגיעים להר הצופים | to=הר הצופים
+FIND_ROUTE | אני רוצה לצאת מהבית בשבע ולהגיע לעבודה | from=@HOME; time=7:00; to=@WORK
+FIND_ROUTE | איך מגיעים מהתחנה המרכזית לכותל | from=התחנה המרכזית; to=הכותל
+FIND_ROUTE | מסלול לתיאטרון ירושלים | to=תיאטרון ירושלים
+FIND_ROUTE | איך אני חוזר מהעבודה הביתה | from=@WORK; to=@HOME
+FIND_ROUTE | תראה לי איך מגיעים לנתניה ביום שישי | to=נתניה; date=fri
+FIND_ROUTE | אני צריכה להיות בהדסה עין כרם בעשר | to=הדסה עין כרם; time=10:00; arrive_by=true
+FIND_ROUTE | איך מגיעים מרמות לגבעת רם לפני שמונה בבוקר | from=רמות; to=גבעת רם; time=08:00; arrive_by=true
+FIND_ROUTE | כמה זמן לוקח להגיע לבני ברק | to=בני ברק
+FIND_ROUTE | תפתח במובידוס מסלול לטדי | to=טדי; display=screen
+FIND_ROUTE | איך מגיעים ממלחה לממילא | from=מלחה; to=ממילא
+FIND_ROUTE | יש אוטובוס ישיר לים המלח? | to=ים המלח
+FIND_ROUTE | איך מגיעים לבית החולים שערי צדק מתחנת הרכבת יצחק נבון | to=בית החולים שערי צדק; from=תחנת הרכבת יצחק נבון
+NEARBY_STOPS | איפה התחנה הכי קרובה אליי | place=@HERE
+NEARBY_STOPS | יש פה תחנת אוטובוס? | place=@HERE
+NEARBY_STOPS | תחנות ליד שוק הכרמל | place=שוק הכרמל
+NEARBY_STOPS | איזה תחנות יש ליד הבית שלי | place=@HOME
+NEARBY_STOPS | מה התחנה הקרובה לגן הפעמון | place=גן הפעמון
+NEARBY_STOPS | תראי לי תחנות באזור של קניון מלחה | place=קניון מלחה
+NEARBY_STOPS | איפה עוצר אוטובוס בסביבת הכנסת | place=הכנסת
+NEARBY_STOPS | תחנות קרובות | place=@HERE
+NEARBY_STOPS | אני ליד מוזיאון ישראל איפה התחנה הכי קרובה | place=מוזיאון ישראל
+NEARBY_STOPS | איפה אפשר לתפוס אוטובוס פה בסביבה | place=@HERE
+SEARCH_STOP | איפה נמצאת תחנת שבטי ישראל | stop=שבטי ישראל
+SEARCH_STOP | תמצאי לי את התחנה של בית הדפוס | stop=בית הדפוס
+SEARCH_STOP | חפש תחנה 3847 | stop_code=3847
+SEARCH_STOP | מה הקוד של תחנת המשביר | stop=המשביר
+SEARCH_STOP | תפתח את התחנה ברחוב אגריפס במובידוס | stop=רחוב אגריפס; display=screen
+SEARCH_STOP | איפה התחנה שנקראת צומת פת | stop=צומת פת
+SEARCH_STOP | אני מחפשת את תחנת קרן היסוד | stop=קרן היסוד
+SEARCH_STOP | איפה זה תחנה מספר אחת שתיים שלוש ארבע | stop_code=1234
+LINE_INFO | לאן נוסע קו 18 | line=18
+LINE_INFO | האם 32 עובר ליד הכנסת | line=32; via=הכנסת
+LINE_INFO | באיזה תחנות עוצר שבעים ושלוש | line=73
+LINE_INFO | מה המסלול של קו מאה ושבע | line=107
+LINE_INFO | קו 6 מגיע לקניון מלחה? | line=6; via=קניון מלחה
+LINE_INFO | איזה כיוונים יש לקו הזה | line=@CONTEXT
+LINE_INFO | תראה לי את התחנות של 480 לכיוון תל אביב | line=480; direction=תל אביב
+LINE_INFO | האם הקו עובר דרך רחוב הנביאים | via=רחוב הנביאים
+LINE_SCHEDULE | מתי יוצא האוטובוס האחרון של 19 | which=last; line=19
+LINE_SCHEDULE | מאיזה שעה מתחיל קו 3 בבוקר | which=first; line=3
+LINE_SCHEDULE | מה לוח הזמנים של קו 21 ביום ראשון | which=all; line=21; date=sun
+LINE_SCHEDULE | עד מתי עובד קו 1 במוצאי שבת | which=last; line=1; date=sat
+LINE_SCHEDULE | מתי הראשון של 56 מהר חומה | which=first; line=56; stop=הר חומה
+LINE_SCHEDULE | כל כמה זמן יש 12 | which=all; line=12
+LINE_SCHEDULE | תראי לי את כל הזמנים של קו 9 מחר | which=all; line=9; date=tomorrow
+LINE_SCHEDULE | מתי האוטובוס האחרון הלילה לגילה | which=last; date=today; direction=גילה
+TRANSIT_DIAL | תחייג למוקד של התחנה הזאת | stop=@HERE
+TRANSIT_DIAL | תתקשר לבירור קווים בתחנה 12345 | stop_code=12345
+TRANSIT_DIAL | אני רוצה לשמוע בטלפון מתי מגיע 15 לתחנה של קרן היסוד | line=15; stop=קרן היסוד
+TRANSIT_DIAL | חייג לתחנת השוק | stop=השוק
+TRANSIT_DIAL | תחייגי למידע קולי על קו 7 | line=7
+TRANSIT_DIAL | תתקשר לתחנה פה לשמוע זמנים | stop=@HERE
+OPEN_APP | תפתחי לי את הוואטסאפ | app=whatsapp
+OPEN_APP | תכנס למובידוס | app=moovidos
+OPEN_APP | פתח את היומן שלי | app=calendar
+OPEN_APP | אני רוצה את המצלמה | app=camera
+OPEN_APP | תפעיל את ווייז | app=waze
+OPEN_APP | תפתח את אפליקציית הבנק | app=הבנק
+MAKE_CALL | תתקשרי לאמא | contact=אמא
+MAKE_CALL | חייג ליעקב כהן | contact=יעקב כהן
+MAKE_CALL | תוציא שיחה ל-052-6667788 | phone=0526667788
+MAKE_CALL | תתקשר לאחותי בבקשה | contact=אחותי
+MAKE_CALL | התקשר לרב פרידמן | contact=הרב פרידמן
+MAKE_CALL | תצלצל הביתה | contact=@HOME
+MAKE_CALL | אני צריך לדבר עם החשמלאי | contact=החשמלאי
+MAKE_CALL | תחייג אפס חמש שתיים שלוש ארבע חמש שש שבע שמונה תשע | phone=0523456789
+SEND_SMS | תשלחי לאבא הודעה שאני אאחר קצת | contact=אבא; message=אני אאחר קצת
+SEND_SMS | תכתוב ליוסי שהפגישה נדחתה | contact=יוסי; message=הפגישה נדחתה
+SEND_SMS | שלח הודעה לרחל: תבואי מוקדם | contact=רחל; message=תבואי מוקדם
+SEND_SMS | תודיע לשכן שהחבילה אצלי | contact=השכן; message=החבילה אצלי
+SEND_SMS | תשלח למשה את המילים אני בחוץ | contact=משה; message=אני בחוץ
+SEND_SMS | סמס לאשתי אני בדרך הביתה | contact=אשתי; message=אני בדרך הביתה
+SEND_SMS | תשלח הודעה ל-054-1112233 שאני מחכה בכניסה | phone=0541112233; message=אני מחכה בכניסה
+SEND_SMS | תעדכן את הבוס שאני חולה היום | contact=הבוס; message=אני חולה היום
+SET_ALARM | תעירי אותי מחר בחמש וחצי | date=tomorrow; time=5:30
+SET_ALARM | שעון מעורר לשש ורבע בבוקר | time=06:15
+SET_ALARM | תעמיד לי שעון ל-7:45 | time=7:45
+SET_ALARM | תעיר אותי בעוד עשרים דקות | in=1200
+SET_ALARM | השכמה ביום שני בשש | date=mon; time=6:00
+SET_ALARM | תכווני לי שעון לשבע | time=7:00
+SET_REMINDER | תזכירי לי מחר לקנות מתנה לאמא | date=tomorrow; task=לקנות מתנה לאמא
+SET_REMINDER | תזכיר לי בעוד שעה להוציא את העוגה מהתנור | in=3600; task=להוציא את העוגה מהתנור
+SET_REMINDER | שלא אשכח לשלם ארנונה ביום חמישי | task=לשלם ארנונה; date=thu
+SET_REMINDER | תזכורת בשמונה בערב להתקשר לסבתא | time=20:00; task=להתקשר לסבתא
+SET_REMINDER | תזכיר לי שיש לי תור לרופא שיניים בשלוש | time=3:00; task=יש לי תור לרופא שיניים
+SET_REMINDER | תוסיף תזכורת לאסוף את הכביסה מהניקוי היבש | task=לאסוף את הכביסה מהניקוי היבש
+SET_REMINDER | אני צריך שתזכיר לי לקחת את התרופה בעשר בלילה | task=לקחת את התרופה; time=22:00
+SET_REMINDER | תזכיר לי על הפגישה עם המנהל מחר בתשע | task=הפגישה עם המנהל; date=tomorrow; time=9:00
+SET_TIMER | טיימר לעשרים דקות | duration=1200
+SET_TIMER | תפעילי טיימר של שלוש דקות וחצי | duration=210
+SET_TIMER | שים טיימר לשעה ורבע | duration=4500
+SET_TIMER | תספור לי ארבעים וחמש שניות | duration=45
+SET_TIMER | טיימר 90 שניות | duration=90
+SET_TIMER | תכוון טיימר לחצי שעה | duration=1800
+GET_TIME_DATE | כמה השעה עכשיו | what=time
+GET_TIME_DATE | איזה תאריך היום | what=date; date=today
+GET_TIME_DATE | מה התאריך העברי היום | what=hebrew_date; date=today
+GET_TIME_DATE | איזה יום יוצא שלושים בדצמבר | what=weekday; date=2026-12-30
+GET_TIME_DATE | מה השעה | what=time
+TOGGLE_WIFI | תדליקי את הוויפי | state=on
+TOGGLE_WIFI | תנתק את האינטרנט האלחוטי | state=off
+TOGGLE_WIFI | וויי פיי כבוי בבקשה | state=off
+TOGGLE_WIFI | תחבר אותי לווייפיי | state=on
+TOGGLE_BLUETOOTH | תפעיל בלוטוס | state=on
+TOGGLE_BLUETOOTH | תכבי את הבלוטות' | state=off
+TOGGLE_BLUETOOTH | חבר את האוזניות בבלוטוס | state=on
+TOGGLE_BLUETOOTH | בטל בלוטוס | state=off
+SET_VOLUME | תגבירי קצת | vol_dir=up
+SET_VOLUME | תוריד את הווליום לעשרים אחוז | vol_dir=set; level=20
+SET_VOLUME | תשתיק את הטלפון | vol_dir=mute
+SET_VOLUME | תעביר למצב רטט | vol_dir=vibrate
+SET_VOLUME | צלצול על מקסימום | vol_dir=max; stream=ring
+SET_VOLUME | יותר חלש המוזיקה | vol_dir=down; stream=media
+FLASHLIGHT | תדליק פנס | state=on
+FLASHLIGHT | תכבי את הפנס | state=off
+FLASHLIGHT | פנס בבקשה |
+FLASHLIGHT | תני אור | state=on
+WEATHER_QUERY | מה מזג האוויר מחר בצפת | when=tomorrow; place=צפת
+WEATHER_QUERY | יהיה גשם היום? | when=today
+WEATHER_QUERY | כמה מעלות בחוץ עכשיו | when=now
+WEATHER_QUERY | מה התחזית לסוף השבוע באילת | when=weekend; place=אילת
+WEATHER_QUERY | קר בלילה בירושלים? | when=tonight; place=ירושלים
+WEATHER_QUERY | איך מזג האוויר בטבריה ביום שלישי | place=טבריה; when=tue
+WEB_SEARCH | תחפשי לי מתכון לפשטידת ירקות | query=מתכון לפשטידת ירקות
+WEB_SEARCH | תגגל מי המציא את הטלפון | query=מי המציא את הטלפון
+WEB_SEARCH | מה הבירה של אוסטרליה | query=מה הבירה של אוסטרליה
+WEB_SEARCH | חפש באינטרנט שעות פתיחה של הבנק | query=שעות פתיחה של הבנק
+WEB_SEARCH | תבדוק בגוגל כמה זמן מבשלים אורז | query=כמה זמן מבשלים אורז
+WEB_SEARCH | איך קוראים לנשיא של צרפת | query=איך קוראים לנשיא של צרפת

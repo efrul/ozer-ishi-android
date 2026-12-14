@@ -19,6 +19,10 @@ public final class Brain {
     final DeviceSkills device;
     final KnowSkills know;
     final CommandSkills cmds;
+    /** תחבורה ציבורית דרך מובידוס (Kotlin; המסווג ב-il.ozer.assistant.nlu). */
+    final TransitSkills transit;
+    /** שכבת ההבנה הסטטיסטית: ניסוח מובן כשאף כלל לא תפס, והצעות ל"לא הבנתי". */
+    final NluFallback nlu;
 
     // ---------- הקשר שיחה ----------
     Encyclopedia.Article article;
@@ -62,6 +66,8 @@ public final class Brain {
         device = new DeviceSkills(this);
         know = new KnowSkills(this);
         cmds = new CommandSkills(this);
+        transit = new TransitSkills(this);
+        nlu = new NluFallback(this);
     }
 
     private static final Pattern REPEAT_THAT = Pattern.compile(
@@ -186,6 +192,9 @@ public final class Brain {
         // שם של פקודה עם שגיאת הכתבה קטנה - כשאף כלל לא הבין, לפני ניחוש ערך מהמשפט כולו
         Reply near = cmds.fuzzyCommand(t);
         if (near != null) return near;
+        // המסווג: כוונה ברורה בניסוח שהכללים לא מכירים -> אותה בקשה בניסוח שהם מכירים
+        Reply understood = nlu.handle(raw, t);
+        if (understood != null) return understood;
         Reply guess = know.lookup(t, false);
         if (guess != null) return guess;
         return notUnderstood(t);
@@ -218,12 +227,18 @@ public final class Brain {
             return comm.sms(m.group(4), raw);
         }
         // תזכורת/פתק/חיוג - הטקסט שלהם יכול להכיל כל מילה ("תזכיר לי לבדוק את הסוללה"): לא לבצע את המילים שבתוכם
-        if (t.matches(NOTE_CALL_GUARD)) return null;
+        if (t.matches(NOTE_CALL_GUARD)) {
+            // חוץ מחיוג למוקד הקווים של תחנה ("חייג למוקד של תחנה 2186") - דרך מובידוס, לא לאיש קשר
+            if (TransitSkills.isDialRequest(t) && (r = transit.handle(t, raw)) != null) return r;
+            return null;
+        }
         // "מה זה פנס" / "מי היה..." - שאלה לאנציקלופדיה; רק תרגיל חשבון נבדק כאן
         if (t.matches("^(מי |מה זה|מה זאת|מה זו|מה פירוש|מה הפירוש|מה המשמעות).*")) {
             if ((m = Pattern.compile("^(מה זה|מה זאת|מה זו)\\s+(.+)$").matcher(t)).find()) return know.calc(m.group(2));
             return null;
         }
+        // תחבורה ציבורית (מובידוס): לפני הכללים הרחבים של תאריכים וניווט; המסווג מחליט, ורק עם עוגן במשפט
+        if ((r = transit.handle(t, raw)) != null) return r;
         if ((r = moreTools(t)) != null) return r;
         if ((r = device.controls(t, raw)) != null) return r;
         // לוח עברי: עומר, ראש חודש, חגים
@@ -425,6 +440,7 @@ public final class Brain {
 
     /** תשובה למיקום שנמצא (פעולת LOCATE). loc = {רוחב, אורך, דיוק, זמן} או null. */
     public synchronized Reply located(double[] loc) {
+        if (transit.waitingForLocation()) return transit.located(loc);
         return device.located(loc);
     }
 
@@ -461,7 +477,10 @@ public final class Brain {
 
     /** "לא הבנתי" עם 2-3 הצעות לבקשות דומות (כפתורים). */
     Reply notUnderstood(String t) {
-        List<String> near = Suggest.closest(t, 3, Commands.allNames(Commands.load(env)));
+        List<String> near = nlu.suggestions(t);
+        for (String s : Suggest.closest(t, 3, Commands.allNames(Commands.load(env)))) {
+            if (near.size() < 3 && !near.contains(s)) near.add(s);
+        }
         Reply r;
         if (near.isEmpty()) {
             r = Reply.fail("לא הבנתי את הבקשה. אפשר לנסות ניסוח אחר, או לומר \"עזרה\".");

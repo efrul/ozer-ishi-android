@@ -1,0 +1,327 @@
+# Hand-written training sentences, device intents. Format: INTENT | text
+OPEN_APP | תפתח את וואטסאפ
+OPEN_APP | פתח לי את הגלריה
+OPEN_APP | תיכנס להגדרות
+OPEN_APP | תפעיל את המצלמה
+OPEN_APP | תעלה את אפליקציית מובידוס
+OPEN_APP | תפתח את השעון
+OPEN_APP | תכנס לאנשי קשר
+OPEN_APP | פתח את החייגן
+OPEN_APP | תפתח את המחשבון
+OPEN_APP | תעביר אותי ליומן
+OPEN_APP | תפתח את גוגל מפות
+OPEN_APP | תפעיל את ווייז
+OPEN_APP | תפתח את הדפדפן
+OPEN_APP | תיכנס לג'ימייל
+OPEN_APP | תפתח את המיילים
+OPEN_APP | פתח את חנות האפליקציות
+OPEN_APP | תפתח את הקבצים
+OPEN_APP | תעלה את היוטיוב
+OPEN_APP | תפתחי את המוזיקה
+OPEN_APP | תפעיל את הרדיו
+OPEN_APP | תפתח את אפליקציית הבנק
+OPEN_APP | תפתח את הפתקים
+OPEN_APP | תיכנס לאפליקציה של רב קו
+OPEN_APP | תפתח את התהילים
+OPEN_APP | תעלה לי את הסידור
+OPEN_APP | פתח את אפליקציית ההודעות
+OPEN_APP | תפתח את מובידוס
+OPEN_APP | תכנס למובידוס בבקשה
+OPEN_APP | אני רוצה להיכנס לווטסאפ
+OPEN_APP | תעביר אותי למצלמה
+OPEN_APP | להיכנס להגדרות הטלפון
+OPEN_APP | תפעיל את אפליקציית ההקלטה
+OPEN_APP | תפתח לי את כרום
+OPEN_APP | תפתח את טלגרם
+OPEN_APP | פתח את לוח השנה העברי
+OPEN_APP | תפתח את אפליקציית מזג האוויר
+OPEN_APP | תפתח את אפליקציית הטיימר
+OPEN_APP | תיכנס לאפליקציה של הקופה
+OPEN_APP | פתח את הזום
+OPEN_APP | תפתח את מסך התחבורה
+OPEN_APP | תעבור לאפליקציית התחבורה הציבורית
+MAKE_CALL | תתקשר לאבא
+MAKE_CALL | חייג לאמא
+MAKE_CALL | תחייג לשרה
+MAKE_CALL | תתקשר לבית
+MAKE_CALL | תוציא שיחה ליעקב
+MAKE_CALL | תעשה שיחה לאחותי
+MAKE_CALL | אני רוצה לדבר עם סבא
+MAKE_CALL | תצלצל לדוד משה
+MAKE_CALL | תתקשר למשרד
+MAKE_CALL | חייג למספר 0501112233
+MAKE_CALL | תתקשר ל-02-6543210
+MAKE_CALL | תחייג חזרה למי שהתקשר
+MAKE_CALL | תתקשר לאחרון שחייג אליי
+MAKE_CALL | תתקשר לרופא שלי
+MAKE_CALL | תחייג לבן שלי
+MAKE_CALL | חייג לרבקה ברמקול
+MAKE_CALL | תרים טלפון לאמא
+MAKE_CALL | תתקשרי לאבא שלי
+MAKE_CALL | להתקשר לאשתי
+MAKE_CALL | לחייג לשכן
+MAKE_CALL | תוציא שיחה למספר 0549876543
+MAKE_CALL | חייג לבית הכנסת
+MAKE_CALL | תתקשר בבקשה למוקד העירוני
+MAKE_CALL | תתקשר לאיש קשר מרים
+MAKE_CALL | אני צריך להתקשר לגבאי
+MAKE_CALL | תחייג אפס חמש אפס אחת שתיים שלוש ארבע חמש שש שבע
+MAKE_CALL | תחייג לשמואל מהעבודה
+MAKE_CALL | צלצל לאחותי בבקשה
+MAKE_CALL | תוציא שיחה לבעלי
+MAKE_CALL | אפשר להתקשר לחיים
+MAKE_CALL | תתקשר לאמא של אשתי
+MAKE_CALL | תחייג למספר הזה
+MAKE_CALL | תתקשר לקופת חולים
+SEND_SMS | תשלח הודעה לאמא
+SEND_SMS | שלח לאבא שאני מגיע עוד מעט
+SEND_SMS | תכתוב לשרה שאני מאחרת
+SEND_SMS | תשלח SMS ליעקב שהכל בסדר
+SEND_SMS | תסמס לאחותי מזל טוב
+SEND_SMS | שלח הודעה לבית שאני בדרך
+SEND_SMS | תכתבי לבעלי שיקנה חלב
+SEND_SMS | תודיע לבן שלי שאני מחכה בחוץ
+SEND_SMS | תשלח מסרון לשכן
+SEND_SMS | שלח הודעת טקסט לרבקה: אני כבר יוצאת
+SEND_SMS | תשלח למספר 0501112233 הודעה שהגעתי
+SEND_SMS | תכתוב למשרד שאני חולה היום
+SEND_SMS | שלח לאמא את המילים אני אוהב אותך
+SEND_SMS | תעביר הודעה לגבאי שאני לא מגיע
+SEND_SMS | תשלח לו הודעה שאני אתקשר אחר כך
+SEND_SMS | תשלח לה הודעה שאני בדרך
+SEND_SMS | תכתוב הודעה ליעקב
+SEND_SMS | שלח מסר לאבא שלי שהאוטובוס מאחר
+SEND_SMS | תסמס לבעלי שאני בתחנה
+SEND_SMS | תשלח הודעה לכל המשפחה
+SEND_SMS | תכתוב לחיים שאני מחכה לו בתחנה המרכזית
+SEND_SMS | תודיעי לאמא שהגעתי בשלום
+SEND_SMS | שלח SMS לאחותי
+SEND_SMS | אני רוצה לשלוח הודעה לרופא
+SEND_SMS | תשלח הודעה קצרה לשמואל: נדבר מחר
+SEND_SMS | לשלוח לאשתי שאני מאחר
+SEND_SMS | תענה לה בהודעה שאני נוהג
+SEND_SMS | תכתוב לשכן שהחבילה אצלי
+SET_ALARM | תעיר אותי בשש
+SET_ALARM | שעון מעורר לשבע בבוקר
+SET_ALARM | תכוון השכמה לחמש
+SET_ALARM | תגדיר מעורר לשש וחצי מחר
+SET_ALARM | שים לי שעון לשמונה
+SET_ALARM | אני רוצה לקום בארבע וחצי
+SET_ALARM | תעיר אותי בעוד שעה
+SET_ALARM | תכווני שעון מעורר לשבע ועשרה
+SET_ALARM | השכמה מחר בחמש וארבעים
+SET_ALARM | תעשה לי שעון מעורר לשלוש בלילה
+SET_ALARM | תעיר אותי לפני הזריחה
+SET_ALARM | תוסיף התראה לקימה בשש ורבע
+SET_ALARM | שעון מעורר לכל יום בשבע
+SET_ALARM | תכוון שעון לעשר ושלושים
+SET_ALARM | תעיר אותי בעוד עשרים דקות
+SET_ALARM | אני צריך לקום בשבע בבוקר מחר
+SET_ALARM | תגדירי לי מעורר ל-5:50
+SET_ALARM | תעיר אותי ביום שני בשש
+SET_ALARM | להעמיד שעון לשבע
+SET_ALARM | תעמיד לי שעון לחמש
+SET_ALARM | תכוון את המעורר לשש בבוקר ביום ראשון
+SET_ALARM | שעון מעורר בעוד שעתיים
+SET_ALARM | תעיר אותי לתפילת שחרית בשש
+SET_ALARM | תכוון לי השכמה לשבע ורבע
+SET_ALARM | מעורר לשמונה בבקשה
+SET_REMINDER | תזכיר לי לקנות לחם
+SET_REMINDER | תזכורת להתקשר לאבא בערב
+SET_REMINDER | אל תשכח להזכיר לי את הפגישה
+SET_REMINDER | תזכיר לי מחר לשלם חשמל
+SET_REMINDER | תרשום לי תזכורת לקחת את הילדים מהגן בארבע
+SET_REMINDER | אל תתן לי לשכוח את המפתחות
+SET_REMINDER | תזכירי לי בעוד חצי שעה לצאת מהבית
+SET_REMINDER | שים תזכורת ליום שלישי לרופא שיניים
+SET_REMINDER | תזכיר לי בשבע להדליק נרות
+SET_REMINDER | אני רוצה תזכורת לברך את אמא ביום ההולדת
+SET_REMINDER | תזכיר לי לשלוח את המייל
+SET_REMINDER | תזכורת: לאסוף כביסה
+SET_REMINDER | שלא אשכח לקנות מתנה לחתונה
+SET_REMINDER | תזכיר לי ביום ראשון בבוקר לחדש את הרישיון
+SET_REMINDER | תרשום שאני צריך להתקשר לבנק מחר
+SET_REMINDER | תזכיר לי בעוד שעתיים לכבות את התנור
+SET_REMINDER | תוסיף תזכורת לפגישה עם יעקב בשלוש
+SET_REMINDER | אל תשכח להזכיר לי שיש אסיפת הורים
+SET_REMINDER | תזכורת לקחת תרופה כל ערב
+SET_REMINDER | תזכיר לי כשאני חוזר הביתה להוציא את הזבל
+SET_REMINDER | תקבע לי תזכורת למחרתיים
+SET_REMINDER | תעשה תזכורת לשעה שמונה לבדוק את הדוחות
+SET_REMINDER | תזכיר לי בערב שבת לכבות את המזגן
+SET_REMINDER | תזכיר לי עוד רבע שעה לבדוק את הסיר
+SET_TIMER | טיימר לעשר דקות
+SET_TIMER | שים טיימר לחמש דקות
+SET_TIMER | תפעיל ספירה לאחור של דקה
+SET_TIMER | תמדוד לי עשרים דקות
+SET_TIMER | סטופר לשלוש דקות
+SET_TIMER | תפעיל שעון עצר
+SET_TIMER | טיימר של חצי שעה לעוגה
+SET_TIMER | תספור לי שתי דקות
+SET_TIMER | תעשה טיימר לרבע שעה
+SET_TIMER | טיימר לשלושים שניות
+SET_TIMER | תפעילי טיימר לארבעים דקות
+SET_TIMER | אני צריך טיימר לעשר דקות לביצים
+SET_TIMER | תגדיר טיימר לשעה וחצי
+SET_TIMER | טיימר 15 דקות
+SET_TIMER | תתחיל ספירה לאחור מחמש דקות
+SET_TIMER | שים לי טיימר לשתים עשרה דקות
+SET_TIMER | תפעיל טיימר של דקה וחצי
+SET_TIMER | תמדדי חמש עשרה דקות
+SET_TIMER | טיימר של 90 שניות
+SET_TIMER | תפעיל טיימר לשעה ורבע
+SET_TIMER | תכוון טיימר לעשרים וחמש דקות
+SET_TIMER | ספירה לאחור לעשר שניות
+GET_TIME_DATE | מה השעה
+GET_TIME_DATE | כמה השעה
+GET_TIME_DATE | איזה יום היום
+GET_TIME_DATE | מה התאריך היום
+GET_TIME_DATE | מה התאריך העברי היום
+GET_TIME_DATE | איזה תאריך מחר
+GET_TIME_DATE | באיזה יום חל ה-15
+GET_TIME_DATE | תגיד לי את התאריך
+GET_TIME_DATE | מה השעה עכשיו בדיוק
+GET_TIME_DATE | איזה יום בשבוע יוצא מחר
+GET_TIME_DATE | מה התאריך הלועזי
+GET_TIME_DATE | מתי ראש חודש
+GET_TIME_DATE | איזה יום עברי היום
+GET_TIME_DATE | כמה השעה בבקשה
+GET_TIME_DATE | מה היום בשבוע
+GET_TIME_DATE | תגידי לי מה השעה
+GET_TIME_DATE | השעה בבקשה
+GET_TIME_DATE | התאריך של היום
+GET_TIME_DATE | מה התאריך של שבת הקרובה
+GET_TIME_DATE | באיזה תאריך עברי אנחנו
+GET_TIME_DATE | מה השעה עכשיו
+TOGGLE_WIFI | תדליק וויפי
+TOGGLE_WIFI | תכבה את הווי פיי
+TOGGLE_WIFI | תפעיל את הרשת האלחוטית
+TOGGLE_WIFI | תנתק את הוויפיי
+TOGGLE_WIFI | תחבר את הוויפי
+TOGGLE_WIFI | כבה wifi
+TOGGLE_WIFI | הפעל את ה-wifi
+TOGGLE_WIFI | תדליקי את הרשת האלחוטית
+TOGGLE_WIFI | תכבי את האינטרנט האלחוטי
+TOGGLE_WIFI | תפעיל ויי-פיי
+TOGGLE_WIFI | תנתק אותי מהרשת
+TOGGLE_WIFI | תשבית את הוויפי
+TOGGLE_WIFI | תחזיר את הוויי פיי
+TOGGLE_WIFI | תדליק בחזרה את הווי פיי
+TOGGLE_WIFI | תכבה את החיבור לרשת האלחוטית
+TOGGLE_WIFI | להפעיל וויפי
+TOGGLE_WIFI | לכבות את הווי פיי
+TOGGLE_WIFI | תפעיל את החיבור האלחוטי לאינטרנט
+TOGGLE_BLUETOOTH | תדליק את הבלוטות'
+TOGGLE_BLUETOOTH | תכבה בלוטוס
+TOGGLE_BLUETOOTH | תפעיל את ה-Bluetooth
+TOGGLE_BLUETOOTH | תנתק את האוזניות
+TOGGLE_BLUETOOTH | תחבר את האוזניות שלי
+TOGGLE_BLUETOOTH | תחבר לדיבורית ברכב
+TOGGLE_BLUETOOTH | תפעיל בלוטות' לרמקול
+TOGGLE_BLUETOOTH | תכבי את הבלוטוס
+TOGGLE_BLUETOOTH | תדליק BT
+TOGGLE_BLUETOOTH | תשבית את Bluetooth
+TOGGLE_BLUETOOTH | לחבר אוזניות בלוטוס
+TOGGLE_BLUETOOTH | לכבות את הבלוטות
+TOGGLE_BLUETOOTH | תנתק את הדיבורית
+TOGGLE_BLUETOOTH | תפעיל חיבור לאוזניות האלחוטיות
+TOGGLE_BLUETOOTH | תחבר את השעון החכם
+TOGGLE_BLUETOOTH | תדליק את הבלוטוס בבקשה
+TOGGLE_BLUETOOTH | תכבה את החיבור לרמקול
+SET_VOLUME | תגביר את הווליום
+SET_VOLUME | תנמיך את הקול
+SET_VOLUME | שים את הטלפון על רטט
+SET_VOLUME | תשתיק
+SET_VOLUME | תעלה את עוצמת הקול
+SET_VOLUME | תוריד את הווליום
+SET_VOLUME | תגביר את המוזיקה
+SET_VOLUME | תנמיך את הצלצול
+SET_VOLUME | תעביר למצב שקט
+SET_VOLUME | ווליום מקסימלי
+SET_VOLUME | עוצמה לחצי
+SET_VOLUME | תעלה את הצלצול לחזק
+SET_VOLUME | אני לא שומע כלום, תגביר
+SET_VOLUME | יותר חזק
+SET_VOLUME | יותר חלש
+SET_VOLUME | תוריד קצת את הקול
+SET_VOLUME | תשתיק את ההתראות
+SET_VOLUME | שים את הצלצול על רטט
+SET_VOLUME | תגביר את עוצמת השעון המעורר
+SET_VOLUME | תנמיך את המדיה
+SET_VOLUME | תעלה את הקול לשמונים אחוז
+SET_VOLUME | תשתיקי את הטלפון בבקשה
+SET_VOLUME | קול חזק יותר
+SET_VOLUME | להנמיך את הווליום
+FLASHLIGHT | תדליק פנס
+FLASHLIGHT | פנס עכשיו
+FLASHLIGHT | תכבה את הפנס
+FLASHLIGHT | תפעיל את הפנס
+FLASHLIGHT | אני לא רואה כלום, תדליק אור
+FLASHLIGHT | תדליק את הפלאש
+FLASHLIGHT | תכבה את הפלאש
+FLASHLIGHT | תאיר בבקשה
+FLASHLIGHT | תפעילי פנס
+FLASHLIGHT | כבה את האור של הטלפון
+FLASHLIGHT | תדליק את הנורה של הטלפון
+FLASHLIGHT | תן אור
+FLASHLIGHT | אור בבקשה
+FLASHLIGHT | תסגור את הפנס
+FLASHLIGHT | לכבות את הפנס
+FLASHLIGHT | תדליק פנס בטלפון
+BATTERY_STATUS | כמה סוללה יש
+BATTERY_STATUS | כמה אחוזים נשארו
+BATTERY_STATUS | מה מצב הבטריה
+BATTERY_STATUS | הסוללה עומדת להיגמר?
+BATTERY_STATUS | כמה טעינה נשארה
+BATTERY_STATUS | אני צריך מטען?
+BATTERY_STATUS | הטלפון טעון?
+BATTERY_STATUS | כמה זמן נשאר לסוללה
+BATTERY_STATUS | כמה בטריה יש לי
+BATTERY_STATUS | אחוז סוללה
+BATTERY_STATUS | מה רמת הסוללה עכשיו
+BATTERY_STATUS | הנייד עומד להיכבות?
+BATTERY_STATUS | תגיד כמה סוללה יש לי
+BATTERY_STATUS | האם הטלפון בטעינה
+BATTERY_STATUS | כמה אחוז טעינה
+BATTERY_STATUS | הבטרייה מלאה?
+WEATHER_QUERY | מה מזג האוויר
+WEATHER_QUERY | מה התחזית להיום
+WEATHER_QUERY | יהיה גשם מחר?
+WEATHER_QUERY | כמה מעלות עכשיו
+WEATHER_QUERY | מה הטמפרטורה בחוץ
+WEATHER_QUERY | יהיה חם בשבת?
+WEATHER_QUERY | מה מזג האוויר בירושלים מחר
+WEATHER_QUERY | צריך מטרייה?
+WEATHER_QUERY | תחזית לסוף השבוע
+WEATHER_QUERY | יורד שלג בירושלים?
+WEATHER_QUERY | כמה קר בחוץ
+WEATHER_QUERY | מזג אוויר בתל אביב
+WEATHER_QUERY | יהיה גשם בערב?
+WEATHER_QUERY | מה צפוי מחר בבוקר
+WEATHER_QUERY | איך מזג האוויר בצפת
+WEATHER_QUERY | יהיה שרב השבוע?
+WEATHER_QUERY | כמה מעלות יהיו מחר בבני ברק
+WEATHER_QUERY | האם יש סופה היום
+WEATHER_QUERY | תחזית מזג אוויר ליום שישי
+WEATHER_QUERY | מה מזג האוויר עכשיו
+WEB_SEARCH | תחפש באינטרנט על חנוכה
+WEB_SEARCH | תבדוק בגוגל מה פירוש המילה
+WEB_SEARCH | חפש ברשת את שעות הפתיחה של הסופר
+WEB_SEARCH | תמצא באינטרנט מתכון לחלה
+WEB_SEARCH | תחפש מידע על הרב קוק
+WEB_SEARCH | חיפוש בגוגל על טלפונים כשרים
+WEB_SEARCH | תבדוק ברשת מי זה
+WEB_SEARCH | תמצא לי ברשת כתבה על התחבורה הציבורית
+WEB_SEARCH | תחפשי באינטרנט כמה עולה טיסה לאילת
+WEB_SEARCH | חפש באינטרנט שיעורי תורה
+WEB_SEARCH | תבדוק באינטרנט מתי נפתח הקניון
+WEB_SEARCH | תעשה גוגל על החברה הזאת
+WEB_SEARCH | תחפש לי בגוגל הוראות הרכבה
+WEB_SEARCH | חפש את האתר של העירייה
+WEB_SEARCH | תמצא מידע ברשת על חוק הדיור
+WEB_SEARCH | תחפש את המספר של המכולת
+WEB_SEARCH | מי המציא את הטלפון
+WEB_SEARCH | מה הגובה של הר החרמון
+WEB_SEARCH | איך מכינים חביתה
+WEB_SEARCH | ממה עשוי הירח
+WEB_SEARCH | כמה רגליים יש לעכביש

@@ -1,0 +1,296 @@
+# Locked test set v2. Written BEFORE any v2 training data or model, in a deliberately different style
+# (longer, colloquial, feminine/infinitive forms, number words, ASR-like spellings, unseen entities).
+# Never used for training, model selection or threshold tuning.
+# Format: INTENT | text | slot=value; slot=value   (only the slots listed are scored)
+GET_DEPARTURES | נו מתי כבר מגיע הקו לפה | stop=@HERE
+GET_DEPARTURES | תגיד לי מתי עובר 71 בסילבר | line=71; stop=סילבר
+GET_DEPARTURES | עוד כמה זמן יש שבעים וארבע לרמות | line=74; direction=רמות
+GET_DEPARTURES | תבדקי מתי האוטובוס הבא יוצא מהתחנה המרכזית | stop=התחנה המרכזית
+GET_DEPARTURES | אני עומד בתחנה של שער יפו, מתי יש משהו | stop=שער יפו
+GET_DEPARTURES | מתי הקו הבא לכיוון הר נוף | direction=הר נוף
+GET_DEPARTURES | יש אוטובוס בעשר דקות הקרובות מהתחנה שלי | stop=@HERE
+GET_DEPARTURES | מתי מגיע קו 18 לתחנת גבעת שאול | line=18; stop=גבעת שאול
+GET_DEPARTURES | תן לי את שלוש היציאות הבאות של 74 בסילבר | line=74; stop=סילבר; count=3
+GET_DEPARTURES | מתי יוצא קו 480 מהתחנה המרכזית מחר בשבע בבוקר | line=480; stop=התחנה המרכזית; date=tomorrow; time=07:00
+GET_DEPARTURES | הקו הזה עובר פה בקרוב? | line=@CONTEXT; stop=@HERE
+GET_DEPARTURES | מתי עובר הקו בתחנה 2186 | stop_code=2186
+GET_DEPARTURES | האוטובוס כבר עבר או שאני עוד מחכה | realtime=true
+GET_DEPARTURES | מתי מגיע האוטבוס לתחנה בכיכר השבת | stop=כיכר השבת
+FIND_ROUTE | איך אני מגיע מפה לשוק מחנה יהודה | from=@HERE; to=שוק מחנה יהודה
+FIND_ROUTE | תכנני לי דרך מגבעת שאול להדסה עין כרם | from=גבעת שאול; to=הדסה עין כרם
+FIND_ROUTE | בא לי לנסוע לבני ברק, מה הכי מהר | to=בני ברק
+FIND_ROUTE | אני צריך להיות בכותל עד שמונה | to=הכותל; time=8:00; arrive_by=true
+FIND_ROUTE | איזה אוטובוס לוקחים מהבית לעבודה | from=@HOME; to=@WORK
+FIND_ROUTE | מסלול לרכבת יצחק נבון | to=רכבת יצחק נבון
+FIND_ROUTE | איך נוסעים בתחבורה ציבורית מרמות לקניון מלחה | from=רמות; to=קניון מלחה
+FIND_ROUTE | תמצא לי חיבור מבית שמש לירושלים שמגיע לפני עשר | from=בית שמש; to=ירושלים; time=10:00; arrive_by=true
+FIND_ROUTE | אני רוצה להגיע הביתה | to=@HOME
+FIND_ROUTE | מה הדרך הכי טובה להגיע מפה לקריית יובל | from=@HERE; to=קריית יובל
+FIND_ROUTE | איך מגיעים להר הרצל | to=הר הרצל
+FIND_ROUTE | תראה לי נסיעה מחר בבוקר לתל אביב | to=תל אביב; date=tomorrow
+FIND_ROUTE | איך לנסוע מהתחנה המרכזית לגאולה | from=התחנה המרכזית; to=גאולה
+FIND_ROUTE | יש לי תור בשערי צדק בתשע, איך אני מגיע | to=שערי צדק; time=9:00; arrive_by=true
+NEARBY_STOPS | איפה יש פה תחנה | place=@HERE
+NEARBY_STOPS | מה התחנות הכי קרובות אליי עכשיו | place=@HERE
+NEARBY_STOPS | תראי לי תחנות ליד הבית | place=@HOME
+NEARBY_STOPS | יש תחנה באזור של קניון מלחה | place=קניון מלחה
+NEARBY_STOPS | אני ליד העירייה, איפה עולים לאוטובוס | place=העירייה
+NEARBY_STOPS | תחנות קרובות בבקשה | place=@HERE
+NEARBY_STOPS | מצא תחנה במרחק הליכה | place=@HERE
+NEARBY_STOPS | איפה האוטובוס הכי קרוב מכאן | place=@HERE
+NEARBY_STOPS | אילו קווים עוברים ליד המקום שלי | place=@HERE
+NEARBY_STOPS | תמצא תחנות סביב בית ישראל | place=בית ישראל
+NEARBY_STOPS | איפה התחנה הקרובה לכותל | place=הכותל
+NEARBY_STOPS | תחנת אוטובוס קרובה לפה? | place=@HERE
+SEARCH_STOP | איפה נמצאת התחנה של גבעת שאול | stop=גבעת שאול
+SEARCH_STOP | חפשי את תחנת שמגר | stop=שמגר
+SEARCH_STOP | מה הכתובת של התחנה ברחוב שטראוס | stop=שטראוס
+SEARCH_STOP | תמצא לי את תחנה מספר 3519 | stop_code=3519
+SEARCH_STOP | איפה בדיוק התחנה של יד ושם | stop=יד ושם
+SEARCH_STOP | אני מחפש תחנה שקוראים לה מלכי ישראל | stop=מלכי ישראל
+SEARCH_STOP | תאתרי את התחנה בגשר המיתרים | stop=גשר המיתרים
+SEARCH_STOP | באיזה צד של הרחוב נמצאת תחנת הדוידקה | stop=הדוידקה
+SEARCH_STOP | תחפש תחנה בשם הנביאים פינת שטראוס | stop=הנביאים פינת שטראוס
+SEARCH_STOP | איפה תחנת קרית משה | stop=קרית משה
+SEARCH_STOP | תציג במובידוס את תחנת סילבר | stop=סילבר; display=screen
+SEARCH_STOP | פתח לי את התחנה הזאת באפליקציה | stop=@CONTEXT; display=screen
+LINE_INFO | לאן נוסע קו 13 | line=13
+LINE_INFO | מה הכיוונים של שבעים ושתיים | line=72
+LINE_INFO | קו 1 עובר ליד הכותל? | line=1; via=הכותל
+LINE_INFO | תפרטי לי את כל התחנות של 480 | line=480
+LINE_INFO | מה התחנה האחרונה של קו 74 | line=74
+LINE_INFO | איפה מתחיל הקו הזה | line=@CONTEXT
+LINE_INFO | האם 71 מגיע עד גילה | line=71; via=גילה
+LINE_INFO | באילו שכונות עובר קו 32 | line=32
+LINE_INFO | מה המסלול של קו 5א | line=5א
+LINE_INFO | תפתח במובידוס את המסך של קו 18 | line=18; display=screen
+LINE_INFO | לאן הוא נוסע, הקו הזה? | line=@CONTEXT
+LINE_INFO | קו שלושים ושש לאן | line=36
+LINE_INFO | מי מפעיל את קו 71 ומה הכיוונים שלו | line=71
+LINE_SCHEDULE | מתי האוטובוס האחרון של 71 הלילה | line=71; which=last; date=today
+LINE_SCHEDULE | מתי יוצא הקו הראשון מחר בבוקר | which=first; date=tomorrow
+LINE_SCHEDULE | תן לי את לוח הזמנים של קו 18 | line=18; which=all
+LINE_SCHEDULE | מה השעה של ה-74 האחרון לרמות | line=74; direction=רמות; which=last
+LINE_SCHEDULE | מתי יש את הנסיעה האחרונה ביום שישי | which=last; date=fri
+LINE_SCHEDULE | באיזה שעה מתחיל לעבוד קו 3 בבוקר | line=3; which=first
+LINE_SCHEDULE | עד מתי יש אוטובוסים לגילה הלילה | direction=גילה; which=last; date=today
+LINE_SCHEDULE | מה כל הזמנים של 71 מסילבר במוצאי שבת | line=71; stop=סילבר; which=all; date=sat
+LINE_SCHEDULE | תקריא לי את לוח הזמנים של הקו לכיוון הר נוף | direction=הר נוף; which=all
+LINE_SCHEDULE | מתי הראשון של 480 ביום ראשון | line=480; which=first; date=sun
+LINE_SCHEDULE | אני רוצה לדעת עד איזה שעה עובד קו 13 | line=13; which=last
+LINE_SCHEDULE | מתי יוצאת הנסיעה הראשונה מהתחנה המרכזית | stop=התחנה המרכזית; which=first
+TRANSIT_DIAL | תחייג למוקד של התחנה |
+TRANSIT_DIAL | תתקשר לשמוע מתי מגיע 71 לסילבר | line=71; stop=סילבר
+TRANSIT_DIAL | חייג לתחנה 2186 | stop_code=2186
+TRANSIT_DIAL | אני רוצה לשמוע בטלפון את זמני ההגעה בתחנה הזאת | stop=@CONTEXT
+TRANSIT_DIAL | תחייגי לבירור זמנים של קו 18 | line=18
+TRANSIT_DIAL | תוציא שיחה למוקד הקווים בשביל התחנה של שער יפו | stop=שער יפו
+TRANSIT_DIAL | תחייג לשמוע זמני אמת לתחנה פה | stop=@HERE
+TRANSIT_DIAL | תתקשר למספר של התחנה |
+TRANSIT_DIAL | חייג את קוד התחנה 3519 עם קו 74 | stop_code=3519; line=74
+TRANSIT_DIAL | אפשר לחייג לתחנה ולשמוע מתי האוטובוס |
+TRANSIT_DIAL | תעשה חיוג לתחנת גבעת שאול | stop=גבעת שאול
+OPEN_APP | תפתחי לי את הווטסאפ | app=whatsapp
+OPEN_APP | תיכנס למובידוס | app=moovidos
+OPEN_APP | פתח את המחשבון בבקשה | app=calculator
+OPEN_APP | תעלה לי את הגלריה | app=gallery
+OPEN_APP | להפעיל את המצלמה | app=camera
+OPEN_APP | תעביר אותי לאנשי הקשר | app=contacts
+OPEN_APP | תפתח את ווייז | app=waze
+OPEN_APP | פתח לי את הלוח שנה | app=calendar
+OPEN_APP | תכנס ליוטיוב | app=youtube
+OPEN_APP | תפעיל את הרשמקול | app=recorder
+OPEN_APP | תפתח את האפליקציה של קופת חולים | app=קופת חולים
+OPEN_APP | תעבור לכרום | app=chrome
+OPEN_APP | תפתח את ההודעות | app=messages
+MAKE_CALL | תתקשרי לאמא שלי | contact=אמא
+MAKE_CALL | חייג לשמעון | contact=שמעון
+MAKE_CALL | תוציא שיחה הביתה | contact=@HOME
+MAKE_CALL | אני רוצה לדבר עם הרב | contact=הרב
+MAKE_CALL | תתקשר בבקשה ל-0527654321 | phone=0527654321
+MAKE_CALL | תחייג אפס חמש שתיים שלוש ארבע חמש שש שבע שמונה תשע | phone=0523456789
+MAKE_CALL | צלצל לאחי | contact=אחי
+MAKE_CALL | תעשה טלפון לדודה רחל | contact=דודה רחל
+MAKE_CALL | להתקשר לבעלי | contact=בעלי
+MAKE_CALL | תתקשר לאיש קשר בשם בנימין | contact=בנימין
+MAKE_CALL | תרים טלפון לנחמה | contact=נחמה
+MAKE_CALL | תתקשר לסבתא בבקשה | contact=סבתא
+MAKE_CALL | אפשר לחייג לגיסי? | contact=גיסי
+SEND_SMS | תשלחי לאמא שאני בדרך הביתה | contact=אמא; message=אני בדרך הביתה
+SEND_SMS | תכתוב לשמעון הודעה שהפגישה נדחתה | contact=שמעון; message=הפגישה נדחתה
+SEND_SMS | שלח מסרון לבעלי: תקנה חלב | contact=בעלי; message=תקנה חלב
+SEND_SMS | תודיע לרב שאני מאחר בעשר דקות | contact=הרב; message=אני מאחר בעשר דקות
+SEND_SMS | תסמס לאחי: אני מחכה בתחנה | contact=אחי; message=אני מחכה בתחנה
+SEND_SMS | שלח הודעה ל-0541234567 שאני מגיע | phone=0541234567; message=אני מגיע
+SEND_SMS | לכתוב לדודה רחל מזל טוב | contact=דודה רחל; message=מזל טוב
+SEND_SMS | תשלח ליוסי הודעת טקסט שהגעתי | contact=יוסי; message=הגעתי
+SEND_SMS | תעביר לנחמה מסר שאני אחזור אחרי הצהריים | contact=נחמה; message=אני אחזור אחרי הצהריים
+SEND_SMS | תכתבי לאשתי שאני קונה לחם | contact=אשתי; message=אני קונה לחם
+SEND_SMS | שלח SMS לבנימין | contact=בנימין
+SEND_SMS | תשלח הודעה למספר הזה |
+SEND_SMS | תענה לו בהודעה שאני לא יכול לדבר | message=אני לא יכול לדבר
+SET_ALARM | תעירי אותי מחר בשש ורבע | time=6:15; date=tomorrow
+SET_ALARM | שעון מעורר לחמש וחצי בבוקר | time=05:30
+SET_ALARM | תכוון לי השכמה ל-6:40 | time=6:40
+SET_ALARM | אני חייב לקום מחר בשבע בדיוק | time=7:00; date=tomorrow
+SET_ALARM | תעיר אותי בעוד ארבעים דקות | in=2400
+SET_ALARM | שים שעון לשמונה בבוקר ביום ראשון | time=08:00; date=sun
+SET_ALARM | להעיר אותי בעוד שעה וחצי | in=5400
+SET_ALARM | תוסיף שעון מעורר לשעה 7:05 | time=7:05
+SET_ALARM | תכווני השכמה לארבע וחצי לפנות בוקר | time=04:30
+SET_ALARM | תעשה לי מעורר לעשר בלילה | time=22:00
+SET_ALARM | תעיר אותי בשבע ועשרים | time=7:20
+SET_ALARM | תכוון התראה לשש בבוקר כל יום | time=06:00
+SET_REMINDER | תזכירי לי מחר בבוקר להתקשר לבנק | task=להתקשר לבנק; date=tomorrow
+SET_REMINDER | תזכיר לי בעוד שעה לכבות את הדוד | task=לכבות את הדוד; in=3600
+SET_REMINDER | אל תתן לי לשכוח לקחת את הכדורים בתשע | task=לקחת את הכדורים; time=9:00
+SET_REMINDER | שים תזכורת ליום חמישי לשלם ארנונה | task=לשלם ארנונה; date=thu
+SET_REMINDER | תרשום לי תזכורת: פגישה עם המנהל ב-4 | task=פגישה עם המנהל; time=4:00
+SET_REMINDER | להזכיר לי לקנות חלות ביום שישי בבוקר | task=לקנות חלות; date=fri
+SET_REMINDER | אני צריך שתזכיר לי להחזיר את הספר | task=להחזיר את הספר
+SET_REMINDER | תזכיר לי כשאני מגיע לעבודה לשלוח את הדוח | task=לשלוח את הדוח
+SET_REMINDER | תקבע תזכורת לשמונה בערב לסגור את החלונות | task=לסגור את החלונות; time=20:00
+SET_REMINDER | תזכורת להשקות את הגינה | task=להשקות את הגינה
+SET_REMINDER | תזכיר לי בעוד עשר דקות להוציא את העוגה | task=להוציא את העוגה; in=600
+SET_REMINDER | תדאגי להזכיר לי את הבר מצווה של יוסי | task=הבר מצווה של יוסי
+SET_TIMER | טיימר לשבע דקות | duration=420
+SET_TIMER | תפעילי ספירה לאחור של שלוש דקות וחצי | duration=210
+SET_TIMER | שים טיימר לרבע שעה | duration=900
+SET_TIMER | תמדוד לי ארבעים וחמש שניות | duration=45
+SET_TIMER | תתחיל טיימר לשעה | duration=3600
+SET_TIMER | אני צריך טיימר של 25 דקות לאורז | duration=1500
+SET_TIMER | סטופר לעשר דקות בבקשה | duration=600
+SET_TIMER | תספור לי חצי שעה | duration=1800
+SET_TIMER | להפעיל טיימר לדקה וחצי | duration=90
+SET_TIMER | תפעיל טיימר לשעתיים | duration=7200
+SET_TIMER | שים טיימר |
+SET_TIMER | תעשה ספירה לאחור לשמונה דקות | duration=480
+GET_TIME_DATE | מה השעה בבקשה | what=time
+GET_TIME_DATE | איזה תאריך יש היום | what=date
+GET_TIME_DATE | תגידי לי איזה יום היום | what=weekday
+GET_TIME_DATE | מה התאריך העברי | what=hebrew_date
+GET_TIME_DATE | כמה עכשיו | what=time
+GET_TIME_DATE | איזה יום יוצא ה-20 לחודש | what=weekday
+GET_TIME_DATE | היום זה שלישי או רביעי? | what=weekday
+GET_TIME_DATE | מה התאריך מחרתיים | what=date; date=day_after
+GET_TIME_DATE | השעה כמה | what=time
+GET_TIME_DATE | איזה תאריך עברי יהיה בשבת | what=hebrew_date; date=sat
+GET_TIME_DATE | תגיד לי את השעה המדויקת | what=time
+TOGGLE_WIFI | תכבי את הוויפי | state=off
+TOGGLE_WIFI | תדליק את האינטרנט האלחוטי | state=on
+TOGGLE_WIFI | תפעיל wifi בבקשה | state=on
+TOGGLE_WIFI | תנתק את הרשת האלחוטית | state=off
+TOGGLE_WIFI | להדליק ויי פיי | state=on
+TOGGLE_WIFI | תסגור את הווי-פיי | state=off
+TOGGLE_WIFI | תחבר אותי לרשת האלחוטית | state=on
+TOGGLE_WIFI | הוויפי דלוק? אם לא תדליק | state=on
+TOGGLE_WIFI | תכבה Wi-Fi | state=off
+TOGGLE_WIFI | תעביר את הוויי פיי למצב כבוי | state=off
+TOGGLE_WIFI | תפעילי את הרשת בלי חוטים | state=on
+TOGGLE_BLUETOOTH | תדליקי בלוטוס | state=on
+TOGGLE_BLUETOOTH | תכבה את הבלוטות' | state=off
+TOGGLE_BLUETOOTH | אני רוצה לחבר את האוזניות האלחוטיות | state=on
+TOGGLE_BLUETOOTH | תפעיל את הבלו טוס | state=on
+TOGGLE_BLUETOOTH | תנתק את הרמקול האלחוטי | state=off
+TOGGLE_BLUETOOTH | להפעיל Bluetooth | state=on
+TOGGLE_BLUETOOTH | תכבה את ה-BT | state=off
+TOGGLE_BLUETOOTH | תחבר את הטלפון לרמקול | state=on
+TOGGLE_BLUETOOTH | תשבית את הבלוטוס | state=off
+TOGGLE_BLUETOOTH | תדליק את החיבור לאוזניות | state=on
+TOGGLE_BLUETOOTH | בלוטות' כבוי בבקשה | state=off
+SET_VOLUME | תגביר קצת | vol_dir=up
+SET_VOLUME | תנמיכי את המוזיקה | vol_dir=down; stream=media
+SET_VOLUME | שים על שקט | vol_dir=mute
+SET_VOLUME | תעביר לרטט | vol_dir=vibrate
+SET_VOLUME | חזק יותר בבקשה, אני לא שומע | vol_dir=up
+SET_VOLUME | תוריד את הצלצול | vol_dir=down; stream=ring
+SET_VOLUME | ווליום על מקסימום | vol_dir=max
+SET_VOLUME | תעלה את עוצמת השמע ל-70 אחוז | vol_dir=set; level=70
+SET_VOLUME | תשתיק את הטלפון | vol_dir=mute
+SET_VOLUME | יותר בשקט | vol_dir=down
+SET_VOLUME | תגבירי את ההתראות | vol_dir=up; stream=notification
+SET_VOLUME | תוריד את הקול לחצי | vol_dir=set; level=50
+FLASHLIGHT | פנס |
+FLASHLIGHT | תדליקי את הפנס | state=on
+FLASHLIGHT | תכבה את הפנס | state=off
+FLASHLIGHT | אני צריך אור, חשוך פה | state=on
+FLASHLIGHT | תפעיל את הפלאש של המצלמה | state=on
+FLASHLIGHT | להדליק פנס | state=on
+FLASHLIGHT | תסגור את האור מאחורה | state=off
+FLASHLIGHT | תאיר לי את הדרך | state=on
+FLASHLIGHT | כבה את התאורה של הטלפון | state=off
+FLASHLIGHT | פנס בבקשה |
+FLASHLIGHT | תדליק פלאשלייט | state=on
+BATTERY_STATUS | כמה אחוז יש לי |
+BATTERY_STATUS | הסוללה עוד מחזיקה? |
+BATTERY_STATUS | מתי אני צריך להטעין |
+BATTERY_STATUS | כמה זמן הבטריה תחזיק |
+BATTERY_STATUS | הטלפון בטעינה עכשיו? |
+BATTERY_STATUS | כמה נשאר לי בבטרייה |
+BATTERY_STATUS | מה מצב הסוללה של הנייד |
+BATTERY_STATUS | יש לי מספיק סוללה עד הערב? |
+BATTERY_STATUS | הבטרייה חלשה? |
+BATTERY_STATUS | תבדקי כמה טעינה יש |
+BATTERY_STATUS | סוללה |
+WEATHER_QUERY | מה התחזית למחר בירושלים | place=ירושלים; when=tomorrow
+WEATHER_QUERY | יורד גשם עכשיו בחוץ? | when=now
+WEATHER_QUERY | כמה מעלות יהיה בשבת | when=sat
+WEATHER_QUERY | צריך מעיל היום? | when=today
+WEATHER_QUERY | האם יהיה שרב מחר | when=tomorrow
+WEATHER_QUERY | מזג האוויר בבני ברק | place=בני ברק
+WEATHER_QUERY | יהיה קר בלילה? | when=tonight
+WEATHER_QUERY | תגידי לי אם יהיה גשם בסוף השבוע | when=weekend
+WEATHER_QUERY | כמה חם עכשיו בתל אביב | place=תל אביב; when=now
+WEATHER_QUERY | מה מזג האוויר צפוי להיות ביום ראשון | when=sun
+WEATHER_QUERY | יש רוחות חזקות היום? | when=today
+WEB_SEARCH | תחפשי בגוגל מתכון לעוגת שמרים | query=מתכון לעוגת שמרים
+WEB_SEARCH | תבדוק ברשת מה שעות הפתיחה של הדואר | query=מה שעות הפתיחה של הדואר
+WEB_SEARCH | חפש באינטרנט את הטלפון של קופת חולים | query=הטלפון של קופת חולים
+WEB_SEARCH | תמצא לי מידע על הר הבית | query=הר הבית
+WEB_SEARCH | מי זכה במשחק אתמול |
+WEB_SEARCH | תעשה חיפוש על שעון חכם לילדים | query=שעון חכם לילדים
+WEB_SEARCH | לחפש ברשת חדשות על הבחירות | query=חדשות על הבחירות
+WEB_SEARCH | תגגל את המילה אפוטרופוס | query=המילה אפוטרופוס
+WEB_SEARCH | תבדקי באינטרנט כמה עולה מקרר | query=כמה עולה מקרר
+WEB_SEARCH | מה כתוב בוויקיפדיה על ירושלים |
+WEB_SEARCH | חפש לי סרטונים של שירי חנוכה | query=סרטונים של שירי חנוכה
+OUT_OF_SCOPE | מה שלומך היום |
+OUT_OF_SCOPE | ספר לי בדיחה טובה |
+OUT_OF_SCOPE | אתה רובוט? |
+OUT_OF_SCOPE | תודה רבה לך |
+OUT_OF_SCOPE | אני משועמם |
+OUT_OF_SCOPE | תזמין לי מונית |
+OUT_OF_SCOPE | כמה עולה כרטיס לאוטובוס |
+OUT_OF_SCOPE | הנהג של 71 לא עצר לי |
+OUT_OF_SCOPE | איפה אפשר לטעון את הרב קו |
+OUT_OF_SCOPE | תשמיע לי שיר של אברהם פריד |
+OUT_OF_SCOPE | כמה זה שבע כפול שמונה |
+OUT_OF_SCOPE | תתרגם לאנגלית את המילה שלום |
+OUT_OF_SCOPE | מה המצב |
+OUT_OF_SCOPE | בוקר טוב |
+OUT_OF_SCOPE | אני לא בטוח |
+OUT_OF_SCOPE | רגע רגע |
+OUT_OF_SCOPE | תשכח מזה |
+OUT_OF_SCOPE | האוטובוס היה מלא היום |
+OUT_OF_SCOPE | יש לי כאב ראש |
+OUT_OF_SCOPE | תקרא לי את ההודעה האחרונה |
+OUT_OF_SCOPE | תמחק את כל התמונות |
+OUT_OF_SCOPE | תשלם לי את החשבון |
+OUT_OF_SCOPE | כמה צעדים הלכתי היום |
+OUT_OF_SCOPE | תנעל את הטלפון |
+OUT_OF_SCOPE | תצלם צילום מסך |
+OUT_OF_SCOPE | אהלן |
+OUT_OF_SCOPE | לא משנה |
+OUT_OF_SCOPE | תגיד משהו מצחיק |
+OUT_OF_SCOPE | מה אתה יודע לעשות |
+OUT_OF_SCOPE | איך מאייתים ירושלים |
+OUT_OF_SCOPE | תקנה לי כרטיס לרכבת |
+OUT_OF_SCOPE | תדווח על תחנה מוזנחת |
+OUT_OF_SCOPE | אני אוהב אותך |
+OUT_OF_SCOPE | תעשה לי קפה |
+OUT_OF_SCOPE | תשנה את הרינגטון |
+OUT_OF_SCOPE | תגביר את הבהירות של המסך |
+OUT_OF_SCOPE | תפעיל מצב טיסה |
+OUT_OF_SCOPE | תפעיל נקודה חמה |
+OUT_OF_SCOPE | מה הדולר היום |
+OUT_OF_SCOPE | תסדר לי את היומן של השבוע |
