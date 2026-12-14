@@ -118,7 +118,7 @@ def main():
             right_now = pct(c, [("confirm", "right")], n)
             tap = pct(c, [("confirm", "right-tap")], n)
             tap2 = pct(c, [("two", "right-tap2")], n) if has2 else float("nan")
-            nu = pct(c, [("confirm", "nu"), ("confirm", "right-oos")], n) if g != "no" else pct(c, [("confirm", "nu")], n)
+            nu = pct(c, [("confirm", "nu"), ("confirm", "right-oos")], n)  # "לא הבנתי" או "אין לי יכולת כזו" - בלי פעולה
             wi = pct(c, [("confirm", "wrong-info")], n)
             wo = pct(c, [("confirm", "wrong-offer")], n)
             wa = pct(c, [("exec", "wrong-action")], n)
