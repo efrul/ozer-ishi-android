@@ -3,6 +3,8 @@
 שימוש (venv עם torch, transformers):
   python -I nlu_finetune.py <תיקיית corpus מה-CI> <תיקיית מודל> <שם בטבלה> <פלט.md> [epochs] [lr] [prefix]
 האימון: MASSIVE train + ה-dev שלנו (כל בקשה שלנו פי 10, כי לתוויות שלנו יש ~4 דוגמאות). המבחן: test שלנו + MASSIVE test.
+NLU_EXTRA=<קובץ> (בקשה בשורה): לחזות גם אותן, ל-<פלט>-<שם>-extra.tsv (בקשה, תווית, הסתברות, תווית שנייה, הסתברות) -
+למשל החלקים של הבקשות המורכבות (compound_score.py).
 """
 import math
 import os
@@ -101,6 +103,15 @@ def main():
         lines.append(summarize(f"כללים, ואז {name} מאומן (סף {th})", casc, test, extra))
     with open(out_md, "a", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+    extra_in = os.environ.get("NLU_EXTRA")
+    if extra_in:
+        texts = [l.strip() for l in open(extra_in, encoding="utf-8") if l.strip()]
+        with torch.no_grad(), open(out_md.replace(".md", f"-{name}-extra.tsv"), "w", encoding="utf-8") as f:
+            for i in range(0, len(texts), 128):
+                enc = tok([prefix + t for t in texts[i:i + 128]], padding=True, truncation=True, max_length=48, return_tensors="pt")
+                c, k = torch.softmax(model(enc["input_ids"], enc["attention_mask"]), -1).topk(2, -1)
+                for t, cc, kk in zip(texts[i:i + 128], c.tolist(), k.tolist()):
+                    f.write(f"{t}\t{labels[kk[0]]}\t{cc[0]:.4f}\t{labels[kk[1]]}\t{cc[1]:.4f}\n")
     # לניתוח: התחזיות עצמן
     with open(out_md.replace(".md", f"-{name}.tsv"), "w", encoding="utf-8") as f:
         for p, c, p2, c2, r in zip(preds, conf, pred2, conf2, test):
