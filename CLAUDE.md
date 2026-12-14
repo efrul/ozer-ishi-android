@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # עוזר
 
-במאגר אפליקציה אחת: "עוזר" - עוזר קולי בעברית, אופליין, לאנדרואיד 13 (עובד מ-8), בתיקייה `ozer13/` (חבילה `il.ozer.assistant`, Java 17, Material 3). כל התקשורת עם המשתמש - בעברית בלבד.
+במאגר שתי אפליקציות: **"עוזר"** - עוזר קולי בעברית, אופליין, לאנדרואיד 13 (עובד מ-8), בתיקייה `ozer13/` (חבילה `il.ozer.assistant`, Java 17 ו-Kotlin, Material 3) - האפליקציה העיקרית; ולצידה, מ-14.12.2026, **שירות זיהוי דיבור עברי לכל המערכת** בתיקייה `asr/` (חבילה `il.ozer.asr`; ניסיוני ועוד לא עובד בפועל - ההסבר ב-`asr/README.md`, ומה חסר ב-`references/backlog.md` של הסקיל, "ענף ההכתבה כשירות מערכת"). כל התקשורת עם המשתמש - בעברית בלבד.
 
 - **ההוראות**: `ozer13/CLAUDE.md` (מבנה הקוד, סדר הכללים, עיצוב, בנייה ומלכודות) והסקיל `ozer13` (`.claude/skills/ozer13/`: הכללים של המשתמש, שיטת העבודה, כלים, לקחים, מחקר ומה הלאה). לקרוא את שניהם לפני עבודה.
 - **הוק** (`.claude/hooks/skill_guard.py`, מוגדר ב-`.claude/settings.json`) מחייב לעדכן את הסקיל כשמשנים את `ozer13/`: בסוף תור ולפני `git push`.
-- **בנייה** רק ב-GitHub Actions (`.github/workflows/ozer13.yml`, ה-workflow היחיד). לא לבנות מקומית ולא להוריד SDK/NDK. push ל-main מפרסם Release `ozer13-v1.N` (מסומן latest) - רק באישור מפורש של המשתמש.
+- **בנייה** רק ב-GitHub Actions: `.github/workflows/ozer13.yml` (העוזר) ו-`asr.yml` (שירות הזיהוי: בדיקת המודל ו-APK כ-artifact, בלי Release). לא לבנות מקומית ולא להוריד SDK/NDK. push ל-main מפרסם Release `ozer13-v1.N` (מסומן latest) - רק באישור מפורש של המשתמש.
 - עריכה בסקריפט Python: לכתוב את הסקריפט לקובץ (heredoc בלי מירכאות משבש לוכסנים).
 
 ## המקור: "עוזר אישי" של יאיר דניאל

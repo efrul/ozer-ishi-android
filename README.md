@@ -23,4 +23,5 @@
 ## במאגר
 - `ozer13/` - האפליקציה (חבילה `il.ozer.assistant`): הקוד, הבדיקות והכלים.
 - `.github/workflows/ozer13.yml` - בדיקות, APK וצילומי מסך בכל שינוי; Release רק מ-main. הבנייה רק ב-GitHub Actions.
+- `asr/` - שירות זיהוי דיבור עברי לכל המערכת (חבילה `il.ozer.asr`), ניסיוני: [asr/README.md](asr/README.md). `.github/workflows/asr.yml` - בדיקת המודל ו-APK, בלי Release.
 - `.claude/` - ההוראות והידע לעבודה עם Claude Code: הסקיל `ozer13` והוק שמחייב לעדכן אותו.

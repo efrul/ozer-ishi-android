@@ -60,7 +60,7 @@
 - הענף נקבע ב-system prompt של כל סשן (`claude/...`). לדחוף רק אליו. אין PR אלא אם המשתמש ביקש.
 - **`cd` לתת-תיקייה משנה את תיקיית העבודה של הסשן** - להשתמש בנתיבים מלאים או `git -C`.
 - **ozer13 ב-main מ-9.12.2026**, במקום "עוזר אישי" (הוסר מהעץ ונשאר בהיסטוריה: `2d7fa41`). סשן חדש מ-main רואה את ozer13 ואת הסקיל.
-- **push ל-main = פרסום**, ורק באישור מפורש של המשתמש: ozer13.yml (ה-workflow היחיד במאגר) מפרסם Release `ozer13-v1.N`, מסומן latest (המעדכן של הישנה קורא את המאגר של יאיר דניאל, לא את זה). הסדר: ריצה ירוקה על הענף -> `git merge-base --is-ancestor origin/main HEAD` (fast-forward) -> `git push origin HEAD:main` -> מעקב על הריצה ב-main (`scripts/ci/watch.sh <sha> main`) -> `gh api repos/efrul/ozer-ishi-android/releases/latest --jq '.tag_name, .assets[].name'`.
+- **push ל-main = פרסום**, ורק באישור מפורש של המשתמש: ozer13.yml מפרסם Release (`asr.yml` של שירות הזיהוי בונה רק artifact ולא מפרסם כלום) `ozer13-v1.N`, מסומן latest (המעדכן של הישנה קורא את המאגר של יאיר דניאל, לא את זה). הסדר: ריצה ירוקה על הענף -> `git merge-base --is-ancestor origin/main HEAD` (fast-forward) -> `git push origin HEAD:main` -> מעקב על הריצה ב-main (`scripts/ci/watch.sh <sha> main`) -> `gh api repos/efrul/ozer-ishi-android/releases/latest --jq '.tag_name, .assets[].name'`.
 - ה-APK נחתם ב-`ozer13/app/debug.keystore` - המפתח הקבוע של המאגר (עד 9.12.2026 ב-`app/` של הישנה; הועבר כמו שהוא, אותו blob). לכן עדכון מתוך האפליקציה (`Updater`, מחפש את התגית החדשה ביותר שמתחילה ב-`ozer13-v`) מותקן מעל. **לא להחליף את הקובץ**: מפתח אחר = אצל כל המשתמשים העדכון נכשל, ואפשר רק להסיר ולהתקין מחדש (הנתונים נמחקים). בדיקה: `scripts/apk/verify.py` על APK חדש מול קודם - אותה תעודה.
 
 ## 7. מסירה למשתמש

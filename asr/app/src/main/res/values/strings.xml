@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">זיהוי דיבור עברי</string>
+    <string name="recognizer_label">זיהוי דיבור עברי (אופליין)</string>
+    <string name="title">זיהוי דיבור עברי לכל המערכת</string>
+    <string name="subtitle">מודל אחד, בלי אינטרנט, לכל אפליקציה שמבקשת זיהוי דיבור.</string>
+
+    <string name="model_missing">המודל לא נמצא בחבילה.</string>
+    <string name="model_loading">המודל נטען לזיכרון…</string>
+    <string name="model_loaded">המודל טעון בזיכרון (הטעינה נמשכה %1$d מילי־שניות).</string>
+    <string name="model_error">שגיאה בטעינת המודל: %1$s</string>
+    <string name="mic_ok">מיקרופון: מאושר.</string>
+    <string name="mic_missing">מיקרופון: חסרה הרשאה.</string>
+    <string name="default_yes">ספק הזיהוי של המערכת: האפליקציה הזו.</string>
+    <string name="default_no">ספק הזיהוי של המערכת: ספק אחר. הדיבור באפליקציות אחרות עדיין לא עובר דרך המודל.</string>
+    <string name="battery_ok">חיסכון בסוללה: פטור, המודל לא ייזרק.</string>
+    <string name="battery_no">חיסכון בסוללה: לא פטור. אנדרואיד עלול לזרוק את המודל מהזיכרון.</string>
+
+    <string name="keep_loaded">להחזיק את המודל טעון תמיד</string>
+    <string name="pause_music">להשהות מוזיקה בזמן ההקשבה</string>
+    <string name="vad_on">זיהוי דיבור מול רעש (Silero): לעצור גם כשיש רעש ברקע</string>
+    <string name="silence_button">אורך השקט שעוצר את ההקשבה: %1$s</string>
+    <string name="silence_title">אורך השקט שעוצר את ההקשבה</string>
+    <string name="silence_app">לפי האפליקציה</string>
+    <string name="silence_short">קצר (שנייה)</string>
+    <string name="silence_normal">רגיל (שנייה וחצי)</string>
+    <string name="silence_long">ארוך (שתיים וחצי)</string>
+    <string name="near_only">רק מי שמדבר קרוב למיקרופון (מסנן דיבור רחוק)</string>
+    <string name="btn_root">הגדרה אוטומטית עם רוט (הכול בלחיצה)</string>
+    <string name="root_running">מבקש הרשאת רוט…</string>
+    <string name="root_ok">הכול הוגדר: הרשאות, ספק הזיהוי של המערכת ופטור מחיסכון בסוללה.</string>
+    <string name="root_none">אין גישת רוט במכשיר, או שהיא נדחתה.</string>
+    <string name="root_fail">הרוט אושר, אבל ההגדרה לא התקבלה. ייתכן שהמערכת חוסמת אותה.</string>
+    <string name="btn_perms">אישור מיקרופון והתראות</string>
+    <string name="btn_default">פתיחת הגדרות קלט קולי של המערכת</string>
+    <string name="btn_set_default">הגדרה כספק הזיהוי של המערכת</string>
+    <string name="set_ok">האפליקציה הוגדרה כספק הזיהוי של המערכת.</string>
+    <string name="set_fail">ההגדרה לא התקבלה.</string>
+    <string name="adb_title">נדרשת הרשאה חד־פעמית</string>
+    <string name="adb_message">אנדרואיד לא מציג אפליקציות אחרות בבחירת ספק הזיהוי, ולכן ההגדרה נעשית ישירות. זה דורש הרשאה אחת, בלי רוט:\n\n1. בהגדרות המפתחים להפעיל \"ניפוי באמצעות WiFi\", ולחבר מחשב (או Termux ב-adb).\n2. להריץ:\n\n%1$s\n\n3. לחזור לכאן וללחוץ שוב על הכפתור.</string>
+    <string name="adb_copy">העתקת הפקודה</string>
+    <string name="adb_close">סגירה</string>
+    <string name="btn_battery">פטור מחיסכון בסוללה</string>
+
+    <string name="test_start">בדיקה: דברו עכשיו</string>
+    <string name="test_stop">סיום ההקשבה</string>
+    <string name="test_speak">מקשיב…</string>
+    <string name="test_error">הבדיקה נכשלה (קוד %1$d)</string>
+
+    <string name="channel_name">מודל הזיהוי</string>
+    <string name="notif_ready">זיהוי דיבור עברי מוכן</string>
+    <string name="notif_loading">טוען את מודל הזיהוי…</string>
+    <string name="notif_text">המודל טעון בזיכרון, והזיהוי מתחיל מיד.</string>
+</resources>
