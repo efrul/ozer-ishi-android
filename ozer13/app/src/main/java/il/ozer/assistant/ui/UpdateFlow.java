@@ -16,6 +16,7 @@ import il.ozer.assistant.BuildConfig;
 import il.ozer.assistant.R;
 import il.ozer.assistant.sys.Logs;
 import il.ozer.assistant.sys.Updater;
+import il.ozer.assistant.voice.Recognizer;
 
 /** בדיקת עדכון (ידנית או אוטומטית), הורדה והתקנה; ומסך "אודות". */
 final class UpdateFlow {
@@ -33,7 +34,7 @@ final class UpdateFlow {
             Updater.Release r = null;
             String err = null;
             try {
-                r = Updater.check();
+                r = Updater.check(!Recognizer.bundled(a));
             } catch (Throwable t) {
                 err = t.getMessage() != null ? t.getMessage() : t.toString();
             }

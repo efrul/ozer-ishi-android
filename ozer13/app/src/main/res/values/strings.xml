@@ -147,6 +147,22 @@
         <item>מובנה, בלי אינטרנט</item>
         <item>של המערכת</item>
     </string-array>
+    <string name="set_model">מודל ההכתבה</string>
+    <string name="set_model_bundled">ארוז באפליקציה</string>
+    <string name="set_model_imported">יובא מקובץ · לחיצה להחלפה או למחיקה</string>
+    <string name="set_model_missing">לא מותקן · לחיצה לייבוא מקובץ</string>
+    <string name="set_model_importing">ייבוא המודל… (עד דקה)</string>
+    <string name="set_model_help">בגרסה הקלה מודל ההכתבה לא ארוז באפליקציה. כדי להכתיב בלי אינטרנט: להוריד מדף הגרסאות את הקובץ ozer13-asr-model.zip ולבחור אותו כאן (או לפתוח אותו מההורדות עם העוזר). עד אז ההקשבה משתמשת בזיהוי הדיבור של המערכת.</string>
+    <string name="set_model_pick">בחירת קובץ</string>
+    <string name="set_model_page">לדף ההורדה</string>
+    <string name="set_model_replace">החלפה בקובץ אחר</string>
+    <string name="set_model_delete">מחיקת המודל</string>
+    <string name="set_model_delete_q">למחוק את המודל שיובא מקובץ?</string>
+    <string name="set_model_deleted">המודל נמחק</string>
+    <string name="set_model_bundled_help">המודל ארוז באפליקציה, אין צורך לייבא אותו</string>
+    <string name="model_importing">ייבוא מודל ההכתבה… (עד דקה)</string>
+    <string name="model_imported">מודל ההכתבה הותקן. מעכשיו ההקשבה במכשיר, בלי אינטרנט.</string>
+    <string name="model_import_failed">ייבוא מודל ההכתבה נכשל: %1$s</string>
     <string name="set_pause">המתנה בסוף דיבור</string>
     <string-array name="pauses">
         <item>קצרה - שנייה</item>
@@ -308,7 +324,7 @@
     <string name="upd_allow_install">צריך לאשר התקנה מהעוזר, ואז לנסות שוב</string>
 
     <!-- אודות -->
-    <string name="about_text">עוזר קולי בעברית. ההכתבה, ההבנה, הלוח העברי והזמנים - הכול במכשיר, בלי אינטרנט. הרשת משמשת רק לבדיקת עדכונים.\n\nמבוסס על \"עוזר אישי\" של יאיר דניאל: חלק מהקוד הגיע ממנו, והשאר נכתב מחדש לאנדרואיד 13.</string>
+    <string name="about_text">עוזר קולי בעברית. ההכתבה, ההבנה, הלוח העברי והזמנים - הכול במכשיר, בלי אינטרנט (בגרסה הקלה - ההכתבה אחרי ייבוא המודל: הגדרות ← מודל ההכתבה). הרשת משמשת רק לבדיקת עדכונים.\n\nמבוסס על \"עוזר אישי\" של יאיר דניאל: חלק מהקוד הגיע ממנו, והשאר נכתב מחדש לאנדרואיד 13.</string>
     <string name="about_licenses">רישיונות</string>
     <string name="licenses_text">הלוח העברי, זמני היום, המספרים והתאריכים בעברית, המחשבון, המרת היחידות וקורא ה-ZIM - מתוך \"עוזר אישי\" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android); גם הפקודות, ההצעות והתזכורות מבוססים עליו.\nמודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.\nהגופן Rubik: רישיון SIL Open Font License 1.1.\nסמלים: Material Symbols, רישיון Apache 2.0.\nONNX Runtime: רישיון MIT.\nzstd-jni: רישיון BSD. aircompressor: רישיון Apache 2.0. XZ for Java: נחלת הכלל.\nספריות AndroidX ו-Material Components: רישיון Apache 2.0.\nספריית התקן של Kotlin: רישיון Apache 2.0.\nזמני היום מחושבים לפי אלגוריתם NOAA; הלימוד היומי לפי @hebcal/learning (BSD).</string>
 

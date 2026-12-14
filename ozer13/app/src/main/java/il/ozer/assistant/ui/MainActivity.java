@@ -39,6 +39,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
 import il.ozer.assistant.R;
 import il.ozer.assistant.core.Reply;
@@ -163,12 +164,33 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
             ruleEntry = i.getLongExtra(EXTRA_ENTRY, 0);
             ruleText = i.getStringExtra(EXTRA_TEXT);
         } else if (Intent.ACTION_VIEW.equals(a) || Intent.ACTION_SEND.equals(a)) {
-            // קובץ כרטיסי כלים (JSON) שנפתח או שותף עם העוזר
+            // קובץ שנפתח או שותף עם העוזר: zip = מודל ההכתבה (לגרסה הקלה), אחרת כרטיסי כלים (JSON)
             Uri u = Intent.ACTION_SEND.equals(a) ? IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri.class) : i.getData();
-            if (u != null) importTools(u);
+            if (u != null && isZip(i.getType(), u)) importModel(u);
+            else if (u != null) importTools(u);
         }
         // לא לחזור על אותה פעולה אחרי סיבוב מסך
         i.setAction(Intent.ACTION_MAIN);
+    }
+
+    private boolean isZip(String type, Uri u) {
+        if (type == null) {
+            try {
+                type = getContentResolver().getType(u);
+            } catch (Exception ignored) {
+                // לפי הכתובת
+            }
+        }
+        if (type != null && type.contains("zip")) return true;
+        String p = u.getLastPathSegment();
+        return p != null && p.toLowerCase(Locale.ROOT).endsWith(".zip");
+    }
+
+    /** מודל ההכתבה מקובץ zip: נבדק ונטען לניסיון לפני שהוא מחליף משהו, ובסוף - כרטיס עם התוצאה. */
+    private void importModel(Uri u) {
+        core.post(new Reply(getString(R.string.model_importing)).icon("mic"));
+        core.importModel(u, err -> core.post(err == null ? new Reply(getString(R.string.model_imported)).icon("mic")
+                : Reply.fail(getString(R.string.model_import_failed, err)).icon("mic")));
     }
 
     /** קריאה ברקע (עד {@link Tools#MAX_CHARS} תווים), ואז המוח בודק את הכרטיסים ושואל אם להוסיף - שום דבר לא נשמר בלי אישור. */

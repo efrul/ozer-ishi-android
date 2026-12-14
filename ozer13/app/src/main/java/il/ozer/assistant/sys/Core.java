@@ -4,6 +4,7 @@ import android.content.Context;
 import android.location.Location;
 import android.location.LocationManager;
 import android.media.AudioManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.CancellationSignal;
 import android.os.Handler;
@@ -15,6 +16,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 
 import il.ozer.assistant.core.Brain;
 import il.ozer.assistant.core.Reply;
@@ -83,6 +86,7 @@ public final class Core {
     private Recognizer recognizer;
     private Speech speech;
     private int speechKind = -1;
+    private boolean importing;
     private String askOnReturn;
     /** כותרת המצב הפעיל (רשימה / הכתבה / מתן שם) - מתעדכנת אחרי כל בקשה, כדי שהמסך לא יחכה לבינה. */
     private volatile String mode;
@@ -452,11 +456,12 @@ public final class Core {
 
     // ---------- הכתבה ----------
 
-    /** מנוע ההקשבה לפי ההגדרות (המובנה, אם המודל ארוז; אחרת של המערכת). */
+    /** מנוע ההקשבה לפי ההגדרות (המובנה, אם יש מודל - ארוז או מיובא; אחרת של המערכת). */
     public Speech speech() {
         int kind = Prefs.num(app, Prefs.ENGINE, 0);
-        if (kind == 0 && !Recognizer.bundled(app)) kind = 1;
-        if (kind == 1 && !SystemRecognizer.available(app) && Recognizer.bundled(app)) kind = 0;
+        boolean model = Recognizer.available(app);
+        if (kind == 0 && !model) kind = 1;
+        if (kind == 1 && !SystemRecognizer.available(app) && model) kind = 0;
         if (speech == null || kind != speechKind) {
             if (speech != null) speech.cancel();
             speech = kind == 0 ? recognizer() : new SystemRecognizer(app);
@@ -472,7 +477,64 @@ public final class Core {
 
     /** טעינת מודל ההכתבה מראש (כשהמסך נפתח), כדי שההקשבה הראשונה תתחיל מיד. */
     public void preload() {
+        if (importing) return;   // הקבצים מתחלפים; אחרי הייבוא נטען מחדש
         if (speech() instanceof Recognizer) ((Recognizer) speech).preload(null);
+    }
+
+    /** שחרור המודל מהזיכרון (גם באמצע הקשבה), לפני שמחליפים או מוחקים אותו. */
+    private void dropModel() {
+        if (recognizer != null) {
+            recognizer.release();
+            recognizer = null;
+        }
+        if (speechKind == 0) {
+            speech = null;
+            speechKind = -1;
+        }
+    }
+
+    /**
+     * ייבוא מודל ההכתבה מקובץ zip (מההגדרות, או קובץ שנפתח או שותף עם העוזר) - ברקע.
+     * then מקבל null כשהצליח, אחרת הסבר; בתהליכון הראשי. מהתהליכון הראשי.
+     */
+    public void importModel(Uri uri, Consumer<String> then) {
+        if (importing) {
+            then.accept("ייבוא קודם עוד לא הסתיים");
+            return;
+        }
+        importing = true;
+        dropModel();
+        new Thread(() -> {
+            String err;
+            try (InputStream in = app.getContentResolver().openInputStream(uri)) {
+                err = in == null ? "לא הצלחתי לפתוח את הקובץ" : Recognizer.importModel(app, in);
+            } catch (Throwable e) {
+                err = "לא הצלחתי לקרוא את הקובץ (" + e.getMessage() + ")";
+            }
+            String result = err;
+            main.post(() -> {
+                importing = false;
+                if (result == null) {
+                    // מי שייבא את המודל רוצה בו: ההקשבה עוברת למנוע המובנה, עם טעינה מחדש מהקבצים החדשים
+                    // (מסך שנפתח בזמן הייבוא יכול היה לטעון את הקודמים)
+                    Prefs.put(app, Prefs.ENGINE, "0");
+                    dropModel();
+                    preload();
+                }
+                then.accept(result);
+            });
+        }, "asr-import").start();
+    }
+
+    /** האם ייבוא של מודל ההכתבה רץ עכשיו. */
+    public boolean importingModel() {
+        return importing;
+    }
+
+    /** מחיקת המודל שיובא; אם אין מודל ארוז, ההקשבה חוזרת לזיהוי הדיבור של המערכת. */
+    public void deleteModel() {
+        dropModel();
+        Recognizer.deleteImported(app);
     }
 
     /** זיכרון נמוך: שחרור המודל אם לא מקשיבים עכשיו. */

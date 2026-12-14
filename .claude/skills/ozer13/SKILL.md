@@ -34,7 +34,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 3. **commit** (`git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit`), הודעה `ozer13: <מה>`, עם `[shots]` כששינוי נראה במסך, ושורות הייחוס שה-system prompt נותן. באותו commit (או מיד אחריו) - **עדכון הסקיל** (ההוק דורש; ראו למטה).
 4. **push** עם ניסיונות חוזרים; לא כשריצה עוד רצה על אותו ענף (ה-concurrency מבטל אותה).
 5. **מעקב ברקע**: `scripts/ci/watch.sh`; כישלון -> `scripts/ci/log.sh <run> test|apk|shots` (429 מ-Maven Central או כשל רשת = `rerun-failed-jobs`, לא שינוי קוד); צילומים -> `scripts/ci/fetch.sh <run> ozer13-shots <תיקייה>` ולראות את ה-PNG עם Read (`crash.txt` ריק).
-6. **מסירה**: `fetch.sh <run> ozer13-apk <תיקייה>` -> SendUserFile, וסיכום קצר בעברית.
+6. **מסירה**: `fetch.sh <run> ozer13-apk <תיקייה>` (המלאה; הקלה - `ozer13-apk-lite`, המודל - `ozer13-asr-model`) -> SendUserFile, וסיכום קצר בעברית.
 
 ## איפה מוסיפים מה
 | מה | איפה |

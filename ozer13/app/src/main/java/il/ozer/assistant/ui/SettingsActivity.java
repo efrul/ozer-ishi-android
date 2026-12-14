@@ -98,6 +98,8 @@ public final class SettingsActivity extends AppCompatActivity {
             });
     private final ActivityResultLauncher<String[]> pickZim =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::zimPicked);
+    private final ActivityResultLauncher<String[]> pickModel =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::modelPicked);
     private final ActivityResultLauncher<Intent> pickContact =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::contactPicked);
     private final ActivityResultLauncher<Intent> pickShortcut =
@@ -264,18 +266,19 @@ public final class SettingsActivity extends AppCompatActivity {
                 on -> Prefs.set(this, Prefs.FOLLOW, on));
         toggle(R.drawable.ic_waves, R.string.set_beep, null, Prefs.on(this, Prefs.BEEP, true), on -> Prefs.set(this, Prefs.BEEP, on));
         String[] engines = getResources().getStringArray(R.array.engines);
-        boolean bundled = Recognizer.bundled(this);
+        boolean model = Recognizer.available(this);
         int engine = Prefs.num(this, Prefs.ENGINE, 0);
-        if (engine == 0 && !bundled) engine = 1;
+        if (engine == 0 && !model) engine = 1;
         int ei = engine;
         row(R.drawable.ic_mic, R.string.set_engine, engines[ei], v -> choose(getString(R.string.set_engine), engines, ei, w -> {
-            if (w == 0 && !bundled) {
-                notice(getString(R.string.not_available));
+            if (w == 0 && !model) {
+                explainModel();
                 return;
             }
             Prefs.put(this, Prefs.ENGINE, String.valueOf(w));
             rebuild();
         }));
+        modelRow();
         String[] pauses = getResources().getStringArray(R.array.pauses);
         int pi = Recognizer.pauseIndex(this);
         row(R.drawable.ic_timer, R.string.set_pause, pauses[pi], v -> choose(getString(R.string.set_pause), pauses, pi, w -> {
@@ -284,6 +287,65 @@ public final class SettingsActivity extends AppCompatActivity {
         }));
         toggle(R.drawable.ic_call, R.string.set_auto_call, sum(R.string.set_auto_call_sum), "1".equals(Prefs.get(this, "auto_call", "0")),
                 on -> Prefs.put(this, "auto_call", on ? "1" : "0"));
+    }
+
+    /** מודל ההכתבה: ארוז (גרסה מלאה), יובא מקובץ (אפשר להחליף או למחוק), או חסר (גרסה קלה - ייבוא מקובץ). */
+    private void modelRow() {
+        boolean imported = Recognizer.imported(this), bundled = Recognizer.bundled(this);
+        String state = sum(core.importingModel() ? R.string.set_model_importing
+                : imported ? R.string.set_model_imported : bundled ? R.string.set_model_bundled : R.string.set_model_missing);
+        anchors.put("model", row(R.drawable.ic_storage, R.string.set_model, state, v -> {
+            if (core.importingModel()) {
+                notice(getString(R.string.set_model_importing));
+            } else if (imported) {
+                String[] items = {getString(R.string.set_model_replace), getString(R.string.set_model_delete)};
+                choose(getString(R.string.set_model), items, -1, w -> {
+                    if (w == 0) chooseModelFile();
+                    else confirm(getString(R.string.set_model_delete_q), () -> {
+                        core.deleteModel();
+                        rebuild();
+                        notice(getString(R.string.set_model_deleted));
+                    });
+                });
+            } else if (bundled) {
+                notice(getString(R.string.set_model_bundled_help));
+            } else {
+                explainModel();
+            }
+        }));
+    }
+
+    /** בגרסה הקלה: מה זה המודל, מאיפה מורידים אותו, ובחירת הקובץ. */
+    private void explainModel() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.set_model)
+                .setMessage(R.string.set_model_help)
+                .setPositiveButton(R.string.set_model_pick, (d, w) -> chooseModelFile())
+                .setNeutralButton(R.string.set_model_page, (d, w) -> {
+                    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/" + BuildConfig.UPDATE_REPO + "/releases/latest"));
+                    if (!Actions.tryStart(this, i)) notice(getString(R.string.no_app_for_action));
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void chooseModelFile() {
+        try {
+            pickModel.launch(new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"});
+        } catch (Throwable t) {
+            notice(getString(R.string.no_app_for_action));
+        }
+    }
+
+    private void modelPicked(Uri uri) {
+        if (uri == null) return;
+        core.importModel(uri, err -> {
+            if (isDestroyed()) return;
+            rebuild();
+            notice(err == null ? getString(R.string.model_imported) : getString(R.string.model_import_failed, err));
+        });
+        rebuild();
+        notice(getString(R.string.set_model_importing));
     }
 
     // ---------- מראה ----------

@@ -75,7 +75,11 @@ public final class SystemRecognizer implements Speech {
                 if (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
                     l.onFinal("");
                 } else {
-                    l.onError(message(error));
+                    String m = message(error);
+                    // בגרסה הקלה, בלי מודל: ההכתבה במכשיר היא הפתרון לרוב השגיאות (אין רשת, אין עברית, אין מנוע)
+                    if (error != SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS && !Recognizer.available(app))
+                        m += " · להכתבה בלי אינטרנט: הגדרות ← מודל ההכתבה";   // הודעה קצרה: עד שתי שורות
+                    l.onError(m);
                 }
                 l.onState(State.IDLE);
                 destroy();

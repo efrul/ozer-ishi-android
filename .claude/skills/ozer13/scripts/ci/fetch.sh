@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # מוריד artifact של ריצה ופותח אותו לתיקייה (עם ניסיונות חוזרים - הרשת מתנתקת לפעמים):
-#   bash .claude/skills/ozer13/scripts/ci/fetch.sh <run> <ozer13-apk|ozer13-shots|ozer13-test-report> <תיקייה>
+#   bash .claude/skills/ozer13/scripts/ci/fetch.sh <run> <ozer13-apk|ozer13-apk-lite|ozer13-asr-model|ozer13-shots|ozer13-test-report> <תיקייה>
 # תיקייה - ב-scratchpad, לא במאגר.
 set -euo pipefail
 R=efrul/ozer-ishi-android
