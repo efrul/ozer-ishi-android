@@ -141,13 +141,19 @@ jobs:
           zip -j -X ozer13-asr-model.zip "$M/encoder.int8.onnx" "$M/decoder.int8.onnx" "$M/joiner.int8.onnx" "$M/tokens.txt" "$L"
           mv "$M" "$RUNNER_TEMP/asr"
           trap 'mv "$RUNNER_TEMP/asr" app/src/main/assets/asr' EXIT
-          gradle :app:assembleDebug --no-daemon -PvCode=${{ github.run_number }} -PvName=v${{ env.VERSION }}
+          # אריזה מחדש מאפס: באריזה המצטברת Gradle מוחק את קובצי המודל מתוך ה-APK הקיים ומשאיר את המקום
+          # ריק - הקלה יצאה 102MB כמו המלאה (נמצא ב-14.12.2026). לכן מוחקים את ה-APK ומריצים את האריזה מחדש
+          rm -f app/build/outputs/apk/debug/app-debug.apk
+          gradle :app:assembleDebug :app:packageDebug --rerun --no-daemon -PvCode=${{ github.run_number }} -PvName=v${{ env.VERSION }}
           cp app/build/outputs/apk/debug/app-debug.apk "ozer13-v$VERSION-lite.apk"
           # המודל רק במלאה (דרך קובץ ולא grep -q בצינור, שעלול להיכשל בלי סיבה)
           unzip -l "ozer13-v$VERSION-full.apk" > "$RUNNER_TEMP/full.txt"
           unzip -l "ozer13-v$VERSION-lite.apk" > "$RUNNER_TEMP/lite.txt"
           grep 'assets/asr/encoder.int8.onnx' "$RUNNER_TEMP/full.txt"
           if grep 'assets/asr/' "$RUNNER_TEMP/lite.txt"; then echo "the lite APK contains the model"; exit 1; fi
+          FULL_B=$(stat -c %s "ozer13-v$VERSION-full.apk"); LITE_B=$(stat -c %s "ozer13-v$VERSION-lite.apk")
+          echo "full $FULL_B bytes, lite $LITE_B bytes"
+          if [ $((FULL_B - LITE_B)) -lt 50000000 ]; then echo "the lite APK is not smaller by the model (70MB)"; exit 1; fi
           unzip -l ozer13-asr-model.zip
           ls -la *.apk *.zip
 
