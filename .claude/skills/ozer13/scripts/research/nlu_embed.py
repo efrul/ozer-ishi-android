@@ -127,6 +127,12 @@ def main():
         proba = clf.predict_proba(te)
         preds = [clf.classes_[i] for i in proba.argmax(1)]
         conf = proba.max(1)
+        # התחזיות לכל שורה, עם התווית השנייה - לניתוח "פעולה רק באישור" ו"התכוונת ל...?" (nlu_policy.py)
+        order = np.argsort(-proba, axis=1)
+        with open(out_md.replace(".md", f"-{name}-lr.tsv"), "w", encoding="utf-8") as f:
+            for i, r in enumerate(test):
+                f.write(f"{r['src']}\t{r['id']}\t{r['expect']}\t{r['rules']}\t{preds[i]}\t{conf[i]:.4f}\t"
+                        f"{clf.classes_[order[i, 1]]}\t{proba[i, order[i, 1]]:.4f}\t{r['text']}\n")
         extra = f" {one_ms:.1f} | {params:.0f}M |"
         lines.append(summarize(f"{name} מסווג ליניארי", preds, test, extra))
         for th in (0.5, 0.7):

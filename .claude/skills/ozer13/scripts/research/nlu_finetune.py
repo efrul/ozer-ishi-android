@@ -75,15 +75,17 @@ def main():
                 print(f"epoch {ep} step {step}/{steps} loss {loss.item():.3f} {time.time() - t0:.0f}s", flush=True)
     train_s = time.time() - t0
     model.eval()
-    preds, conf = [], []
+    preds, conf, pred2, conf2 = [], [], [], []
     with torch.no_grad():
         for i in range(0, len(test), 128):
             batch = test[i:i + 128]
             enc = tok([prefix + r["text"] for r in batch], padding=True, truncation=True, max_length=48, return_tensors="pt")
             p = torch.softmax(model(enc["input_ids"], enc["attention_mask"]), -1)
-            c, k = p.max(-1)
-            preds += [labels[j] for j in k.tolist()]
-            conf += c.tolist()
+            c, k = p.topk(2, -1)  # גם התווית השנייה - ל"התכוונת ל...?" (nlu_policy.py)
+            preds += [labels[j] for j in k[:, 0].tolist()]
+            conf += c[:, 0].tolist()
+            pred2 += [labels[j] for j in k[:, 1].tolist()]
+            conf2 += c[:, 1].tolist()
         t1 = time.time()
         for r in test[:60]:
             enc = tok([prefix + r["text"]], return_tensors="pt")
@@ -101,8 +103,8 @@ def main():
         f.write("\n".join(lines) + "\n")
     # לניתוח: התחזיות עצמן
     with open(out_md.replace(".md", f"-{name}.tsv"), "w", encoding="utf-8") as f:
-        for p, c, r in zip(preds, conf, test):
-            f.write(f"{r['src']}\t{r['id']}\t{r['expect']}\t{r['rules']}\t{p}\t{c:.3f}\t{r['text']}\n")
+        for p, c, p2, c2, r in zip(preds, conf, pred2, conf2, test):
+            f.write(f"{r['src']}\t{r['id']}\t{r['expect']}\t{r['rules']}\t{p}\t{c:.4f}\t{p2}\t{c2:.4f}\t{r['text']}\n")
     print(f"{name}: train {train_s:.0f}s on {len(data)} rows, batch-1 {one_ms:.1f}ms, {params:.0f}M params", flush=True)
 
 
