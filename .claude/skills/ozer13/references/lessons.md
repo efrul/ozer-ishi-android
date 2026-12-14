@@ -78,6 +78,8 @@
 - **Gemini היא מעטפת**: הכול באפליקציית Google (`robin` = ממשק Gemini, `floaty` = החלון הצף, conversation mode = לייב). שם לחפש פריסות ומחרוזות.
 - **אוזניות** (נבדק בקוד המערכת): לחיצה ארוכה כשהמסך פתוח - `android.speech.action.WEB_SEARCH`; נעול/כבוי - `VOICE_SEARCH_HANDS_FREE`; בלוטות' - `VOICE_COMMAND`.
 - **מודלים מ-Hugging Face** (`scripts/research/dl_models.py`): רק safetensors, הגדרות, טוקנייזר ו-`*.jinja`. תבנית השיחה של DictaLM-3.0 ושל Gemma 4 רק ב-`chat_template.jinja` - בלי הקובץ `apply_chat_template` נכשל. Gemma 4 E2B בגרסת QAT לטלפון (`-qat-mobile-transformers`): המשקלות ארוזים ב-2/4/8 סיביות ו-transformers פורס את כולם בכל צעד (שניות למילה במעבד); `nlu_llm.py` פורס פעם אחת ל-bf16 (`unpack_qat`) ודורש ~10.5GB - לבד. ובהנחיה קבועה ארוכה - `logits_to_keep=1`, אחרת נשמרת מטריצה של אורך x אוצר המילים (‏262K ב-Gemma).
+- **EmbeddingGemma 2 רב-מודלי** (טקסט, תמונה, שמע, וידאו): SentenceTransformer טוען את המעבד המלא ונכשל בלי Pillow וגם בלי torchvision (ל-torch ‏2.15 אין torchvision תואם ב-PyPI). `nlu_embed.py` עובר אז ל-`TextOnlyEncoder` - המודל על הטקסט, ממוצע ונרמול, כמו ב-modules.json שלו.
+- **המכונה אותחלה באמצע הרצה** (14.12.2026): ה-scratchpad, המודלים וה-venv נשארו, ההרצות ברקע אבדו. תוצאות נכתבות לקובץ רק בסוף כל מודל - לכן שרשרת קצרה (עד שעתיים, מגבלת המשימה ברקע) ולבדוק מה נשאר לפני שמריצים שוב.
 - **מחקר ארוך**: דוחות ורשימות נשמרים בתוך הסקיל (`references/research/`), לא בתיקיות `reports/` ו-`research_notes/` שבשורש (מוחרגות מ-git ונעלמות עם הסשן).
 
 ## 6. עבודה מול המשתמש

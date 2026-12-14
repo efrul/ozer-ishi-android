@@ -23,6 +23,46 @@ PREFIX = {  # מה מוסיפים לפני כל משפט, לפי מה שהמוד
 }
 
 
+class TextOnlyEncoder:
+    """במקום SentenceTransformer, למודל רב-מודלי שהמעבד שלו דורש ספריות תמונה/וידאו (EmbeddingGemma 2: Pillow ו-torchvision).
+    רק הטקסט: המודל -> וקטור לכל טוקן (כבר מוקרן לממד ההטבעה) -> ממוצע על הטוקנים (include_prompt: true) -> נרמול.
+    זה מה ש-modules.json שלו מגדיר (Transformer, Pooling mean, Normalize)."""
+
+    def __init__(self, path):
+        import torch
+        from transformers import AutoModel, AutoTokenizer
+        self.torch = torch
+        self.tok = AutoTokenizer.from_pretrained(path)
+        self.model = AutoModel.from_pretrained(path, dtype=torch.float32).eval()
+
+    def parameters(self):
+        # רק החלק של הטקסט (שכבות התמונה והשמע לא נטענות בשימוש הזה)
+        lm = getattr(self.model, "language_model", self.model)
+        return lm.parameters()
+
+    def encode(self, texts, batch_size=64, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False):
+        torch = self.torch
+        out = []
+        with torch.no_grad():
+            for i in range(0, len(texts), batch_size):
+                enc = self.tok(texts[i:i + batch_size], padding=True, truncation=True, max_length=128, return_tensors="pt")
+                h = self.model(input_ids=enc["input_ids"], attention_mask=enc["attention_mask"]).last_hidden_state
+                m = enc["attention_mask"].unsqueeze(-1).to(h.dtype)
+                v = (h * m).sum(1) / m.sum(1)
+                if normalize_embeddings:
+                    v = torch.nn.functional.normalize(v, dim=-1)
+                out.append(v.float().numpy())
+        return np.concatenate(out)
+
+
+def load_encoder(SentenceTransformer, path, name):
+    try:
+        return SentenceTransformer(path, device="cpu")
+    except (ValueError, ImportError) as e:
+        print(f"{name}: SentenceTransformer failed ({type(e).__name__}: {str(e)[:80]}), text-only fallback", flush=True)
+        return TextOnlyEncoder(path)
+
+
 def encode(model, texts, prefix, bs=64):
     return model.encode([prefix + t for t in texts], batch_size=bs, normalize_embeddings=True,
                         convert_to_numpy=True, show_progress_bar=False)
@@ -94,7 +134,7 @@ def main():
     for name in names:
         path = os.path.join(models_dir, name)
         t0 = time.time()
-        model = SentenceTransformer(path, device="cpu")
+        model = load_encoder(SentenceTransformer, path, name)
         load_s = time.time() - t0
         prefix = PREFIX.get(name, "")
         t0 = time.time()
