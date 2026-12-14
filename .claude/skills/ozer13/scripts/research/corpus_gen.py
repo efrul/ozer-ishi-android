@@ -1,6 +1,7 @@
 # "מבחן העוזר" (research/plan-perfect.md, שלב 0): כותב את הסט שלנו - בקשות בעברית עם התווית הצפויה.
 #   ozer13/app/src/test/resources/corpus/ozer.tsv     - id, part (dev/test), expect, text
 #   ozer13/app/src/test/resources/corpus/dialogs.tsv  - scenario, turn, expect, text
+#   ozer13/app/src/test/resources/corpus/compound.tsv - group, kind, turn, expect, text: בקשות מורכבות (COMPOUND למטה)
 # התוויות = מה שהעוזר צריך לעשות (שם כישור). oos = מחוץ לתחום: הנכון הוא "לא יודע" בלי לבצע כלום.
 # expect עם "|" = כמה תשובות נכונות. הסט נכתב ביד (וריאציות טבעיות: זכר/נקבה, ציווי/עתיד/שם פועל, נימוס,
 # סלנג, כתיב, תחיליות, מספרים) - לא מתוך הכללים של המוח, כדי שיבדוק אותם ולא את עצמו.
@@ -8,6 +9,10 @@
 import hashlib
 import os
 import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from compound_split import split  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", ".."))
 OUT = os.path.join(ROOT, "ozer13", "app", "src", "test", "resources", "corpus")
@@ -260,7 +265,17 @@ def main():
         for s, turns in enumerate(DIALOGS, 1):
             for k, (label, t) in enumerate(turns, 1):
                 f.write(f"d{s}\t{k}\t{label}\t{t}\n")
-    print(len(rows), "בקשות,", len(C), "תוויות,", len(DIALOGS), "תרחישים")
+    with open(os.path.join(OUT, "compound.tsv"), "w", encoding="utf-8") as f:
+        f.write("# group\tkind\tturn\texpect\ttext - בקשות מורכבות. full-*: הבקשה כולה, במוח חדש. "
+                "gold: החלקים הנכונים (בשגרה - של הפקודה עצמה), split: החלקים מ-compound_split.py; "
+                "חלקים רצים ברצף על אותו מוח, כמו שיחה\n")
+        for g, (kind, expect, text, gold, body) in enumerate(COMPOUND, 1):
+            f.write(f"c{g}\tfull-{kind}\t1\t{expect}\t{text}\n")
+            for k, (lab, t) in enumerate(gold or [], 1):
+                f.write(f"c{g}\tgold\t{k}\t{lab}\t{t}\n")
+            for k, t in enumerate(split(body or text), 1):
+                f.write(f"c{g}\tsplit\t{k}\t\t{t}\n")
+    print(len(rows), "בקשות,", len(C), "תוויות,", len(DIALOGS), "תרחישים,", len(COMPOUND), "בקשות מורכבות")
 
 
 # תרחישי שיחה: (תווית התור, מה נאמר). "confirm" = התשובה לשאלת אישור מבצעת; "cancel" = מבטלת.
@@ -285,6 +300,98 @@ DIALOGS = [
     [("parasha", "מה הפרשה השבוע"), ("parasha", "ובשבוע הבא?")],
     [("call", "תתקשר לדני"), ("confirm", "כן, תתקשר")],
     [("zmanim", "מתי השקיעה"), ("zmanim", "ומחר?")],
+]
+
+# בקשות מורכבות: (סוג, צפוי, הבקשה, החלקים הנכונים או None, גוף הפקודה בשגרה או None).
+# pair = כמה פעולות בלי תלות ("+", בלי סדר); chain = שלב תלוי בתוצאה של קודם (">", בסדר);
+# routine = יצירת פקודה/שגרה מפעולות קיימות ("routine:" + הצעדים; לא לבצע עכשיו);
+# single = בקשה אחת עם "ו" בתוכה - ביקורת: אסור לחתוך. חלקים בשרשור - רק כשיש חלוקה טבעית בטקסט ("תמחק אותו").
+COMPOUND = [
+    ("pair", "flashlight_on+reminder_add", "תדליק פנס ותזכיר לי בעוד עשר דקות לכבות אותו",
+     [("flashlight_on", "תדליק פנס"), ("reminder_add", "תזכיר לי בעוד עשר דקות לכבות אותו")], None),
+    ("pair", "silent+alarm_set", "תעביר לשקט ותכוון שעון מעורר לשש",
+     [("silent", "תעביר לשקט"), ("alarm_set", "תכוון שעון מעורר לשש")], None),
+    ("pair", "time+battery", "מה השעה וכמה סוללה נשארה", [("time", "מה השעה"), ("battery", "כמה סוללה נשארה")], None),
+    ("pair", "call+reminder_add", "תתקשר לאמא ואחר כך תזכיר לי להתקשר לאבא",
+     [("call", "תתקשר לאמא"), ("reminder_add", "תזכיר לי להתקשר לאבא")], None),
+    ("pair", "volume_up+music_play", "תגביר את הווליום ותנגן מוזיקה",
+     [("volume_up", "תגביר את הווליום"), ("music_play", "תנגן מוזיקה")], None),
+    ("pair", "wifi+bluetooth", "תכבה את הוויפיי ותדליק בלוטות'",
+     [("wifi", "תכבה את הוויפיי"), ("bluetooth", "תדליק בלוטות'")], None),
+    ("pair", "timer+vibrate", "תקבע טיימר לעשר דקות ותעביר לרטט",
+     [("timer", "תקבע טיימר לעשר דקות"), ("vibrate", "תעביר לרטט")], None),
+    ("pair", "hebdate+parasha", "מה התאריך העברי ומה הפרשה השבוע",
+     [("hebdate", "מה התאריך העברי"), ("parasha", "מה הפרשה השבוע")], None),
+    ("pair", "zmanim+shabbat", "מתי השקיעה ומתי נכנסת שבת", [("zmanim", "מתי השקיעה"), ("shabbat", "מתי נכנסת שבת")], None),
+    ("pair", "screenshot+lock_screen", "תעשה צילום מסך ותנעל את המסך",
+     [("screenshot", "תעשה צילום מסך"), ("lock_screen", "תנעל את המסך")], None),
+    ("pair", "music_pause+dnd_on", "תעצור את המוזיקה ותפעיל נא לא להפריע",
+     [("music_pause", "תעצור את המוזיקה"), ("dnd_on", "תפעיל נא לא להפריע")], None),
+    ("pair", "sms+call", "תשלח לאבא שאני מאחר ותתקשר לאמא",
+     [("sms", "תשלח לאבא שאני מאחר"), ("call", "תתקשר לאמא")], None),
+    ("pair", "navigate+music_play", "תנווט הביתה ותשים מוזיקה", [("navigate", "תנווט הביתה"), ("music_play", "תשים מוזיקה")], None),
+    ("pair", "alarm_set+reminder_add", "תכוון שעון לשבע ותזכיר לי בשמונה לקחת תרופה",
+     [("alarm_set", "תכוון שעון לשבע"), ("reminder_add", "תזכיר לי בשמונה לקחת תרופה")], None),
+    ("pair", "time+agenda", "תגיד לי מה השעה ומה יש לי ביומן היום",
+     [("time", "תגיד לי מה השעה"), ("agenda", "מה יש לי ביומן היום")], None),
+    ("pair", "brightness+volume_down", "תוריד את הבהירות ותנמיך את הקול",
+     [("brightness", "תוריד את הבהירות"), ("volume_down", "תנמיך את הקול")], None),
+    ("pair", "messages_read+notifs_read", "תקריא לי את ההודעות החדשות ואז את ההתראות",
+     [("messages_read", "תקריא לי את ההודעות החדשות"), ("notifs_read", "תקריא לי את ההתראות")], None),
+    ("pair", "note_add+shop_add", "תרשום פתק לקנות מתנה לרחל ותוסיף חלב לרשימת הקניות",
+     [("note_add", "תרשום פתק לקנות מתנה לרחל"), ("shop_add", "תוסיף חלב לרשימת הקניות")], None),
+    ("pair", "flashlight_on+battery", "תדליקי את הפנס ותגידי לי כמה סוללה יש",
+     [("flashlight_on", "תדליקי את הפנס"), ("battery", "תגידי לי כמה סוללה יש")], None),
+    ("pair", "dafyomi+rambam", 'מה הדף היומי והרמב"ם היומי', [("dafyomi", "מה הדף היומי"), ("rambam", 'מה הרמב"ם היומי')], None),
+    ("pair", "silent+flashlight_off+alarm_set", "תעביר לשקט, תכבה את הפנס ותכוון שעון לשש",
+     [("silent", "תעביר לשקט"), ("flashlight_off", "תכבה את הפנס"), ("alarm_set", "תכוון שעון לשש")], None),
+    ("pair", "time+date+parasha", "מה השעה, מה התאריך ומה הפרשה",
+     [("time", "מה השעה"), ("date", "מה התאריך"), ("parasha", "מה הפרשה")], None),
+    ("chain", "contact_number>sms", "תשלח לרחל את המספר של דוד", None, None),
+    ("chain", "messages_read>reply_msg", "תקריא לי את ההודעה האחרונה ותענה שאני בדרך",
+     [("messages_read", "תקריא לי את ההודעה האחרונה"), ("reply_msg", "תענה שאני בדרך")], None),
+    ("chain", "calls_log>call", "תתקשר למי שהתקשר אליי אחרון", [("calls_log", "מי התקשר אליי אחרון"), ("call", "תתקשר אליו")], None),
+    ("chain", "agenda>reminder_add", "תזכיר לי להתקשר לדוד שעה לפני הפגישה עם משה", None, None),
+    ("chain", "shabbat>reminder_add", "מתי נכנסת שבת? תקבע לי תזכורת חצי שעה לפני",
+     [("shabbat", "מתי נכנסת שבת"), ("reminder_add", "תקבע לי תזכורת חצי שעה לפני")], None),
+    ("chain", "shabbat>sms", "תשלח לאמא מתי נכנסת שבת", None, None),
+    ("chain", "where_am_i>sms", "תשלח לאבא את המיקום שלי", None, None),
+    ("chain", "zmanim>alarm_set", "תעיר אותי שעה לפני הזריחה", None, None),
+    ("chain", "notes_list>note_delete", "תקריא לי את הפתק האחרון ותמחק אותו",
+     [("notes_list", "תקריא לי את הפתק האחרון"), ("note_delete", "תמחק אותו")], None),
+    ("chain", "zmanim>timer", "כמה זמן נשאר עד השקיעה? תשים טיימר לזה",
+     [("zmanim", "כמה זמן נשאר עד השקיעה"), ("timer", "תשים טיימר לזה")], None),
+    ("chain", "contact_number>sms", "מה המספר של יוסי? תשלח אותו לרחל",
+     [("contact_number", "מה המספר של יוסי"), ("sms", "תשלח אותו לרחל")], None),
+    ("chain", "agenda>navigate", "תמצא את הפגישה של מחר ותנווט לשם",
+     [("agenda", "מה יש לי מחר ביומן"), ("navigate", "תנווט לשם")], None),
+    ("routine", "routine:silent+flashlight_off", "כשאני אומר לילה טוב, תעביר לשקט ותכבה את הפנס",
+     [("silent", "תעביר לשקט"), ("flashlight_off", "תכבה את הפנס")], "תעביר לשקט ותכבה את הפנס"),
+    ("routine", "routine:sms+navigate", "כשאני אומר אני בדרך, תשלח לאמא שאני בדרך הביתה ותנווט הביתה",
+     [("sms", "תשלח לאמא שאני בדרך הביתה"), ("navigate", "תנווט הביתה")], "תשלח לאמא שאני בדרך הביתה ותנווט הביתה"),
+    ("routine", "routine:time+hebdate+parasha", "תיצור פקודה בשם בוקר טוב שאומרת מה השעה, מה התאריך העברי ומה הפרשה",
+     [("time", "מה השעה"), ("hebdate", "מה התאריך העברי"), ("parasha", "מה הפרשה")], "מה השעה, מה התאריך העברי ומה הפרשה"),
+    ("routine", "routine:bluetooth+app_open", "כשאני אומר נוסע, תדליק בלוטות' ותפתח את וייז",
+     [("bluetooth", "תדליק בלוטות'"), ("app_open", "תפתח את וייז")], "תדליק בלוטות' ותפתח את וייז"),
+    ("routine", "routine:vibrate+music_pause", "תעשה שכל פעם שאני אומר שקט זה יעביר לרטט ויעצור את המוזיקה",
+     [("vibrate", "תעביר לרטט"), ("music_pause", "תעצור את המוזיקה")], "תעביר לרטט ותעצור את המוזיקה"),
+    ("routine", "routine:silent", "כשאני אומר מתפלל, תעביר לשקט", [("silent", "תעביר לשקט")], "תעביר לשקט"),
+    ("routine", "routine@time:agenda", "מעכשיו בכל בוקר בשבע תקריא לי את סדר היום",
+     [("agenda", "תקריא לי את סדר היום")], "תקריא לי את סדר היום"),
+    ("routine", "routine@shabbat:reminder_add", "כל יום שישי שעה לפני שבת תזכיר לי להדליק נרות",
+     [("reminder_add", "תזכיר לי להדליק נרות")], "תזכיר לי להדליק נרות"),
+    ("routine", "routine@headset:music_play", "כשאני מחבר אוזניות תנגן מוזיקה", [("music_play", "תנגן מוזיקה")], "תנגן מוזיקה"),
+    ("routine", "routine:time+battery", "כשאני אומר שלום עוזר, תגיד מה השעה וכמה סוללה יש",
+     [("time", "תגיד מה השעה"), ("battery", "כמה סוללה יש")], "תגיד מה השעה וכמה סוללה יש"),
+    ("single", "reminder_add", "תזכיר לי לקנות חלב וביצים", None, None),
+    ("single", "shop_add", "תוסיף לרשימת הקניות חלב, לחם וביצים", None, None),
+    ("single", "sms", "תשלח לאמא שאני בדרך ואגיע בשמונה", None, None),
+    ("single", "navigate", "תנווט לחיפה דרך ואדי ערה", None, None),
+    ("single", "note_add", "תרשום פתק: לקנות ורדים ולהתקשר לווטרינר", None, None),
+    ("single", "alarm_set", "תעיר אותי בשש ורבע", None, None),
+    ("single", "reminder_add", "תזכיר לי מחר בבוקר להתקשר לדוד ולשאול אותו על המסיבה", None, None),
+    ("single", "sms", "תשלח לרחל שאני אתקשר אליה ואז נקבע", None, None),
+    ("single", "shop_add", "תוסיף לקניות חלב ותפוחים", None, None),
 ]
 
 if __name__ == "__main__":

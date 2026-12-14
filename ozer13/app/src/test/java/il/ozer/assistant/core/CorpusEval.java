@@ -25,7 +25,7 @@ import org.junit.Test;
  * "מבחן העוזר" (מחקר העומק, שלב 0): מריץ סטים של בקשות בעברית דרך המוח וכותב מה יצא מכל בקשה -
  * כותרת, סמל, פעולות ותופעות לוואי בטלפון המדומה - לקובצי TSV, לניתוח מחוץ לבדיקה.
  * מודד, לא נכשל על תוצאות: התוויות הצפויות מושוות בניתוח (סקריפט בסקיל), לא כאן.
- * הסטים: corpus/ozer.tsv ו-corpus/dialogs.tsv (שלנו), ו-MASSIVE he-IL (Amazon, CC BY 4.0) כשהורד ל-MASSIVE_DIR
+ * הסטים: corpus/ozer.tsv, corpus/dialogs.tsv ו-corpus/compound.tsv (בקשות מורכבות) - שלנו, ו-MASSIVE he-IL (Amazon, CC BY 4.0) כשהורד ל-MASSIVE_DIR
  * (tools/get-massive.sh; עובר כ-massive.dir ב-build.gradle). הפלט: build/reports/tests/testDebugUnitTest/corpus - נכלל ב-artifact של דוח הבדיקות.
  */
 public class CorpusEval {
@@ -297,6 +297,32 @@ public class CorpusEval {
             }
         }
         System.out.println("מבחן העוזר - שיחות: " + n + " תורות");
+    }
+
+    /** בקשות מורכבות: הבקשה כולה - במוח חדש; החלקים שלה (gold, split) - ברצף על אותו מוח, כמו שיחה. */
+    @Test
+    public void compound() throws IOException {
+        InputStream in = CorpusEval.class.getResourceAsStream("/corpus/compound.tsv");
+        if (in == null) throw new IOException("corpus/compound.tsv חסר");
+        int n = 0;
+        String key = null;
+        PhoneEnv env = null;
+        Brain brain = null;
+        try (PrintWriter w = out("out-compound.tsv")) {
+            for (String[] row : tsv(in)) { // group, kind, turn, expect, text
+                if (row.length < 5) continue;
+                String k = row[1].startsWith("full") ? row[0] + "/full/" + n : row[0] + "/" + row[1];
+                if (!k.equals(key)) {
+                    key = k;
+                    env = new PhoneEnv();
+                    brain = new Brain(env);
+                }
+                w.println(run(brain, env, new String[]{"compound", row[0], row[1], row[3], row[2]}, row[4]));
+                env.advance(1);
+                n++;
+            }
+        }
+        System.out.println("מבחן העוזר - בקשות מורכבות: " + n + " שורות");
     }
 
     @Test
