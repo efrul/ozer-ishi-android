@@ -30,6 +30,8 @@ public class LogFixesTest {
         env = new FakeEnv(2026, Calendar.DECEMBER, 9, 8, 0);
         env.contacts.add(new Env.Contact("אמא", "050-1111111"));
         env.contacts.add(new Env.Contact("אבא", "052-7654321"));
+        env.contacts.add(new Env.Contact("דנה", "050-2222222"));
+        env.contacts.add(new Env.Contact("יוסי", "052-3333333"));
         brain = new Brain(env);
     }
 
