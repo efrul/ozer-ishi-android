@@ -150,10 +150,42 @@ public final class Fix {
     }
 
     /** האם המילה מוכרת: באוצר המילים, ברשימה הנוספת, או אחרי הורדת אות שימוש אחת או שתיים. */
+    /**
+     * כמה מילים במשפט אינן מוכרות (לא באוצר המילים, לא שם של איש קשר או אפליקציה). משפט שנשארו בו מילים
+     * לא מוכרות גם אחרי התיקון הוא כנראה לא פקודה עם שגיאת הקלדה אלא משפט על משהו אחר ("מי האיש הכי מבוגר בעולם"),
+     * והמילה ש"תוקנה" בו הייתה מילה אמיתית - אז לא מבצעים את התיקון בלי לשאול ({@link Brain#rescue}).
+     */
+    public static int unknownWords(String text, Set<String> known, Set<String> extra) {
+        Set<String> knownF = new HashSet<>();
+        if (known != null) for (String k : known) for (String w : k.split("\\s+")) if (!w.isEmpty()) knownF.add(HebText.fold(w));
+        if (extra != null) for (String x : extra) knownF.add(HebText.fold(x));
+        int n = 0;
+        for (String w : text.split(" ")) if (!w.isEmpty() && !known(w, knownF)) n++;
+        return n;
+    }
+
+    /**
+     * מילים יומיומיות שאינן בכללים אבל הן מילים אמיתיות, ובמרחק אות אחת ממילה של פקודה ("בעולם" - "בעוצמה",
+     * "המניה" - "המניין"): לא "מתקנים" אותן. רשימה קצרה של מה שנתפס במדידה; מילון מלא - ברשימת העבודה.
+     */
+    private static final Set<String> REAL = new HashSet<>();
+
+    static {
+        for (String w : ("עולם מניה מניות משימה משימות מדינה ממשלה מלחמה חדשות כסף עבודה משפחה חיים אהבה סרט סרטים "
+                + "ילד ילדים ילדה אנשים איש אישה בית ספר חבר חברים חברה עיר ארץ שנה שנים חודש שבוע דבר דברים "
+                + "מקום זמן דרך יד ראש לב מים אוכל משחק משחקים שיר שירים תמונה סיפור שאלה תשובה בעיה מחיר תסביר תסבירי הסבר הסבירי").split(" ")) {
+            REAL.add(HebText.fold(w));
+        }
+    }
+
     static boolean known(String w, Set<String> knownF) {
         String f = HebText.fold(w);
         if (f.length() < 3 || !hasHebrew(f)) return true;
         Set<String> v = Vocab.folded();
+        for (int p = 0; p <= 2 && p < f.length() - 1; p++) {
+            if (p > 0 && PREFIXES.indexOf(f.charAt(p - 1)) < 0) break;
+            if (REAL.contains(f.substring(p))) return true;
+        }
         for (int p = 0; p <= 2 && p < f.length() - 1; p++) {
             if (p > 0 && PREFIXES.indexOf(f.charAt(p - 1)) < 0) break;
             String rest = f.substring(p);

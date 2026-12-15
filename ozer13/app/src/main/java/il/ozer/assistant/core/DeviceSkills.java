@@ -16,7 +16,7 @@ final class DeviceSkills {
         env = b.env;
     }
 
-    private static final String OFF = ".*(כבה|תכבה|כבי|תכבי|לכבות|נתק|תנתק|סגור|תסגור|לסגור|בטל|תבטל|הפסק|תפסיק|צא מ).*";
+    private static final String OFF = ".*(כבה|תכבה|כבי|תכבי|לכבות|נתק|תנתק|סגור|תסגור|לסגור|בטל|תבטל|הפסק|תפסיק|צא מ).*|^(די|מספיק) .*";
     private static final String ON = ".*(הדלק|תדליק|הדליקי|תדליקי|הפעל|תפעיל|הפעילי|פתח|תפתח|חבר|תחבר|להדליק|להפעיל|הכנס|תכניס).*";
 
     // ---------- כלים שנבדקים לפני השעון והתזכורות (בתוך phoneTools) ----------
@@ -662,7 +662,7 @@ final class DeviceSkills {
 
     private static final String[][] APP_ALIASES = {
             {"וואטסאפ", "whatsapp"}, {"ווטסאפ", "whatsapp"}, {"וואצאפ", "whatsapp"}, {"ווצאפ", "whatsapp"}, {"יוטיוב", "youtube"},
-            {"כרום", "chrome"}, {"גוגל", "google"}, {"מפות", "maps"}, {"גוגל מפות", "maps"}, {"ווייז", "waze"}, {"וויז", "waze"},
+            {"כרום", "chrome"}, {"גוגל", "google"}, {"מפות", "maps"}, {"גוגל מפות", "maps"}, {"ווייז", "waze"}, {"וויז", "waze"}, {"וייז", "waze"},
             {"טלגרם", "telegram"}, {"גימייל", "gmail"}, {"ג'ימייל", "gmail"}, {"מייל", "gmail|email|mail"}, {"דואר", "gmail|email|mail"},
             {"פייסבוק", "facebook"}, {"אינסטגרם", "instagram"}, {"ספוטיפיי", "spotify"}, {"זום", "zoom"}, {"מוביט", "moovit"},
             {"גט", "gett"}, {"חנות", "play store"}, {"פליי", "play store"}, {"חנות אפליקציות", "play store"}, {"גלריה", "gallery|photos"},
@@ -718,6 +718,17 @@ final class DeviceSkills {
             }
         }
         return bestScore >= 60 ? best : null;
+    }
+
+    /** אפליקציה שהשם שלה (או הכינוי העברי שלה) הוא בדיוק מה שנאמר - לשם של אפליקציה שנאמר לבד ("מצלמה"). */
+    Env.App findAppExact(String name) {
+        String q = appNorm(Brain.unquote(name));
+        if (q.length() < 2) return null;
+        String bare = q.length() > 3 && q.charAt(0) == 'ה' ? q.substring(1) : q;
+        boolean exact = false;
+        for (Env.App a : env.apps()) if (a.label != null && (appNorm(a.label).equals(q) || appNorm(a.label).equals(bare))) exact = true;
+        for (String[] al : APP_ALIASES) if (appNorm(al[0]).equals(q) || appNorm(al[0]).equals(bare)) exact = true;
+        return exact ? findApp(name) : null;
     }
 
     Reply openApp(String name, boolean explicit) {

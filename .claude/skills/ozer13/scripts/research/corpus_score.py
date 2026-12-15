@@ -36,6 +36,9 @@ EQUIV = {  # תווית צפויה -> תוויות נוספות שנחשבות �
     "reply_msg": {"sms", "whatsapp"},  # תשובה לשולח האחרון = הודעה אליו
 }
 
+# הכותרת של "אין לעוזר כלי לזה" (NoSkill.TITLE): תשובה נכונה לבקשה בלי כלי (oos), שגויה לבקשה שיש לה כלי
+NO_SKILL = "אין לי עדיין יכולת כזו"
+
 # תוויות של תור בשיחה (corpus/dialogs.tsv): נבדקות לפי מה שקרה, לא לפי predict
 TURN = {
     "confirm": lambda r, p: acted(r) and p not in ("nu", "help"),
@@ -88,15 +91,17 @@ def predict(r):
     ask = r["ask"] == "1"
     if r["err"] == "EXC":
         return "EXC"
-    if title == "לא הבנתי":
-        return "nu"
+    if title == "לא הבנתי" or title.startswith("התכוונת"):
+        return "nu"      # "התכוונת ל…?" = הצעה בכפתור, שום דבר לא בוצע
+    if title == NO_SKILL:
+        return "no_skill"
     if icon == "help":
         return "help"
     if icon == "time":
         return "time"
     if icon == "calendar":
-        if "עומר" in title:
-            return "omer"
+        if "ספירת העומר" in title or title.startswith("היום") and "עומר" in title:
+            return "omer"      # "ל"ג בעומר" הוא חג, לא ספירה
         if title.startswith("תאריך לועזי"):
             return "date_convert"
         if title.startswith("תאריך עברי"):
@@ -211,6 +216,9 @@ def predict(r):
         if m:
             v = int(m.group(1))
             return "volume_up" if v > 50 else "volume_down" if v < 50 else "volume_set"
+        # עוצמה שנקבעה למספר שכבר היה בטלפון: אין שינוי ב-fx, אבל זו קביעה ולא שאלה
+        if r.get("hero") and re.search(r"(^| |-)" + re.escape(r["hero"].rstrip("%")) + r"( |%|$)", r.get("norm", "")):
+            return "volume_set"
         return "volume_mute" if icon == "volume_off" else "volume"
     if icon == "music":
         if "מתנגן" in title:
@@ -260,7 +268,7 @@ def ok(pred, expect):
         exp |= EQUIV.get(e, set())
     if pred in exp:
         return True
-    return "oos" in exp and pred in ("nu", "help")
+    return "oos" in exp and pred in ("nu", "help", "no_skill")
 
 
 def outcome(r, pred, expect):

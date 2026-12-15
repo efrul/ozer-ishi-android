@@ -113,4 +113,34 @@ class NluFallbackTest {
         val r = say("משהו עם השעון של הבוקר")
         assertFalse(r.toString(), understood(r))
     }
+    /** מדיניות הביצוע: כוונה שמשנה משהו בטלפון רצה רק בביטחון גבוה מאוד; אחרת - הצעה בכפתור, ושום דבר לא מבוצע. */
+    @Test
+    fun lowConfidenceIsOfferedNotExecuted() {
+        val nlu = NluFallback(brain)
+        assertTrue(nlu.sureAt("FLASHLIGHT") > 1.0)                       // פנס - אף פעם לא מהמסווג לבד
+        assertTrue(nlu.sureAt("SET_ALARM") >= 0.95)
+        assertTrue(nlu.sureAt("GET_TIME_DATE") < nlu.sureAt("SET_ALARM")) // שאלה שרק קוראת - סף נמוך יותר
+        assertEquals(il.ozer.assistant.nlu.Nlu.executeAt, nlu.sureAt("MAKE_CALL"), 1e-6) // הכלל שואל לפני החיוג
+    }
+
+    /** ההפך ממה שנאמר לא מוצע ולא מבוצע: "אל...", פועל של ביטול מול כוונה שיוצרת, מייל מול SMS. */
+    @Test
+    fun oppositeIsNeverGuessed() {
+        val nlu = NluFallback(brain)
+        assertTrue(nlu.opposite("אל תעיר אותי מחר", "SET_ALARM"))
+        assertTrue(nlu.opposite("תבטל את השעון של מחר", "SET_ALARM"))
+        assertTrue(nlu.opposite("תשלח מייל למשה", "SEND_SMS"))
+        assertFalse(nlu.opposite("אל תיתן לי לשכוח את הפגישה", "SET_REMINDER"))
+        assertFalse(nlu.opposite("תזכיר לי לבטל את המנוי", "SET_REMINDER"))  // "לבטל" בתוך התוכן - לא בתחילת הבקשה
+        assertFalse(nlu.opposite("תעיר אותי בשבע", "SET_ALARM"))
+        val r = say("אל תעיר אותי מחר בבוקר")
+        assertEquals(null, r.find(Action.ALARM))
+    }
+
+    /** "תנמיך/תגביר" בלי כיוון ברור - לא מנחשים עוצמה. */
+    @Test
+    fun volumeWithoutDirectionIsNotGuessed() {
+        val nlu = NluFallback(brain)
+        assertEquals(null, nlu.canonical("SET_VOLUME", il.ozer.assistant.nlu.SlotResult()))
+    }
 }

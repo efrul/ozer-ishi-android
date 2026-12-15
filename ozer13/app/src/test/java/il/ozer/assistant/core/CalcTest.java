@@ -27,6 +27,24 @@ public class CalcTest {
     }
 
     @Test
+    public void powersRootsAndFractions() {
+        assertEquals(1024, value("2 בחזקת 10"), 1e-9);
+        assertEquals(49, value("7 בריבוע"), 1e-9);
+        assertEquals(12, value("שורש 144"), 1e-9);
+        assertEquals(9, value("השורש הריבועי של 81"), 1e-9);
+        assertEquals(200, value("שליש של 600"), 1e-9);
+        assertEquals(20, value("רבע מ-80"), 1e-9);
+        assertEquals(900.0 / 7, value("30 כפול 30 חילוק 7"), 1e-9);
+    }
+
+    @Test
+    public void onlyWholeExercisesAreMath() {
+        assertEquals(true, Calc.isMath("12 ועוד 5 כפול 2"));
+        assertEquals(false, Calc.isMath("קו 5 לירושלים"));
+        assertEquals(false, Calc.isMath("מה השעה"));
+    }
+
+    @Test
     public void shownExpression() {
         assertEquals("7 * 8", Calc.eval("שבע כפול שמונה").expr);
         assertEquals("15% מ-240", Calc.eval("15 אחוז מ240").expr);

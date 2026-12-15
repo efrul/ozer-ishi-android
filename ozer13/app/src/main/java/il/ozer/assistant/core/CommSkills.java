@@ -28,6 +28,16 @@ final class CommSkills {
         return n != null ? n : name;
     }
 
+    /** האם יש איש קשר (או כינוי) בשם הזה. בלי הרשאה - לא. */
+    boolean knows(String name) {
+        try {
+            if (name == null || name.trim().isEmpty() || !env.granted(Env.CONTACTS)) return false;
+            return !People.find(env.contacts(), nick(name.trim()), 4).isEmpty();
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     /** אנשי קשר לפי שם. err[0] = תשובת שגיאה (אין הרשאה / לא נמצא). */
     List<People.Person> people(String name, String retry, Reply[] err) {
         if (!env.granted(Env.CONTACTS)) {
@@ -85,6 +95,12 @@ final class CommSkills {
             b.lastPerson = null;
             return askCall("מספר " + Txt.speakable(direct), direct);
         }
+        // מד"א / משטרה / כיבוי אש - המספר ידוע גם בלי איש קשר (ועדיין עם אישור)
+        String[] svc = service(name);
+        if (svc != null && !knows(name)) {
+            b.lastPerson = null;
+            return askCall(svc[0], svc[1]);
+        }
         Reply[] err = {null};
         List<People.Person> list = people(name, raw, err);
         if (err[0] != null) return err[0];
@@ -96,6 +112,15 @@ final class CommSkills {
             return new Reply("מתקשר ל" + p.name, "call", p.numbers.get(0)).act(Action.CALL, null, p.numbers.get(0));
         }
         return askCall(p.name, p.numbers.get(0));
+    }
+
+    /** שירותי החירום: {שם, מספר}, או null. */
+    static String[] service(String name) {
+        String n = name == null ? "" : name.trim().replaceFirst("^ה", "");
+        if (n.matches("^(מד\"א|מדא|מגן דוד אדום|מגן דוד|אמבולנס)( 101)?$")) return new String[]{"מד\"א (101)", "101"};
+        if (n.matches("^(משטרה|משטרת ישראל)( 100)?$")) return new String[]{"המשטרה (100)", "100"};
+        if (n.matches("^(כיבוי אש|מכבי אש|מכבי האש|כבאות|כבאים|כיבוי והצלה)( 102)?$")) return new String[]{"כיבוי אש (102)", "102"};
+        return null;
     }
 
     Reply askCall(String name, String number) {
@@ -129,6 +154,12 @@ final class CommSkills {
         Msg m = new Msg();
         String[] w = rest.trim().split("\\s+");
         if (w.length < 2) {
+            if (rest.trim().isEmpty()) {
+                b.expect(verb + "ל%s", "name");
+                m.reply = new Reply("למי לשלוח? למשל: \"" + verb + "לאבא שאני מאחר\".").asking().icon("sms");
+                return m;
+            }
+            b.expect(verb + "ל" + rest.trim() + " %s", "text");
             m.reply = new Reply("מה לכתוב בהודעה? למשל: \"" + verb + "לאבא שאני מאחר\".").asking().icon("sms");
             return m;
         }
@@ -169,7 +200,8 @@ final class CommSkills {
         }
         m.body = body(Arrays.asList(w).subList(bestK, w.length));
         if (m.body.isEmpty()) {
-            m.reply = new Reply("מה לכתוב בהודעה?").asking();
+            b.expect(verb + "ל" + rest.trim() + " %s", "text");
+            m.reply = new Reply("מה לכתוב בהודעה?").asking().icon("sms");
             return m;
         }
         if (tie(best)) {
@@ -197,6 +229,26 @@ final class CommSkills {
         b.pendingSmsText = text;
         Reply r = new Reply("לשלוח ל" + name + "?", "sms", text).asking();
         r.speech = "לשלוח ל" + name + ": " + text + "?";
+        r.act(Action.CONFIRM, "שלח", null, "send").act(Action.CANCEL, "ביטול", null, "close");
+        return r;
+    }
+
+    /** "וגם לאמא" כשהודעה מחכה לאישור: מוסיפים נמען, ושואלים שוב על כולם. null = לא נמצא איש קשר אחד ברור. */
+    Reply addRecipient(String name) {
+        if (!env.granted(Env.CONTACTS)) return null;
+        List<People.Person> p = People.find(env.contacts(), nick(name.trim()), 4);
+        if (p.isEmpty() || tie(p) || p.get(0).numbers.isEmpty()) return null;
+        String num = p.get(0).numbers.get(0);
+        if (!num.equals(b.pendingSmsNumber)) {
+            boolean has = false;
+            for (String[] x : b.pendingSmsMore) if (x[0].equals(num)) has = true;
+            if (!has) b.pendingSmsMore.add(new String[]{num, p.get(0).name});
+        }
+        List<String> names = new ArrayList<>();
+        names.add(b.pendingSmsName);
+        for (String[] x : b.pendingSmsMore) names.add(x[1]);
+        Reply r = new Reply("לשלוח " + Txt.toList(names) + "?", "sms", b.pendingSmsText).asking();
+        r.speech = "לשלוח " + Txt.toList(names) + ": " + b.pendingSmsText + "?";
         r.act(Action.CONFIRM, "שלח", null, "send").act(Action.CANCEL, "ביטול", null, "close");
         return r;
     }
@@ -254,7 +306,9 @@ final class CommSkills {
             return inbox(null, false, raw);
         }
         // התראות (וואטסאפ, מיילים...) דרך גישה להתראות
-        if (t.matches(".*(התראות|התראה|נוטיפיקציות).*") && !t.matches(".*(השתק|תשתיק|כבה|תכבה|בטל|תבטל|הפעל|תפעיל|הגדרות|פתח|תפתח|שעון|שעונים).*")) {
+        // "קבע התראה לשבע" / "תמחק את ההתראה" - בקשה לקבוע או למחוק, לא לקרוא את ההתראות
+        if (t.matches(".*(התראות|התראה|נוטיפיקציות).*") && !t.matches(".*(השתק|תשתיק|כבה|תכבה|בטל|תבטל|הפעל|תפעיל|הגדרות|פתח|תפתח|שעון|שעונים).*")
+                && !t.matches("^(קבע|תקבע|שים|תשים|כוון|תכוון|צור|תיצור|הוסף|תוסיף|הגדר|תגדיר|עשה|תעשה|תן|מחק|תמחק|הסר|תסיר|שלח|תשלח|תזכיר|הזכר|שנה|תשנה|עדכן|תעדכן)( לי)? .*")) {
             return notifications(null);
         }
         if (t.matches(".*(מה חדש בוואטסאפ|הודעות וואטסאפ|הודעות בוואטסאפ|וואטסאפ חדש|הודעות ווטסאפ).*")) return notifications("וואטסאפ");
@@ -409,6 +463,24 @@ final class CommSkills {
     }
 
     /** התראות אחרונות (וואטסאפ, מייל...). filter = שם השולח/האפליקציה, או null. */
+    /** שם האפליקציה בהתראה מול מה שנאמר: "וואטסאפ" מתאים גם ל-WhatsApp. */
+    static boolean appMatches(String app, String filter) {
+        if (app == null) return false;
+        String a = app.toLowerCase(java.util.Locale.ROOT), f = filter.toLowerCase(java.util.Locale.ROOT);
+        if (a.contains(f)) return true;
+        String[][] same = {{"וואטסאפ", "ווטסאפ", "וואצאפ", "ווצאפ", "whatsapp"}, {"טלגרם", "telegram"}, {"ג'ימייל", "גימייל", "מייל", "gmail"},
+                {"סיגנל", "signal"}, {"פייסבוק", "facebook"}, {"מסנג'ר", "messenger"}};
+        for (String[] g : same) {
+            boolean inF = false, inA = false;
+            for (String x : g) {
+                if (f.contains(x)) inF = true;
+                if (a.contains(x)) inA = true;
+            }
+            if (inF && inA) return true;
+        }
+        return false;
+    }
+
     Reply notifications(String filter) {
         if (!env.notifAccess()) {
             Reply r = Reply.fail("כדי לקרוא התראות צריך לאשר לעוזר גישה להתראות (פעם אחת).").icon("notifications");
@@ -417,7 +489,7 @@ final class CommSkills {
         }
         List<Env.Notif> all = env.notifications(), l = new ArrayList<>();
         for (Env.Notif n : all) {
-            if (filter != null && !(n.app != null && n.app.contains(filter)) && !matchesSender(n.title, null, filter)) continue;
+            if (filter != null && !appMatches(n.app, filter) && !matchesSender(n.title, null, filter)) continue;
             l.add(n);
             if (l.size() >= 6) break;
         }

@@ -65,6 +65,7 @@ final class PlanSkills {
         HebNum.When w = when(rest, now, true);
         if (w == null) w = when("ב " + rest, now, true);
         if (w == null) {
+            b.expect("תעיר אותי %s", "time");
             return new Reply("לאיזו שעה? למשל: \"תעיר אותי בשש וחצי\" או \"שעון מעורר לשבע בבוקר\".").asking().icon("alarm");
         }
         String label = w.rest.trim().replaceFirst("^(כדי |ש|ל)\\s+", "").trim();
@@ -123,6 +124,7 @@ final class PlanSkills {
             }
         }
         if (seconds <= 0 || seconds > 24 * 3600) {
+            b.expect("טיימר ל%s", "duration");
             return new Reply("לכמה זמן? למשל: \"טיימר לעשר דקות\" או \"טיימר לרבע שעה\".").asking().icon("timer");
         }
         String label = Txt.join(Arrays.asList(w).subList(Math.min(used, w.length), w.length), " ")
@@ -292,6 +294,7 @@ final class PlanSkills {
         if (z != null) return remindZman(z, now);
         HebNum.When w = when(rest, now, false);
         if (w == null) {
+            b.expect(("תזכיר לי %s " + rest.trim()).trim(), "time");
             return new Reply("מתי להזכיר? למשל: \"תזכיר לי בעוד עשר דקות לכבות את הגז\" או \"תזכיר לי מחר בשמונה בבוקר להתקשר לאבא\".")
                     .asking().icon("alarm");
         }
@@ -414,6 +417,16 @@ final class PlanSkills {
         }
         List<Reminders.Item> hits = new ArrayList<>();
         if (idx >= 0 && idx < all.size()) hits.add(all.get(idx));
+        else if (s.matches("^(של |ל)?(היום|מחר|מחרתיים)$")) {
+            // "מחק את התזכורת של מחר" - לפי היום
+            Calendar day = (Calendar) now.clone();
+            day.add(Calendar.DAY_OF_YEAR, s.endsWith("מחרתיים") ? 2 : s.endsWith("מחר") ? 1 : 0);
+            for (Reminders.Item i : all) {
+                Calendar c = (Calendar) now.clone();
+                c.setTimeInMillis(i.at);
+                if (c.get(Calendar.YEAR) == day.get(Calendar.YEAR) && c.get(Calendar.DAY_OF_YEAR) == day.get(Calendar.DAY_OF_YEAR)) hits.add(i);
+            }
+        }
         else if (s.equals("האחרונה")) hits.add(all.get(all.size() - 1));
         else if (s.equals("הראשונה")) hits.add(all.get(0));
         else if (idx < 0) for (Reminders.Item i : all) if (i.text.contains(s) || s.contains(i.text)) hits.add(i);
@@ -436,6 +449,7 @@ final class PlanSkills {
         Calendar now = env.now();
         HebNum.When w = rest.isEmpty() ? null : when(rest, now, false);
         if (w == null) {
+            if (!rest.trim().isEmpty()) b.expect("תוסיף ליומן " + rest.trim() + " %s", "time");
             return new Reply("מתי? למשל: \"תוסיף ליומן חתונה ביום שלישי בשמונה בערב\" או \"תרשום ביומן מחר בעשר רופא שיניים\".")
                     .asking().icon("event");
         }
@@ -565,7 +579,10 @@ final class PlanSkills {
             Notes.replaceShopping(env, new ArrayList<>());
             return new Reply("רשימת הקניות רוקנה (עותק אחרון נשמר לגיבוי).").icon("cart");
         }
-        if (t.matches(".*(רשימת הקניות|רשימת קניות|ברשימה|הרשימה).*")) return showList(null);
+        // "מה ברשימה" מציג; משפט ארוך שרק מזכיר "הרשימה" (רשימת השמעה, רשימת משימות) - לא
+        if (t.matches(".*(רשימת הקניות|רשימת קניות).*") && !t.matches("^(שלח|תשלח|שתף|תשתף|תזכיר|הזכר) .*")) return showList(null);
+        if (t.matches("^(מה|מה יש|מה נשאר|מה כתוב|מה יש לי|תראה|הראה|הצג|תציג|תקריא|הקרא|פתח|תפתח|תגיד)( לי)?( את| מה)?( יש| נשאר| כתוב)?( לי)? ?(ברשימה|הרשימה)( שלי)?$")
+                || t.matches("^(ה)?רשימה( שלי)?$")) return showList(null);
         return null;
     }
 

@@ -50,7 +50,7 @@ public final class Txt {
     public static final Pattern YES = Pattern.compile(
             "^((כן|אישור|בטח|נכון|אוקיי|אוקי|יאללה|בסדר|מאשר|מאשרת|סבבה)( .*)?|(תתקשר|חייג|תחייג|שלח|תשלח|תמחק|מחק)( את זה| אותה| אותו| לו| לה)?)$");
     public static final Pattern NO = Pattern.compile(
-            "^((לא|עזוב|תעזוב|אל תתקשר|אל תשלח|אל תמחק|ממש לא)( .*)?|ביטול|בטל|תבטל|עזוב את זה)$");
+            "^((לא|עזוב|תעזוב|אל תתקשר|אל תשלח|אל תמחק|ממש לא)( .*)?|ביטול|בטל|תבטל|עזוב את זה|בעצם לא|התחרטתי|תשכח מזה|שכח מזה|רגע לא|אל תעשה את זה)$");
 
     /** פיסוק מדובר: "פסיק" -> ",", "נקודה" -> ".", "רד שורה" -> שורה חדשה. */
     public static String spoken(String raw) {
@@ -90,6 +90,15 @@ public final class Txt {
     }
 
     /** "א, ב או ג". */
+    /** "לאבא", "לאבא ולאמא", "לאבא, לאמא ולרחל". */
+    public static String toList(List<String> l) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < l.size(); i++) {
+            sb.append(i == 0 ? "" : i == l.size() - 1 ? " ו" : ", ").append("ל").append(l.get(i));
+        }
+        return sb.toString();
+    }
+
     public static String orList(List<String> l) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < l.size(); i++) {
