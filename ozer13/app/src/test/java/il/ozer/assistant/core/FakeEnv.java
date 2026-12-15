@@ -169,9 +169,38 @@ class FakeEnv implements Env {
         return macroApp;
     }
 
+    /** מובידוס מזויפת (null = לא מותקנת), השאילתות שנשלחו אליה, ומיקום אחרון ({רוחב, אורך, דיוק, זמן}). */
+    FakeMoovidos moovidos;
+    final List<String> moovidosQueries = new ArrayList<>();
+    double[] location;
+
+    @Override
+    public boolean moovidosApp() {
+        return moovidos != null;
+    }
+
+    @Override
+    public String moovidos(String query) {
+        moovidosQueries.add(query);
+        return moovidos == null ? null : moovidos.answer(query);
+    }
+
+    @Override
+    public double[] lastLocation() {
+        return location;
+    }
+
     @Override
     public String sendMacro(String name, String text, String replyId) {
         macros.add(name + "|" + text + "|" + replyId);
         return null;
+    }
+
+    /** כרטיסי כלים מ"אפליקציות": {חבילה, שם, JSON}. */
+    final List<String[]> appTools = new ArrayList<>();
+
+    @Override
+    public List<String[]> appTools() {
+        return new ArrayList<>(appTools);
     }
 }

@@ -299,6 +299,21 @@ public interface Env {
         return null;
     }
 
+    // ---------- מובידוס: תחבורה ציבורית ----------
+
+    /** האם מובידוס מותקנת במכשיר, בגרסה שיש בה ממשק לאפליקציות אחרות. */
+    default boolean moovidosApp() {
+        return false;
+    }
+
+    /**
+     * שאילתה לממשק של מובידוס (גרסת-ממשק 1): מחרוזת JSON -> מחרוזת ה-JSON שחזרה ({"ok":true,"data":...} או
+     * {"ok":false,"error":...}), או null כשלא הגיעה תשובה (לא מותקנת, לא ענתה בזמן). חוסם - רק מתהליכון המוח.
+     */
+    default String moovidos(String query) {
+        return null;
+    }
+
     // ---------- אנציקלופדיה, מניינים, מאקרו ----------
     /** ספר (קובץ ZIM פתוח): ויקיפדיה, ויקימילון, ויקיטקסט... */
     final class Book {
@@ -330,6 +345,14 @@ public interface Env {
 
     default boolean macroApp() {
         return false;
+    }
+
+    /**
+     * כרטיסי כלים מאפליקציות מותקנות ({@link Tools}): {חבילה, שם האפליקציה, JSON}. אפליקציה מפרסמת אותם ב-receiver
+     * עם הפעולה il.ozer.assistant.TOOLS ו-meta-data בשם il.ozer.assistant.tools שמצביע על קובץ ב-res/raw.
+     */
+    default List<String[]> appTools() {
+        return new ArrayList<>();
     }
 
     /** null = נשלח; אחרת הודעה. */

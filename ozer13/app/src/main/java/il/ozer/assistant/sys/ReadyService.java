@@ -55,6 +55,7 @@ public final class ReadyService extends Service {
             return START_NOT_STICKY;
         }
         Core.get(this).preload();
+        RuleRunner.listen(this);
         return START_STICKY;
     }
 

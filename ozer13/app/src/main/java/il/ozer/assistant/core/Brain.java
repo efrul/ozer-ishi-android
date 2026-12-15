@@ -19,6 +19,12 @@ public final class Brain {
     final DeviceSkills device;
     final KnowSkills know;
     final CommandSkills cmds;
+    final ToolSkills tools;
+    final RuleSkills rules;
+    /** תחבורה ציבורית דרך מובידוס (Kotlin; המסווג ב-il.ozer.assistant.nlu). */
+    final TransitSkills transit;
+    /** שכבת ההבנה הסטטיסטית: ניסוח מובן כשאף כלל לא תפס, והצעות ל"לא הבנתי". */
+    final NluFallback nlu;
 
     // ---------- הקשר שיחה ----------
     Encyclopedia.Article article;
@@ -39,6 +45,12 @@ public final class Brain {
     String pendingNotifKey, pendingNotifName, pendingNotifText;
     boolean pendingClearNotes, pendingClearReminders;
     Commands.Cmd pendingDeleteCmd;
+    /** כלי שמחכה לאישור (התשובה המוכנה), קובץ כלים לייבוא, וקובץ כלים למחיקה. */
+    java.util.function.Supplier<Reply> pendingTool;
+    String pendingImportName, pendingImportJson, pendingRemoveTool;
+    /** כלל אוטומציה שמחכה לאישור שמירה / מספר כלל למחיקה (0 = אין). */
+    Rules.Rule pendingRule;
+    int pendingRemoveRule;
 
     // ---------- מצבים ----------
     /** מצב רשימה/הכתבה: כל משפט = פריט/קטע. null כשהמצב כבוי. */
@@ -53,6 +65,16 @@ public final class Brain {
     /** עומק הפעלה של פקודה שהיא בקשה לעוזר, והפקודות שרצות עכשיו - נגד לולאות. */
     int commandDepth;
     final List<Long> runningCmds = new ArrayList<>();
+    /** עומק "הצלה" של בקשה שלא הובנה (תיקון/למידה/דמיון): בתוך הרצה חוזרת לא מנחשים ולא עונים "לא הבנתי". */
+    int rescueDepth;
+    /** לבדיקות: בלי תיקון שגיאות ודמיון, כדי לבדוק את הכללים עצמם. */
+    boolean noRescue;
+    /** הבקשה האחרונה שלא הובנה וההצעות שניתנו לה - כדי ללמוד מהבחירה ({@link Learned}). */
+    String lastFailed;
+    List<String> lastFailedChoices;
+    long lastFailedAt;
+    /** השמות המוכרים לבקשה הנוכחית (אנשי קשר ואפליקציות נקראים פעם אחת לבקשה). */
+    private java.util.Set<String> knownCache;
 
     public Brain(Env env) {
         this.env = env;
@@ -62,6 +84,10 @@ public final class Brain {
         device = new DeviceSkills(this);
         know = new KnowSkills(this);
         cmds = new CommandSkills(this);
+        tools = new ToolSkills(this);
+        rules = new RuleSkills(this);
+        transit = new TransitSkills(this);
+        nlu = new NluFallback(this);
     }
 
     private static final Pattern REPEAT_THAT = Pattern.compile(
@@ -85,6 +111,8 @@ public final class Brain {
         Reply r;
         // בהכתבה וברשימה "הקרא..." הוא טקסט שנכתב, לא בקשה לשמוע
         boolean modal = listItems != null || dictMode;
+        knownCache = null;
+        learnChoice(t, modal);
         try {
             r = handleInner(raw, t);
         } catch (RuntimeException e) {
@@ -126,6 +154,11 @@ public final class Brain {
         if (EMERGENCY.matcher(t).matches()) return comm.emergency();
         Reply mine = cmds.commands(t);
         if (mine != null) return mine;
+        // כלים מקובץ שהמשתמש ייבא ואישר - כמו הפקודות שלו, לפני הכללים המובנים
+        if ((mine = tools.manage(t)) != null) return mine;
+        if ((mine = tools.handle(raw, t, false)) != null) return mine;
+        // כללי אוטומציה ("כש...", "חצי שעה אחרי ש...") - לפני התזכורות, כי הפעולה עצמה יכולה להיות "תזכיר לי..."
+        if ((mine = rules.handle(t)) != null) return mine;
         if (DICT_START.matcher(t).matches()) return plan.listStart(false, null, true);
         if ((m = LIST_START.matcher(t)).find()
                 && (m.group(1) != null || m.group(2) != null || !m.group(3).equals("רשימה") || m.group(4) == null && m.group(6) == null)) {
@@ -181,14 +214,94 @@ public final class Brain {
         }
         if (t.matches("^(מחק|תמחק|בטל|תבטל) (את )?(ה)?פתק (ה)?אחרון$")) return plan.removeLastNote();
 
+        // כלים של אפליקציות מותקנות - אחרי כל הכללים המובנים (אפליקציה לא "גונבת" בקשה מוכרת)
+        Reply tool = tools.handle(raw, t, true);
+        if (tool != null) return tool;
         String q = KnowSkills.wikiQuery(t);
         if (q != null) return know.lookup(q, true);
         // שם של פקודה עם שגיאת הכתבה קטנה - כשאף כלל לא הבין, לפני ניחוש ערך מהמשפט כולו
         Reply near = cmds.fuzzyCommand(t);
         if (near != null) return near;
+        // בתוך הרצה חוזרת של בקשה מתוקנת: לא לנחש ערך ולא לענות "לא הבנתי" - שהגרסה הבאה תנסה
+        if (rescueDepth > 0) return null;
+        Reply saved = rescue(t);
+        if (saved != null) return saved;
+        // המסווג: כוונה ברורה בניסוח שהכללים לא מכירים -> אותה בקשה בניסוח שהם מכירים
+        Reply understood = nlu.handle(raw, t);
+        if (understood != null) return understood;
         Reply guess = know.lookup(t, false);
         if (guess != null) return guess;
         return notUnderstood(t);
+    }
+
+    /**
+     * בקשה שאף כלל לא הבין: (1) ניסוח שהמשתמש כבר בחר לו הצעה, (2) גרסאות עם תיקון של שגיאות הקלדה
+     * והכתבה ({@link Fix}) - כל גרסה רצה שוב דרך הכללים, והראשונה שהובנה זוכה, (3) דמיון גבוה מאוד
+     * לדוגמה של כישור בלי פרטים ({@link Sim#direct}). null = לא נמצא.
+     */
+    Reply rescue(String t) {
+        if (noRescue) return null;
+        rescueDepth++;
+        try {
+            String learned = Learned.get(env, t);
+            if (learned != null) {
+                Reply r = handleInner(learned, Txt.normalize(learned));
+                if (r != null) return r;
+            }
+            for (Fix.Candidate c : Fix.candidates(t, knownNames(), tools.words(), 12)) {
+                if (!c.sure) continue;   // יוצע ב"אולי התכוונת ל..."
+                Reply r = handleInner(c.text, c.text);
+                if (r != null) {
+                    env.log("תיקון: \"" + t + "\" -> \"" + c.text + "\"");
+                    return r;
+                }
+            }
+            Sim.Hit h = Sim.direct(t);
+            if (h != null) {
+                Reply r = handleInner(h.skill.tap, h.skill.tap);
+                if (r != null) {
+                    env.log("דמיון: \"" + t + "\" -> " + h);
+                    return r;
+                }
+            }
+            return null;
+        } finally {
+            rescueDepth--;
+        }
+    }
+
+    /** מילים שאסור "לתקן" לאוצר המילים: שמות אנשי קשר, אפליקציות, כינויים ופקודות של המשתמש. */
+    java.util.Set<String> knownNames() {
+        if (knownCache != null) return knownCache;
+        java.util.Set<String> out = new java.util.HashSet<>();
+        try {
+            for (Env.Contact c : env.contacts()) if (c.name != null) out.add(c.name);
+            for (Env.App a : env.apps()) if (a.label != null) out.add(a.label);
+            out.addAll(People.nicknames(env).keySet());
+            out.addAll(Commands.allNames(Commands.load(env)));
+            out.addAll(tools.words());
+        } catch (RuntimeException e) {
+            env.log("knownNames: " + e);
+        }
+        knownCache = out;
+        return out;
+    }
+
+    /** בחירה באחת ההצעות של "לא הבנתי" (תוך 3 דקות) - נשמרת, והפעם הבאה הבקשה המקורית תרוץ כמוה. */
+    void learnChoice(String t, boolean modal) {
+        if (lastFailed == null) return;
+        String failed = lastFailed;
+        List<String> choices = lastFailedChoices;
+        boolean fresh = env.elapsed() - lastFailedAt <= Learned.WINDOW_MS;
+        lastFailed = null;
+        lastFailedChoices = null;
+        if (modal || !fresh || choices == null) return;
+        for (String c : choices) {
+            if (Txt.normalize(c).equals(t) && !c.equals("עזרה")) {
+                Learned.add(env, failed, c);
+                return;
+            }
+        }
     }
 
     private static final String NOTE_CALL_GUARD = "^(תזכיר|הזכר|תזכורת|תזכירי|תעשה לי תזכורת|קבע תזכורת|תקבע תזכורת|רשום|תרשום|תרשמי|רשמי|פתק|תכתוב|כתוב|"
@@ -218,12 +331,18 @@ public final class Brain {
             return comm.sms(m.group(4), raw);
         }
         // תזכורת/פתק/חיוג - הטקסט שלהם יכול להכיל כל מילה ("תזכיר לי לבדוק את הסוללה"): לא לבצע את המילים שבתוכם
-        if (t.matches(NOTE_CALL_GUARD)) return null;
+        if (t.matches(NOTE_CALL_GUARD)) {
+            // חוץ מחיוג למוקד הקווים של תחנה ("חייג למוקד של תחנה 2186") - דרך מובידוס, לא לאיש קשר
+            if (TransitSkills.isDialRequest(t) && (r = transit.handle(t, raw)) != null) return r;
+            return null;
+        }
         // "מה זה פנס" / "מי היה..." - שאלה לאנציקלופדיה; רק תרגיל חשבון נבדק כאן
         if (t.matches("^(מי |מה זה|מה זאת|מה זו|מה פירוש|מה הפירוש|מה המשמעות).*")) {
             if ((m = Pattern.compile("^(מה זה|מה זאת|מה זו)\\s+(.+)$").matcher(t)).find()) return know.calc(m.group(2));
             return null;
         }
+        // תחבורה ציבורית (מובידוס): לפני הכללים הרחבים של תאריכים וניווט; המסווג מחליט, ורק עם עוגן במשפט
+        if ((r = transit.handle(t, raw)) != null) return r;
         if ((r = moreTools(t)) != null) return r;
         if ((r = device.controls(t, raw)) != null) return r;
         // לוח עברי: עומר, ראש חודש, חגים
@@ -337,6 +456,13 @@ public final class Brain {
 
     /** אישור הפעולה שמחכה (גם מכפתור). */
     public synchronized Reply confirm() {
+        if (pendingTool != null) {
+            // קודם מנקים, ורק אז מפעילים: כלי שמבצע בקשה ("say") יכול לבקש אישור משלו (חיוג)
+            java.util.function.Supplier<Reply> run = pendingTool;
+            clearPending();
+            Reply r = run.get();
+            return r != null ? r : Reply.fail("הכלי לא החזיר תשובה.");
+        }
         try {
             if (pendingCall != null) {
                 return new Reply("מתקשר ל" + pendingCallName + "…").icon("call").act(Action.CALL, null, pendingCall);
@@ -368,6 +494,10 @@ public final class Brain {
                 Reminders.clear(env);
                 return new Reply("כל התזכורות נמחקו.").icon("alarm");
             }
+            if (pendingImportJson != null) return tools.confirmImport(pendingImportName, pendingImportJson);
+            if (pendingRemoveTool != null) return tools.confirmRemove(pendingRemoveTool);
+            if (pendingRule != null) return rules.confirm(pendingRule);
+            if (pendingRemoveRule != 0) return rules.confirmRemove(pendingRemoveRule);
             if (pendingDeleteCmd != null) {
                 Commands.remove(env, pendingDeleteCmd.id);
                 return new Reply("הפקודה \"" + pendingDeleteCmd.name() + "\" נמחקה.").icon("commands");
@@ -388,6 +518,10 @@ public final class Brain {
         pendingNotifKey = pendingNotifName = pendingNotifText = null;
         pendingClearNotes = pendingClearReminders = false;
         pendingDeleteCmd = null;
+        pendingTool = null;
+        pendingImportName = pendingImportJson = pendingRemoveTool = null;
+        pendingRule = null;
+        pendingRemoveRule = 0;
         namingId = 0;
     }
 
@@ -398,7 +532,8 @@ public final class Brain {
 
     boolean hasPending() {
         return pendingCall != null || pendingSmsNumber != null || pendingNotifKey != null || pendingClearNotes
-                || pendingClearReminders || pendingDeleteCmd != null;
+                || pendingClearReminders || pendingDeleteCmd != null || pendingTool != null || pendingImportJson != null
+                || pendingRemoveTool != null || pendingRule != null || pendingRemoveRule != 0;
     }
 
     static Reply confirmCard(String question, String yes) {
@@ -413,6 +548,17 @@ public final class Brain {
     }
 
     /** "המשך" כשיש ערך פתוח, או כל קלט במצב רשימה - מצטרף לכרטיס הקיים, בלי בועת בקשה. */
+    /** קובץ כרטיסי כלים שנפתח עם העוזר (שיתוף / "פתח באמצעות"): בדיקה ושאלה אם להוסיף. */
+    public synchronized Reply offerTools(String fileName, String json) {
+        clearPending();
+        try {
+            return tools.offer(fileName, json);
+        } catch (RuntimeException e) {
+            env.log("ייבוא כלים: " + e);
+            return Reply.fail("לא הצלחתי לקרוא את קובץ הכלים.");
+        }
+    }
+
     public synchronized boolean isContinue(String raw) {
         if (listItems != null) return true;
         return article != null && articlePos < article.paragraphs.size() && MORE.matcher(Txt.normalize(raw)).matches();
@@ -425,6 +571,7 @@ public final class Brain {
 
     /** תשובה למיקום שנמצא (פעולת LOCATE). loc = {רוחב, אורך, דיוק, זמן} או null. */
     public synchronized Reply located(double[] loc) {
+        if (transit.waitingForLocation()) return transit.located(loc);
         return device.located(loc);
     }
 
@@ -461,7 +608,12 @@ public final class Brain {
 
     /** "לא הבנתי" עם 2-3 הצעות לבקשות דומות (כפתורים). */
     Reply notUnderstood(String t) {
-        List<String> near = Suggest.closest(t, 3, Commands.allNames(Commands.load(env)));
+        List<String> near = suggestions(t);
+        if (!near.isEmpty()) {
+            lastFailed = t;
+            lastFailedChoices = near;
+            lastFailedAt = env.elapsed();
+        }
         Reply r;
         if (near.isEmpty()) {
             r = Reply.fail("לא הבנתי את הבקשה. אפשר לנסות ניסוח אחר, או לומר \"עזרה\".");
@@ -474,6 +626,35 @@ public final class Brain {
         if (!near.contains("עזרה")) r.act(Action.SAY, "עזרה", "עזרה", "help");
         r.title = "לא הבנתי";
         return r;
+    }
+
+    /**
+     * 2-3 הצעות ל"לא הבנתי": תיקון לא בטוח של הבקשה, הכוונות שהמסווג מעריך ({@link NluFallback#suggestions}),
+     * כישור שהבקשה דומה מאוד לדוגמה שלו ({@link Sim}), אחר כך מילים משותפות ({@link Suggest}) - גם לגרסה
+     * המתוקנת של הבקשה - ובסוף כישורים בדמיון בינוני.
+     */
+    List<String> suggestions(String t) {
+        List<String> cmdNames = Commands.allNames(Commands.load(env));
+        List<Sim.Hit> hits = Sim.rank(t);
+        List<String> out = new ArrayList<>();
+        java.util.Set<String> names = knownNames();
+        // תיקון לא בטוח שדומה לבקשה מוכרת - ההצעה הראשונה (אם יבחרו בה, תילמד)
+        for (Fix.Candidate c : Fix.candidates(t, names, tools.words(), 6)) {
+            if (c.sure) continue;
+            List<Sim.Hit> ch = Sim.rank(c.text);
+            if (!ch.isEmpty() && ch.get(0).score >= 0.5) {
+                out.add(c.text);
+                break;
+            }
+        }
+        // הכוונות הסבירות לפי המסווג, בניסוח שהכללים מכירים ועם הפרטים מהבקשה ("תתקשר למשה")
+        for (String s : nlu.suggestions(t)) if (!out.contains(s)) out.add(s);
+        for (Sim.Hit h : hits) if (h.score >= 0.55 && h.skill.tap != null && !out.contains(h.skill.tap)) out.add(h.skill.tap);
+        for (String s : Suggest.closest(t, 3, cmdNames)) if (!out.contains(s)) out.add(s);
+        String fixed = Fix.correct(t, names);
+        if (fixed != null) for (String s : Suggest.closest(fixed, 3, cmdNames)) if (!out.contains(s)) out.add(s);
+        for (Sim.Hit h : hits) if (h.score >= 0.35 && h.skill.tap != null && !out.contains(h.skill.tap)) out.add(h.skill.tap);
+        return out.size() > 3 ? new ArrayList<>(out.subList(0, 3)) : out;
     }
 
     Reply help() {
@@ -494,16 +675,20 @@ public final class Brain {
                 + "• מסך: \"צילום מסך\", \"חזור אחורה\", \"מסך הבית\", \"נעל את המסך\", \"מה כתוב על המסך\"\n"
                 + "• מצלמה והקלטה: \"צלם תמונה\", \"צלם סלפי\", \"תקליט\", \"השמע את ההקלטה האחרונה\"\n"
                 + "• ניווט ומפה: \"נווט מתל אביב לירושלים\", \"נווט לכותל ברגל\", \"וייז הביתה\", \"נווט לחיפה עם מוביט\", \"מעכשיו תנווט עם וייז\", \"איפה תחנת הדלק הקרובה\", \"הראה את צפת במפה\"\n"
+                + "• תחבורה ציבורית (דרך האפליקציה מובידוס): \"מתי האוטובוס הבא בתחנה 2186\", \"מתי מגיע 74\", \"איך מגיעים באוטובוס לכותל\", \"מה התחנה הקרובה\", \"לאן נוסע קו 74\", \"מתי האוטובוס האחרון של קו 71\"\n"
                 + "• עוד: \"איפה אני\", \"מה העתקתי\", \"חזור על זה\", \"הפעל מצב לילה\", \"דבר לאט יותר\"\n"
                 + "• סיכום יומי: \"בוקר טוב\" - תאריך, פרשה, חגים קרובים, זמנים, יומן וסוללה\n"
                 + "• כינויים: \"תשמור את רחל כהן בתור אמא\" ואז \"תתקשר לאמא\"\n"
                 + "• פקודות שלי: \"כשאני אומר רדיו תפתח את אפליקציית הרדיו\", \"הפקודות שלי\", \"הפעל מאקרו לילה\"\n"
+                + "• כלים: קובץ כלים שנפתח עם העוזר מוסיף בקשות חדשות; \"הכלים שלי\"\n"
+                + "• כללים: \"כשהטלפון מתחיל להיטען, אחרי חצי שעה תזכיר לי לנתק\", \"כשמגיעה הודעה מאמא תקריא אותה\", \"הכללים שלי\"\n"
                 + "• חירום: \"חירום\" - הודעה עם המיקום לאיש הקשר שבהגדרות (רק באישור), וחיוג למד״א, משטרה וכבאות");
         r.title = "מה אפשר לבקש";
         r.icon = "help";
         r.speech = "אפשר לשאול על השעה, התאריך, פרשת השבוע, זמני היום והחגים. להתקשר ולשלוח הודעות, "
                 + "לקבוע שעון מעורר, טיימר ותזכורות, לרשום פתקים ורשימות, לחשב, לשאול מי היה או מה זה, "
                 + "ולשלוט בפנס, בצלצול, בעוצמה, במוזיקה ובמסך. לשאול מי התקשר, לקרוא הודעות והתראות, לצלם ולהקליט. "
+                + "עם האפליקציה מובידוס אפשר לשאול מתי מגיע האוטובוס ואיך מגיעים בתחבורה ציבורית. "
                 + "אפשר גם לומר בוקר טוב לסיכום יומי, ולהגדיר פקודות משלך. במצב חירום אומרים חירום.";
         r.act(Action.SAY, "מה השעה", "מה השעה").act(Action.SAY, "בוקר טוב", "בוקר טוב").act(Action.SAY, "זמני היום", "זמני היום");
         return r;

@@ -1,6 +1,6 @@
 name: Ozer13 - עוזר לאנדרואיד 13
 
-# העוזר (תיקיית ozer13): בדיקות, APK, צילומי מסך, ו-Release מ-main. זה ה-workflow היחיד במאגר
+# העוזר (תיקיית ozer13): בדיקות, APK, צילומי מסך, ו-Release מ-main
 # (build.yml של "עוזר אישי", האפליקציה הישנה, הוסר איתה ב-9.12.2026).
 on:
   push:
@@ -123,29 +123,93 @@ jobs:
 
       - name: Name APK
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "ozer13-v$VERSION.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "ozer13-v$VERSION-full.apk"
           ls -la *.apk
+
+      # הגרסה הקלה: אותה בנייה בלי המודל, והמודל עצמו כ-zip לייבוא מתוך האפליקציה (הגדרות > מודל ההכתבה,
+      # או פתיחת הקובץ עם העוזר). המודל חוזר למקומו בסוף, כי ה-cache נשמר מאותה תיקייה בסוף ה-job.
+      - name: Model zip and light APK
+        run: |
+          set -e
+          M=app/src/main/assets/asr
+          L="$RUNNER_TEMP/MODEL-LICENSE.txt"
+          {
+            echo "ozer13-asr-model.zip - the dictation model of Ozer (for the lite version)"
+            echo "Model: ivrit-ai/zipformer2-66m-streaming-he (sherpa-onnx, int8), revision $ASR_REV"
+            echo "https://huggingface.co/ivrit-ai/zipformer2-66m-streaming-he"
+            echo "License: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/"
+            echo "The four model files are unchanged; they are only packed into this zip."
+            echo ""
+            echo "מודל ההכתבה של עוזר, לגרסה הקלה. לייבוא: לפתוח את הקובץ עם העוזר, או בעוזר - הגדרות > מודל ההכתבה."
+          } > "$L"
+          rm -f ozer13-asr-model.zip
+          zip -j -X ozer13-asr-model.zip "$M/encoder.int8.onnx" "$M/decoder.int8.onnx" "$M/joiner.int8.onnx" "$M/tokens.txt" "$L"
+          mv "$M" "$RUNNER_TEMP/asr"
+          trap 'mv "$RUNNER_TEMP/asr" app/src/main/assets/asr' EXIT
+          # אריזה מחדש מאפס: באריזה המצטברת Gradle מוחק את קובצי המודל מתוך ה-APK הקיים ומשאיר את המקום
+          # ריק - הקלה יצאה 102MB כמו המלאה (נמצא ב-14.12.2026). לכן מוחקים את ה-APK ומריצים את האריזה מחדש
+          rm -f app/build/outputs/apk/debug/app-debug.apk
+          gradle :app:assembleDebug :app:packageDebug --rerun --no-daemon -PvCode=${{ github.run_number }} -PvName=v${{ env.VERSION }}
+          cp app/build/outputs/apk/debug/app-debug.apk "ozer13-v$VERSION-lite.apk"
+          # המודל רק במלאה (דרך קובץ ולא grep -q בצינור, שעלול להיכשל בלי סיבה)
+          unzip -l "ozer13-v$VERSION-full.apk" > "$RUNNER_TEMP/full.txt"
+          unzip -l "ozer13-v$VERSION-lite.apk" > "$RUNNER_TEMP/lite.txt"
+          grep 'assets/asr/encoder.int8.onnx' "$RUNNER_TEMP/full.txt"
+          if grep 'assets/asr/' "$RUNNER_TEMP/lite.txt"; then echo "the lite APK contains the model"; exit 1; fi
+          FULL_B=$(stat -c %s "ozer13-v$VERSION-full.apk"); LITE_B=$(stat -c %s "ozer13-v$VERSION-lite.apk")
+          echo "full $FULL_B bytes, lite $LITE_B bytes"
+          if [ $((FULL_B - LITE_B)) -lt 50000000 ]; then echo "the lite APK is not smaller by the model (70MB)"; exit 1; fi
+          unzip -l ozer13-asr-model.zip
+          ls -la *.apk *.zip
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ozer13-apk
-          path: ozer13/ozer13-v*.apk
+          path: ozer13/ozer13-v*-full.apk
+          retention-days: 14
+
+      - name: Upload light APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ozer13-apk-lite
+          path: ozer13/ozer13-v*-lite.apk
+          retention-days: 14
+
+      - name: Upload model zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: ozer13-asr-model
+          path: ozer13/ozer13-asr-model.zip
           retention-days: 14
 
       # רק מ-main, ומסומן כ-latest: זו האפליקציה של המאגר. המעדכן של האפליקציה הישנה קורא את
       # releases/latest של YairDaniel11/ozer-ishi-android (Updater.java שלה), לא של המאגר הזה,
-      # והמעדכן של העוזר מחפש את התגית החדשה ביותר שמתחילה ב-ozer13-v.
+      # והמעדכן של העוזר מחפש את התגית החדשה ביותר שמתחילה ב-ozer13-v, ובוחר מלאה או קלה כמו המותקנת.
+      # המלאה עולה ראשונה (וגם בסדר האלפבית היא לפני הקלה): המעדכן של v1.0 לוקח את ה-APK הראשון ברשימה.
       - name: Publish release
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "ozer13-v$VERSION" "ozer13-v$VERSION.apk" \
+          mb() { echo $(( ($(stat -c %s "$1") + 524288) / 1048576 )); }
+          FULL="ozer13-v$VERSION-full.apk"; LITE="ozer13-v$VERSION-lite.apk"; MODEL=ozer13-asr-model.zip
+          NOTES="עוזר - עוזר קולי בעברית, אופליין, מותאם לאנדרואיד 13 (עובד מאנדרואיד 8); arm64-v8a, armeabi-v7a, x86_64.
+
+          שתי גרסאות - להתקין אחת מהן:
+          • $FULL ($(mb "$FULL")MB) - המלאה, עם מודל ההכתבה בפנים.
+          • $LITE ($(mb "$LITE")MB) - הקלה, בלי המודל: ההקשבה משתמשת בזיהוי הדיבור של המערכת. את המודל אפשר להוסיף בכל שלב - להוריד את $MODEL ($(mb "$MODEL")MB) ולפתוח אותו עם העוזר, או בעוזר: הגדרות > מודל ההכתבה.
+          עדכון מתוך האפליקציה מוריד את אותה גרסה שמותקנת (מלאה או קלה).
+
+          מודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.
+          מבוסס על \"עוזר אישי\" של יאיר דניאל (YairDaniel11/ozer-ishi-android)."
+          NOTES=$(printf '%s\n' "$NOTES" | sed 's/^ *//')
+          gh release create "ozer13-v$VERSION" "$FULL" \
             --target "${{ github.sha }}" \
             --title "עוזר לאנדרואיד 13 - v$VERSION" \
-            --notes "עוזר - עוזר קולי בעברית, אופליין, מותאם לאנדרואיד 13 (עובד מאנדרואיד 8). כולל את מודל ההכתבה; arm64-v8a, armeabi-v7a, x86_64. מבוסס על \"עוזר אישי\" של יאיר דניאל (YairDaniel11/ozer-ishi-android)." \
+            --notes "$NOTES" \
             --latest
+          gh release upload "ozer13-v$VERSION" "$LITE" "$MODEL"
 
   # צילומי מסך באמולטור (בקשה ידנית, או [shots] בהודעת ה-commit): מסך קטן ומסך רגיל, בהיר וכהה
   shots:

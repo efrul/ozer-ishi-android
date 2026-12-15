@@ -14,6 +14,7 @@ import android.util.Log;
 
 import il.ozer.assistant.sys.Prefs;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -44,6 +45,8 @@ public final class Recognizer implements Speech {
     private Tokens tokens;
     private String loadError;
     private boolean loading;
+    /** אחרי {@link #release()} המופע לא בשימוש: מודל שהטעינה שלו מסתיימת אחר כך - משתחרר מיד. */
+    private boolean released;
     private final List<Runnable> afterLoad = new ArrayList<>();
 
     private volatile boolean recording;
@@ -55,13 +58,77 @@ public final class Recognizer implements Speech {
         app = context.getApplicationContext();
     }
 
-    /** האם המודל ארוז באפליקציה. */
+    /** האם המודל ארוז באפליקציה (בגרסה המלאה; בגרסה הקלה - לא). */
     public static boolean bundled(Context c) {
         try (AssetFileDescriptor afd = c.getAssets().openFd("asr/" + Zipformer.ENCODER)) {
             return afd.getLength() > 1000000;
         } catch (IOException e) {
             return false;
         }
+    }
+
+    /** תיקיית המודל שיובא מקובץ. כשהוא שם, הוא קודם לארוז. */
+    private static File importedDir(Context c) {
+        return new File(c.getFilesDir(), "asr");
+    }
+
+    /** האם יובא מודל מקובץ ({@link #importModel}). */
+    public static boolean imported(Context c) {
+        return ModelFiles.complete(importedDir(c));
+    }
+
+    /** האם יש מודל הכתבה במכשיר: ארוז או מיובא. */
+    public static boolean available(Context c) {
+        return imported(c) || bundled(c);
+    }
+
+    /** מקור לקובצי המודל מתיקייה (ממופים לזיכרון, כמו מתוך ה-APK). */
+    private static Zipformer.Source files(File dir) {
+        return (env, name, so) -> {
+            try (FileInputStream fis = new FileInputStream(new File(dir, name))) {
+                FileChannel ch = fis.getChannel();
+                return env.createSession(ch.map(FileChannel.MapMode.READ_ONLY, 0, ch.size()), so);
+            }
+        };
+    }
+
+    /**
+     * ייבוא המודל מקובץ zip (ozer13-asr-model.zip מדף הגרסאות): חילוץ לתיקייה זמנית, טעינת ניסיון,
+     * ורק אז החלפת המודל הקודם - כך שקובץ לא תקין לא פוגע במה שכבר עובד. ברקע בלבד; את המודל הטעון
+     * בזיכרון צריך לשחרר קודם ({@link #release()}). null = הצליח; אחרת - הסבר למשתמש.
+     */
+    public static synchronized String importModel(Context c, InputStream zip) {
+        File base = c.getFilesDir(), tmp = new File(base, "asr-new"), old = new File(base, "asr-old"), dir = importedDir(c);
+        ModelFiles.delete(tmp);
+        ModelFiles.delete(old);
+        if (base.getUsableSpace() < (120L << 20)) return "אין מספיק מקום פנוי במכשיר (צריך כ-120MB)";
+        String err;
+        try {
+            err = ModelFiles.extract(zip, tmp);
+            if (err == null) {
+                try (InputStream in = new FileInputStream(new File(tmp, ModelFiles.TOKENS))) {
+                    new Tokens(in);
+                }
+                new Zipformer(files(tmp), 1).close();
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "model import failed", e);
+            err = "הקובץ פגום או שהוא לא מודל ההכתבה (" + (e.getMessage() != null ? e.getMessage() : e) + ")";
+        }
+        if (err == null && dir.exists() && !dir.renameTo(old)) err = "לא הצלחתי להחליף את המודל הקודם";
+        if (err == null && !tmp.renameTo(dir)) {
+            //noinspection ResultOfMethodCallIgnored
+            old.renameTo(dir);
+            err = "לא הצלחתי לשמור את המודל";
+        }
+        ModelFiles.delete(tmp);
+        ModelFiles.delete(old);
+        return err;
+    }
+
+    /** מחיקת המודל שיובא (את הטעון בזיכרון צריך לשחרר קודם). */
+    public static void deleteImported(Context c) {
+        ModelFiles.delete(importedDir(c));
     }
 
     public boolean loaded() {
@@ -98,11 +165,15 @@ public final class Recognizer implements Speech {
         Tokens tk = null;
         String err = null;
         try {
-            try (InputStream in = app.getAssets().open("asr/tokens.txt")) {
+            // מודל שיובא מקובץ קודם לארוז (בגרסה הקלה רק הוא קיים)
+            File dir = importedDir(app);
+            boolean fromFile = ModelFiles.complete(dir);
+            try (InputStream in = fromFile ? new FileInputStream(new File(dir, ModelFiles.TOKENS))
+                    : app.getAssets().open("asr/" + ModelFiles.TOKENS)) {
                 tk = new Tokens(in);
             }
             int cpus = Runtime.getRuntime().availableProcessors();
-            z = new Zipformer((env, name, so) -> {
+            z = new Zipformer(fromFile ? files(dir) : (env, name, so) -> {
                 try (AssetFileDescriptor afd = app.getAssets().openFd("asr/" + name);
                      FileInputStream fis = new FileInputStream(afd.getFileDescriptor())) {
                     MappedByteBuffer mb = fis.getChannel().map(FileChannel.MapMode.READ_ONLY,
@@ -110,13 +181,20 @@ public final class Recognizer implements Speech {
                     return env.createSession(mb, so);
                 }
             }, Math.max(1, Math.min(4, cpus / 2)));
-            Log.i(TAG, "model loaded in " + (System.currentTimeMillis() - t0) + "ms, vocab " + z.vocabSize());
+            Log.i(TAG, "model loaded " + (fromFile ? "from file" : "from apk") + " in "
+                    + (System.currentTimeMillis() - t0) + "ms, vocab " + z.vocabSize());
         } catch (Throwable e) {
             err = String.valueOf(e.getMessage() != null ? e.getMessage() : e);
             Log.w(TAG, "model load failed", e);
         }
         List<Runnable> run;
+        Zipformer drop = null;
         synchronized (lock) {
+            if (released && z != null) {
+                drop = z;
+                z = null;
+                err = "released";
+            }
             model = z;
             tokens = tk;
             loadError = err;
@@ -124,6 +202,7 @@ public final class Recognizer implements Speech {
             run = new ArrayList<>(afterLoad);
             afterLoad.clear();
         }
+        if (drop != null) drop.close();
         for (Runnable r : run) main.post(r);
     }
 
@@ -374,6 +453,7 @@ public final class Recognizer implements Speech {
         synchronized (lock) {
             z = model;
             model = null;
+            released = true;
         }
         if (z != null) {
             new Thread(() -> {

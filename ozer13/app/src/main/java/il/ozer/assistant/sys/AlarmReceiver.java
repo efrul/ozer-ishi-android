@@ -5,8 +5,9 @@ import android.content.Context;
 import android.content.Intent;
 
 import il.ozer.assistant.core.Reminders;
+import il.ozer.assistant.core.Rules;
 
-/** שעונים: תזכורת שהגיע זמנה, נודניק, "בוצע", מצב לילה, ועצירת הצלצול של "איפה הטלפון". */
+/** שעונים: תזכורת שהגיע זמנה, כלל שההמתנה שלו נגמרה, נודניק, "בוצע", מצב לילה, ועצירת הצלצול של "איפה הטלפון". */
 public final class AlarmReceiver extends BroadcastReceiver {
     public static final String REMIND = "il.ozer.assistant.REMIND";
     public static final String SNOOZE = "il.ozer.assistant.SNOOZE";
@@ -24,6 +25,10 @@ public final class AlarmReceiver extends BroadcastReceiver {
         AndroidEnv env = new AndroidEnv(c);
         switch (a) {
             case REMIND: {
+                if (Rules.isAlarm(id)) {
+                    RuleRunner.due(c, id);
+                    break;
+                }
                 String text = Reminders.fired(env, id);
                 if (text != null) {
                     Logs.w(c, "תזכורת " + id + ": " + text);

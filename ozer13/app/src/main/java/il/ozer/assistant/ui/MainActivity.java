@@ -1,7 +1,11 @@
 package il.ozer.assistant.ui;
 
 import android.Manifest;
+import android.content.ContentResolver;
 import android.content.Intent;
+import android.database.Cursor;
+import android.net.Uri;
+import android.provider.OpenableColumns;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -15,6 +19,7 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.core.content.IntentCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -29,10 +34,16 @@ import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
 import il.ozer.assistant.R;
+import il.ozer.assistant.core.Reply;
+import il.ozer.assistant.core.Tools;
 import il.ozer.assistant.core.Txt;
 import il.ozer.assistant.sys.Entry;
 import il.ozer.assistant.sys.Prefs;
@@ -45,6 +56,8 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
     public static final String ACTION_LISTEN = "il.ozer.assistant.LISTEN";
     public static final String ACTION_ASK = "il.ozer.assistant.ASK";
     public static final String EXTRA_TEXT = "text";
+    /** לחיצה על התראה של כלל שפעל בלי מסך ({@code Notify.rule}): EXTRA_ENTRY = הכרטיס, EXTRA_TEXT = הבקשה של הכלל. */
+    public static final String ACTION_RULE = "il.ozer.assistant.RULE", EXTRA_ENTRY = "entry";
 
     private MaterialToolbar toolbar;
     private RecyclerView list;
@@ -54,6 +67,8 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
     private MenuItem speakItem;
     private int shown;
     private boolean listenOnResume;
+    private long ruleEntry;
+    private String ruleText;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
         @Override
@@ -144,9 +159,68 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         } else if (ACTION_ASK.equals(a)) {
             String t = i.getStringExtra(EXTRA_TEXT);
             if (t != null && !t.trim().isEmpty()) core.ask(t, false);
+        } else if (ACTION_RULE.equals(a)) {
+            // מתבצע ב-onResume, כשהמסך כבר רשום כמאזין
+            ruleEntry = i.getLongExtra(EXTRA_ENTRY, 0);
+            ruleText = i.getStringExtra(EXTRA_TEXT);
+        } else if (Intent.ACTION_VIEW.equals(a) || Intent.ACTION_SEND.equals(a)) {
+            // קובץ שנפתח או שותף עם העוזר: zip = מודל ההכתבה (לגרסה הקלה), אחרת כרטיסי כלים (JSON)
+            Uri u = Intent.ACTION_SEND.equals(a) ? IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri.class) : i.getData();
+            if (u != null && isZip(i.getType(), u)) importModel(u);
+            else if (u != null) importTools(u);
         }
         // לא לחזור על אותה פעולה אחרי סיבוב מסך
         i.setAction(Intent.ACTION_MAIN);
+    }
+
+    private boolean isZip(String type, Uri u) {
+        if (type == null) {
+            try {
+                type = getContentResolver().getType(u);
+            } catch (Exception ignored) {
+                // לפי הכתובת
+            }
+        }
+        if (type != null && type.contains("zip")) return true;
+        String p = u.getLastPathSegment();
+        return p != null && p.toLowerCase(Locale.ROOT).endsWith(".zip");
+    }
+
+    /** מודל ההכתבה מקובץ zip: נבדק ונטען לניסיון לפני שהוא מחליף משהו, ובסוף - כרטיס עם התוצאה. */
+    private void importModel(Uri u) {
+        core.post(new Reply(getString(R.string.model_importing)).icon("mic"));
+        core.importModel(u, err -> core.post(err == null ? new Reply(getString(R.string.model_imported)).icon("mic")
+                : Reply.fail(getString(R.string.model_import_failed, err)).icon("mic")));
+    }
+
+    /** קריאה ברקע (עד {@link Tools#MAX_CHARS} תווים), ואז המוח בודק את הכרטיסים ושואל אם להוסיף - שום דבר לא נשמר בלי אישור. */
+    private void importTools(Uri u) {
+        ContentResolver cr = getContentResolver();
+        new Thread(() -> {
+            String name = null, json = null;
+            try (Cursor c = cr.query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                if (c != null && c.moveToFirst()) name = c.getString(0);
+            } catch (Exception ignored) {
+                // אין שם - לפי הכתובת
+            }
+            try (InputStream in = cr.openInputStream(u)) {
+                if (in != null) {
+                    ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                    byte[] b = new byte[8192];
+                    int n;
+                    while ((n = in.read(b)) > 0 && buf.size() <= Tools.MAX_CHARS * 3) buf.write(b, 0, n);
+                    if (buf.size() <= Tools.MAX_CHARS * 3) json = new String(buf.toByteArray(), StandardCharsets.UTF_8);
+                }
+            } catch (Exception ignored) {
+                // json נשאר null
+            }
+            String fileName = name != null ? name : u.getLastPathSegment();
+            String text = json;
+            runOnUiThread(() -> {
+                if (text == null) core.post(Reply.fail(getString(R.string.tools_file_unreadable)));
+                else core.offerTools(fileName, text);
+            });
+        }, "tools-import").start();
     }
 
     @Override
@@ -170,7 +244,11 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         if (isFinishing()) return;
         core.preload();
         String ask = core.takeAskOnReturn();
-        if (ask != null) {
+        if (ruleText != null) {
+            String t = ruleText;
+            ruleText = null;
+            core.runWaiting(ruleEntry, t, this);
+        } else if (ask != null) {
             core.ask(ask, true);
         } else if (listenOnResume) {
             listenOnResume = false;

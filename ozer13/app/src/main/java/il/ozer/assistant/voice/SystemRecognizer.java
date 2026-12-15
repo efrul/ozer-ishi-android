@@ -1,12 +1,18 @@
 package il.ozer.assistant.voice;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.speech.RecognitionListener;
+import android.speech.RecognitionService;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 
@@ -27,6 +33,43 @@ public final class SystemRecognizer implements Speech {
         return SpeechRecognizer.isRecognitionAvailable(c);
     }
 
+    /**
+     * ספק הזיהוי שנבחר במכשיר ("קלט קולי", {@code voice_recognition_service}), כשהוא אפליקציה שהותקנה -
+     * לא של המערכת ולא העוזר עצמו (למשל ספק הכתבה עברי אופליין). אליו מתחברים ישירות: הזיהוי "על המכשיר"
+     * של אנדרואיד 12+ עוקף את הבחירה הזו. רק הספק שנבחר, ולא סתם ספק מותקן: ספק שלא נבחר לא מקבל
+     * מהמערכת גישה למיקרופון כשהוא ברקע. null - אין כזה (ואז כמו קודם: "על המכשיר", אחרת ברירת המחדל).
+     */
+    public static ComponentName provider(Context c) {
+        try {
+            String s = Settings.Secure.getString(c.getContentResolver(), "voice_recognition_service");
+            ComponentName cn = s == null || s.isEmpty() ? null : ComponentName.unflattenFromString(s);
+            if (cn == null || cn.getPackageName().equals(c.getPackageName())) return null;
+            Intent i = new Intent(RecognitionService.SERVICE_INTERFACE).setComponent(cn);
+            ResolveInfo r = c.getPackageManager().resolveService(i, 0);
+            if (r == null || r.serviceInfo == null || r.serviceInfo.applicationInfo == null) return null;
+            return (r.serviceInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0 ? null : cn;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** שם האפליקציה של הספק שנבחר (להגדרות ולהודעות), או null כשאין ספק כזה. */
+    public static String providerName(Context c) {
+        return name(c, provider(c));
+    }
+
+    private static String name(Context c, ComponentName cn) {
+        if (cn == null) return null;
+        try {
+            PackageManager pm = c.getPackageManager();
+            CharSequence l = pm.getApplicationLabel(pm.getApplicationInfo(cn.getPackageName(), 0));
+            String s = l == null ? "" : l.toString().trim();
+            return s.isEmpty() ? cn.getPackageName() : s;
+        } catch (Throwable t) {
+            return cn.getPackageName();
+        }
+    }
+
     @Override
     public boolean listening() {
         return active;
@@ -36,7 +79,17 @@ public final class SystemRecognizer implements Speech {
     public void start(Listener l, boolean beep, boolean longForm) {
         cancel();
         current = l;
-        if (Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(app)) {
+        // קודם הספק שנבחר במכשיר, כשהוא אפליקציה שהותקנה; אחרת "על המכשיר" (בלי אינטרנט), ואז ברירת המחדל
+        ComponentName chosen = provider(app);
+        if (chosen != null) {
+            try {
+                sr = SpeechRecognizer.createSpeechRecognizer(app, chosen);
+            } catch (Throwable t) {
+                sr = null;
+                chosen = null;
+            }
+        }
+        if (sr == null && Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(app)) {
             try {
                 sr = SpeechRecognizer.createOnDeviceSpeechRecognizer(app);
             } catch (Throwable t) {
@@ -44,6 +97,7 @@ public final class SystemRecognizer implements Speech {
             }
         }
         if (sr == null) sr = SpeechRecognizer.createSpeechRecognizer(app);
+        final String who = name(app, chosen);   // בהודעות שגיאה: מי לא הצליח
         final SpeechRecognizer mine = sr;
         sr.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle params) {
@@ -75,7 +129,12 @@ public final class SystemRecognizer implements Speech {
                 if (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
                     l.onFinal("");
                 } else {
-                    l.onError(message(error));
+                    String m = message(error, who);
+                    // בגרסה הקלה, בלי מודל: ההכתבה במכשיר היא הפתרון לרוב השגיאות (אין רשת, אין עברית, אין מנוע).
+                    // לא כשההקשבה דרך ספק שהותקן - הוא כבר אמור לעבוד בלי אינטרנט, והתיקון אצלו
+                    if (who == null && error != SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS && !Recognizer.available(app))
+                        m += " · להכתבה בלי אינטרנט: הגדרות ← מודל ההכתבה";   // הודעה קצרה: עד שתי שורות
+                    l.onError(m);
                 }
                 l.onState(State.IDLE);
                 destroy();
@@ -124,17 +183,20 @@ public final class SystemRecognizer implements Speech {
         return r == null || r.isEmpty() ? "" : r.get(0);
     }
 
-    private static String message(int error) {
+    /** הודעת שגיאה; who = שם הספק שהותקן (ההודעה מתחילה בו), או null לזיהוי של המערכת. */
+    private static String message(int error, String who) {
+        String m;
         switch (error) {
-            case SpeechRecognizer.ERROR_AUDIO: return "בעיה בהקלטה";
-            case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS: return "אין הרשאה למיקרופון";
+            case SpeechRecognizer.ERROR_AUDIO: m = "בעיה בהקלטה"; break;
+            case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS: m = "אין הרשאה למיקרופון"; break;
             case SpeechRecognizer.ERROR_NETWORK:
-            case SpeechRecognizer.ERROR_NETWORK_TIMEOUT: return "זיהוי הדיבור של המערכת צריך אינטרנט";
-            case SpeechRecognizer.ERROR_RECOGNIZER_BUSY: return "זיהוי הדיבור תפוס, נסו שוב";
+            case SpeechRecognizer.ERROR_NETWORK_TIMEOUT: m = who == null ? "זיהוי הדיבור של המערכת צריך אינטרנט" : "צריך אינטרנט"; break;
+            case SpeechRecognizer.ERROR_RECOGNIZER_BUSY: m = "זיהוי הדיבור תפוס, נסו שוב"; break;
             case 12: /* ERROR_LANGUAGE_NOT_SUPPORTED */
-            case 13: /* ERROR_LANGUAGE_UNAVAILABLE */ return "אין זיהוי דיבור בעברית במנוע של המערכת";
-            default: return "שגיאה בזיהוי הדיבור (" + error + ")";
+            case 13: /* ERROR_LANGUAGE_UNAVAILABLE */ m = who == null ? "אין זיהוי דיבור בעברית במנוע של המערכת" : "אין זיהוי דיבור בעברית"; break;
+            default: m = "שגיאה בזיהוי הדיבור (" + error + ")";
         }
+        return who == null ? m : who + ": " + m;
     }
 
     @Override

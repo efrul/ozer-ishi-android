@@ -1,0 +1,122 @@
+# Hand-written OUT_OF_SCOPE sentences: chit-chat, unsupported actions, transit-adjacent requests the
+# Moovidos API cannot serve, near-misses of supported intents, dialogue fragments, nonsense.
+OUT_OF_SCOPE | שלום
+OUT_OF_SCOPE | היי
+OUT_OF_SCOPE | מה נשמע
+OUT_OF_SCOPE | מה קורה איתך
+OUT_OF_SCOPE | ערב טוב
+OUT_OF_SCOPE | לילה טוב
+OUT_OF_SCOPE | שבת שלום
+OUT_OF_SCOPE | תודה
+OUT_OF_SCOPE | יישר כח
+OUT_OF_SCOPE | כל הכבוד לך
+OUT_OF_SCOPE | אתה חמוד
+OUT_OF_SCOPE | אני עצוב היום
+OUT_OF_SCOPE | אני רעב
+OUT_OF_SCOPE | משעמם לי
+OUT_OF_SCOPE | ספר לי סיפור
+OUT_OF_SCOPE | תשיר לי שיר
+OUT_OF_SCOPE | מי בנה אותך
+OUT_OF_SCOPE | מה השם שלך
+OUT_OF_SCOPE | בן כמה אתה
+OUT_OF_SCOPE | אתה חכם
+OUT_OF_SCOPE | איפה אתה גר
+OUT_OF_SCOPE | תספר לי משהו מעניין
+OUT_OF_SCOPE | מה אתה אוהב לאכול
+OUT_OF_SCOPE | תשמיע מוזיקה
+OUT_OF_SCOPE | תנגן לי שיר של מרדכי בן דוד
+OUT_OF_SCOPE | תזמין לי פיצה
+OUT_OF_SCOPE | תזמין מונית לתחנה
+OUT_OF_SCOPE | תקנה לי כרטיס לאוטובוס לתל אביב
+OUT_OF_SCOPE | תטען לי את הרב קו
+OUT_OF_SCOPE | כמה כסף נשאר לי ברב קו
+OUT_OF_SCOPE | כמה עולה נסיעה לבני ברק
+OUT_OF_SCOPE | מה המחיר של חופשי חודשי
+OUT_OF_SCOPE | תגיש תלונה על הנהג
+OUT_OF_SCOPE | הנהג היה גס רוח
+OUT_OF_SCOPE | איבדתי תיק באוטובוס
+OUT_OF_SCOPE | שכחתי את הטלפון באוטובוס מה עושים
+OUT_OF_SCOPE | התחנה פה מלוכלכת
+OUT_OF_SCOPE | יש עבודות בכביש
+OUT_OF_SCOPE | האוטובוס היה צפוף
+OUT_OF_SCOPE | למה האוטובוסים תמיד מאחרים
+OUT_OF_SCOPE | הנהג לא פתח את הדלת האחורית
+OUT_OF_SCOPE | איפה קונים רב קו
+OUT_OF_SCOPE | יש הנחה לסטודנטים באוטובוס
+OUT_OF_SCOPE | תצלם תמונה
+OUT_OF_SCOPE | תעשה סלפי
+OUT_OF_SCOPE | תקליט את השיחה
+OUT_OF_SCOPE | תמחק את ההודעות
+OUT_OF_SCOPE | תקרא לי את ההודעות שלי
+OUT_OF_SCOPE | מי שלח לי הודעה
+OUT_OF_SCOPE | תפעיל מצב טיסה
+OUT_OF_SCOPE | תכבה את מצב טיסה
+OUT_OF_SCOPE | תפעיל נתונים סלולריים
+OUT_OF_SCOPE | תכבה את הנתונים
+OUT_OF_SCOPE | תדליק נקודה חמה
+OUT_OF_SCOPE | תעלה את הבהירות
+OUT_OF_SCOPE | תוריד את הבהירות של המסך
+OUT_OF_SCOPE | תנעל את המסך
+OUT_OF_SCOPE | תכבה את הטלפון
+OUT_OF_SCOPE | תפעיל מחדש את הטלפון
+OUT_OF_SCOPE | תתקין לי אפליקציה חדשה
+OUT_OF_SCOPE | תעדכן את הטלפון
+OUT_OF_SCOPE | תנקה את הזיכרון
+OUT_OF_SCOPE | תפעיל חיסכון בסוללה
+OUT_OF_SCOPE | תשנה את הרקע
+OUT_OF_SCOPE | תגדיל את הכתב
+OUT_OF_SCOPE | תתרגם את המשפט הזה
+OUT_OF_SCOPE | כמה זה עשרים ועוד שלושים
+OUT_OF_SCOPE | תחשב לי עשרה אחוז ממאתיים
+OUT_OF_SCOPE | מה שער הדולר
+OUT_OF_SCOPE | מה מחיר הזהב היום
+OUT_OF_SCOPE | תקריא לי ספר
+OUT_OF_SCOPE | תעביר את השיחה לרמקול
+OUT_OF_SCOPE | תחסום את המספר הזה
+OUT_OF_SCOPE | תוסיף איש קשר חדש
+OUT_OF_SCOPE | תשמור את המספר הזה
+OUT_OF_SCOPE | אה
+OUT_OF_SCOPE | אממ
+OUT_OF_SCOPE | רגע
+OUT_OF_SCOPE | כן
+OUT_OF_SCOPE | לא
+OUT_OF_SCOPE | אוקיי
+OUT_OF_SCOPE | טוב
+OUT_OF_SCOPE | בסדר
+OUT_OF_SCOPE | אולי
+OUT_OF_SCOPE | אני לא יודע
+OUT_OF_SCOPE | מה
+OUT_OF_SCOPE | סליחה
+OUT_OF_SCOPE | עזוב
+OUT_OF_SCOPE | בטל
+OUT_OF_SCOPE | שכח מזה
+OUT_OF_SCOPE | תפסיק
+OUT_OF_SCOPE | די
+OUT_OF_SCOPE | חכה
+OUT_OF_SCOPE | בלה בלה בלה
+OUT_OF_SCOPE | הכלב של השכן נובח
+OUT_OF_SCOPE | היום הלכתי לשוק
+OUT_OF_SCOPE | אני אוכל תפוח
+OUT_OF_SCOPE | השמיים כחולים
+OUT_OF_SCOPE | מה אתה יכול לעשות
+OUT_OF_SCOPE | עזרה
+OUT_OF_SCOPE | איך משתמשים בך
+OUT_OF_SCOPE | תסביר לי איך זה עובד
+OUT_OF_SCOPE | אתה מבין עברית
+OUT_OF_SCOPE | דבר איתי
+OUT_OF_SCOPE | תגיד משהו
+OUT_OF_SCOPE | אני הולך לישון
+OUT_OF_SCOPE | נסעתי היום באוטובוס
+OUT_OF_SCOPE | אני אוהב לנסוע ברכבת
+OUT_OF_SCOPE | הקו הזה תמיד מלא
+OUT_OF_SCOPE | איזה אוטובוס יפה
+OUT_OF_SCOPE | תתלונן למשרד התחבורה
+OUT_OF_SCOPE | תדווח על אוטובוס שלא עצר
+OUT_OF_SCOPE | כמה עולה מונית לשדה התעופה
+OUT_OF_SCOPE | תזמין לי טיסה
+OUT_OF_SCOPE | תשלם חשבון חשמל
+OUT_OF_SCOPE | תעביר כסף לאמא
+OUT_OF_SCOPE | כמה כסף יש לי בבנק
+OUT_OF_SCOPE | תקנה חלב בסופר
+OUT_OF_SCOPE | תבשל לי ארוחת ערב
+OUT_OF_SCOPE | תשטוף כלים

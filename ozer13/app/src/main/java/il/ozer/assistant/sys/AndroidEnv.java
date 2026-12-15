@@ -57,6 +57,7 @@ import java.util.Map;
 
 import il.ozer.assistant.core.Env;
 import il.ozer.assistant.core.NavApps;
+import il.ozer.assistant.core.Tools;
 
 /** המימוש של {@link Env} באנדרואיד: כל מה שהבינה צריכה מהטלפון. רץ בתהליכון של הבינה (לא בתהליכון הראשי). */
 public final class AndroidEnv implements Env {
@@ -513,7 +514,7 @@ public final class AndroidEnv implements Env {
             }
         } catch (Throwable ignored) {
         }
-        for (String pkg : new String[]{NavApps.MOOVIT, NavApps.WAZE, NavApps.GOOGLE}) {
+        for (String pkg : new String[]{NavApps.MOOVIT, NavApps.MOOVIDOS, NavApps.WAZE, NavApps.GOOGLE}) {
             if (out.containsKey(pkg)) continue;
             try {
                 if (pm.getLaunchIntentForPackage(pkg) != null) {
@@ -698,6 +699,58 @@ public final class AndroidEnv implements Env {
     @Override
     public String sendMacro(String name, String text, String replyId) {
         return Macro.send(c, name, text, replyId);
+    }
+
+    /** אפליקציה שמפרסמת כרטיסי כלים: receiver עם הפעולה הזו ו-meta-data בשם {@link #TOOLS_META} -> @raw/קובץ JSON. */
+    public static final String TOOLS_ACTION = "il.ozer.assistant.TOOLS", TOOLS_META = "il.ozer.assistant.tools";
+    private static final Object toolsLock = new Object();
+    private static List<String[]> toolsCache;
+    private static long toolsAt;
+
+    @Override
+    public List<String[]> appTools() {
+        synchronized (toolsLock) {
+            long now = SystemClock.elapsedRealtime();
+            if (toolsCache != null && now - toolsAt < 30000) return toolsCache;
+            List<String[]> out = new ArrayList<>();
+            PackageManager pm = c.getPackageManager();
+            List<ResolveInfo> found;
+            try {
+                found = pm.queryBroadcastReceivers(new Intent(TOOLS_ACTION), PackageManager.GET_META_DATA);
+            } catch (RuntimeException e) {
+                found = new ArrayList<>();
+            }
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            for (ResolveInfo ri : found) {
+                android.content.pm.ActivityInfo ai = ri.activityInfo;
+                if (ai == null || ai.metaData == null || ai.packageName.equals(c.getPackageName()) || !seen.add(ai.packageName)) continue;
+                int res = ai.metaData.getInt(TOOLS_META, 0);
+                if (res == 0) continue;
+                try (java.io.InputStream in = pm.getResourcesForApplication(ai.applicationInfo).openRawResource(res)) {
+                    java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream();
+                    byte[] b = new byte[8192];
+                    int n;
+                    while ((n = in.read(b)) > 0 && buf.size() <= Tools.MAX_CHARS * 3) buf.write(b, 0, n);
+                    String label = String.valueOf(ai.applicationInfo.loadLabel(pm));
+                    out.add(new String[]{ai.packageName, label, new String(buf.toByteArray(), StandardCharsets.UTF_8)});
+                } catch (Exception e) {
+                    log("כלים מ-" + ai.packageName + ": " + e);
+                }
+            }
+            toolsCache = out;
+            toolsAt = now;
+            return out;
+        }
+    }
+
+    @Override
+    public boolean moovidosApp() {
+        return MoovidosBridge.available(c);
+    }
+
+    @Override
+    public String moovidos(String query) {
+        return MoovidosBridge.query(c, query);
     }
 
     boolean installed(String pkg) {

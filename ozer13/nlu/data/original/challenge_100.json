@@ -1,0 +1,402 @@
+[
+  {
+    "text": "מתי אמור לעבור פה האוטובוס הבא",
+    "label": "GET_DEPARTURES"
+  },
+  {
+    "text": "תבדוק לי עוד כמה זמן מגיע הקו לתחנה",
+    "label": "GET_DEPARTURES"
+  },
+  {
+    "text": "יש משהו שיוצא מהתחנה בדקות הקרובות",
+    "label": "GET_DEPARTURES"
+  },
+  {
+    "text": "מתי האוטובוס אמור להיות בסילבר",
+    "label": "GET_DEPARTURES"
+  },
+  {
+    "text": "כמה זמן נשאר עד שהקו מגיע",
+    "label": "GET_DEPARTURES"
+  },
+  {
+    "text": "תכנן לי נסיעה מכאן לבית החולים",
+    "label": "FIND_ROUTE"
+  },
+  {
+    "text": "מה הדרך בתחבורה ציבורית עד שוק מחנה יהודה",
+    "label": "FIND_ROUTE"
+  },
+  {
+    "text": "אני צריך להגיע ממרכז העיר לגילה",
+    "label": "FIND_ROUTE"
+  },
+  {
+    "text": "תמצא איך נוסעים מהתחנה לכותל",
+    "label": "FIND_ROUTE"
+  },
+  {
+    "text": "איך אפשר להגיע באוטובוסים לנתניה",
+    "label": "FIND_ROUTE"
+  },
+  {
+    "text": "תראה לי איפה אפשר לעלות באזור הזה",
+    "label": "NEARBY_STOPS"
+  },
+  {
+    "text": "אילו תחנות נמצאות במרחק הליכה ממני",
+    "label": "NEARBY_STOPS"
+  },
+  {
+    "text": "תציג את התחנות שסביב המיקום שלי",
+    "label": "NEARBY_STOPS"
+  },
+  {
+    "text": "איפה יש תחנה לא רחוק מכאן",
+    "label": "NEARBY_STOPS"
+  },
+  {
+    "text": "חפש נקודות איסוף של אוטובוסים בסביבה",
+    "label": "NEARBY_STOPS"
+  },
+  {
+    "text": "חפש במאגר את תחנת ממילא",
+    "label": "SEARCH_STOP"
+  },
+  {
+    "text": "תאתר לי את תחנת האוטובוס ליד העירייה",
+    "label": "SEARCH_STOP"
+  },
+  {
+    "text": "אני צריך את המיקום של תחנת הר הרצל",
+    "label": "SEARCH_STOP"
+  },
+  {
+    "text": "תמצא את התחנה שנקראת שער יפו",
+    "label": "SEARCH_STOP"
+  },
+  {
+    "text": "איפה על המפה מופיעה תחנת סילבר",
+    "label": "SEARCH_STOP"
+  },
+  {
+    "text": "תן לי פרטים על המסלול של שבעים ואחת",
+    "label": "LINE_INFO"
+  },
+  {
+    "text": "באילו תחנות קו 18 עוצר",
+    "label": "LINE_INFO"
+  },
+  {
+    "text": "מה הכיוון של הקו הזה",
+    "label": "LINE_INFO"
+  },
+  {
+    "text": "תראה את כל התחנות שבהן עובר קו 5",
+    "label": "LINE_INFO"
+  },
+  {
+    "text": "מה התחנה הסופית של האוטובוס הזה",
+    "label": "LINE_INFO"
+  },
+  {
+    "text": "תעביר אותי לפרטי התחנה במובידוס",
+    "label": "OPEN_TRANSIT_SCREEN"
+  },
+  {
+    "text": "תציג את קו 18 בתוך האפליקציה",
+    "label": "OPEN_TRANSIT_SCREEN"
+  },
+  {
+    "text": "תפתח את עמוד התחנה",
+    "label": "OPEN_TRANSIT_SCREEN"
+  },
+  {
+    "text": "קח אותי למסך התחבורה הציבורית",
+    "label": "OPEN_TRANSIT_SCREEN"
+  },
+  {
+    "text": "תראה את פרטי הקו באפליקציית מובידוס",
+    "label": "OPEN_TRANSIT_SCREEN"
+  },
+  {
+    "text": "תעלה לי את וואטסאפ",
+    "label": "OPEN_APP"
+  },
+  {
+    "text": "תפעיל את אפליקציית המצלמה",
+    "label": "OPEN_APP"
+  },
+  {
+    "text": "אני רוצה לעבור לגוגל מפות",
+    "label": "OPEN_APP"
+  },
+  {
+    "text": "תפתח את היומן בטלפון",
+    "label": "OPEN_APP"
+  },
+  {
+    "text": "תעביר אותי למסך הבית של האפליקציה",
+    "label": "OPEN_APP"
+  },
+  {
+    "text": "חייג לאמא שלי",
+    "label": "MAKE_CALL"
+  },
+  {
+    "text": "תרים שיחה לארי",
+    "label": "MAKE_CALL"
+  },
+  {
+    "text": "אני רוצה לדבר בטלפון עם דני",
+    "label": "MAKE_CALL"
+  },
+  {
+    "text": "תתקשר למספר של הבית",
+    "label": "MAKE_CALL"
+  },
+  {
+    "text": "תחבר אותי לאיש קשר בשם יוסי",
+    "label": "MAKE_CALL"
+  },
+  {
+    "text": "תכתוב לאמא שאני בדרך",
+    "label": "SEND_SMS"
+  },
+  {
+    "text": "שלח לארי הודעה שאגיע מאוחר",
+    "label": "SEND_SMS"
+  },
+  {
+    "text": "תסמס לדני שאני מחכה למטה",
+    "label": "SEND_SMS"
+  },
+  {
+    "text": "תודיע לאשתי שאספתי את הילד",
+    "label": "SEND_SMS"
+  },
+  {
+    "text": "שלח הודעת טקסט למספר הזה",
+    "label": "SEND_SMS"
+  },
+  {
+    "text": "תעיר אותי מחר בשש",
+    "label": "SET_ALARM"
+  },
+  {
+    "text": "כוון שעון לבוקר בשבע ורבע",
+    "label": "SET_ALARM"
+  },
+  {
+    "text": "אני צריך לקום בשעה חמש וחצי",
+    "label": "SET_ALARM"
+  },
+  {
+    "text": "שים התראה לשעה 06:30",
+    "label": "SET_ALARM"
+  },
+  {
+    "text": "תגדיר השכמה ליום ראשון",
+    "label": "SET_ALARM"
+  },
+  {
+    "text": "תזכיר לי בערב להתקשר לאמא",
+    "label": "SET_REMINDER"
+  },
+  {
+    "text": "אל תשכח להזכיר לי לקנות לחם",
+    "label": "SET_REMINDER"
+  },
+  {
+    "text": "שים לי תזכורת לפגישה מחר",
+    "label": "SET_REMINDER"
+  },
+  {
+    "text": "תזכיר לי לקחת תרופה בשמונה",
+    "label": "SET_REMINDER"
+  },
+  {
+    "text": "אני רוצה לזכור להביא מחר מסמכים",
+    "label": "SET_REMINDER"
+  },
+  {
+    "text": "תפעיל ספירה לאחור של חמש דקות",
+    "label": "SET_TIMER"
+  },
+  {
+    "text": "שים טיימר לעשרים שניות",
+    "label": "SET_TIMER"
+  },
+  {
+    "text": "תמדוד לי רבע שעה",
+    "label": "SET_TIMER"
+  },
+  {
+    "text": "תתחיל שעון עצר לעשר דקות",
+    "label": "SET_TIMER"
+  },
+  {
+    "text": "אני צריך טיימר לבישול",
+    "label": "SET_TIMER"
+  },
+  {
+    "text": "איזה יום היום בשבוע",
+    "label": "GET_TIME_DATE"
+  },
+  {
+    "text": "מה התאריך העברי היום",
+    "label": "GET_TIME_DATE"
+  },
+  {
+    "text": "תגיד לי מה השעה עכשיו",
+    "label": "GET_TIME_DATE"
+  },
+  {
+    "text": "מתי יוצאת שבת היום",
+    "label": "GET_TIME_DATE"
+  },
+  {
+    "text": "באיזה תאריך אנחנו",
+    "label": "GET_TIME_DATE"
+  },
+  {
+    "text": "תכבה את הרשת האלחוטית",
+    "label": "TOGGLE_WIFI"
+  },
+  {
+    "text": "אפשר להפעיל Wi-Fi",
+    "label": "TOGGLE_WIFI"
+  },
+  {
+    "text": "תנתק אותי מהאינטרנט האלחוטי",
+    "label": "TOGGLE_WIFI"
+  },
+  {
+    "text": "תדליק וויי פיי בטלפון",
+    "label": "TOGGLE_WIFI"
+  },
+  {
+    "text": "תכבה את הווי פיי",
+    "label": "TOGGLE_WIFI"
+  },
+  {
+    "text": "תנתק את הבלוטות",
+    "label": "TOGGLE_BLUETOOTH"
+  },
+  {
+    "text": "תפעיל חיבור לרמקול אלחוטי",
+    "label": "TOGGLE_BLUETOOTH"
+  },
+  {
+    "text": "אפשר לכבות Bluetooth",
+    "label": "TOGGLE_BLUETOOTH"
+  },
+  {
+    "text": "תחבר את הטלפון לאוזניות בבלוטוס",
+    "label": "TOGGLE_BLUETOOTH"
+  },
+  {
+    "text": "תדליק את תקשורת הבלוטות",
+    "label": "TOGGLE_BLUETOOTH"
+  },
+  {
+    "text": "תנמיך את הצליל",
+    "label": "SET_VOLUME"
+  },
+  {
+    "text": "תגביר את השמע בטלפון",
+    "label": "SET_VOLUME"
+  },
+  {
+    "text": "שים את הטלפון על שקט",
+    "label": "SET_VOLUME"
+  },
+  {
+    "text": "תעשה שהמוזיקה תהיה חלשה יותר",
+    "label": "SET_VOLUME"
+  },
+  {
+    "text": "תעלה את עוצמת הצלצול",
+    "label": "SET_VOLUME"
+  },
+  {
+    "text": "תדליק את האור של המכשיר",
+    "label": "FLASHLIGHT"
+  },
+  {
+    "text": "אני לא רואה בחושך, תפעיל פנס",
+    "label": "FLASHLIGHT"
+  },
+  {
+    "text": "תכבה את התאורה מאחורה",
+    "label": "FLASHLIGHT"
+  },
+  {
+    "text": "תאיר לי את החדר עם הטלפון",
+    "label": "FLASHLIGHT"
+  },
+  {
+    "text": "תפעיל את המבזק",
+    "label": "FLASHLIGHT"
+  },
+  {
+    "text": "כמה אחוז נשאר בסוללה",
+    "label": "BATTERY_STATUS"
+  },
+  {
+    "text": "הטלפון עומד להיכבות?",
+    "label": "BATTERY_STATUS"
+  },
+  {
+    "text": "בדוק לי את מצב הטעינה",
+    "label": "BATTERY_STATUS"
+  },
+  {
+    "text": "כמה חשמל נשאר במכשיר",
+    "label": "BATTERY_STATUS"
+  },
+  {
+    "text": "האם צריך לחבר למטען",
+    "label": "BATTERY_STATUS"
+  },
+  {
+    "text": "הולך להיות קר הערב?",
+    "label": "WEATHER_QUERY"
+  },
+  {
+    "text": "תן תחזית למחר בבוקר",
+    "label": "WEATHER_QUERY"
+  },
+  {
+    "text": "יש סיכוי לגשם היום",
+    "label": "WEATHER_QUERY"
+  },
+  {
+    "text": "כמה מעלות יהיו באשקלון",
+    "label": "WEATHER_QUERY"
+  },
+  {
+    "text": "מה מזג האוויר בסוף השבוע",
+    "label": "WEATHER_QUERY"
+  },
+  {
+    "text": "תחפש באינטרנט מי כתב את הספר הזה",
+    "label": "WEB_SEARCH"
+  },
+  {
+    "text": "תמצא לי מידע על שעות פתיחה של מוזיאון",
+    "label": "WEB_SEARCH"
+  },
+  {
+    "text": "חפש ברשת את האתר הרשמי",
+    "label": "WEB_SEARCH"
+  },
+  {
+    "text": "תבדוק בגוגל מה פירוש המילה הזאת",
+    "label": "WEB_SEARCH"
+  },
+  {
+    "text": "תמצא כתבות על הנושא הזה",
+    "label": "WEB_SEARCH"
+  }
+]

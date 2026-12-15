@@ -68,6 +68,8 @@ public final class Action {
     public static final String SCREEN = "screen";
     /** פתיחת מסך הוספת וידג׳ט/אריח וכו'. arg = tile / widget. */
     public static final String PIN = "pin";
+    /** arg = Intent.toUri עם חבילה (package= או component=) - שליחה כ-broadcast (כרטיסי כלים). */
+    public static final String BROADCAST = "broadcast";
     /** arg = "תיקייה/שם קובץ|טקסט" - שמירה בתיקיית המסמכים (Documents/עוזר). */
     public static final String SAVE = "save";
 

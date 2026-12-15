@@ -17,6 +17,8 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 import il.ozer.assistant.BuildConfig;
 
@@ -73,8 +75,26 @@ public final class Updater {
         return false;
     }
 
-    /** הגרסה החדשה ביותר שפורסמה, אם היא חדשה מהמותקנת; null אם אין. זורק שגיאה אם אין רשת. */
-    public static Release check() throws IOException {
+    /**
+     * איזה APK מתוך הקבצים של גרסה: באותו סוג כמו המותקן - הקל (שם שנגמר ב-"-lite.apk", בלי מודל ההכתבה)
+     * כשהמודל לא ארוז באפליקציה, אחרת המלא. גרסה עם APK אחד (עד v1.0) - אותו APK. -1 = אין APK.
+     */
+    static int pickApk(List<String> names, boolean lite) {
+        int any = -1;
+        for (int i = 0; i < names.size(); i++) {
+            String n = names.get(i);
+            if (!n.endsWith(".apk")) continue;
+            if (n.endsWith("-lite.apk") == lite) return i;
+            if (any < 0) any = i;
+        }
+        return any;
+    }
+
+    /**
+     * הגרסה החדשה ביותר שפורסמה, אם היא חדשה מהמותקנת; null אם אין. זורק שגיאה אם אין רשת.
+     * lite = המודל לא ארוז באפליקציה (הגרסה הקלה) - ואז גם העדכון הוא הגרסה הקלה.
+     */
+    public static Release check(boolean lite) throws IOException {
         HttpURLConnection h = open("https://api.github.com/repos/" + BuildConfig.UPDATE_REPO + "/releases?per_page=40");
         try {
             if (h.getResponseCode() != 200) throw new IOException("HTTP " + h.getResponseCode());
@@ -88,18 +108,18 @@ public final class Updater {
                 if (best != null && !newer(ver, best.version)) continue;
                 JSONArray assets = o.optJSONArray("assets");
                 if (assets == null) continue;
-                for (int k = 0; k < assets.length(); k++) {
-                    JSONObject as = assets.getJSONObject(k);
-                    if (!as.optString("name").endsWith(".apk")) continue;
-                    Release r = new Release();
-                    r.tag = tag;
-                    r.version = ver;
-                    r.apk = as.optString("browser_download_url");
-                    r.size = as.optLong("size");
-                    r.notes = o.optString("body");
-                    best = r;
-                    break;
-                }
+                List<String> names = new ArrayList<>();
+                for (int k = 0; k < assets.length(); k++) names.add(assets.getJSONObject(k).optString("name"));
+                int k = pickApk(names, lite);
+                if (k < 0) continue;
+                JSONObject as = assets.getJSONObject(k);
+                Release r = new Release();
+                r.tag = tag;
+                r.version = ver;
+                r.apk = as.optString("browser_download_url");
+                r.size = as.optLong("size");
+                r.notes = o.optString("body");
+                best = r;
             }
             return best != null && newer(best.version, BuildConfig.VERSION_NAME) ? best : null;
         } catch (org.json.JSONException e) {

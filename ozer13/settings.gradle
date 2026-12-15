@@ -1,7 +1,10 @@
 // עוזר - עוזר קולי בעברית לאנדרואיד 13. פרויקט ה-Gradle היחיד במאגר (עד 9.12.2026 לצד "עוזר אישי", האפליקציה הישנה שבשורש)
+// קודם המראה של Google ל-Maven Central (אותם קבצים): Maven Central מחזיר ב-CI לפעמים 429 (יותר מדי בקשות),
+// וריצה ב-main לא משחזרת את ה-cache של הענפים. Maven Central נשאר אחריה כגיבוי
 pluginManagement {
     repositories {
         google()
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
         gradlePluginPortal()
     }
@@ -10,6 +13,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
 }

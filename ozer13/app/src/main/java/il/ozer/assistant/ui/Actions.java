@@ -96,6 +96,9 @@ final class Actions {
                 case Action.VIEW:
                     view(act, arg);
                     return;
+                case Action.BROADCAST:
+                    broadcast(act, arg);
+                    return;
                 case Action.ALARM:
                     alarm(act, arg);
                     return;
@@ -294,6 +297,21 @@ final class Actions {
         start(act, i, true);
     }
 
+    /** broadcast מכרטיס כלי: רק לחבילה מסוימת, בלי הרשאות לקבצים (כמו {@link #intent}). */
+    private static void broadcast(BaseActivity act, String uri) throws Exception {
+        Intent i = Intent.parseUri(uri, Intent.URI_INTENT_SCHEME);
+        i.setSelector(null);
+        i.setClipData(null);
+        i.setFlags(i.getFlags() & ~(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION));
+        if (i.getPackage() == null && i.getComponent() == null) {
+            act.notice(R.string.no_app_for_action);
+            return;
+        }
+        i.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
+        act.sendBroadcast(i);
+    }
+
     private static void view(BaseActivity act, String arg) {
         Uri u = arg.startsWith("/") ? FileProvider.getUriForFile(act, act.getPackageName() + ".files", new File(arg)) : Uri.parse(arg);
         Intent i = new Intent(Intent.ACTION_VIEW);
@@ -454,6 +472,12 @@ final class Actions {
             boolean coords = dest.matches(COORDS);
             return viewUri(coords ? "https://waze.com/ul?ll=" + dest.replace(" ", "") + "&navigate=yes"
                     : "https://waze.com/ul?q=" + q + "&navigate=yes").setPackage(pkg);
+        }
+        if (NavApps.MOOVIDOS.equals(pkg)) {
+            // moovidos://route (INTENT_API.md של מובידוס, §2): מוצא ויעד - "lat,lon" או טקסט; בלי from - מהמיקום הנוכחי
+            String to = d.length == 2 ? d[0] + "," + d[1] : dest;
+            String fr = from.isEmpty() ? "" : "from=" + Uri.encode(o.length == 2 ? o[0] + "," + o[1] : from) + "&";
+            return viewUri("moovidos://route?" + fr + "to=" + Uri.encode(to)).setPackage(pkg);
         }
         if (NavApps.MOOVIT.equals(pkg)) {
             // https://moovit.com/developers/deeplinking/ - בלי קואורדינטות נפתחת המפה במיקום הנוכחי
