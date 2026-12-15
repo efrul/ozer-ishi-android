@@ -1,0 +1,121 @@
+diff --git a/ozer13/app/src/main/java/il/ozer/assistant/core/NluFallback.kt b/ozer13/app/src/main/java/il/ozer/assistant/core/NluFallback.kt
+index 3bbf1fd..209bd19 100644
+--- a/ozer13/app/src/main/java/il/ozer/assistant/core/NluFallback.kt
++++ b/ozer13/app/src/main/java/il/ozer/assistant/core/NluFallback.kt
+@@ -23,7 +23,7 @@ class NluFallback internal constructor(private val b: Brain) {
+     /** בקשה שהמסווג בטוח בה, בניסוח שהכללים מכירים - או null. */
+     fun handle(raw: String, t: String): Reply? {
+         offered = null
+-        if (depth > 0 || t.isBlank()) return null
++        if (depth > 0 || t.isBlank() || System.getProperty("nlu.off") != null) return null  // MEASUREMENT ONLY, not committed
+         val p = Nlu.parse(t, today())
+         if (p.intent == "OUT_OF_SCOPE" || p.intent in Nlu.TRANSIT || p.confidence < Nlu.executeAt) return null
+         when (p.intent) {
+@@ -77,7 +77,7 @@ class NluFallback internal constructor(private val b: Brain) {
+     /** עד שתי הצעות ל"לא הבנתי": הניסוח המובן של הכוונות הסבירות (גם מתחת לסף הביצוע). */
+     fun suggestions(t: String): MutableList<String> {
+         val out = ArrayList<String>()
+-        if (depth > 0 || t.isBlank()) return out
++        if (depth > 0 || t.isBlank() || System.getProperty("nlu.off") != null) return out  // MEASUREMENT ONLY
+         val pred = Nlu.classify(t)
+         for ((intent, prob) in pred.top(3)) {
+             if (prob < Nlu.askAt || intent == "OUT_OF_SCOPE" || intent in Nlu.TRANSIT) continue
+diff --git a/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt b/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
+index e65f67c..2b55f44 100644
+--- a/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
++++ b/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
+@@ -26,20 +26,52 @@ object Nlu {
+     private val extractor = SlotExtractor()
+ 
+     /** סף לביצוע בלי לשאול (נקבע באימון: דיוק 97% ומעלה בתחזיות out-of-fold). */
+-    val executeAt: Double get() = model.header.optJSONObject("thresholds")?.optDouble("execute", 0.56) ?: 0.56
++    val executeAt: Double get() = System.getProperty("nlu.execute")?.toDoubleOrNull()
++        ?: model.header.optJSONObject("thresholds")?.optDouble("execute", 0.56) ?: 0.56
+ 
+     /** מתחת לזה - לא להציע בכלל. */
+     val askAt: Double get() = model.header.optJSONObject("thresholds")?.optDouble("ask", 0.2) ?: 0.2
+ 
+-    fun classify(text: String): Prediction = model.predict(text)
++    fun classify(text: String): Prediction = predict(text)
+ 
+     fun slots(text: String, intent: String, today: LocalDate): SlotResult = extractor.extract(text, intent, today)
+ 
+     /** סיווג וחילוץ משבצות לכוונה המובילה. */
+     fun parse(text: String, today: LocalDate): Parse {
+-        val p = model.predict(text)
++        val p = predict(text)
+         return Parse(text, p, extractor.extract(text, p.intent, today))
+     }
++
++    // ---- מדידה בלבד (hook_nlu.py, מקומי) ----
++    private val overrideFile: String? = System.getProperty("nlu.override")?.takeIf { it.isNotEmpty() }
++    private val missFile: String? = System.getProperty("nlu.misses")?.takeIf { it.isNotEmpty() }
++    private val override: Map<String, DoubleArray> by lazy {
++        val m = HashMap<String, DoubleArray>()
++        overrideFile?.let { f ->
++            java.io.File(f).takeIf { it.exists() }?.forEachLine(Charsets.UTF_8) { line ->
++                val parts = line.split('\t')
++                if (parts.size > 1) m[parts[0]] = DoubleArray(parts.size - 1) { parts[it + 1].toDouble() }
++            }
++        }
++        m
++    }
++    private val missed = HashSet<String>()
++
++    private fun predict(text: String): Prediction {
++        val base = model.predict(text)
++        if (overrideFile == null && missFile == null) return base
++        // MEASUREMENT ONLY: -Dnlu.after=<t>: the classifier first; the other model only where the classifier would not act, above t
++        val afterAt = System.getProperty("nlu.after")?.toDoubleOrNull()
++        if (afterAt != null && base.intent != "OUT_OF_SCOPE" && base.confidence >= 0.56) return base
++        val p = override[text]
++        if (p == null) {
++            if (missFile != null && missed.add(text)) java.io.File(missFile).appendText(text.replace('\n', ' ') + "\n", Charsets.UTF_8)
++            return base
++        }
++        val q = Prediction(base.labels, p, base.normalized)
++        if (afterAt != null && q.confidence < afterAt) return base
++        return q
++    }
+ }
+ 
+ class Parse(val text: String, val prediction: Prediction, val slots: SlotResult) {
+diff --git a/ozer13/app/src/test/java/il/ozer/assistant/core/CorpusEval.java b/ozer13/app/src/test/java/il/ozer/assistant/core/CorpusEval.java
+index 503e915..781e247 100644
+--- a/ozer13/app/src/test/java/il/ozer/assistant/core/CorpusEval.java
++++ b/ozer13/app/src/test/java/il/ozer/assistant/core/CorpusEval.java
+@@ -211,7 +211,17 @@ public class CorpusEval {
+     }
+ 
+     /** בקשה אחת: שורת פלט עם מה שהמוח החזיר ומה השתנה בטלפון. */
++    // MEASUREMENT ONLY, not committed: fixed model outputs per text from -Dprobe.llm (JSON {text: output})
++    private static org.json.JSONObject LLM;
++    static {
++        String lp = System.getProperty("probe.llm");
++        if (lp != null) try {
++            LLM = new org.json.JSONObject(new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(lp)), StandardCharsets.UTF_8));
++        } catch (Exception e) { throw new RuntimeException(e); }
++    }
++
+     private static String run(Brain brain, PhoneEnv env, String[] head, String text) {
++        if (LLM != null && LLM.has(text)) env.llmOut.put(text, LLM.getString(text));
+         Snap before = new Snap(env);
+         long t0 = System.nanoTime();
+         Reply r;
+diff --git a/ozer13/app/src/test/java/il/ozer/assistant/core/FakeEnv.java b/ozer13/app/src/test/java/il/ozer/assistant/core/FakeEnv.java
+index 5ae2923..37f281b 100644
+--- a/ozer13/app/src/test/java/il/ozer/assistant/core/FakeEnv.java
++++ b/ozer13/app/src/test/java/il/ozer/assistant/core/FakeEnv.java
+@@ -205,6 +205,12 @@ class FakeEnv implements Env {
+     @Override
+     public String llm(String text) {
+         llmAsked.add(text);
++        // MEASUREMENT ONLY, not committed: -Dprobe.llmmiss=<file> lists texts the brain asked about with no fixed output
++        String mf = System.getProperty("probe.llmmiss");
++        if (mf != null && !llmOut.containsKey(text)) try {
++            java.nio.file.Files.write(java.nio.file.Paths.get(mf), (text.replace('\n', ' ') + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8),
++                    java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
++        } catch (java.io.IOException e) { throw new RuntimeException(e); }
+         return llmOut.get(text);
+     }
+ 
