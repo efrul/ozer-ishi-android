@@ -352,8 +352,8 @@
 "canon": "מניין שחרית ברמות"
 },
 {
-"call": "minyan(prayer=\"מנחה\", place=\"גאולה\")",
-"canon": "מניין מנחה בגאולה"
+"call": "minyan(prayer=\"מנחה\", place=\"גבעת הדקלים\")",
+"canon": "מניין מנחה בגבעת הדקלים"
 },
 {
 "call": "minyan(prayer=\"שחרית\")",
@@ -372,8 +372,8 @@
 "canon": "מניין"
 },
 {
-"call": "minyan(place=\"גאולה\")",
-"canon": "מניין בגאולה"
+"call": "minyan(place=\"גבעת הדקלים\")",
+"canon": "מניין בגבעת הדקלים"
 },
 {
 "call": "music(action=\"stop\")",
