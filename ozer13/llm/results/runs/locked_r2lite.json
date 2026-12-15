@@ -1,0 +1,2529 @@
+{
+ "n": 292,
+ "sha256": "705c43cdc5431035707eae2c031252270930e3ad477db866e382baf0caab3454",
+ "accuracy": 0.9246575342465754,
+ "classifier_accuracy": 0.952054794520548,
+ "per_intent": {
+  "BATTERY_STATUS": 1.0,
+  "FIND_ROUTE": 0.9285714285714286,
+  "FLASHLIGHT": 0.8181818181818182,
+  "GET_DEPARTURES": 0.9285714285714286,
+  "GET_TIME_DATE": 0.9090909090909091,
+  "LINE_INFO": 0.9230769230769231,
+  "LINE_SCHEDULE": 0.9166666666666666,
+  "MAKE_CALL": 1.0,
+  "NEARBY_STOPS": 0.9166666666666666,
+  "OPEN_APP": 1.0,
+  "OUT_OF_SCOPE": 0.775,
+  "SEARCH_STOP": 1.0,
+  "SEND_SMS": 1.0,
+  "SET_ALARM": 1.0,
+  "SET_REMINDER": 1.0,
+  "SET_TIMER": 1.0,
+  "SET_VOLUME": 1.0,
+  "TOGGLE_BLUETOOTH": 0.8181818181818182,
+  "TOGGLE_WIFI": 1.0,
+  "TRANSIT_DIAL": 0.9090909090909091,
+  "WEATHER_QUERY": 1.0,
+  "WEB_SEARCH": 0.8181818181818182
+ },
+ "confusions": [
+  [
+   "FLASHLIGHT",
+   "OUT_OF_SCOPE",
+   2
+  ],
+  [
+   "WEB_SEARCH",
+   "OUT_OF_SCOPE",
+   2
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "WEB_SEARCH",
+   2
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "SET_VOLUME",
+   2
+  ],
+  [
+   "GET_DEPARTURES",
+   "LINE_INFO",
+   1
+  ],
+  [
+   "FIND_ROUTE",
+   "SET_ALARM",
+   1
+  ],
+  [
+   "NEARBY_STOPS",
+   "FIND_ROUTE",
+   1
+  ],
+  [
+   "LINE_INFO",
+   "LINE_SCHEDULE",
+   1
+  ],
+  [
+   "LINE_SCHEDULE",
+   "GET_DEPARTURES",
+   1
+  ],
+  [
+   "TRANSIT_DIAL",
+   "OUT_OF_SCOPE",
+   1
+  ],
+  [
+   "GET_TIME_DATE",
+   "OUT_OF_SCOPE",
+   1
+  ],
+  [
+   "TOGGLE_BLUETOOTH",
+   "TOGGLE_WIFI",
+   1
+  ],
+  [
+   "TOGGLE_BLUETOOTH",
+   "MAKE_CALL",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "BATTERY_STATUS",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "WEATHER_QUERY",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "OPEN_APP",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "SEARCH_STOP",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "GET_TIME_DATE",
+   1
+  ]
+ ],
+ "classifier_here": 0.952054794520548,
+ "cascade_accuracy": 0.9452054794520548,
+ "cascade_confusions": [
+  [
+   "WEB_SEARCH",
+   "OUT_OF_SCOPE",
+   2
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "WEB_SEARCH",
+   2
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "SET_VOLUME",
+   2
+  ],
+  [
+   "LINE_INFO",
+   "LINE_SCHEDULE",
+   1
+  ],
+  [
+   "LINE_SCHEDULE",
+   "GET_DEPARTURES",
+   1
+  ],
+  [
+   "TOGGLE_BLUETOOTH",
+   "TOGGLE_WIFI",
+   1
+  ],
+  [
+   "FLASHLIGHT",
+   "FIND_ROUTE",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "BATTERY_STATUS",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "WEATHER_QUERY",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "OPEN_APP",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "FIND_ROUTE",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "SEARCH_STOP",
+   1
+  ],
+  [
+   "OUT_OF_SCOPE",
+   "GET_TIME_DATE",
+   1
+  ]
+ ],
+ "rows": [
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9981,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures()",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9837,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(line=\"71\", stop=\"סילבר\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9644,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(line=\"74\", stop=\"רמות\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9982,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(stop=\"היוצא\", direction=\"התחנה המרכזית\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9919,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(stop=\"שער יפו\")\ndepartures()",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9972,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(direction=\"הר נוף\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9926,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures()",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9373,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(line=\"18\", stop=\"גבעת שאול\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.989,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(line=\"74\", stop=\"סילבר\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.6343,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(line=\"480\", stop=\"התחנה המרכזית\", time=\"07:00\", date=\"tomorrow\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.6801,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"@CONTEXT\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9996,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(stop_code=\"2186\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9074,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures()",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "GET_DEPARTURES",
+   "clf": "GET_DEPARTURES",
+   "clf_conf": 0.9905,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(stop=\"כיכר השבת\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9803,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"שוק מחנה יהודה\", from=\"@HERE\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9149,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"הדסה עין כרם\", from=\"גבעת שאול\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.847,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"בני ברק\")\nroute()",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9291,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"כותל\", time=\"8:00\", arrive_by=\"yes\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.6998,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"@WORK\", from=\"@HOME\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9494,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"רכבת יצחק נבון\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9952,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"קניון מלחה\", from=\"רמות\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9629,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"ירושלים\", from=\"בית שמש\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9968,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"@HOME\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9972,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"קריית יובל\", from=\"@HERE\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9971,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"הר הרצל\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9088,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"תל אביב\", from=\"tomorrow\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9475,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"גאולה\", from=\"התחנה המרכזית\")",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FIND_ROUTE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.9259,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"9:00\")\nroute()",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9816,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops()",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9933,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops()",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9973,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops(place=\"@HOME\")",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9664,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops(place=\"קניון מלחה\")",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9951,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops(place=\"העירייה\")\nnearby_stops()",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9975,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops()",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9165,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops()",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9403,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops()",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.8942,
+   "model": "FIND_ROUTE",
+   "model_out": "route(to=\"המקום\", from=\"יותר\")",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.981,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops(place=\"בית ישראל\")",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9795,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops(place=\"כותל\")",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "NEARBY_STOPS",
+   "clf": "NEARBY_STOPS",
+   "clf_conf": 0.9864,
+   "model": "NEARBY_STOPS",
+   "model_out": "nearby_stops()",
+   "cascade": "NEARBY_STOPS"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9921,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"גבעת שאול\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9956,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"שמגר\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9623,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"רחוב שטראוס\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9971,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop_code=\"3519\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.6935,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"דוק התחנה\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.976,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"שקוראים לה מלכי ישראל\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9788,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"גשר המיתרים\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9906,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"הדוידקה\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9944,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"הנביאים פינת שטראוס\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9071,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"קרית משה\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9986,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"סילבר\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "SEARCH_STOP",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.9135,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"@HERE\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.9999,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"13\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.9678,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"72\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.789,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"1\", via=\"הכותל\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.7663,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"480\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.97,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"74\", which=\"last\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.8706,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"@CONTEXT\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.6791,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"71\", via=\"גילה\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.9959,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"32\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.9992,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"5א\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.9817,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"18\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.9985,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"@CONTEXT\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.9999,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"36\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_INFO",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.9632,
+   "model": "LINE_INFO",
+   "model_out": "line_info(line=\"71\")\nline_info(line=\"100\")",
+   "cascade": "LINE_INFO"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9994,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"71\", which=\"last\", date=\"today\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9963,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(which=\"first\", date=\"tomorrow\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9891,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"18\", which=\"all\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9965,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"74\", which=\"last\", date=\"today\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9992,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(which=\"last\", stop=\"איש\", date=\"fri\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.8711,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"3\", which=\"first\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.5451,
+   "model": "GET_DEPARTURES",
+   "model_out": "departures(direction=\"הגילה\", date=\"today\")",
+   "cascade": "GET_DEPARTURES"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9972,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"71\", which=\"all\", stop=\"סילבר\", date=\"sat\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9715,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"1\", which=\"all\", direction=\"הר נוף\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9786,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"480\", which=\"first\", date=\"sun\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.9356,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(line=\"13\", which=\"last\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "LINE_SCHEDULE",
+   "clf": "LINE_SCHEDULE",
+   "clf_conf": 0.891,
+   "model": "LINE_SCHEDULE",
+   "model_out": "schedule(which=\"first\", stop=\"התחנה המרכזית\")",
+   "cascade": "LINE_SCHEDULE"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9999,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial()",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9899,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial(line=\"71\", stop=\"סילבר\")",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9964,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial(stop_code=\"2186\")",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9886,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9837,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial(line=\"18\")",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9959,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial(stop=\"שער יפו\")",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 1.0,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial()",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.5525,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial()",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9043,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial(line=\"74\", stop_code=\"3519\")",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9955,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial(stop=\"שמעתי\")",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "TRANSIT_DIAL",
+   "clf": "TRANSIT_DIAL",
+   "clf_conf": 0.9237,
+   "model": "TRANSIT_DIAL",
+   "model_out": "transit_dial(stop=\"גבעת שאול\")",
+   "cascade": "TRANSIT_DIAL"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.9871,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"וואטסאפ\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.9929,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"מובידוס\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.9745,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"המחשבון\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.932,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"הגלריה\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.7256,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"המצלמה\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.9808,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"אנשי הקשר\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.9987,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"וייז\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.9468,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"לוח שנה\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.9873,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"יוטיוב\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.3733,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"הרשמקול\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.9094,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"אפליקציה\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.6474,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"כרום\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OPEN_APP",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.8867,
+   "model": "OPEN_APP",
+   "model_out": "open_app(app=\"ההודעות\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.9942,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"אמא שלי\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.7848,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"שמעון\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.982,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"הבית\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.3323,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"הרב\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.999,
+   "model": "MAKE_CALL",
+   "model_out": "call(phone=\"0527654321\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.9924,
+   "model": "MAKE_CALL",
+   "model_out": "call(phone=\"05234566789\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.996,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"אחי\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.9336,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"דודה רחל\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.9307,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"בעלי\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.9874,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"בנימין\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.9726,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"נחמה\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.9628,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"סבתא\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "MAKE_CALL",
+   "clf": "MAKE_CALL",
+   "clf_conf": 0.9478,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"גיסי\")",
+   "cascade": "MAKE_CALL"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9955,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"אמא\", message=\"אני בדרך הביתה\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9926,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"שמעון\", message=\"הפגישה נדחתה\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9778,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"בעלי\", message=\"תקנה חלב\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.994,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"רב\", message=\"אני מאחר בעשר דקות\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.7556,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"אחי\", message=\"אני מחכה בתחנה\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9985,
+   "model": "SEND_SMS",
+   "model_out": "sms(phone=\"0541234567\", message=\"אני מגיע\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.7459,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"דודה רחל\", message=\"מזל טוב\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9995,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"יוסי\", message=\"הגעתי\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.8945,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"נחמה\", message=\"אני אחזור אחרי הצהריים\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9924,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"אשתי\", message=\"אני קונה לחם\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9551,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"בנימין\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9875,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"מספר הזה\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SEND_SMS",
+   "clf": "SEND_SMS",
+   "clf_conf": 0.9673,
+   "model": "SEND_SMS",
+   "model_out": "sms(contact=\"הודעה\", message=\"אני לא יכול לדבר\")",
+   "cascade": "SEND_SMS"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9963,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"6:15\", date=\"tomorrow\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9997,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"05:30\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9987,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"6:40\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.8056,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"7:00\", date=\"tomorrow\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9913,
+   "model": "SET_ALARM",
+   "model_out": "alarm(in=\"40m\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9609,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"08:00\", date=\"sun\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9753,
+   "model": "SET_ALARM",
+   "model_out": "alarm(in=\"1h30m\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9958,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"7:05\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9979,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"04:30\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9623,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"22:00\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9995,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"7:20\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_ALARM",
+   "clf": "SET_ALARM",
+   "clf_conf": 0.9807,
+   "model": "SET_ALARM",
+   "model_out": "alarm(time=\"06:00\")",
+   "cascade": "SET_ALARM"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9976,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"להתקשר לבנק\", time=\"07:00\", date=\"tomorrow\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9977,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"לכבות את הדוד\", in=\"1h\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.858,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"לקחת את הכדורים\", time=\"9:00\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9927,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"לשלם ארנונה\", date=\"thu\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9991,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"פגישה עם המנהל\", time=\"4:00\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9624,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"לקנות חלות\", time=\"07:00\", date=\"fri\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9756,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"להחזיר את הספר\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9386,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"לשלוח את הדוח\", date=\"today\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.983,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"לסגור את החלון\", time=\"20:00\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9965,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"להשקות את הגינה\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.9969,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"להוציא את העוגה\", in=\"10m\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_REMINDER",
+   "clf": "SET_REMINDER",
+   "clf_conf": 0.8489,
+   "model": "SET_REMINDER",
+   "model_out": "reminder(task=\"ל\"י את הבר\", date=\"today\")",
+   "cascade": "SET_REMINDER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 1.0,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"7m\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9994,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"3m30s\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9996,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"15m\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.8429,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"45s\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9988,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"1h\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9991,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"25m\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9927,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"10m\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9822,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"30m\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9952,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"1m30s\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9963,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"2h\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.9996,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"15m\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "SET_TIMER",
+   "clf": "SET_TIMER",
+   "clf_conf": 0.998,
+   "model": "SET_TIMER",
+   "model_out": "timer(duration=\"8m\")",
+   "cascade": "SET_TIMER"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.9949,
+   "model": "GET_TIME_DATE",
+   "model_out": "time()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.9993,
+   "model": "GET_TIME_DATE",
+   "model_out": "date()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.9948,
+   "model": "GET_TIME_DATE",
+   "model_out": "date()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.9913,
+   "model": "GET_TIME_DATE",
+   "model_out": "date(hebrew=\"yes\")",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.7078,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.995,
+   "model": "GET_TIME_DATE",
+   "model_out": "date()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.6602,
+   "model": "GET_TIME_DATE",
+   "model_out": "date()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.9877,
+   "model": "GET_TIME_DATE",
+   "model_out": "date()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.9982,
+   "model": "GET_TIME_DATE",
+   "model_out": "time()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.9912,
+   "model": "GET_TIME_DATE",
+   "model_out": "date(hebrew=\"yes\")",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "GET_TIME_DATE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.9762,
+   "model": "GET_TIME_DATE",
+   "model_out": "time()",
+   "cascade": "GET_TIME_DATE"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9929,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"off\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9983,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"on\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9962,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"on\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9987,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"off\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9895,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"on\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9979,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"off\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9924,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"on\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9892,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"on\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9183,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"off\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9171,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"on\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_WIFI",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.8379,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"on\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.9946,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"on\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.9996,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"off\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.8606,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"on\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.8724,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"on\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_WIFI",
+   "clf_conf": 0.9109,
+   "model": "TOGGLE_WIFI",
+   "model_out": "wifi(state=\"off\")",
+   "cascade": "TOGGLE_WIFI"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.9939,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"on\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.9952,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"off\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.6093,
+   "model": "MAKE_CALL",
+   "model_out": "call(contact=\"רמקול\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.9976,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"off\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.9958,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"on\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "TOGGLE_BLUETOOTH",
+   "clf": "TOGGLE_BLUETOOTH",
+   "clf_conf": 0.9973,
+   "model": "TOGGLE_BLUETOOTH",
+   "model_out": "bluetooth(state=\"on\")",
+   "cascade": "TOGGLE_BLUETOOTH"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9996,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"up\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9745,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"down\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9673,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"mute\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.4862,
+   "model": "SET_VOLUME",
+   "model_out": "sound_mode(mode=\"vibrate\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9592,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"up\")\nvolume(dir=\"down\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9948,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"down\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9693,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"max\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.99,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"set\", level=\"70\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9381,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"mute\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.995,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"down\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9966,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"up\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "SET_VOLUME",
+   "clf": "SET_VOLUME",
+   "clf_conf": 0.9825,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"down\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9994,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"on\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9982,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"on\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9953,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"off\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.6292,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9346,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"on\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9965,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"on\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9859,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"off\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.7558,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9956,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"off\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9926,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"on\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "FLASHLIGHT",
+   "clf": "FLASHLIGHT",
+   "clf_conf": 0.9973,
+   "model": "FLASHLIGHT",
+   "model_out": "flashlight(state=\"on\")",
+   "cascade": "FLASHLIGHT"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.886,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.9617,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.8711,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.9749,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.9795,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.9965,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.9973,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.8883,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.9855,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.9849,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "BATTERY_STATUS",
+   "clf": "BATTERY_STATUS",
+   "clf_conf": 0.9977,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.9994,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(place=\"ירושלים\", when=\"tomorrow\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.9954,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather()",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.9966,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(when=\"sat\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.3855,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(when=\"today\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.9963,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(when=\"tomorrow\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.9932,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(place=\"בני ברק\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.9833,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(when=\"tonight\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.9909,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(when=\"weekend\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.8583,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(place=\"תל אביב\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.9995,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(when=\"sun\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEATHER_QUERY",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.8098,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(when=\"today\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.9971,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"מתכון לעוגת שמרים\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.9935,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"מה שעות הפתיחה של הדואר\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.989,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"הטלפון של קופת חולים\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.8092,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"הר הבית\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.8673,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.598,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"שעון חכם לילדים\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.9984,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"חדשות על הבחירות\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.9372,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"אוטרופוס\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.9881,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"כמה עולה מקרר\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEATHER_QUERY",
+   "clf_conf": 0.5291,
+   "model": "WEB_SEARCH",
+   "model_out": "wiki(query=\"ירושלים\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "WEB_SEARCH",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.4615,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.5824,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9108,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9371,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9382,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.936,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9997,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9969,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9987,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "LINE_INFO",
+   "clf_conf": 0.3323,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.831,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.8176,
+   "model": "WEB_SEARCH",
+   "model_out": "wiki(query=\"שבע כפול שמונה\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.6059,
+   "model": "WEB_SEARCH",
+   "model_out": "web_search(query=\"לאנגלית את המילה שלום\")",
+   "cascade": "WEB_SEARCH"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "WEB_SEARCH",
+   "clf_conf": 0.2537,
+   "model": "BATTERY_STATUS",
+   "model_out": "battery()",
+   "cascade": "BATTERY_STATUS"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.7983,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "daily()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9097,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9144,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.6132,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9095,
+   "model": "WEATHER_QUERY",
+   "model_out": "weather(when=\"today\")",
+   "cascade": "WEATHER_QUERY"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "GET_TIME_DATE",
+   "clf_conf": 0.2016,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.5083,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.4946,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.7685,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.4858,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.5029,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"down\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.7473,
+   "model": "OPEN_APP",
+   "model_out": "camera(selfie=\"yes\")",
+   "cascade": "OPEN_APP"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.7658,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9905,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.8916,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.8803,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "help()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "FIND_ROUTE",
+   "clf_conf": 0.7268,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "FIND_ROUTE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.998,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "SEARCH_STOP",
+   "clf_conf": 0.8572,
+   "model": "SEARCH_STOP",
+   "model_out": "search_stop(stop=\"מוזנחת\")",
+   "cascade": "SEARCH_STOP"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9157,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.4304,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.8677,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9111,
+   "model": "SET_VOLUME",
+   "model_out": "volume(dir=\"up\")",
+   "cascade": "SET_VOLUME"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.7105,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.9302,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OUT_OF_SCOPE",
+   "clf_conf": 0.7352,
+   "model": "OUT_OF_SCOPE",
+   "model_out": "none()",
+   "cascade": "OUT_OF_SCOPE"
+  },
+  {
+   "gold": "OUT_OF_SCOPE",
+   "clf": "OPEN_APP",
+   "clf_conf": 0.2493,
+   "model": "GET_TIME_DATE",
+   "model_out": "time()",
+   "cascade": "GET_TIME_DATE"
+  }
+ ]
+}

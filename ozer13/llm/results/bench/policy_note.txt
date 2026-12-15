@@ -1,0 +1,2 @@
+policy.py TAG re-scores out_TAG.jsonl under: no policy / app policy (OFFER + search buttons) / app + open_app,navigate,camera.
+Since 10:05 15.12 bench.OFFER already includes open_app, navigate, camera, new_command (= LlmFallback.OFFER).

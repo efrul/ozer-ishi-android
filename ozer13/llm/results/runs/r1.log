@@ -1,0 +1,30 @@
+train 14427 mean len 59.37824911624038
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 3962.07it/s]
+trainable 100.326016 M
+steps 1242 per epoch 621 val loss 6.9369
+/home/user/ozer-llm/train.py:106: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  run = 0.98 * run + 0.02 * float(loss) if s else float(loss)
+step 25/1242 loss 3.8515 lr 6.34e-05 2.98s/step eta 60m
+step 50/1242 loss 2.6404 lr 9.96e-05 4.00s/step eta 79m
+step 75/1242 loss 1.8505 lr 9.92e-05 3.96s/step eta 77m
+step 100/1242 loss 1.3242 lr 9.86e-05 3.73s/step eta 71m
+step 125/1242 loss 0.9518 lr 9.78e-05 3.60s/step eta 67m
+step 150/1242 loss 0.7329 lr 9.68e-05 3.68s/step eta 67m
+step 175/1242 loss 0.5650 lr 9.57e-05 3.68s/step eta 65m
+step 200/1242 loss 0.4490 lr 9.44e-05 3.61s/step eta 63m
+step 225/1242 loss 0.3628 lr 9.29e-05 3.55s/step eta 60m
+step 250/1242 loss 0.3180 lr 9.13e-05 4.21s/step eta 70m
+step 275/1242 loss 0.2799 lr 8.95e-05 4.79s/step eta 77m
+step 300/1242 loss 0.2463 lr 8.77e-05 4.67s/step eta 73m
+== step 300 val loss 0.1824
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.58it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.58it/s]
+step 325/1242 loss 0.2160 lr 8.56e-05 4.59s/step eta 70m
+step 350/1242 loss 0.1859 lr 8.35e-05 4.51s/step eta 67m
+step 375/1242 loss 0.1767 lr 8.12e-05 4.42s/step eta 64m
+step 400/1242 loss 0.1708 lr 7.89e-05 4.34s/step eta 61m
+step 425/1242 loss 0.1622 lr 7.64e-05 4.44s/step eta 60m
+step 450/1242 loss 0.1485 lr 7.39e-05 4.39s/step eta 58m
+step 475/1242 loss 0.1509 lr 7.12e-05 5.25s/step eta 67m
+step 500/1242 loss 0.1373 lr 6.86e-05 6.03s/step eta 75m
+step 525/1242 loss 0.1292 lr 6.58e-05 5.99s/step eta 72m

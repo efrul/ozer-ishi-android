@@ -1,0 +1,77 @@
+train 17849 mean len 59.90789399966385
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 2824.75it/s]
+trainable 100.326016 M
+steps 1536 per epoch 768 val loss 6.4609
+/home/user/ozer-llm/train.py:117: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  run = 0.98 * run + 0.02 * float(loss) if s else float(loss)
+step 25/1536 loss 5.0855 lr 5.10e-05 2.31s/step eta 58m
+step 50/1536 loss 3.3806 lr 9.98e-05 2.33s/step eta 58m
+step 75/1536 loss 2.3228 lr 9.95e-05 2.33s/step eta 57m
+step 100/1536 loss 1.6271 lr 9.91e-05 2.29s/step eta 55m
+step 125/1536 loss 1.1365 lr 9.85e-05 2.26s/step eta 53m
+step 150/1536 loss 0.8253 lr 9.79e-05 2.26s/step eta 52m
+step 175/1536 loss 0.6482 lr 9.71e-05 2.24s/step eta 51m
+step 200/1536 loss 0.5182 lr 9.63e-05 2.24s/step eta 50m
+step 225/1536 loss 0.4286 lr 9.53e-05 2.25s/step eta 49m
+step 250/1536 loss 0.3509 lr 9.42e-05 2.23s/step eta 48m
+step 275/1536 loss 0.3103 lr 9.31e-05 2.23s/step eta 47m
+step 300/1536 loss 0.2711 lr 9.18e-05 2.24s/step eta 46m
+step 325/1536 loss 0.2377 lr 9.04e-05 2.26s/step eta 46m
+step 350/1536 loss 0.2130 lr 8.90e-05 2.25s/step eta 44m
+step 375/1536 loss 0.2117 lr 8.74e-05 2.26s/step eta 44m
+step 400/1536 loss 0.1938 lr 8.58e-05 2.28s/step eta 43m
+== step 400 val loss 0.1361
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.49it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.48it/s]
+step 425/1536 loss 0.1656 lr 8.40e-05 2.33s/step eta 43m
+step 450/1536 loss 0.1555 lr 8.22e-05 2.33s/step eta 42m
+step 475/1536 loss 0.1566 lr 8.04e-05 2.34s/step eta 41m
+step 500/1536 loss 0.1538 lr 7.84e-05 2.35s/step eta 41m
+step 525/1536 loss 0.1582 lr 7.65e-05 2.35s/step eta 40m
+step 550/1536 loss 0.1457 lr 7.44e-05 2.36s/step eta 39m
+step 575/1536 loss 0.1268 lr 7.23e-05 2.37s/step eta 38m
+step 600/1536 loss 0.1217 lr 7.02e-05 2.38s/step eta 37m
+step 625/1536 loss 0.1230 lr 6.80e-05 2.39s/step eta 36m
+step 650/1536 loss 0.1104 lr 6.58e-05 2.40s/step eta 35m
+step 675/1536 loss 0.1006 lr 6.35e-05 2.41s/step eta 35m
+step 700/1536 loss 0.1124 lr 6.12e-05 2.42s/step eta 34m
+step 725/1536 loss 0.1054 lr 5.90e-05 2.43s/step eta 33m
+step 750/1536 loss 0.1004 lr 5.67e-05 2.43s/step eta 32m
+step 775/1536 loss 0.0924 lr 5.44e-05 2.42s/step eta 31m
+step 800/1536 loss 0.0775 lr 5.21e-05 2.41s/step eta 30m
+== step 800 val loss 0.0605
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.04it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.04it/s]
+step 825/1536 loss 0.0719 lr 4.98e-05 2.42s/step eta 29m
+step 850/1536 loss 0.0578 lr 4.75e-05 2.42s/step eta 28m
+step 875/1536 loss 0.0590 lr 4.52e-05 2.43s/step eta 27m
+step 900/1536 loss 0.0580 lr 4.30e-05 2.44s/step eta 26m
+step 925/1536 loss 0.0551 lr 4.08e-05 2.45s/step eta 25m
+step 950/1536 loss 0.0546 lr 3.86e-05 2.45s/step eta 24m
+step 975/1536 loss 0.0525 lr 3.65e-05 2.46s/step eta 23m
+step 1000/1536 loss 0.0513 lr 3.44e-05 2.47s/step eta 22m
+step 1025/1536 loss 0.0484 lr 3.24e-05 2.47s/step eta 21m
+step 1050/1536 loss 0.0453 lr 3.05e-05 2.48s/step eta 20m
+step 1075/1536 loss 0.0451 lr 2.86e-05 2.48s/step eta 19m
+step 1100/1536 loss 0.0412 lr 2.67e-05 2.48s/step eta 18m
+step 1125/1536 loss 0.0400 lr 2.50e-05 2.49s/step eta 17m
+step 1150/1536 loss 0.0336 lr 2.33e-05 2.49s/step eta 16m
+step 1175/1536 loss 0.0335 lr 2.17e-05 2.50s/step eta 15m
+step 1200/1536 loss 0.0307 lr 2.02e-05 2.50s/step eta 14m
+== step 1200 val loss 0.0354
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.14s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.14s/it]
+step 1225/1536 loss 0.0292 lr 1.88e-05 2.52s/step eta 13m
+step 1250/1536 loss 0.0285 lr 1.75e-05 2.52s/step eta 12m
+step 1275/1536 loss 0.0247 lr 1.63e-05 2.52s/step eta 11m
+step 1300/1536 loss 0.0257 lr 1.51e-05 2.52s/step eta 10m
+step 1325/1536 loss 0.0266 lr 1.41e-05 2.53s/step eta 9m
+step 1350/1536 loss 0.0308 lr 1.32e-05 2.53s/step eta 8m
+step 1375/1536 loss 0.0262 lr 1.24e-05 2.53s/step eta 7m
+step 1400/1536 loss 0.0257 lr 1.17e-05 2.54s/step eta 6m
+step 1425/1536 loss 0.0267 lr 1.12e-05 2.55s/step eta 5m
+step 1450/1536 loss 0.0235 lr 1.07e-05 2.56s/step eta 4m
+step 1475/1536 loss 0.0245 lr 1.03e-05 2.56s/step eta 3m
+step 1500/1536 loss 0.0243 lr 1.01e-05 2.57s/step eta 2m
+step 1525/1536 loss 0.0219 lr 1.00e-05 2.57s/step eta 0m
+== step 1536 val loss 0.0188
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.16s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.16s/it]
+done

@@ -1,0 +1,27 @@
+{
+ "val": {
+  "n": 500,
+  "exact": 0.962,
+  "funcs": 0.984,
+  "unparsable": 0,
+  "sec": 69
+ },
+ "dev": {
+  "n": 297,
+  "exact": 0.7845117845117845,
+  "funcs": 0.9292929292929293,
+  "app_classifier_exact": 0.9057239057239057,
+  "app_classifier_funcs": 0.9393939393939394
+ },
+ "log": {
+  "fix": "30/35",
+  "grab": "6/6",
+  "noise": "8/11",
+  "transit": "19/20"
+ },
+ "cx": {
+  "multi": "8/11",
+  "single": "1/4",
+  "today_app": "4/15"
+ }
+}

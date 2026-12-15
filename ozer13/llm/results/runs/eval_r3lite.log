@@ -1,0 +1,35 @@
+lite timing {'sec_per': 0.132, 'first': 0.233, 'load_s': 0.527, 'p50': 0.123, 'p90': 0.215, 'max': 0.366, 'max_rss_mb': 764.402, 'vm': {'VmHWM': '478732 kB', 'VmRSS': '478732 kB', 'RssAnon': '118580 kB', 'RssFile': '360152 kB'}}
+lite timing {'sec_per': 0.136, 'first': 0.157, 'load_s': 0.095, 'p50': 0.134, 'p90': 0.191, 'max': 0.272, 'max_rss_mb': 765.027, 'vm': {'VmHWM': '471760 kB', 'VmRSS': '471760 kB', 'RssAnon': '117516 kB', 'RssFile': '354244 kB'}}
+lite timing {'sec_per': 0.118, 'first': 0.094, 'load_s': 0.075, 'p50': 0.096, 'p90': 0.213, 'max': 0.32, 'max_rss_mb': 765.277, 'vm': {'VmHWM': '462244 kB', 'VmRSS': '462244 kB', 'RssAnon': '117444 kB', 'RssFile': '344800 kB'}}
+lite timing {'sec_per': 0.15, 'first': 0.187, 'load_s': 0.092, 'p50': 0.17, 'p90': 0.259, 'max': 0.303, 'max_rss_mb': 765.277, 'vm': {'VmHWM': '457464 kB', 'VmRSS': '457464 kB', 'RssAnon': '117644 kB', 'RssFile': '339820 kB'}}
+{
+ "val": {
+  "n": 500,
+  "exact": 0.958,
+  "funcs": 0.982,
+  "unparsable": 0,
+  "sec": 67
+ },
+ "dev": {
+  "n": 297,
+  "exact": 0.7373737373737373,
+  "funcs": 0.9057239057239057,
+  "app_classifier_exact": 0.9057239057239057,
+  "app_classifier_funcs": 0.9393939393939394
+ },
+ "log": {
+  "fix": "25/35",
+  "grab": "6/6",
+  "noise": "11/11",
+  "transit": "19/20"
+ },
+ "cx": {
+  "multi": "10/11",
+  "single": "1/4",
+  "today_app": "4/15"
+ }
+}
+
+real	2m16.391s
+user	7m36.284s
+sys	0m7.977s
