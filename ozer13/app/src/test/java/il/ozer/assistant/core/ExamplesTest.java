@@ -197,9 +197,12 @@ public class ExamplesTest {
     public void unrelatedStaysNotUnderstood() {
         // מזג אוויר ו"איך מכינים..." - המסווג מזהה ומציע חיפוש בדפדפן; העיקר שלא יהפכו לפקודה
         assertTrue(offersBrowserOnly(ask("מה מזג האוויר בפריז")));
-        assertEquals("לא הבנתי", ask("תזמין פיצה").title);
+        // הזמנות ותשלומים: תשובה כנה שאין לעוזר יכולת כזו (NoSkill) - לא פקודה ולא "לא הבנתי"
+        assertEquals(NoSkill.TITLE, ask("תזמין פיצה").title);
         // מילה אמיתית שאינה באוצר המילים לא "מתוקנת" לפקודה
-        assertEquals("לא הבנתי", ask("תשלם את החשבון").title);     // לא "תצלם"
+        Reply pay = ask("תשלם את החשבון");                          // לא "תצלם"
+        assertEquals(NoSkill.TITLE, pay.title);
+        assertTrue(pay.actions.toString(), pay.actions.isEmpty());
         assertTrue(offersBrowserOnly(ask("איך מכינים חביתה")));    // לא "מנינים"
     }
 

@@ -14,8 +14,15 @@ import java.util.Locale
 class NluFallback internal constructor(private val b: Brain) {
     private var depth = 0
 
+    /**
+     * מה שהמסווג חשב שביקשו כשלא היה בטוח מספיק כדי לבצע (ראו [sureAt]) - בניסוח של הכללים. המוח מציע אותו
+     * בכפתור ("התכוונת ל…?") במקום לבצע.
+     */
+    @JvmField var offered: String? = null
+
     /** בקשה שהמסווג בטוח בה, בניסוח שהכללים מכירים - או null. */
     fun handle(raw: String, t: String): Reply? {
+        offered = null
         if (depth > 0 || t.isBlank()) return null
         val p = Nlu.parse(t, today())
         if (p.intent == "OUT_OF_SCOPE" || p.intent in Nlu.TRANSIT || p.confidence < Nlu.executeAt) return null
@@ -23,17 +30,48 @@ class NluFallback internal constructor(private val b: Brain) {
             "WEATHER_QUERY" -> return weather(p.slots)
             "WEB_SEARCH" -> return p.slots["query"]?.let { webSearch(it) }
         }
+        if (opposite(t, p.intent)) return null
         val canon = canonical(p.intent, p.slots) ?: return null
         val ct = Txt.normalize(canon)
         if (ct == t) return null
+        if (p.confidence < sureAt(p.intent)) {
+            offered = canon
+            return null
+        }
         b.env.log("הבנה: \"$t\" -> \"$canon\" (${p.intent})")
         depth++
         try {
             val r = b.handleInner(canon, ct) ?: return null
-            return if (notUnderstood(r)) null else r
+            if (notUnderstood(r)) return null
+            b.via = "nlu:" + p.intent + ":" + String.format(Locale.ROOT, "%.2f", p.confidence)
+            return r
         } finally {
             depth--
         }
+    }
+
+    /**
+     * הביטחון שממנו המסווג מבצע בעצמו. שיחה והודעה - מהסף הרגיל, כי הכללים שואלים "להתקשר ל…?" לפני הביצוע.
+     * שאלה שרק עונים עליה (שעה, סוללה) - מ-0.9. פעולה שמשנה משהו בלי לשאול (שעון מעורר, טיימר, תזכורת,
+     * עוצמה, פתיחת אפליקציה) - רק מ-0.95. פנס - אף פעם: "תדליק את האור בסלון" נשמע למסווג כמו פנס.
+     * מתחת לסף - הצעה בכפתור.
+     */
+    internal fun sureAt(intent: String): Double = when (intent) {
+        "MAKE_CALL", "SEND_SMS" -> Nlu.executeAt
+        "GET_TIME_DATE", "BATTERY_STATUS" -> 0.9
+        "FLASHLIGHT" -> 2.0
+        else -> 0.95
+    }
+
+    /**
+     * בקשה שהפועל שלה הפוך ממה שהמסווג זיהה: "אל תעיר אותי", "תמחק את התזכורת", "תכבה את הטיימר". המסווג
+     * רואה רק את הנושא (שעון, תזכורת) ולא את השלילה - אז לא מבצעים וגם לא מציעים את ההפך.
+     */
+    internal fun opposite(t: String, intent: String): Boolean {
+        if (NEGATION.containsMatchIn(t)) return true
+        if (intent in CREATES && UNDO_VERB.containsMatchIn(t)) return true
+        if (intent == "SEND_SMS" && EMAIL.containsMatchIn(t)) return true
+        return false
     }
 
     /** עד שתי הצעות ל"לא הבנתי": הניסוח המובן של הכוונות הסבירות (גם מתחת לסף הביצוע). */
@@ -43,6 +81,7 @@ class NluFallback internal constructor(private val b: Brain) {
         val pred = Nlu.classify(t)
         for ((intent, prob) in pred.top(3)) {
             if (prob < Nlu.askAt || intent == "OUT_OF_SCOPE" || intent in Nlu.TRANSIT) continue
+            if (opposite(t, intent)) continue
             val c = canonical(intent, Nlu.slots(t, intent, today())) ?: continue
             if (c != t && c !in out) out.add(c)
             if (out.size == 2) break
@@ -78,7 +117,8 @@ class NluFallback internal constructor(private val b: Brain) {
             "vibrate" -> "מצב רטט"
             "max" -> "עוצמה מקסימלית"
             "set" -> s["level"]?.let { "עוצמה $it אחוז" }
-            else -> "הגבר את הקול"
+            "up" -> "הגבר את הקול"
+            else -> null   // בלי כיוון לא מנחשים "להגביר"
         }
         "TOGGLE_WIFI" -> "הגדרות WiFi"
         "TOGGLE_BLUETOOTH" -> "הגדרות בלוטות׳"
@@ -88,7 +128,7 @@ class NluFallback internal constructor(private val b: Brain) {
 
     private fun weather(s: SlotResult): Reply {
         val q = "מזג אוויר" + (s["place"]?.let { " ב$it" } ?: "") + (WHEN[s["when"]]?.let { " $it" } ?: "")
-        return Reply.fail("אין לעוזר מקור למזג האוויר בלי אינטרנט.").icon("sun").act(Action.WEB, "חיפוש בדפדפן", q, "search")
+        return NoSkill.weather(q)
     }
 
     private fun webSearch(q: String): Reply =
@@ -149,6 +189,14 @@ class NluFallback internal constructor(private val b: Brain) {
     }
 
     companion object {
+        private val NEGATION = Regex("^(אל(?! תשכח| תיתן לי לשכוח| תתן לי לשכוח)|לא|בלי|אסור) ")
+        private val CREATES = setOf("SET_ALARM", "SET_TIMER", "SET_REMINDER", "MAKE_CALL", "SEND_SMS", "OPEN_APP")
+        // הפועל של הבקשה (בתחילתה), לא "לכבות" בתוך מה שצריך להזכיר: "תזכיר לי לכבות את התנור" היא תזכורת
+        private val UNDO_VERB = Regex(
+            "^(?:בבקשה |אפשר |אני רוצה |אני צריך |אני צריכה )?(?:מחק|תמחק|תמחוק|למחוק|בטל|תבטל|לבטל|הסר|תסיר|להסיר|כבה|תכבה|לכבות|תפסיק|הפסק|" +
+                "להפסיק|תעצור|עצור|לעצור|תסגור|סגור|לסגור|תנתק|נתק|לנתק|תשתיק|השתק)( |$)"
+        )
+        private val EMAIL = Regex("(^| )(ב|ל|ה)?(מייל|אימייל|אי מייל|דוא\"ל|דואל|מיילים)( |$)")
         private val WHEN = mapOf(
             "now" to "עכשיו", "today" to "היום", "tonight" to "הלילה", "tomorrow" to "מחר", "weekend" to "בסוף השבוע",
             "sun" to "ביום ראשון", "mon" to "ביום שני", "tue" to "ביום שלישי", "wed" to "ביום רביעי", "thu" to "ביום חמישי",

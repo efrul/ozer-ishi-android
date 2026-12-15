@@ -6,7 +6,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * מחשבון בעברית מדוברת: "כמה זה שבע כפול שמונה", "15 אחוז מ-240", "100 חלקי 3", "12+5*2".
+ * מחשבון בעברית מדוברת: "כמה זה שבע כפול שמונה", "15 אחוז מ-240", "100 חלקי 3", "12+5*2",
+ * "2 בחזקת 10", "השורש של 144", "שליש של 600".
  * מחזיר null אם הטקסט אינו תרגיל.
  */
 final class Calc {
@@ -27,10 +28,16 @@ final class Calc {
 
     private static final String PCT = "%";
 
+    /** משפט שהוא תרגיל חשבון מלא ותקין (לבדיקה מוקדמת, לפני כללים רחבים כמו תחבורה). */
+    static boolean isMath(String text) {
+        Result r = eval(text);
+        return r != null && r.error == null;
+    }
+
     static Result eval(String text) {
         String s = " " + text + " ";
         // סימנים -> מילים מופרדות
-        s = s.replace("×", " * ").replace("÷", " / ").replace("+", " + ").replace("*", " * ")
+        s = s.replace("×", " * ").replace("÷", " / ").replace("+", " + ").replace("*", " * ").replace("^", " ^ ").replace("√", " שורש ")
                 .replace("/", " / ").replace("(", " ( ").replace(")", " ) ").replace("%", " אחוז ");
         // מינוס בין מספרים (לא "מ-240")
         s = s.replaceAll("(\\d)\\s*-\\s*(\\d)", "$1 - $2");
@@ -84,12 +91,54 @@ final class Calc {
                 i += n.words;
                 continue;
             }
-            if (a.equals("חצי") && i + 1 < w.length && w[i + 1].equals("מ")) {
-                tok.add("0.5");
-                tok.add("*");
-                shown.append("0.5 * ");
+            // "חצי מ-90", "שליש של 600", "רבע מ 80"
+            String frac = a.equals("חצי") ? "0.5" : a.equals("שליש") ? "(1/3)" : a.equals("רבע") ? "0.25" : null;
+            if (frac != null && i + 1 < w.length) {
+                String nx = w[i + 1];
+                int skip = 0;
+                if (nx.equals("מ") || nx.equals("של") || nx.equals("מתוך")) skip = 2;
+                else if (nx.length() > 1 && nx.charAt(0) == 'מ'
+                        && (Character.isDigit(nx.charAt(1)) || HebNum.parse(new String[]{nx.substring(1)}, 0) != null)) {
+                    w[i + 1] = nx.substring(1);
+                    skip = 1;
+                }
+                if (skip > 0) {
+                    if (frac.startsWith("(")) {
+                        tok.add("(");
+                        tok.add("1");
+                        tok.add("/");
+                        tok.add("3");
+                        tok.add(")");
+                    } else {
+                        tok.add(frac);
+                    }
+                    tok.add("*");
+                    shown.append(a).append(" מ-");
+                    anyOp = true;
+                    i += skip;
+                    continue;
+                }
+            }
+            // "שורש של 144", "השורש הריבועי של 81"
+            if (a.equals("שורש") || a.equals("השורש")) {
+                int j = i + 1;
+                if (j < w.length && (w[j].equals("ריבועי") || w[j].equals("הריבועי"))) j++;
+                if (j < w.length && w[j].equals("של")) j++;
+                if (j < w.length) {
+                    tok.add("√");
+                    shown.append("√");
+                    anyOp = true;
+                    i = j;
+                    continue;
+                }
+            }
+            // "5 בריבוע"
+            if (a.equals("בריבוע") && !tok.isEmpty()) {
+                tok.add("^");
+                tok.add("2");
+                shown.append("²");
                 anyOp = true;
-                i += 2;
+                i++;
                 continue;
             }
             return null; // מילה שאינה חלק מתרגיל
@@ -113,7 +162,8 @@ final class Calc {
             case "+": case "ועוד": case "פלוס": case "וגם": return "+";
             case "-": case "פחות": case "מינוס": return "-";
             case "*": case "כפול": case "כפל": case "פעמים": case "x": case "X": return "*";
-            case "/": case "חלקי": case "חלק": return "/";
+            case "/": case "חלקי": case "חלק": case "חילוק": return "/";
+            case "^": case "בחזקת": case "חזקת": return "^";
             case "אחוז": case "אחוזים": return PCT;
             case "לחלק": case "מחולק": return "/";
             default: return null;
@@ -153,8 +203,22 @@ final class Calc {
         }
 
         double factor() {
+            double v = atom();
+            if (at("^")) {
+                pos++;
+                v = Math.pow(v, factor());
+            }
+            return v;
+        }
+
+        double atom() {
             String t = l.get(pos++);
-            if (t.equals("-")) return -factor();
+            if (t.equals("√")) {
+                double x = atom();
+                if (x < 0) throw new IllegalStateException();
+                return Math.sqrt(x);
+            }
+            if (t.equals("-")) return -atom();
             if (t.equals("(")) {
                 double v = expr();
                 if (!l.get(pos++).equals(")")) throw new IllegalStateException();

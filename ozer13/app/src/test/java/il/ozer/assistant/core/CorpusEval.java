@@ -30,7 +30,7 @@ import org.junit.Test;
  */
 public class CorpusEval {
     private static final File OUT = new File("build/reports/tests/testDebugUnitTest/corpus");
-    private static final String HEADER = "src\tid\tpart\texpect\tturn\ttext\tnorm\ttitle\ticon\thero\terr\task\treply\tactions\tchoices\tfx\tmicros";
+    private static final String HEADER = "src\tid\tpart\texpect\tturn\ttext\tnorm\ttitle\ticon\thero\terr\task\treply\tactions\tchoices\tfx\tmicros\tvia";
 
     @BeforeClass
     public static void israel() {
@@ -227,13 +227,13 @@ public class CorpusEval {
         for (String h : head) sb.append(clean(h)).append('\t');
         sb.append(clean(text)).append('\t').append(clean(Txt.normalize(text))).append('\t');
         if (r == null) {
-            sb.append("\t\t\tEXC\t\t").append(cut(exc, 300)).append("\t\t\t\t").append(micros);
+            sb.append("\t\t\tEXC\t\t").append(cut(exc, 300)).append("\t\t\t\t").append(micros).append('\t');
             return sb.toString();
         }
         sb.append(clean(r.title)).append('\t').append(clean(r.icon)).append('\t').append(cut(r.hero, 40)).append('\t')
                 .append(r.error ? "1" : "").append('\t').append(r.ask ? "1" : "").append('\t')
                 .append(cut(r.text, 160)).append('\t').append(actions(r.actions)).append('\t').append(actions(r.choices)).append('\t')
-                .append(clean(before.diff(env))).append('\t').append(micros);
+                .append(clean(before.diff(env))).append('\t').append(micros).append('\t').append(clean(brain.via));
         return sb.toString();
     }
 

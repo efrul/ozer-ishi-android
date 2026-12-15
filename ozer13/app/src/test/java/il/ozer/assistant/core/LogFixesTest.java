@@ -2,7 +2,9 @@ package il.ozer.assistant.core;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Before;
@@ -80,7 +82,9 @@ public class LogFixesTest {
 
     @Test
     public void callByAnyContactName() {
-        assertTrue(say("יוסי").error); // לפני ההגדרה - לא מובן
+        // לפני ההגדרה: שם לבד רק שואל מה לעשות (להתקשר / לשלוח הודעה) - לא מחייג
+        Reply before = say("יוסי");
+        assertTrue(before.toString(), before.ask && before.find(Action.CONFIRM) == null);
         Reply r = say("כשאני אומר שם של מישהו תתקשר אליו");
         assertFalse(r.toString(), r.error);
         assertTrue(Commands.load(env).isEmpty()); // לא פקודה בשם "שם של מישהו"
@@ -88,7 +92,7 @@ public class LogFixesTest {
         assertTrue(call.toString(), call.find(Action.CONFIRM) != null);
         say("לא");
         say("בטל התקשרות לפי שם");
-        assertTrue(say("יוסי").error);
+        assertNull(say("יוסי").find(Action.CONFIRM));   // שוב רק שואל
     }
 
     @Test
@@ -140,13 +144,26 @@ public class LogFixesTest {
 
     @Test
     public void yesTakesTheOnlySuggestion() {
-        Reply r = say("כמה זה 30 כפול 30 חילוק 7?");
-        assertTrue(r.toString(), r.error);
+        // המסווג חושב שזה פנס אבל לא מבצע לבד: מציע בכפתור, ו"כן" מריץ את ההצעה היחידה
+        // (עד התיקון של "חילוק" במחשבון הבדיקה הזאת השתמשה ב"כמה זה 30 כפול 30 חילוק 7?")
+        Reply r = say("אפשר קצת אור פה");
+        assertEquals(r.toString(), "התכוונת ל…?", r.title);
+        assertNotEquals(Boolean.TRUE, env.torchOn);
         Reply yes = say("כן");
         assertFalse(yes.toString(), yes.error);
-        assertTrue(yes.toString(), yes.toString().contains("128"));
+        assertEquals(Boolean.TRUE, env.torchOn);
         // ונלמד: בפעם הבאה הבקשה עצמה מובנת
-        Reply again = say("כמה זה 30 כפול 30 חילוק 7?");
+        env.torchOn = false;
+        Reply again = say("אפשר קצת אור פה");
         assertFalse(again.toString(), again.error);
+        assertEquals(Boolean.TRUE, env.torchOn);
+    }
+
+    @Test
+    public void divisionWordInCalc() {
+        // מהסוג שנכשל ביומן: המחשבון לא הכיר "חילוק"
+        Reply r = say("כמה זה 30 כפול 30 חילוק 7?");
+        assertFalse(r.toString(), r.error);
+        assertTrue(r.toString(), r.toString().contains("128"));
     }
 }
