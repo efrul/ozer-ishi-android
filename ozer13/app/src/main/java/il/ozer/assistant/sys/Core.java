@@ -97,6 +97,7 @@ public final class Core {
         app = c;
         env = new AndroidEnv(c);
         brain = new Brain(env);
+        TinyModel.install(c);   // המודל הזעיר במקום המסווג הקטן, אם ארוז ופעיל
         load();
         Macro.listen(c, this::macroReply);
         RuleRunner.listen(c);
@@ -502,8 +503,9 @@ public final class Core {
         return recognizer;
     }
 
-    /** טעינת מודל ההכתבה מראש (כשהמסך נפתח), כדי שההקשבה הראשונה תתחיל מיד. */
+    /** טעינת המודלים מראש (כשהמסך נפתח), כדי שההקשבה והבקשה הראשונות יתחילו מיד. */
     public void preload() {
+        TinyModel.preload();
         LlmModel.preload(app);
         if (importing) return;   // הקבצים מתחלפים; אחרי הייבוא נטען מחדש
         if (speech() instanceof Recognizer) ((Recognizer) speech).preload(null);
@@ -596,6 +598,7 @@ public final class Core {
 
     /** זיכרון נמוך: שחרור המודל אם לא מקשיבים עכשיו. */
     public void trim() {
+        TinyModel.release();
         LlmModel.release();
         if (recognizer != null && !recognizer.listening()) {
             recognizer.release();

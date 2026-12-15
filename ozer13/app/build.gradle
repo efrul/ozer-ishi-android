@@ -93,6 +93,18 @@ android {
     }
 }
 
+// המודל הזעיר (זיהוי כוונות): נארז מתיקיית המודל שבמאגר אל assets/nlu, עם קובץ הרישיון שלו. onnx לא נדחס (noCompress
+// למעלה), ולכן המודל ממופה לזיכרון ישר מה-APK (sys/TinyModel). נכנס לשתי הגרסאות, המלאה והקלה.
+def tinyAssets = layout.buildDirectory.dir('generated/tinyAssets').get().asFile
+def tinyModelAssets = tasks.register('tinyModelAssets', Copy) {
+    from('../nlu/dictabert-tiny-massive') {
+        include 'model.int8.onnx', 'vocab.txt', 'labels.json', 'MODEL-LICENSE.txt'
+    }
+    into new File(tinyAssets, 'nlu')
+}
+android.sourceSets.main.assets.srcDir(tinyAssets)
+tasks.named('preBuild') { dependsOn tinyModelAssets }
+
 // קוטלין מקומפל ל-Java 17, כמו ה-Java של האפליקציה (קוד Java קורא לקוטלין ולהפך באותה חבילה)
 kotlin {
     compilerOptions {

@@ -170,6 +170,8 @@
     <string name="set_llm_delete_q">למחוק את מודל ההבנה?</string>
     <string name="set_llm_done">מודל ההבנה הותקן</string>
     <string name="set_llm_failed">ייבוא מודל ההבנה נכשל: %1$s</string>
+    <string name="set_tiny_on">המודל הזעיר (ניסיון)</string>
+    <string name="set_tiny_on_sum">מזהה את כוונת הבקשה במקום המסווג הקטן</string>
     <string name="set_llm_on">להשתמש במודל ההבנה</string>
     <string name="set_llm_on_sum">כשהעוזר לא הבין בקשה</string>
     <string name="model_imported">מודל ההכתבה הותקן. מעכשיו ההקשבה במכשיר, בלי אינטרנט.</string>
@@ -343,7 +345,7 @@
     <!-- אודות -->
     <string name="about_text">עוזר קולי בעברית. ההכתבה, ההבנה, הלוח העברי והזמנים - הכול במכשיר, בלי אינטרנט (בגרסה הקלה - ההכתבה אחרי ייבוא המודל: הגדרות ← מודל ההכתבה). הרשת משמשת רק לבדיקת עדכונים.\n\nמבוסס על \"עוזר אישי\" של יאיר דניאל: חלק מהקוד הגיע ממנו, והשאר נכתב מחדש לאנדרואיד 13. הקוד שלו משמש כאן באישורו, ואין להעתיק או להפיץ אותו בלי רשות ממנו.</string>
     <string name="about_licenses">רישיונות</string>
-    <string name="licenses_text">הלוח העברי, זמני היום, המספרים והתאריכים בעברית, המחשבון, המרת היחידות וקורא ה-ZIM - מתוך \"עוזר אישי\" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android); גם הפקודות, ההצעות והתזכורות מבוססים עליו. באישורו, בתנאי שאין להעתיק או להפיץ את הקוד שלו בלי רשות ממנו.\nמודל ההבנה (אם יובא): מבוסס על Gemma של Google, לפי תנאי השימוש של Gemma.\nמודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.\nהגופן Rubik: רישיון SIL Open Font License 1.1.\nסמלים: Material Symbols, רישיון Apache 2.0.\nONNX Runtime: רישיון MIT.\nzstd-jni: רישיון BSD. aircompressor: רישיון Apache 2.0. XZ for Java: נחלת הכלל.\nספריות AndroidX ו-Material Components: רישיון Apache 2.0.\nספריית התקן של Kotlin: רישיון Apache 2.0.\nזמני היום מחושבים לפי אלגוריתם NOAA; הלימוד היומי לפי @hebcal/learning (BSD).</string>
+    <string name="licenses_text">הלוח העברי, זמני היום, המספרים והתאריכים בעברית, המחשבון, המרת היחידות וקורא ה-ZIM - מתוך \"עוזר אישי\" של יאיר דניאל (github.com/YairDaniel11/ozer-ishi-android); גם הפקודות, ההצעות והתזכורות מבוססים עליו. באישורו, בתנאי שאין להעתיק או להפיץ את הקוד שלו בלי רשות ממנו.\nהמודל הזעיר (זיהוי כוונות): מבוסס על DictaBERT-tiny של Dicta (שאלתיאל שמידמן, אבי שמידמן ומשה קופל; dicta-il/dictabert-tiny), ברישיון CC BY 4.0, עם שינויים: כוונן לכוונות של העוזר וכומת ל-int8. אומן בחלקו על MASSIVE 1.1 בעברית של Amazon (FitzGerald ואחרים, 2022; מבוסס על SLURP, Bastianelli ואחרים, 2020), ברישיון CC BY 4.0. הפירוט המלא בקובץ MODEL-LICENSE.txt שליד המודל.\nמודל ההבנה (אם יובא): מבוסס על Gemma של Google, לפי תנאי השימוש של Gemma.\nמודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.\nהגופן Rubik: רישיון SIL Open Font License 1.1.\nסמלים: Material Symbols, רישיון Apache 2.0.\nONNX Runtime: רישיון MIT.\nzstd-jni: רישיון BSD. aircompressor: רישיון Apache 2.0. XZ for Java: נחלת הכלל.\nספריות AndroidX ו-Material Components: רישיון Apache 2.0.\nספריית התקן של Kotlin: רישיון Apache 2.0.\nזמני היום מחושבים לפי אלגוריתם NOAA; הלימוד היומי לפי @hebcal/learning (BSD).</string>
 
     <!-- קיצורי דרך -->
     <string name="sc_listen_short">הקשבה</string>

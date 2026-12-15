@@ -133,6 +133,7 @@
 - "עוזר אישי" (יאיר דניאל): במאגר המקורי אין קובץ רישיון; הזכויות בקוד שהגיע ממנו שמורות ליוצר. הוא אישר לבנות עליו עם קרדיט, ובתנאי שאחרים לא יעתיקו או יפיצו את הקוד שלו בלי רשות ממנו ([NOTICE.md](../NOTICE.md)).
 - מודל ההבנה (קובץ נפרד, לא באפליקציה): מבוסס על Gemma של Google, לפי תנאי השימוש של Gemma.
 - מודל ההכתבה: [ivrit-ai/zipformer2-66m-streaming-he](https://huggingface.co/ivrit-ai/zipformer2-66m-streaming-he), רישיון CC-BY-4.0.
+- המודל הזעיר (זיהוי כוונות, בגרסת הניסיון): מבוסס על [DictaBERT-tiny](https://huggingface.co/dicta-il/dictabert-tiny) של Dicta, רישיון CC BY 4.0, ואומן בחלקו על [MASSIVE](https://huggingface.co/datasets/AmazonScience/massive) של Amazon, רישיון CC BY 4.0 ([`nlu/dictabert-tiny-massive/MODEL-LICENSE.txt`](nlu/dictabert-tiny-massive/MODEL-LICENSE.txt)).
 - ONNX Runtime: רישיון MIT. AndroidX ו-Material Components: רישיון Apache 2.0. ספריית התקן של Kotlin: רישיון Apache 2.0.
 - הגופן Rubik: רישיון SIL Open Font License 1.1. סמלים: Material Symbols, רישיון Apache 2.0.
 - zstd-jni: רישיון BSD. aircompressor: רישיון Apache 2.0. XZ for Java: נחלת הכלל.

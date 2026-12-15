@@ -80,6 +80,7 @@ import il.ozer.assistant.sys.Minyanim;
 import il.ozer.assistant.sys.Night;
 import il.ozer.assistant.sys.Prefs;
 import il.ozer.assistant.sys.ReadyService;
+import il.ozer.assistant.sys.TinyModel;
 import il.ozer.assistant.voice.Recognizer;
 import il.ozer.assistant.voice.SystemRecognizer;
 
@@ -292,6 +293,7 @@ public final class SettingsActivity extends AppCompatActivity {
             rebuild();
         }));
         modelRow();
+        tinyRow();
         llmRow();
         String[] pauses = getResources().getStringArray(R.array.pauses);
         int pi = Recognizer.pauseIndex(this);
@@ -326,6 +328,16 @@ public final class SettingsActivity extends AppCompatActivity {
             } else {
                 explainModel();
             }
+        }));
+    }
+
+    /** המודל הזעיר (ארוז בגרסת הניסיון): הפעלה וכיבוי. כבוי = המסווג הקטן, כמו בגרסה הרגילה. */
+    private void tinyRow() {
+        if (!TinyModel.bundled(this)) return;
+        anchors.put("tiny", toggle(R.drawable.ic_storage, R.string.set_tiny_on, sum(R.string.set_tiny_on_sum), Prefs.on(this, Prefs.TINY, true), on -> {
+            Prefs.set(this, Prefs.TINY, on);
+            TinyModel.install(this);
+            if (on) TinyModel.preload();
         }));
     }
 

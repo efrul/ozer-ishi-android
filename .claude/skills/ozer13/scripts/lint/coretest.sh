@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# בדיקות core ו-nlu של ozer13 ב-JVM מקומי: javac + מהדר Kotlin (kotlin-compiler-embeddable) + JUnit 4,
+# בדיקות core, nlu ו-dicta (המודל הזעיר) של ozer13 ב-JVM מקומי: javac + מהדר Kotlin (kotlin-compiler-embeddable) + JUnit 4,
 # בלי Gradle, בלי SDK ובלי אמולטור. core, zim ו-nlu הם Java/Kotlin טהור (org.json - מ-Maven, כמו
 # ב-testImplementation), ולכן אפשר להריץ כאן את אותן בדיקות שרצות ב-CI (job test), חוץ מבדיקות voice.
 #
@@ -31,10 +31,13 @@ CP=$CP:$(jar com/github/luben/zstd-jni/1.5.5-6 zstd-jni-1.5.5-6.jar)
 CP=$CP:$(jar io/airlift/aircompressor/0.27 aircompressor-0.27.jar)
 CP=$CP:$(jar org/tukaani/xz/1.9 xz-1.9.jar)
 CP=$CP:$(jar org/json/json/20240303 json-20240303.jar)
+# המודל הזעיר (il.ozer.assistant.dicta): ONNX Runtime ל-JVM, כמו ב-testImplementation
+CP=$CP:$(jar com/microsoft/onnxruntime/onnxruntime/1.22.0 onnxruntime-1.22.0.jar)
 
 JAVA_SRC=("$R"/main/java/il/ozer/assistant/core/*.java "$R"/main/java/il/ozer/assistant/zim/*.java "$R"/test/java/il/ozer/assistant/core/*.java)
 shopt -s nullglob
 KT_SRC=("$R"/main/java/il/ozer/assistant/core/*.kt "$R"/main/java/il/ozer/assistant/nlu/*.kt
+        "$R"/main/java/il/ozer/assistant/dicta/*.kt "$R"/test/java/il/ozer/assistant/dicta/*.kt
         "$R"/test/java/il/ozer/assistant/core/*.kt "$R"/test/java/il/ozer/assistant/nlu/*.kt)
 shopt -u nullglob
 
@@ -64,13 +67,15 @@ if [ "${1:-}" = "--write-vocab" ]; then props=(-Dvocab.write=true); shift; set -
 classes=("$@")
 if [ ${#classes[@]} -eq 0 ]; then
     for f in "$R"/test/java/il/ozer/assistant/core/*Test.java "$R"/test/java/il/ozer/assistant/core/*Test.kt \
-             "$R"/test/java/il/ozer/assistant/nlu/*Test.kt; do
+             "$R"/test/java/il/ozer/assistant/nlu/*Test.kt "$R"/test/java/il/ozer/assistant/dicta/*Test.kt; do
         [ -f "$f" ] && classes+=("$(basename "${f%.*}")")
     done
 fi
 args=()
 for c in "${classes[@]}"; do
-    if [ -f "$OUT/il/ozer/assistant/nlu/$c.class" ]; then args+=("il.ozer.assistant.nlu.$c"); else args+=("il.ozer.assistant.core.$c"); fi
+    if [ -f "$OUT/il/ozer/assistant/nlu/$c.class" ]; then args+=("il.ozer.assistant.nlu.$c")
+    elif [ -f "$OUT/il/ozer/assistant/dicta/$c.class" ]; then args+=("il.ozer.assistant.dicta.$c")
+    else args+=("il.ozer.assistant.core.$c"); fi
 done
 cd "$R/.."
 # shellcheck disable=SC2086

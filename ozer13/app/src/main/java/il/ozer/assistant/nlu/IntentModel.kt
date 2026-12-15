@@ -87,7 +87,10 @@ class FeatureBlock(
     }
 }
 
-data class Prediction(val labels: List<String>, val probs: DoubleArray, val normalized: String) {
+/** [source]: מי חישב את ההסתברויות - "lr" (המסווג הקטן שכאן) או שם של מודל אחר שהותקן ב-[Nlu.scorer]. */
+data class Prediction(
+    val labels: List<String>, val probs: DoubleArray, val normalized: String, val source: String = "lr",
+) {
     val best: Int = probs.indices.maxByOrNull { probs[it] } ?: 0
     val intent: String get() = labels[best]
     val confidence: Double get() = probs[best]
