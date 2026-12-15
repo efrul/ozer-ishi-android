@@ -224,12 +224,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="ozer13-trial-combined-${{ github.run_number }}"
-          FULL="ozer13-trial-combined-full.apk"
+          FULL="ozer13-trial-combined-full.apk"; LITE="ozer13-trial-combined-lite.apk"; MODEL=ozer13-asr-model.zip
           cp "ozer13-v$VERSION-full.apk" "$FULL"
+          cp "ozer13-v$VERSION-lite.apk" "$LITE"
           NOTES="גרסת ניסיון - לא לשימוש כללי, ולא מוצעת כעדכון מתוך האפליקציה.
           כוללת את גרסה 1.2, ייצוא היומן מההגדרות, תיקוני הכללים והכלים, וקוד מודל ההבנה (Gemma 3 270M מכוונן). הקרדיט ליאיר דניאל ותנאיו: NOTICE.md במאגר.
 
-          להתקין את $FULL, להוריד את ozer13-llm.litertlm, ובעוזר: הגדרות > מודל ההבנה > לבחור את הקובץ (עד שתי דקות).
+          שתי גרסאות - להתקין אחת: $FULL (עם מודל ההכתבה) או $LITE (בלי; את $MODEL מייבאים בהגדרות > מודל ההכתבה).
+          להוריד את ozer13-llm.litertlm, ובעוזר: הגדרות > מודל ההבנה > לבחור את הקובץ (עד שתי דקות).
           המודל נכנס לפעולה רק כשהעוזר לא הבין בקשה; שינויים בטלפון רק מוצעים ככרטיס.
 
           לא נבדק בטלפון.
@@ -244,7 +246,7 @@ jobs:
           # כבר יש גרסת ניסיון: מחליפים בה את ה-APK ואת ההערות (קובץ המודל שהועלה אליה נשאר)
           OLD=$(gh api "repos/${{ github.repository }}/releases?per_page=30" -q '[.[] | select(.prerelease and (.tag_name | startswith("ozer13-trial-combined-")))][0].tag_name // empty')
           if [ -n "$OLD" ]; then
-            gh release upload "$OLD" "$FULL" --clobber
+            gh release upload "$OLD" "$FULL" "$LITE" "$MODEL" --clobber
             gh release edit "$OLD" --notes "$NOTES" --prerelease --latest=false
             echo "updated $OLD"
           else
@@ -253,6 +255,7 @@ jobs:
               --title "עוזר - גרסת ניסיון מאוחדת עם מודל ההבנה" \
               --notes "$NOTES" \
               --prerelease --latest=false
+            gh release upload "$TAG" "$LITE" "$MODEL"
           fi
 
   # צילומי מסך באמולטור (בקשה ידנית, או [shots] בהודעת ה-commit): מסך קטן ומסך רגיל, בהיר וכהה
