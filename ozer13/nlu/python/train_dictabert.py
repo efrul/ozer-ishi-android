@@ -75,6 +75,19 @@ def locked():
     return rows, got
 
 
+def load_extra(p):
+    """--extra: טקסט<TAB>תווית[<TAB>הגרסה המנורמלת] - שורות אימון נוספות (נשארות מחוץ למאגר)."""
+    out = []
+    for line in open(p, encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        if len(f) < 2 or not f[0]:
+            continue
+        out.append((f[0], f[1]))
+        if len(f) > 2 and f[2] and f[2] != f[0]:
+            out.append((f[2], f[1]))
+    return out
+
+
 def with_norm(rows, norm):
     """(טקסט, כוונה) לאימון: המשפט, ועוד הגרסה המנורמלת כשהיא שונה."""
     out = []
@@ -231,10 +244,18 @@ def cmd_export(a, labels, execute):
         print(s, flush=True)
         log_lines.append(s)
 
-    data = with_norm(rows, norm)
-    log(f"train: {len(rows)} sentences, {len(data)} rows with normalized variants; epochs {a.epochs}")
+    data = with_norm(rows, norm) * a.repeat
+    log(f"train: {len(rows)} sentences, {len(data)} rows with normalized variants (x{a.repeat}); epochs {a.epochs}")
+    if a.extra:
+        extra = load_extra(a.extra)
+        bad = sorted({y for _, y in extra} - set(labels))
+        if bad:
+            raise SystemExit(f"תוויות לא מוכרות ב---extra: {bad}")
+        log(f"extra: {len(extra)} rows from {os.path.basename(a.extra)}")
+        data += extra
     model, tok, secs = train(a.base, data, labels, a.epochs, log=log)
-    res = {"locked_sha256": sha, "train_rows": len(data), "epochs": a.epochs, "train_seconds": round(secs),
+    res = {"locked_sha256": sha, "train_rows": len(data), "repeat": a.repeat,
+           "extra": os.path.basename(a.extra) if a.extra else None, "epochs": a.epochs, "train_seconds": round(secs),
            "torch_normalized": metrics(predict(model, tok, norm_texts), gold, labels, execute),
            "torch_raw": metrics(predict(model, tok, raw_texts), gold, labels, execute)}
 
@@ -328,6 +349,8 @@ def main():
     ap.add_argument("--norm", required=True)
     ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--lr-probs")
+    ap.add_argument("--extra", help="טקסט<TAB>תווית[<TAB>מנורמל]: שורות אימון נוספות (export)")
+    ap.add_argument("--repeat", type=int, default=1, help="כמה פעמים כל שורה של train_v2 (export)")
     ap.add_argument("--threads", type=int, default=4)
     a = ap.parse_args()
     torch.set_num_threads(a.threads)

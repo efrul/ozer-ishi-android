@@ -1,0 +1,36 @@
+{
+ "labels": [
+  "GET_DEPARTURES",
+  "FIND_ROUTE",
+  "NEARBY_STOPS",
+  "SEARCH_STOP",
+  "LINE_INFO",
+  "LINE_SCHEDULE",
+  "TRANSIT_DIAL",
+  "OPEN_APP",
+  "MAKE_CALL",
+  "SEND_SMS",
+  "SET_ALARM",
+  "SET_REMINDER",
+  "SET_TIMER",
+  "GET_TIME_DATE",
+  "TOGGLE_WIFI",
+  "TOGGLE_BLUETOOTH",
+  "SET_VOLUME",
+  "FLASHLIGHT",
+  "BATTERY_STATUS",
+  "WEATHER_QUERY",
+  "WEB_SEARCH",
+  "OUT_OF_SCOPE"
+ ],
+ "input": "Txt.normalize(request) - the text Brain passes to the classifier",
+ "max_len": 48,
+ "inputs": [
+  "input_ids",
+  "attention_mask"
+ ],
+ "output": "probs",
+ "tokenizer": "as tokenizer.json here (the training tokenizer, NOT the original DictaBERT tokenizer.json): BertNormalizer (drop U+0000, U+FFFD and Unicode categories Cc, Cf, Cs and Co - unassigned Cn is kept - except \\t\\n\\r; whitespace -> space; spaces around CJK ideographs; NFD and drop category Mn = niqqud; lowercase), BertPreTokenizer (split on whitespace, every punctuation char - ASCII punctuation or Unicode P* - is its own token), WordPiece on vocab.txt (greedy longest match, '##' for continuations, a word over 100 chars or with no split = [UNK]), then [CLS] ... [SEP]; at most 48 ids. [UNK]=0 [CLS]=1 [SEP]=2 [PAD]=3; batch of 1: attention_mask all 1, int64. tokenizer_tests.jsonl = expected ids",
+ "base": "dicta-il/dictabert-tiny (CC-BY-4.0)",
+ "intent_v2_execute": 0.56
+}

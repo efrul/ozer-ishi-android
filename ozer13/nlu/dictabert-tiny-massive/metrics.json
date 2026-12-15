@@ -1,0 +1,443 @@
+{
+ "locked_sha256": "705c43cdc5431035707eae2c031252270930e3ad477db866e382baf0caab3454",
+ "train_rows": 21115,
+ "repeat": 3,
+ "extra": "extra_train.tsv",
+ "epochs": 4,
+ "train_seconds": 944,
+ "torch_normalized": {
+  "n": 292,
+  "accuracy": 0.9658,
+  "macro_f1": 0.9687,
+  "top2_accuracy": 0.9863,
+  "oos": {
+   "n": 40,
+   "p": 0.8667,
+   "r": 0.975,
+   "executed_as_something_else": 1
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9683,
+  "in_scope_executed_accuracy": 0.9918,
+  "errors": [
+   [
+    189,
+    "TOGGLE_BLUETOOTH",
+    "TOGGLE_WIFI",
+    0.457
+   ],
+   [
+    199,
+    "SET_VOLUME",
+    "OPEN_APP",
+    0.986
+   ],
+   [
+    211,
+    "FLASHLIGHT",
+    "OUT_OF_SCOPE",
+    0.957
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "LINE_INFO",
+    0.568
+   ],
+   [
+    219,
+    "BATTERY_STATUS",
+    "OUT_OF_SCOPE",
+    0.901
+   ],
+   [
+    224,
+    "BATTERY_STATUS",
+    "OUT_OF_SCOPE",
+    0.685
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    1.0
+   ],
+   [
+    250,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.993
+   ],
+   [
+    251,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.803
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.608
+   ]
+  ]
+ },
+ "torch_raw": {
+  "n": 292,
+  "accuracy": 0.9623,
+  "macro_f1": 0.9646,
+  "top2_accuracy": 0.9863,
+  "oos": {
+   "n": 40,
+   "p": 0.8667,
+   "r": 0.975,
+   "executed_as_something_else": 1
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9683,
+  "in_scope_executed_accuracy": 0.9877,
+  "errors": [
+   [
+    181,
+    "TOGGLE_WIFI",
+    "BATTERY_STATUS",
+    0.721
+   ],
+   [
+    189,
+    "TOGGLE_BLUETOOTH",
+    "TOGGLE_WIFI",
+    0.457
+   ],
+   [
+    199,
+    "SET_VOLUME",
+    "OPEN_APP",
+    0.986
+   ],
+   [
+    211,
+    "FLASHLIGHT",
+    "OUT_OF_SCOPE",
+    0.807
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "LINE_INFO",
+    0.568
+   ],
+   [
+    219,
+    "BATTERY_STATUS",
+    "OUT_OF_SCOPE",
+    0.901
+   ],
+   [
+    224,
+    "BATTERY_STATUS",
+    "OUT_OF_SCOPE",
+    0.685
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    1.0
+   ],
+   [
+    250,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.993
+   ],
+   [
+    251,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.803
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.608
+   ]
+  ]
+ },
+ "onnx_fp32_normalized": {
+  "n": 292,
+  "accuracy": 0.9658,
+  "macro_f1": 0.9687,
+  "top2_accuracy": 0.9863,
+  "oos": {
+   "n": 40,
+   "p": 0.8667,
+   "r": 0.975,
+   "executed_as_something_else": 1
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9683,
+  "in_scope_executed_accuracy": 0.9918,
+  "errors": [
+   [
+    189,
+    "TOGGLE_BLUETOOTH",
+    "TOGGLE_WIFI",
+    0.457
+   ],
+   [
+    199,
+    "SET_VOLUME",
+    "OPEN_APP",
+    0.986
+   ],
+   [
+    211,
+    "FLASHLIGHT",
+    "OUT_OF_SCOPE",
+    0.957
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "LINE_INFO",
+    0.568
+   ],
+   [
+    219,
+    "BATTERY_STATUS",
+    "OUT_OF_SCOPE",
+    0.901
+   ],
+   [
+    224,
+    "BATTERY_STATUS",
+    "OUT_OF_SCOPE",
+    0.685
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    1.0
+   ],
+   [
+    250,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.993
+   ],
+   [
+    251,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.803
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.608
+   ]
+  ],
+  "batch1_ms_1thread": 2.03,
+  "argmax_agrees_with_torch": 1.0,
+  "max_abs_prob_diff": 0.0,
+  "file_mb": 170.5
+ },
+ "onnx_int8_normalized": {
+  "n": 292,
+  "accuracy": 0.9589,
+  "macro_f1": 0.9627,
+  "top2_accuracy": 0.9863,
+  "oos": {
+   "n": 40,
+   "p": 0.8478,
+   "r": 0.975,
+   "executed_as_something_else": 1
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9563,
+  "in_scope_executed_accuracy": 0.9834,
+  "errors": [
+   [
+    9,
+    "GET_DEPARTURES",
+    "LINE_SCHEDULE",
+    0.585
+   ],
+   [
+    58,
+    "LINE_INFO",
+    "GET_DEPARTURES",
+    0.614
+   ],
+   [
+    199,
+    "SET_VOLUME",
+    "OPEN_APP",
+    0.968
+   ],
+   [
+    211,
+    "FLASHLIGHT",
+    "OUT_OF_SCOPE",
+    0.946
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    0.571
+   ],
+   [
+    219,
+    "BATTERY_STATUS",
+    "OUT_OF_SCOPE",
+    0.944
+   ],
+   [
+    224,
+    "BATTERY_STATUS",
+    "OUT_OF_SCOPE",
+    0.766
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    1.0
+   ],
+   [
+    246,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.534
+   ],
+   [
+    250,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    1.0
+   ],
+   [
+    251,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.911
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.619
+   ]
+  ],
+  "batch1_ms_1thread": 1.06,
+  "argmax_agrees_with_torch": 0.9829,
+  "max_abs_prob_diff": 0.3575,
+  "file_mb": 42.8
+ },
+ "intent_v2_lr_normalized": {
+  "n": 292,
+  "accuracy": 0.9521,
+  "macro_f1": 0.9584,
+  "top2_accuracy": 0.9897,
+  "oos": {
+   "n": 40,
+   "p": 0.9429,
+   "r": 0.825,
+   "executed_as_something_else": 2
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9603,
+  "in_scope_executed_accuracy": 0.9876,
+  "errors": [
+   [
+    56,
+    "LINE_INFO",
+    "LINE_SCHEDULE",
+    0.97
+   ],
+   [
+    84,
+    "TRANSIT_DIAL",
+    "MAKE_CALL",
+    0.552
+   ],
+   [
+    169,
+    "GET_TIME_DATE",
+    "OUT_OF_SCOPE",
+    0.66
+   ],
+   [
+    189,
+    "TOGGLE_BLUETOOTH",
+    "TOGGLE_WIFI",
+    0.911
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    0.756
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.867
+   ],
+   [
+    250,
+    "WEB_SEARCH",
+    "WEATHER_QUERY",
+    0.529
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "LINE_INFO",
+    0.332
+   ],
+   [
+    264,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.254
+   ],
+   [
+    270,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.202
+   ],
+   [
+    272,
+    "OUT_OF_SCOPE",
+    "OPEN_APP",
+    0.495
+   ],
+   [
+    281,
+    "OUT_OF_SCOPE",
+    "FIND_ROUTE",
+    0.727
+   ],
+   [
+    283,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.857
+   ],
+   [
+    291,
+    "OUT_OF_SCOPE",
+    "OPEN_APP",
+    0.249
+   ]
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+train: 2889 sentences, 9486 rows with normalized variants (x3); epochs 4
+extra: 11629 rows from extra_train.tsv
+  epoch 1/4 loss 0.054 145s
+  epoch 2/4 loss 0.011 287s
+  epoch 3/4 loss 0.010 800s
+  epoch 4/4 loss 0.013 944s
+tokenizer.json = the training tokenizer on 21721 texts

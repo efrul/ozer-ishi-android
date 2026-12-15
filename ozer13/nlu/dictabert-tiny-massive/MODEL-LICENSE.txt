@@ -1,0 +1,38 @@
+model.int8.onnx, vocab.txt, tokenizer.json, tokenizer_config.json, special_tokens_map.json
+
+1. Based on DictaBERT-tiny (dicta-il/dictabert-tiny, Hugging Face revision
+2034285c0ae100faf8ccc4beb7314bc273f3cb05) by Shaltiel Shmidman, Avi Shmidman
+and Moshe Koppel (Dicta): "DictaBERT: A State-of-the-Art BERT Suite for Modern
+Hebrew", 2023, https://arxiv.org/abs/2308.16687
+https://huggingface.co/dicta-il/dictabert-tiny
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+2. Trained in part on MASSIVE 1.1 (he-IL, train split) by Amazon:
+Jack FitzGerald, Christopher Hench, Charith Peris, Scott Mackie, Kay Rottmann,
+Ana Sanchez, Aaron Nash, Liam Urbach, Vishesh Kakarala, Richa Singh, Swetha
+Ranganath, Laurie Crist, Misha Britan, Wouter Leeuwis, Gokhan Tur and Prem
+Natarajan: "MASSIVE: A 1M-Example Multilingual Natural Language Understanding
+Dataset with 51 Typologically-Diverse Languages", 2022,
+https://arxiv.org/abs/2204.08582
+https://huggingface.co/datasets/AmazonScience/massive
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+No MASSIVE sentence is stored in this folder or in the repository.
+
+Changes: fine-tuned on 15.12.2026 as an intent classifier for the 22 intents of
+the Ozer assistant (mean pooling and a linear layer on top of the encoder).
+Training data: ozer13/nlu/data/train_v2.jsonl (three times, with normalized
+variants) and 10,801 MASSIVE he-IL train utterances relabeled to those intents:
+alarm_set -> SET_ALARM; audio_volume_up, audio_volume_down, audio_volume_mute ->
+SET_VOLUME; calendar_set -> SET_REMINDER; datetime_query -> GET_TIME_DATE;
+weather_query -> WEATHER_QUERY; transport_query, iot_hue_lighton,
+iot_hue_lightoff and audio_volume_other left out; every other intent ->
+OUT_OF_SCOPE. Exported to ONNX and quantized to int8 (MatMul and Gather
+weights). tokenizer.json is the tokenizer that was used in training
+(transformers BertTokenizer: BertNormalizer, BertPreTokenizer, WordPiece on the
+original vocab.txt), not the original tokenizer.json of DictaBERT. vocab.txt,
+tokenizer_config.json and special_tokens_map.json are unchanged.
