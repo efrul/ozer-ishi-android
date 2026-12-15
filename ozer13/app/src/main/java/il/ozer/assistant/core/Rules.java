@@ -16,6 +16,8 @@ public final class Rules {
     }
 
     public static final String CHARGE_ON = "charge_on", CHARGE_OFF = "charge_off", CALL = "call", NOTIF = "notif";
+    /** פעולה חד-פעמית בעוד זמן ("בעוד רבע שעה מצב שקט"): arg = השעה (HH:MM), delay = הדקות; נמחקת אחרי שרצה. */
+    public static final String ONCE = "once";
     /** מזהי השעונים של כללים: ALARM_BASE + מספר הכלל (התזכורות - מספרים קטנים). */
     public static final int ALARM_BASE = 2000000;
     public static final int MAX_RULES = 50, MAX_DELAY = 24 * 60;
@@ -34,6 +36,7 @@ public final class Rules {
 
         /** "כשמתחילה טעינה, אחרי 30 דקות: תזכיר לי לנתק". */
         public String describe() {
+            if (ONCE.equals(trigger)) return "פעם אחת, בשעה " + arg + ": \"" + action + "\"";
             return "כש" + when() + (delay > 0 ? ", אחרי " + Txt.minutesText(delay) : "") + ": \"" + action + "\"";
         }
 
@@ -43,6 +46,7 @@ public final class Rules {
                 case CHARGE_OFF: return "הטלפון מתנתק מהמטען";
                 case CALL: return (arg.isEmpty() ? "מישהו" : arg) + " מתקשר";
                 case NOTIF: return "מגיעה התראה מ" + arg;
+                case ONCE: return "השעה " + arg;
                 default: return trigger;
             }
         }
@@ -182,7 +186,16 @@ public final class Rules {
     public static synchronized Rule due(Env env, int alarmId) {
         int id = alarmId - ALARM_BASE;
         setDue(env, id, 0);
-        for (Rule r : load(env)) if (r.id == id) return r;
+        List<Rule> all = load(env);
+        for (int i = 0; i < all.size(); i++) {
+            Rule r = all.get(i);
+            if (r.id != id) continue;
+            if (ONCE.equals(r.trigger)) {
+                all.remove(i);
+                save(env, all);
+            }
+            return r;
+        }
         return null;
     }
 
@@ -199,6 +212,7 @@ public final class Rules {
                 for (Rule x : load(env)) if (x.id == id) r = x;
                 if (r == null || at < now - 3600000L) {
                     setDue(env, id, 0);
+                    if (r != null && ONCE.equals(r.trigger)) remove(env, id);
                     continue;
                 }
                 env.schedule(ALARM_BASE + id, Math.max(at, now + 60000L), r.action);
@@ -206,6 +220,22 @@ public final class Rules {
                 // שורה פגומה
             }
         }
+    }
+
+    /** פעולה חד-פעמית בעוד [minutes] דקות: נשמרת ככלל עם שעון. null = יש כבר יותר מדי כללים. */
+    public static synchronized Rule once(Env env, String action, int minutes) {
+        long at = env.now().getTimeInMillis() + minutes * 60000L;
+        java.util.Calendar c = (java.util.Calendar) env.now().clone();
+        c.setTimeInMillis(at);
+        Rule r = new Rule();
+        r.trigger = ONCE;
+        r.arg = String.format(java.util.Locale.ROOT, "%d:%02d", c.get(java.util.Calendar.HOUR_OF_DAY), c.get(java.util.Calendar.MINUTE));
+        r.delay = minutes;
+        r.action = action;
+        if (add(env, r) == null) return null;
+        setDue(env, r.id, at);
+        env.schedule(ALARM_BASE + r.id, at, r.action);
+        return r;
     }
 
     static synchronized void setDue(Env env, int id, long at) {

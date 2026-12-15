@@ -185,7 +185,7 @@ final class Actions {
                     act.launched();
                     return;
                 case Action.LOCATE:
-                    core.locate();
+                    // Core מחפש את המיקום כשהתשובה מגיעה (גם בלי מסך פתוח)
                     return;
                 case Action.CITY: {
                     core.env.setPref("city", arg);

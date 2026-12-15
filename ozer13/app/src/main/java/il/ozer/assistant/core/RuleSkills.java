@@ -20,8 +20,53 @@ final class RuleSkills {
     private static final Pattern LIST = Pattern.compile("^(הכללים שלי|האוטומציות שלי|אילו כללים יש( לי)?|איזה כללים יש( לי)?|רשימת (ה)?כללים|רשימת (ה)?אוטומציות|הצג (את )?(ה)?כללים)$");
     private static final Pattern REMOVE = Pattern.compile("^(מחק|תמחק|בטל|תבטל|הסר|תסיר) (את )?(ה)?(כלל|אוטומציה) (מספר )?(.+)$");
 
+    /** בקשה שלא נדחית: תזכורות ושעון מעורר (יש להם זמן משלהם), שאלות, ותחבורה ("מתי האוטובוס בעוד שעה"). */
+    private static final Pattern NOT_LATER = Pattern.compile(
+            "^(תזכיר|הזכר|תזכורת|תזכירי|הזכירי|תעשה לי תזכורת|קבע תזכורת|תעיר|תעירי|הער|העירי|שעון|השכמה|מה|מי|איך|כמה|מתי|איפה|למה|האם|יש|אין|"
+                    + "איזה|איזו|אילו|תגיד לי|תגידי לי)( |$)|(?<![א-ת])(אוטובוס|אוטובוסים|קו|רכבת|נסיעה|מסלול|תחנה|תחנת|מזג|תזכורת)(?![א-ת])"
+                    + "|^(תז|הז)|(?<![א-ת])(ש|ל)?(תעיר|תעירי|להעיר|להשכים|השכמה|לקום|תקים)(?![א-ת])"
+                    + "|^(ה)?(טיימר|שעון עצר|התראה|אזעקה)$|^(תפעיל|הפעל|תעשה|תשים|שים|תכוון|כוון)( לי)? (ה)?(טיימר|שעון עצר|התראה|אזעקה)$");
+    /** "<בקשה> בעוד X" באמצע או בסוף: לא בהודעה או בפתק, שם "בעוד" הוא חלק מהתוכן ("שלח לאמא שאגיע בעוד שעה"). */
+    private static final Pattern CONTENT = Pattern.compile("(?<![א-ת])(שלח|תשלח|שלחי|תשלחי|הודעה|הודעת|כתוב|תכתוב|רשום|תרשום|פתק|תגיד|תאמר|תודיע|ענה|תענה)(?![א-ת])");
+
+    /** "<בקשה> בעוד X" (לא בהתחלה): רק כשהבקשה מתחילה בפועל או ב"טיימר" - לא "אני צריך ש... בעוד שעה". */
+    private static final Pattern STARTS_ACT = Pattern.compile("^(ת[א-ת]{2,}|הדלק|כבה|הפעל|פתח|התקשר|חייג|נגן|השתק|הגבר|הנמך|עצור|נווט|טיימר|מצב)( |$)");
+
+    /** "בעוד רבע שעה מצב שקט", "טיימר בעוד 10 דקות לחמש דקות": הבקשה תרוץ פעם אחת, אחרי הזמן. null = לא בקשה כזו. */
+    Reply later(String t) {
+        String[] w = t.split(" ");
+        for (int i = 0; i < w.length - 1; i++) {
+            if (!w[i].equals("בעוד")) continue;
+            int[] used = new int[1];
+            int min = HebNum.duration(w, i + 1, used);
+            if (min <= 0) return null;
+            StringBuilder sb = new StringBuilder();
+            for (int j = 0; j < w.length; j++) {
+                if (j >= i && j <= i + used[0]) continue;
+                if (sb.length() > 0) sb.append(' ');
+                sb.append(w[j]);
+            }
+            String req = sb.toString().trim();
+            if (req.isEmpty() || NOT_LATER.matcher(req).find()) return null;
+            if (i > 0 && (CONTENT.matcher(req).find() || !STARTS_ACT.matcher(req).find())) return null;
+            if (min > Rules.MAX_DELAY) return Reply.fail("אפשר לדחות פעולה עד יממה.").icon("commands");
+            Rules.Rule r = Rules.once(env, req, min);
+            if (r == null) return Reply.fail("יש כבר " + Rules.MAX_RULES + " כללים. אפשר למחוק: \"הכללים שלי\".");
+            Reply out = new Reply("בעוד " + Txt.minutesText(min), "commands", "בשעה " + r.arg + ": \"" + req + "\"");
+            out.hero = r.arg;
+            out.speech = "בסדר. בעוד " + Txt.minutesText(min) + ", " + req + ".";
+            out.act(Action.SAY, "ביטול", "מחק את הכלל " + r.id, "close");
+            return out;
+        }
+        return null;
+    }
+
     Reply handle(String t) {
         if (LIST.matcher(t).matches()) return list();
+        if (t.contains("בעוד ")) {
+            Reply l = later(t);
+            if (l != null) return l;
+        }
         Matcher m = REMOVE.matcher(t);
         if (m.find()) return remove(m.group(6).trim());
         Rules.Rule r = Rules.parse(t);

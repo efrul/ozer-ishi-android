@@ -26,6 +26,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
+import il.ozer.assistant.core.Action;
 import il.ozer.assistant.core.Brain;
 import il.ozer.assistant.core.Reply;
 import il.ozer.assistant.core.Rules;
@@ -253,7 +254,7 @@ public final class Core {
 
     /** תשובה למיקום שנמצא (פעולת LOCATE). */
     public void located(double[] loc) {
-        run(() -> brain.located(loc), false);
+        run(() -> brain.located(loc), locateVoice);
     }
 
     private interface Job {
@@ -285,6 +286,8 @@ public final class Core {
             e = Entry.reply(nextId++, r);
             add(e);
         }
+        // חיפוש מיקום - כאן ולא במסך: גם כשאין מסך פתוח (חלון מהיר שנסגר), והתשובה תוקרא אם הבקשה הייתה בקול
+        if (r.find(Action.LOCATE) != null) locate(voice);
         Listener l = top();
         if (l != null) l.onReply(r, e, voice);
         state();
@@ -553,8 +556,12 @@ public final class Core {
 
     private CancellationSignal locating;
 
+    /** האם הבקשה שחיכתה למיקום נאמרה בקול (אז גם התשובה אחרי המיקום מוקראת). */
+    private boolean locateVoice;
+
     /** מיקום עכשווי (עד 20 שניות), ואז התשובה מהבינה. */
-    public void locate() {
+    public void locate(boolean voice) {
+        locateVoice = voice;
         LocationManager lm = app.getSystemService(LocationManager.class);
         if (lm == null || !AndroidEnv.granted(app, AndroidEnv.LOCATION)) {
             located(null);

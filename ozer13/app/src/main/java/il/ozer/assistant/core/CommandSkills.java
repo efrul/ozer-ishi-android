@@ -25,9 +25,24 @@ final class CommandSkills {
     /** מצב מתן שם נגמר לבד - כדי שבקשה רגילה, הרבה אחר כך, לא תהפוך לשם. */
     static final long NAMING_MS = 5 * 60 * 1000L;
 
-    static final String SAY = "(כשאני אומר|כשאני אומרת|כשאני אגיד|כשאגיד|כשאומר|אם אני אומר|אם אני אומרת|אם אגיד|ברגע שאני אומר|ברגע שאני אומרת)";
+    // "מי/מה שאני אומר" - כך ההכתבה שומעת לפעמים "כשאני אומר"
+    static final String SAY = "(כשאני אומר|כשאני אומרת|כשאני אגיד|כשאגיד|כשאומר|אם אני אומר|אם אני אומרת|אם אגיד|ברגע שאני אומר|ברגע שאני אומרת"
+            + "|מי שאני אומר|מה שאני אומר|מי שאני אומרת|מה שאני אומרת)";
     static final String RUN_VERBS = "(תפעיל|הפעל|תפעילי|הפעילי|תפתח|פתח|תפתחי|פתחי|תעשה|עשה|תעשי|עשי|תבצע|בצע|תבצעי|בצעי|תריץ|הרץ|תריצי|הריצי)";
     static final Pattern WHEN_I_SAY = Pattern.compile("^" + SAY + "( לך)? (.+?) (אז )?" + RUN_VERBS + "( לי)?( את)? (.+)$");
+    /** "כשאני אומר X <כל בקשה>": השם (1-4 מילים) ואחריו פועל - בעתיד ("תתקשר"), בציווי, או "אפתח" (כך נשמע "תפתח"). */
+    static final Pattern SAY_ANY = Pattern.compile("^" + SAY + "( לך)? (.+)$");
+    static final Pattern ANY_VERB = Pattern.compile("^(אז |ואז )?(ת[א-ת]{2,}|הפעל|פתח|התקשר|חייג|שלח|הדלק|כבה|הגבר|הנמך|השתק|נגן|קרא|הקרא|רשום|כתוב|"
+            + "נווט|עבור|צלם|עצור|הזכר|אפתח|אפעיל|אתקשר|אדליק|אכבה|אשלח|אנגן|אריץ|אעשה|אבצע)( |$)");
+    /** מילים שמתחילות ב-ת' ואינן פועל. */
+    static final Pattern NOT_VERB = Pattern.compile("^(תפילה|תפילת|תפילות|תהילים|תורה|תמונה|תמונות|תחנה|תחנת|תודה|תשובה|תוכנית|תכנית|תוכנה|"
+            + "תיקייה|תור|תאריך|תנאי|תנועה|תינוק|תוצאה|תוצאות|תקליט|תכנית|תפוז|תה)( |$)");
+    /** "שם של איש קשר" - לא שם של פקודה, אלא כל שם שיש באנשי הקשר. */
+    static final Pattern ANY_CONTACT = Pattern.compile("^(שם של |שם |את השם של )?(איש קשר|אנשי קשר|מישהו|מישהי|איש קשר כלשהו)$");
+    static final Pattern CALL_VERB = Pattern.compile("^(אז )?(תתקשר|התקשר|תתקשרי|התקשרי|חייג|תחייג|תחייגי|תצלצל|צלצל)( |$)");
+    static final String CALL_BY_NAME = "call_by_name";
+    static final Pattern CALL_BY_NAME_OFF = Pattern.compile(
+            "^(בטל|תבטל|כבה|תכבה|הפסק|תפסיק|עצור|תעצור)( את)? (ה)?(התקשרות|חיוג|שיחה) (לפי|בשם|מ)(ה)?(שם|שמות|איש קשר|אנשי קשר)$");
     static final Pattern LIST_CMDS = Pattern.compile(
             "^(מה |הצג |תציג |תראה |הראה |תקריא |הקרא |אילו |איזה )?(לי )?(את )?(ה)?(פקודות|פקודות קוליות|פקודות מיוחדות)( שלי| שיש לי| שהגדרתי| יש לי| יש)?$");
     static final Pattern NEW_CMD = Pattern.compile(
@@ -129,6 +144,14 @@ final class CommandSkills {
             boolean justDo = m.group(5).matches("^(תעשה|עשה|תעשי|עשי|תבצע|בצע|תבצעי|בצעי)$");
             // בקשה לעוזר נשמרת כמו שנאמרה ("תפעיל לי טיימר..."), חוץ מ"תעשה/תבצע" שלפניה
             return createFromChat(m.group(3), m.group(8), justDo ? m.group(8) : t.substring(m.start(5)), justDo);
+        }
+        if ((m = SAY_ANY.matcher(t)).find()) {
+            Reply r = anyRequest(m.group(3));
+            if (r != null) return r;
+        }
+        if (CALL_BY_NAME_OFF.matcher(t).matches()) {
+            env.setPref(CALL_BY_NAME, "");
+            return new Reply("בסדר. מעכשיו שם של איש קשר לבד לא יתחיל שיחה.").icon("call");
         }
         if (t.matches("^" + SAY + " .*")) {
             return new Reply("פקודה חדשה", "commands", "כדי להגדיר פקודה אפשר לומר למשל:\n• \"כשאני אומר רדיו תפתח את אפליקציית הרדיו\"\n"
@@ -269,6 +292,50 @@ final class CommandSkills {
         r.speech = "אפשר להוסיף פקודה בהגדרות, בפקודות שלי. או לומר למשל: כשאני אומר רדיו, תפתח את אפליקציית הרדיו.";
         r.act(Action.OUR_SETTINGS, "הוספה בהגדרות", "commands", "add");
         return r;
+    }
+
+    /**
+     * "כשאני אומר X <בקשה>" עם כל פועל ("כשאני אומר דנה תתקשר אליה"): השם הוא המילים עד הפועל הראשון (עד 4),
+     * והבקשה - כל מה שאחריו, עם "אליו/אליה/לו/לה" במקום השם. null = לא נמצא פועל אחרי השם.
+     */
+    Reply anyRequest(String rest) {
+        String[] w = rest.trim().split("\\s+");
+        for (int k = 1; k <= Math.min(4, w.length - 1); k++) {
+            String name = String.join(" ", java.util.Arrays.copyOfRange(w, 0, k));
+            String req = String.join(" ", java.util.Arrays.copyOfRange(w, k, w.length));
+            if (!ANY_VERB.matcher(req).find() || NOT_VERB.matcher(req).find()) continue;
+            req = req.replaceFirst("^(אז |ואז )", "");
+            // "אפתח" - כך נשמע "תפתח"
+            req = req.replaceFirst("^א(פתח|פעיל|תקשר|דליק|כבה|שלח|נגן|ריץ|עשה|בצע)(?= |$)", "ת$1");
+            if (ANY_CONTACT.matcher(Brain.unquote(name)).matches() && CALL_VERB.matcher(req).find()) return callByName();
+            req = req.replaceAll("(?<=^| )(אליו|אליה|לו|לה)(?= |$)", "ל" + Brain.unquote(name));
+            Matcher m = Pattern.compile("^" + RUN_VERBS + "( לי)?( את)? (.+)$").matcher(req);
+            if (m.find()) {
+                boolean justDo = m.group(1).matches("^(תעשה|עשה|תעשי|עשי|תבצע|בצע|תבצעי|בצעי)$");
+                return createFromChat(name, m.group(4), justDo ? m.group(4) : req, justDo);
+            }
+            return createFromChat(name, req, req, true);
+        }
+        return null;
+    }
+
+    /** "כשאני אומר שם של מישהו תתקשר אליו": מעכשיו שם של איש קשר לבד - שאלה אם להתקשר אליו. */
+    Reply callByName() {
+        env.setPref(CALL_BY_NAME, "1");
+        Reply r = new Reply("התקשרות לפי שם", "call", "מעכשיו, כשתגיד רק שם של איש קשר (למשל \"אמא\"), אשאל אם להתקשר אליו.\n"
+                + "כדי להפסיק אפשר לומר \"בטל התקשרות לפי שם\".");
+        r.speech = "בסדר. מעכשיו כשתגיד רק שם של איש קשר, אשאל אם להתקשר אליו.";
+        r.act(Action.SAY, "ביטול", "בטל התקשרות לפי שם", "close");
+        return r;
+    }
+
+    /** שם של איש קשר לבד, כשההתקשרות לפי שם פועלת: הבקשה "תתקשר ל..." (שמבקשת אישור). null = לא שם של איש קשר. */
+    String callByNameRequest(String t) {
+        if (!"1".equals(env.pref(CALL_BY_NAME, "")) || t.split(" ").length > 3) return null;
+        String key = Commands.key(t);
+        if (key.isEmpty()) return null;
+        for (Env.Contact c : env.contacts()) if (Commands.key(c.name).equals(key)) return "תתקשר ל" + t;
+        return null;
     }
 
     /** "כשאני אומר X תפעיל Y": מאקרו, אפליקציה, או בקשה לעוזר. */

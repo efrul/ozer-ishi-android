@@ -112,6 +112,22 @@ public final class Brain {
         // בהכתבה וברשימה "הקרא..." הוא טקסט שנכתב, לא בקשה לשמוע
         boolean modal = listItems != null || dictMode;
         knownCache = null;
+        // "כן" אחרי "לא הבנתי, אולי התכוונת ל..." עם הצעה אחת: ההצעה רצה (ונלמדת, כמו לחיצה עליה)
+        if (!modal && lastFailed != null && lastFailedChoices != null && Txt.YES.matcher(t).matches() && !hasPending()
+                && env.elapsed() - lastFailedAt <= Learned.WINDOW_MS) {
+            List<String> real = new ArrayList<>();
+            for (String c : lastFailedChoices) if (!c.equals("עזרה")) real.add(c);
+            if (real.size() == 1) {
+                raw = real.get(0);
+                t = Txt.normalize(raw);
+            } else if (real.size() > 1) {
+                Reply q = new Reply("לאיזו מההצעות?").asking();
+                q.speech = "לאיזו? " + Txt.join(real, ", או ");
+                for (String c : real) q.act(Action.SAY, c, c);
+                lastFailedAt = env.elapsed();
+                return q;
+            }
+        }
         learnChoice(t, modal);
         try {
             r = handleInner(raw, t);
@@ -214,6 +230,9 @@ public final class Brain {
         }
         if (t.matches("^(מחק|תמחק|בטל|תבטל) (את )?(ה)?פתק (ה)?אחרון$")) return plan.removeLastNote();
 
+        // "כשאני אומר שם של מישהו תתקשר אליו": שם של איש קשר לבד
+        String call = cmds.callByNameRequest(t);
+        if (call != null) return handleInner(call, call);
         // כלים של אפליקציות מותקנות - אחרי כל הכללים המובנים (אפליקציה לא "גונבת" בקשה מוכרת)
         Reply tool = tools.handle(raw, t, true);
         if (tool != null) return tool;
