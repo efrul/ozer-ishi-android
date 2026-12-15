@@ -84,6 +84,8 @@ jobs:
   apk:
     needs: test
     runs-on: ubuntu-24.04
+    env:
+      TRIAL: ${{ github.ref == 'refs/heads/claude/ozer-combined' && github.event_name == 'push' && contains(github.event.head_commit.message, '[trial]') }}
     defaults:
       run:
         working-directory: ozer13
@@ -115,6 +117,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           N=$(gh api "repos/${{ github.repository }}/git/matching-refs/tags/ozer13-v1." -q '.[].ref' | grep -cE '^refs/tags/ozer13-v1\.[0-9]+$' || true)
+          # גרסת ניסיון (ענף claude/ozer-combined עם [trial]): 1.<האחרונה>.1, כדי שהגרסה הבאה מ-main תוצע כעדכון
+          if [ "$TRIAL" = "true" ]; then N="$((N - 1)).1"; fi
           echo "VERSION=1.$N" >> "$GITHUB_ENV"
           echo "Version: v1.$N (versionCode ${{ github.run_number }})"
 
@@ -210,6 +214,35 @@ jobs:
             --notes "$NOTES" \
             --latest
           gh release upload "ozer13-v$VERSION" "$LITE" "$MODEL"
+
+      # גרסת ניסיון בלבד (ענף claude/ozer-combined, [trial] בהודעת ה-commit, באישור המשתמש 15.12.2026):
+      # prerelease עם תגית שלא מתחילה ב-ozer13-v - המעדכן בוחר רק תגיות ozer13-v שאינן prerelease, ו-latest לא משתנה.
+      # קובץ מודל ההבנה (Gemma, 292MB) מועלה לאותו Release בנפרד, לא מהמאגר.
+      - name: Publish trial pre-release
+        if: env.TRIAL == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ozer13-trial-combined-${{ github.run_number }}"
+          FULL="ozer13-trial-combined-full.apk"
+          cp "ozer13-v$VERSION-full.apk" "$FULL"
+          NOTES="גרסת ניסיון - לא לשימוש כללי, ולא מוצעת כעדכון מתוך האפליקציה.
+          כוללת את גרסה 1.2, ייצוא היומן מההגדרות, וקוד מודל ההבנה (Gemma 3 270M מכוונן).
+
+          להתקין את $FULL, להוריד את ozer13-llm.litertlm, ובעוזר: הגדרות > מודל ההבנה > לבחור את הקובץ (עד שתי דקות).
+          המודל נכנס לפעולה רק כשהעוזר לא הבין בקשה; שינויים בטלפון רק מוצעים ככרטיס.
+
+          לא נבדק בטלפון.
+
+          מודל ההבנה מבוסס על Gemma של Google, וחלים עליו תנאי השימוש של Gemma (Gemma Terms of Use).
+          מודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.
+          מבוסס על \"עוזר אישי\" של יאיר דניאל (YairDaniel11/ozer-ishi-android)."
+          NOTES=$(printf '%s\n' "$NOTES" | sed 's/^ *//')
+          gh release create "$TAG" "$FULL" \
+            --target "${{ github.sha }}" \
+            --title "עוזר - גרסת ניסיון מאוחדת עם מודל ההבנה" \
+            --notes "$NOTES" \
+            --prerelease --latest=false
 
   # צילומי מסך באמולטור (בקשה ידנית, או [shots] בהודעת ה-commit): מסך קטן ומסך רגיל, בהיר וכהה
   shots:
