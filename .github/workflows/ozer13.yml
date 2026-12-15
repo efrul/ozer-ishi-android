@@ -227,7 +227,7 @@ jobs:
           FULL="ozer13-trial-combined-full.apk"
           cp "ozer13-v$VERSION-full.apk" "$FULL"
           NOTES="גרסת ניסיון - לא לשימוש כללי, ולא מוצעת כעדכון מתוך האפליקציה.
-          כוללת את גרסה 1.2, ייצוא היומן מההגדרות, תיקוני הכללים והכלים, וקוד מודל ההבנה (Gemma 3 270M מכוונן).
+          כוללת את גרסה 1.2, ייצוא היומן מההגדרות, תיקוני הכללים והכלים, וקוד מודל ההבנה (Gemma 3 270M מכוונן). הקרדיט ליאיר דניאל ותנאיו: NOTICE.md במאגר.
 
           להתקין את $FULL, להוריד את ozer13-llm.litertlm, ובעוזר: הגדרות > מודל ההבנה > לבחור את הקובץ (עד שתי דקות).
           המודל נכנס לפעולה רק כשהעוזר לא הבין בקשה; שינויים בטלפון רק מוצעים ככרטיס.
@@ -238,11 +238,22 @@ jobs:
           מודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.
           מבוסס על \"עוזר אישי\" של יאיר דניאל (YairDaniel11/ozer-ishi-android)."
           NOTES=$(printf '%s\n' "$NOTES" | sed 's/^ *//')
-          gh release create "$TAG" "$FULL" \
-            --target "${{ github.sha }}" \
-            --title "עוזר - גרסת ניסיון מאוחדת עם מודל ההבנה" \
-            --notes "$NOTES" \
-            --prerelease --latest=false
+          NOTES="$NOTES
+
+          נבנה מ-${{ github.sha }}."
+          # כבר יש גרסת ניסיון: מחליפים בה את ה-APK ואת ההערות (קובץ המודל שהועלה אליה נשאר)
+          OLD=$(gh api "repos/${{ github.repository }}/releases?per_page=30" -q '[.[] | select(.prerelease and (.tag_name | startswith("ozer13-trial-combined-")))][0].tag_name // empty')
+          if [ -n "$OLD" ]; then
+            gh release upload "$OLD" "$FULL" --clobber
+            gh release edit "$OLD" --notes "$NOTES" --prerelease --latest=false
+            echo "updated $OLD"
+          else
+            gh release create "$TAG" "$FULL" \
+              --target "${{ github.sha }}" \
+              --title "עוזר - גרסת ניסיון מאוחדת עם מודל ההבנה" \
+              --notes "$NOTES" \
+              --prerelease --latest=false
+          fi
 
   # צילומי מסך באמולטור (בקשה ידנית, או [shots] בהודעת ה-commit): מסך קטן ומסך רגיל, בהיר וכהה
   shots:
