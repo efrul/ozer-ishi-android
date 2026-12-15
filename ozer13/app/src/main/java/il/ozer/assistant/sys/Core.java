@@ -477,8 +477,38 @@ public final class Core {
 
     /** טעינת מודל ההכתבה מראש (כשהמסך נפתח), כדי שההקשבה הראשונה תתחיל מיד. */
     public void preload() {
+        LlmModel.preload(app);
         if (importing) return;   // הקבצים מתחלפים; אחרי הייבוא נטען מחדש
         if (speech() instanceof Recognizer) ((Recognizer) speech).preload(null);
+    }
+
+    private boolean importingLlm;
+
+    /** ייבוא מודל ההבנה מקובץ .litertlm - ברקע. then מקבל null כשהצליח, אחרת הסבר; בתהליכון הראשי. */
+    public void importLlm(Uri uri, Consumer<String> then) {
+        if (importingLlm) {
+            then.accept("ייבוא קודם עוד לא הסתיים");
+            return;
+        }
+        importingLlm = true;
+        new Thread(() -> {
+            String err;
+            try (InputStream in = app.getContentResolver().openInputStream(uri)) {
+                err = in == null ? "לא הצלחתי לפתוח את הקובץ" : LlmModel.importFile(app, in);
+            } catch (Throwable e) {
+                err = "לא הצלחתי לקרוא את הקובץ (" + e.getMessage() + ")";
+            }
+            String result = err;
+            main.post(() -> {
+                importingLlm = false;
+                if (result == null) LlmModel.preload(app);
+                then.accept(result);
+            });
+        }, "llm-import").start();
+    }
+
+    public boolean importingLlm() {
+        return importingLlm;
     }
 
     /** שחרור המודל מהזיכרון (גם באמצע הקשבה), לפני שמחליפים או מוחקים אותו. */
@@ -539,6 +569,7 @@ public final class Core {
 
     /** זיכרון נמוך: שחרור המודל אם לא מקשיבים עכשיו. */
     public void trim() {
+        LlmModel.release();
         if (recognizer != null && !recognizer.listening()) {
             recognizer.release();
             recognizer = null;

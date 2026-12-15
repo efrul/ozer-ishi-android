@@ -852,6 +852,12 @@ class TransitSkills internal constructor(private val b: Brain) {
 
     private fun sameLine(a: String, b: String): Boolean = a.trim().equals(b.trim(), ignoreCase = true)
 
+    /** בקשת תחבורה שמודל ההבנה ([LlmFallback]) כבר פענח למשבצות - בלי הסיווג והעוגן של [handle]. */
+    fun fromModel(intent: String, s: SlotResult, raw: String): Reply? {
+        env.log("תחבורה (מודל): $intent ${s.values}")
+        return answer(intent, s, raw)
+    }
+
     companion object {
         /** עד כמה זמן אחרי שאלת תחבורה שאלת המשך קצרה ("ומה עם 74?") עדיין נחשבת תחבורה. */
         private const val CONTEXT_MS = 10 * 60 * 1000L

@@ -25,6 +25,8 @@ public final class Brain {
     final TransitSkills transit;
     /** שכבת ההבנה הסטטיסטית: ניסוח מובן כשאף כלל לא תפס, והצעות ל"לא הבנתי". */
     final NluFallback nlu;
+    /** מודל ההבנה (אם יובא והופעל): אחרי המסווג, כשגם הוא לא הבין. */
+    final LlmFallback llm;
 
     // ---------- הקשר שיחה ----------
     Encyclopedia.Article article;
@@ -88,6 +90,7 @@ public final class Brain {
         rules = new RuleSkills(this);
         transit = new TransitSkills(this);
         nlu = new NluFallback(this);
+        llm = new LlmFallback(this);
     }
 
     private static final Pattern REPEAT_THAT = Pattern.compile(
@@ -229,6 +232,8 @@ public final class Brain {
         // המסווג: כוונה ברורה בניסוח שהכללים לא מכירים -> אותה בקשה בניסוח שהם מכירים
         Reply understood = nlu.handle(raw, t);
         if (understood != null) return understood;
+        Reply model = llm.handle(raw, t);
+        if (model != null) return model;
         Reply guess = know.lookup(t, false);
         if (guess != null) return guess;
         return notUnderstood(t);

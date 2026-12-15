@@ -196,6 +196,16 @@ class FakeEnv implements Env {
         return null;
     }
 
+    /** מודל ההבנה: בקשה -> הפלט שלו (קריאה בכל שורה); בלי ערך - אין מודל. */
+    final Map<String, String> llmOut = new HashMap<>();
+    final List<String> llmAsked = new ArrayList<>();
+
+    @Override
+    public String llm(String text) {
+        llmAsked.add(text);
+        return llmOut.get(text);
+    }
+
     /** כרטיסי כלים מ"אפליקציות": {חבילה, שם, JSON}. */
     final List<String[]> appTools = new ArrayList<>();
 
