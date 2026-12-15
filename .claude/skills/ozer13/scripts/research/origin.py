@@ -4,14 +4,14 @@ For every .java file under NEW_ROOT, finds the old file that shares the most nor
 and prints the share. Files at or above --copied (default 0.5) must start with the origin line
 ("// מקור: ..."); the ones that do not are marked MISSING and make the exit status 1.
 
-The old code is only in git history (last version 2d7fa41). Extract the logic files - the design
+The old code is only in git history (last version 4e177f9). Extract the logic files - the design
 files stay closed, also on disk (the user's rule):
-  OLD=$SCRATCH/old && mkdir -p "$OLD" && git archive 2d7fa41 app/src/main/java/il/ozerishi \
+  OLD=$SCRATCH/old && mkdir -p "$OLD" && git archive 4e177f9 app/src/main/java/il/ozerishi \
     | tar -x -C "$OLD" --exclude='*/Ui.java' --exclude='*/MainActivity.java' \
       --exclude='*/SettingsActivity.java' --exclude='*/ChipFlowLayout.java' --exclude='*/Widget.java'
   python3 -I origin.py ozer13/app/src/main/java "$OLD/app/src/main/java/il/ozerishi"
 The tests too (8 of them came from there):
-  git archive 2d7fa41 app/src/test | tar -x -C "$OLD"
+  git archive 4e177f9 app/src/test | tar -x -C "$OLD"
   python3 -I origin.py ozer13/app/src/test/java "$OLD/app/src/test"
 """
 import argparse

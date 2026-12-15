@@ -8,9 +8,9 @@
 סביבת עבודה: `R=<תיקייה זמנית>`. git filter-repo מותקן ב-venv (`python3 -m venv $R/venv && $R/venv/bin/pip install git-filter-repo`).
 
 1. **עותק וגיבוי**: `git clone --mirror <url> $R/orig.git`, ואז `git -C $R/orig.git bundle create $R/backup.bundle --all`. לבדוק שהגיבוי משוחזר ושכל ה-refs זהים.
-2. **זוגות** מכל commits הניקוי: `python3 -I pairs.py $R/orig.git $R/pairs.json <commits...>`. ב-15.12.2026 אלה היו 081a8db, da02cfc, 9a4021a, 54484c0 ו-19ca4fe. אחרי שכתוב ה-hash שלהם משתנה. hunk לא מאוזן (מספר שונה של שורות שהוסרו ונוספו) מודפס, וצריך להחליט עליו ידנית ב-`replacements.py`.
+2. **זוגות** מכל commits הניקוי: `python3 -I pairs.py $R/orig.git $R/pairs.json <commits...>`. ב-15.12.2026 אלה היו 00324d4, 7a215cd, 5f1c6f9, d815d89 ו-3624686. אחרי שכתוב ה-hash שלהם משתנה. hunk לא מאוזן (מספר שונה של שורות שהוסרו ונוספו) מודפס, וצריך להחליט עליו ידנית ב-`replacements.py`.
 3. **קובץ החלפות**: `replacements.py $R/pairs.json $R/r1.txt`. שורה ארוכה באה קודם.
-4. **בלי שורות מלפני הטקסט**: `prelog.py $R/orig.git $R/r1.txt $R/r2.txt <epoch>`. הסף הוא זמן ה-commit הראשון שהכניס את הטקסט (a17f051, 1797322260). סף מוקדם מדי משאיר בחוץ שורות שהיו קודם, למשל שורת סקיל שעברה סנכרון.
+4. **בלי שורות מלפני הטקסט**: `prelog.py $R/orig.git $R/r1.txt $R/r2.txt <epoch>`. הסף הוא זמן ה-commit הראשון שהכניס את הטקסט (ec23c94, 1797322260). סף מוקדם מדי משאיר בחוץ שורות שהיו קודם, למשל שורת סקיל שעברה סנכרון.
 5. **שרשראות**: `compose.py $R/r2.txt $R/r3.txt`. אם ניקוי אחד הפך א' ל-ב' וניקוי מאוחר הפך ב' ל-ג', הכלי כותב א'->ג'. בלי זה ב' נשאר בהיסטוריה (נמצא ב-gen.py).
 6. **מה ישתנה**: `subgraph.py $R/orig.git $R/r3.txt $R/sg.json`. הכלי מחשב את T (commits שיש בהם שורה להחלפה), את S (T וכל הצאצאים), את B (ההורים של S שמחוץ לה) ואת ה-refs ש-S מגיעה אליהם. לבדוק שאין ב-S אף commit מלפני הסף.
 7. **השכתוב**, על עותק: `cp -a $R/orig.git $R/work.git`, ומתוך `$R/work.git` מריצים `PATH=$R/venv/bin:$PATH git filter-repo --force --refs <refs_in> ^<B...> --replace-text $R/r3.txt --prune-empty never --prune-degenerate never`.
@@ -31,6 +31,13 @@
     - המשתמש פונה לתמיכה של GitHub עם `filter-repo/first-changed-commits`, כי commits ישנים נשארים נגישים לפי ה-hash.
 
 ## 15.12.2026
-- הוכן ונבדק: 65 commits השתנו, כולם מאחרי a17f051, ו-95 נשארו כמו שהיו. לא נשארה אף שורה להחלפה.
+- הוכן ונבדק: 65 commits השתנו, כולם מאחרי ec23c94, ו-95 נשארו כמו שהיו. לא נשארה אף שורה להחלפה.
 - הקצוות זהים, חוץ מ-`llm_canonical.json` בשלושה ענפים, שבו נשארו שתי שורות שניקוי אחר החליף. LlmCallsTest עובר גם אחרי ההחלפה.
 - הדחיפה (10 ענפים ו-3 תגים, אטומית) נחסמה ב-HTTP 403 של הגישה ל-GitHub מהסשן. בשרת לא השתנה כלום. לא לנסות שוב מסשן בענן.
+- באותו לילה ההיסטוריה שוכתבה מהמחשב של בעלי המאגר, על כל ההיסטוריה ובלי `^B`. כל ה-hash השתנו, חוץ מ-13 ה-commits של יאיר דניאל, ולא נשארה אף שורה להחלפה.
+  ה-hash שבשלב 2 כבר שייכים להיסטוריה החדשה.
+
+## אחרי שכתוב: הפניות ל-hash ישנים
+`mapowner.py <orig.git> <new.git> <map.txt>` בונה מפת commits ישן->חדש לפי מחבר, תאריכים ונושא. commit שהנושא שלו הכיל hash, ש-filter-repo החליף, מוסיפים ידנית.
+`fixrefs.py <orig.git> <new.git> <map.txt> <שורש> [נתיבים]` מחליף בקבצים את ה-hash הישנים בחדשים, באותו אורך, ובודק שהחדש חד-משמעי.
+`oldrefs.py <new.git> <map.txt> <refs...>` מראה אילו הפניות ישנות נשארו בקצה של כל ענף.

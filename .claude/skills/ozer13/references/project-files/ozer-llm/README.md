@@ -2,7 +2,7 @@
 
 - `ozer13-llm.litertlm` (292MB) - Gemma 3 270M מכוונן על 57 הפעולות של העוזר, int8, לפורמט LiteRT-LM.
   SHA-256: `c11b6820252ee1fe7ab009b3f7764cf54822de9ba28d66b5ca0a0536694ff7c8`
-- `ozer-llm-fallback.bundle` - הקוד (ענף `claude/ozer-llm-fallback`, על `main` 6d41fd1). אין צורך בו בטלפון.
+- `ozer-llm-fallback.bundle` - הקוד (ענף `claude/ozer-llm-fallback`, על `main` c73f953). אין צורך בו בטלפון.
 
 ## התקנה בטלפון (בגרסה שכוללת את הקוד)
 1. להעביר את `ozer13-llm.litertlm` לטלפון (למשל להוריד אותו לתיקיית ההורדות).
