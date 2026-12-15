@@ -415,7 +415,10 @@ public final class Diag {
         for (Env.App a : env.navApps()) nav.append(nav.length() > 0 ? ", " : "").append(a.label).append(" (").append(a.pkg).append(')');
         o.kv("אפליקציות ניווט", nav.length() > 0 ? nav.toString() : "אין");
         List<String[]> tools = env.appTools();
-        for (String[] t : tools) o.kv("כלים מאפליקציה", t[1] + " (" + t[0] + ")");
+        for (String[] t : tools) {
+            o.kv("כלים מאפליקציה", t[1] + " (" + t[0] + ")");
+            if (t.length > 2 && t[2] != null) for (String line : t[2].split("\n", -1)) o.line("    " + line);
+        }
         if (tools.isEmpty()) o.kv("כלים מאפליקציות", "אין");
     }
 

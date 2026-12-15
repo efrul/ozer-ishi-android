@@ -191,6 +191,22 @@ adb shell am start -W -a il.ozer.assistant.QUICK_LISTEN -n "$QUICK" >/dev/null
 shot 22-quick-listen 3
 adb shell input keyevent KEYCODE_BACK
 
+# "ייצוא יומן" (הגדרות ← מידע, בתחתית): הקובץ נוצר ונפתח מסך השיתוף. הקובץ עצמו ופירוט הבקשות נשמרים
+# ב-artifact (ozer-log.txt, trace.jsonl) - כך רואים שהייצוא עובד באנדרואיד ומה הוא כולל
+adb shell am start -W -n "$PKG/.ui.SettingsActivity" >/dev/null
+sleep 2
+for _ in $(seq 1 10); do swipe_up; done
+shot 23-settings-info 2
+if tap_text "ייצוא יומן"; then
+  shot 24-log-share 6
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+fi
+adb shell input keyevent KEYCODE_BACK
+adb shell "run-as $PKG sh -c 'cat files/shared/ozer-log-*.txt'" > "$OUT/ozer-log.txt" 2>/dev/null || true
+adb shell run-as "$PKG" cat files/trace.jsonl > "$OUT/trace.jsonl" 2>/dev/null || true
+echo "ozer-log.txt: $(wc -c < "$OUT/ozer-log.txt") bytes, trace.jsonl: $(wc -l < "$OUT/trace.jsonl") lines"
+
 # קריסות ויומן האפליקציה
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null || true
 adb logcat -d -s AndroidRuntime:E Ozer:I > "$OUT/logcat.txt" 2>/dev/null || true
