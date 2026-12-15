@@ -33,7 +33,7 @@
 
 ## בדיקות
 - `DictaTokenizerTest` (כל `tokenizer_tests.jsonl` + מקרי קצה), `DictaModelTest` (התוויות; אותן הסתברויות כמו Python ב-42 משפטים,
-  `src/test/resources/.../dicta/reference.tsv`; ניסוחים משלנו; נפילה בטוחה למסווג הקטן; מטמון), `TinyBrainTest` (כל הבקשות של
+  `src/test/resources/.../dicta/reference.tsv`; ניסוחים משלנו; נפילה בטוחה למסווג הקטן; מטמון), `TinyBrainTest` (שאלות תחבורה נשלחות למובידוס באותה שאילתה כמו היום; כל הבקשות של
   `Examples` עונות כמו עם המסווג הקטן; בקשות בלי כישור לא מפעילות כלום; מודל שבור). `TinyTesting.reset()` ב-`@AfterClass` -
   `Nlu.scorer` הוא משתנה גלובלי, ובדיקה ששוכחת לאפס אותו משנה בדיקות אחרות.
 - `coretest.sh` מהדר גם את `dicta` ומוריד את `onnxruntime-1.22.0.jar` (JVM). **לא לערוך את `coretest.sh` בזמן שהוא רץ** -
