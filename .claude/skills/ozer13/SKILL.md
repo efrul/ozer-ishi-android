@@ -21,6 +21,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 7. **לא לטעון על יכולת של אפליקציה אחרת בלי לבדוק בתיעוד או בקוד שלה.** טענה שגויה על OsmAnd כבר תוקנה על ידי המשתמש ("זה לא נכון").
 8. **הורדות רק ממקורות ציבוריים, בלי התחזות** (לא User-Agent או מכשיר מזויף, לא API לא רשמי של חנות). לא להכניס למאגר APK, משאבים או קוד של אחרים.
 9. **הקרדיט ל"עוזר אישי" של יאיר דניאל נשאר.** "...אם תיעוד שהמקור הוא מה אפליקציה של יאיר דניאל". הוא מופיע ב-`README.md` שבשורש (פירוט מה הגיע משם), ב-`ozer13/README.md`, במסך "אודות" (`about_text`, `licenses_text`), בהערות ה-Release, ב-`CLAUDE.md`, ובשורת `// מקור:` בראש כל קובץ שהגיע משם (21 קובצי קוד ו-8 בדיקות). קוד חדש שמבוסס על הישנה - מקבל שורת מקור; `scripts/research/origin.py` בודק שלא חסרה.
+10. **הכול גם ב-git, תמיד.** "אני רוצה שכל מה שיש לך יהיה גם בגיט, תמיד" (15.12.2026; וכבר ב-9.12.2026: "שהכל יהיה בגיט"). כל משימה שומרת את התוצרים שלה (קוד, סקריפטים, טבלאות, דוחות, קובצי בדיקה) ב-commit ודוחפת לענף שלה תוך כדי העבודה, לא רק בסוף: מה שנשאר רק במכונה של הסשן הולך לאיבוד איתה. מה שנשמר בתיקייה המשותפת של Claude (`/mnt/project-files/`) נכנס באותו push גם ל-`references/project-files/`, באותו נתיב. לא נכנסים למאגר: מודלים (כלל 8; קובץ מודל נשמר כנכס ב-Release או בתיקייה המשותפת, עם SHA-256 ב-README), יומני בקשות וקבצים שהמשתמש שלח (תוכן אישי, והמאגר ציבורי - נבדק ב-15.12.2026), סיסמאות ואסימוני גישה, והערות העבודה של המשימות. על כל דבר שלא נכנס - שורה ב-`references/project-files/README.md`: איפה הוא נמצא ולמה.
 
 ## בתחילת סשן
 1. `git status --short`, `git log --oneline -5` - באיזה ענף, האם יש עבודה שלא נשמרה.
@@ -99,6 +100,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `references/research/report-tools.md` | (14.12.2026) עמידות לניסוח ושגיאות, כלים נטענים בלי אימון (כרטיסי כלים), מאגרי פעולות, כללים מורכבים ("X חצי שעה אחרי Y"), רוט ופתקים, המלצות API למובידוס, סדר יישום. המקורות: `research/tools-understanding-automation.md` |
 | `references/research/hebrew-embedders.md` | (14.12.2026) מודל קל להשוואת משפטים בעברית: ציוני עברית מ-MTEB (`scripts/research/mteb_he.py`), מועמדים, ומה נשאר למדוד (צריך Hugging Face) |
 | `references/research/*.md` | הרשימות המפורטות של המחקר עם המקורות: `offline-voice-stack`, `skills-intents-architectures`, `on-device-llm-tool-calling`, `android-automation-interop`, `android-assistant-platform-apis` (גדולים - לחפש בהם עם grep) |
+| `references/project-files/` | העתק של התיקייה המשותפת של המשימות ב-Claude (כלל 10): המדידה של המסווג, Gemma v2 ו-DictaBERT-tiny (`ozer-llm/measure/README.md`), 30 הבקשות המורכבות, טיוטת הסקיל לעבודה מבחוץ; וב-`README.md` שם - מה לא נכנס למאגר ואיפה הוא |
 
 ## לשמור את הסקיל מעודכן
 ב-`.claude/settings.json` מוגדר הוק (`.claude/hooks/skill_guard.py`) שמחייב את זה:
