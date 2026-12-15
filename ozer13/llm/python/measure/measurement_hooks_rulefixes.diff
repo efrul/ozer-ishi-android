@@ -20,11 +20,26 @@ index 3bbf1fd..209bd19 100644
          val pred = Nlu.classify(t)
          for ((intent, prob) in pred.top(3)) {
              if (prob < Nlu.askAt || intent == "OUT_OF_SCOPE" || intent in Nlu.TRANSIT) continue
+diff --git a/ozer13/app/src/main/java/il/ozer/assistant/core/TransitSkills.kt b/ozer13/app/src/main/java/il/ozer/assistant/core/TransitSkills.kt
+index 9dc6612..9ba3ab9 100644
+--- a/ozer13/app/src/main/java/il/ozer/assistant/core/TransitSkills.kt
++++ b/ozer13/app/src/main/java/il/ozer/assistant/core/TransitSkills.kt
+@@ -74,7 +74,9 @@ class TransitSkills internal constructor(private val b: Brain) {
+             followUp(t, today)?.let { (intent, s) -> return answer(intent, s, raw) }
+         }
+         val p = Nlu.classify(text)
+-        var (ti, tp) = Nlu.TRANSIT.map { it to p.prob(it) }.maxByOrNull { it.second }!!
++        // MEASUREMENT ONLY: -Dnlu.transitsplit=1: the gate (mass) from the model in use, the transit intent from today's classifier
++        val pt = if (System.getProperty("nlu.transitsplit") != null) Nlu.classifyBase(text) else p
++        var (ti, tp) = Nlu.TRANSIT.map { it to pt.prob(it) }.maxByOrNull { it.second }!!
+         val mass = Nlu.TRANSIT.sumOf { p.prob(it) }
+         var s = Nlu.slots(text, ti, today)
+         val words = TRANSIT_WORD.containsMatchIn(text) && !NOT_TRANSIT.containsMatchIn(text)
 diff --git a/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt b/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
-index e65f67c..2b55f44 100644
+index e65f67c..9b978d2 100644
 --- a/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
 +++ b/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
-@@ -26,20 +26,52 @@ object Nlu {
+@@ -26,20 +26,57 @@ object Nlu {
      private val extractor = SlotExtractor()
  
      /** סף לביצוע בלי לשאול (נקבע באימון: דיוק 97% ומעלה בתחזיות out-of-fold). */
@@ -37,6 +52,8 @@ index e65f67c..2b55f44 100644
  
 -    fun classify(text: String): Prediction = model.predict(text)
 +    fun classify(text: String): Prediction = predict(text)
++    /** MEASUREMENT ONLY: today's classifier, whatever the override. */
++    fun classifyBase(text: String): Prediction = model.predict(text)
  
      fun slots(text: String, intent: String, today: LocalDate): SlotResult = extractor.extract(text, intent, today)
  
@@ -65,6 +82,9 @@ index e65f67c..2b55f44 100644
 +    private fun predict(text: String): Prediction {
 +        val base = model.predict(text)
 +        if (overrideFile == null && missFile == null) return base
++        // MEASUREMENT ONLY: -Dnlu.transitclf=1: the transit code (TransitSkills) keeps today's classifier
++        if (System.getProperty("nlu.transitclf") != null &&
++            Thread.currentThread().stackTrace.any { it.className.contains("TransitSkills") }) return base
 +        // MEASUREMENT ONLY: -Dnlu.after=<t>: the classifier first; the other model only where the classifier would not act, above t
 +        val afterAt = System.getProperty("nlu.after")?.toDoubleOrNull()
 +        if (afterAt != null && base.intent != "OUT_OF_SCOPE" && base.confidence >= 0.56) return base

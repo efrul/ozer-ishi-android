@@ -13,6 +13,7 @@
 - `python/eval/cx_labels.py`: התוויות של 30 הבקשות המורכבות (בקשות בדיקה שנכתבו בשבילה, לא מהיומן).
 - `python/fixture/gen_fixture.py`: קובץ ההשוואה של הבדיקה `LlmCallsTest` באפליקציה.
 - `results/`: התוצאות (`README.md` מסכם את המדידה של 15.12 על `218764e`; `measure_rulefixes.md` - על הגרסה עם תיקוני הכללים;
+  `measure_massive_dicta.md` - המדידה המשותפת עם DictaBERT-tiny שאומן גם על MASSIVE;
   `runs/` - קבצי ההערכה והיומנים של האימון; `bench/` ו-`measure/` - הטבלאות).
 - `python/measure/LlmProbe.java`: כלי הבדיקה שמריץ בקשות דרך המוח. שמות אנשי הקשר והאפליקציות בו הוחלפו בשמות כלליים, אז הוא לא ייתן בדיוק את הריצות שנשפטו.
 
