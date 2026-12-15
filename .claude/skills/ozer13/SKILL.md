@@ -27,6 +27,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 2. האם הריצה האחרונה ב-CI עברה: `bash .claude/skills/ozer13/scripts/ci/watch.sh` ברקע (על HEAD), או שורת `gh api` מ-`references/workflow.md`.
 3. `references/backlog.md` - מה הלאה, ו-`references/user.md` - מי המשתמש ואילו שאלות שלי עוד לא נענו. אם המשתמש לא אמר מה לעשות, להציע משם 2-3 צעדים.
 4. מ-9.12.2026 ozer13 ב-main (במקום "עוזר אישי" - ראו "המקור" ב-`CLAUDE.md` שבשורש), וסשן חדש מ-main רואה את הכול. אם `ozer13/` חסר - הענף ישן: `git fetch origin main` ולהמשיך מ-main.
+5. **ענפים של סשנים אחרים**: `git fetch -q origin && git for-each-ref refs/remotes/origin --sort=-committerdate --format='%(committerdate:relative) %(refname:short) %(subject)' | head` - כמה סשנים עובדים במקביל (למשל `claude/ozer-combined` - גרסת הניסיון, `claude/ozer-rule-fixes`). לפני מדידה, תיקון או המלצה - לבדוק אם זה כבר נעשה שם, ולמדוד גם על הענף העדכני ולא רק על main ("שים לב לעוד ענפים, אתה שם לב אליהם?", 15.12.2026).
 
 ## מחזור שינוי (פירוט ב-`references/workflow.md`)
 1. **עריכה**, ולכל כלל חדש במוח - בדיקה ב-`BrainTest` (שהוא עובד ושלא "גונב" בקשות של כללים אחרים).
