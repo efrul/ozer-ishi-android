@@ -5,7 +5,7 @@
 ## בקצרה
 
 - **MacroDroid היא ספריית הפעולות הגדולה ביותר שהעוזר כבר מחובר אליה.** ברשימה הרשמית יש 160 פעולות, ועוד 6 פעולות בקרה (תנאי, לולאה). העוזר מפעיל כל מאקרו בשמו, מעביר לו את המילים שנאמרו ומקבל ממנו תשובה. לכן כל פעולה ברשימה זמינה כבר היום, בתנאי שנבנה לה מאקרו.
-- **קובץ כלים מוכן לייבוא:** `macrodroid-tools.json` הופך 33 מהפעולות לכלים של העוזר (פרק 5). ב-MacroDroid צריך לבנות פעם אחת מאקרו אחד שמקבל את הקודים.
+- **קובץ כלים מוכן לייבוא:** `macrodroid-tools.json` הופך 33 מהפעולות לכלים של העוזר (פרק 5). ב-MacroDroid צריך לבנות פעם אחת מאקרו אחד שמקבל את הקודים. שלד מוכן שלו, שלא נוסה, נמצא ב-`ozer-kelim.macro` (פרק 6).
 - **מה שזה לא נותן:** העוזר לא מכיר את הפעולות עצמן. כל יכולת דורשת מאקרו שנבנה ביד ב-MacroDroid, ועוד פקודה אישית או כרטיס כלי בעוזר.
 - **הגדרות המכשיר מתחלקות לשלוש קבוצות:**
   1. מה שהעוזר משנה בעצמו היום: עוצמת קול, שקט ורטט, נא לא להפריע, בהירות, פנס, נעילת המסך.
@@ -182,13 +182,83 @@
 
 **כדי שהכלים יגיעו מובנים עם האפליקציה**, בלי ייבוא של קובץ, צריך שינוי בקוד של העוזר. זו משימה נפרדת.
 
-## 6. מה לא אומת
+## 6. קובץ מאקרו לייבוא ל-MacroDroid: `ozer-kelim.macro`
+
+הקובץ הוא שלד מוכן של המאקרו "כלים": 33 בלוקים של תנאי, אחד לכל קוד, וב-12 מהם כבר יש פעולה. הוא לא יובא ל-MacroDroid ולא נוסה.
+
+**למה שלד ולא מאקרו מלא:** MacroDroid לא מפרסם את מבנה הקובץ. נמצאו שני מקורות פתוחים: מאקרו מיוצא ממרץ 2026 שמפורסם ברשת, ותיאור בקוד פתוח מאוקטובר 2020 (ruby-macrodroid). הראשון נותן את המעטפת, המשתנים והתנאים. השני נותן רק חלק מהפעולות. דוגמה עדכנית של הטריגר Intent Received לא נמצאה. מה שאין לו מקור נשאר ריק, כי אובייקט שגוי אחד יכול להכשיל את כל הייבוא.
+
+**מה יש בקובץ:**
+- משתנה מקומי `ozer_code` מסוג טקסט.
+- 33 בלוקים של If. כל אחד בודק ש-`ozer_code` שווה לקוד אחד, ועליו הערה שאומרת איזו פעולה שייכת לו.
+- 12 פעולות שמולאו: Wi-Fi, Bluetooth, מצב טיסה, נקודה חמה ומסך דלוק (הדלקה וכיבוי), מענה לשיחה ודחיית שיחה.
+- 21 בלוקים ריקים, שבהם מוסיפים את הפעולה ביד.
+- אין טריגר.
+
+**מה עושים אחרי הייבוא:**
+1. מוסיפים למאקרו טריגר Intent Received עם הפעולה `il.ozer.assistant.MACRO`. ב-extra בשם `name` הערך "כלים", ואת ה-extra בשם `text` שומרים במשתנה `ozer_code`. שמירה של extra במשתנה מופיעה בתיאור מ-2020; במסך של MacroDroid עצמו היא לא נבדקה.
+2. עוברים על הבלוקים לפי הטבלה: בודקים את 12 הפעולות שמולאו, ומוסיפים פעולה ל-21 הריקים.
+3. בבלוק של `timeout` התנאי הוא ביטוי רגולרי, `^timeout \d+$`. מספר הדקות נמצא ב-`ozer_code` אחרי המילה. התנאי הזה הוסק ולא נראה בדוגמה.
+
+**אם MacroDroid דוחה את הקובץ:** יש גרסה שנייה, `ozer-kelim-empty.macro`, עם אותם 33 בלוקים ובלי אף פעולה. כל מה שבה בנוי לפי הקובץ המיוצא מ-2026.
+
+| הקוד (התנאי בענף) | הפעולה ב-MacroDroid | מה לבחור בה | בקובץ |
+|---|---|---|---|
+| `wifi on` | Wifi Configure | הדלקה | מולא, לבדוק |
+| `wifi off` | Wifi Configure | כיבוי | מולא, לבדוק |
+| `bluetooth on` | Bluetooth Configure | הדלקה | מולא, לבדוק |
+| `bluetooth off` | Bluetooth Configure | כיבוי | מולא, לבדוק |
+| `data on` | Mobile Data On/Off | הדלקה | ריק, להוסיף |
+| `data off` | Mobile Data On/Off | כיבוי | ריק, להוסיף |
+| `airplane on` | Airplane Mode On/Off | הדלקה | מולא, לבדוק |
+| `airplane off` | Airplane Mode On/Off | כיבוי | מולא, לבדוק |
+| `hotspot on` | HotSpot On/Off | הדלקה | מולא, לבדוק |
+| `hotspot off` | HotSpot On/Off | כיבוי | מולא, לבדוק |
+| `location on` | GPS Enable/Disable | הדלקה | ריק, להוסיף |
+| `location off` | GPS Enable/Disable | כיבוי | ריק, להוסיף |
+| `nfc on` | NFC Enable/Disable | הדלקה | ריק, להוסיף |
+| `nfc off` | NFC Enable/Disable | כיבוי | ריק, להוסיף |
+| `saver on` | Battery Saver | הדלקה | ריק, להוסיף |
+| `saver off` | Battery Saver | כיבוי | ריק, להוסיף |
+| `dark on` | Dark Theme | הדלקה | ריק, להוסיף |
+| `dark off` | Dark Theme | כיבוי | ריק, להוסיף |
+| `rotate on` | Force Screen Rotation | הדלקה | ריק, להוסיף |
+| `rotate off` | Force Screen Rotation | כיבוי | ריק, להוסיף |
+| `sync on` | Autosync On/Off | הדלקה | ריק, להוסיף |
+| `sync off` | Autosync On/Off | כיבוי | ריק, להוסיף |
+| `speaker on` | Speakerphone On/Off | הדלקה | ריק, להוסיף |
+| `speaker off` | Speakerphone On/Off | כיבוי | ריק, להוסיף |
+| `awake on` | Keep Device Awake | הדלקה | מולא, לבדוק |
+| `awake off` | Keep Device Awake | כיבוי | מולא, לבדוק |
+| `timeout <דקות>` | Set Screen Timeout | מספר הדקות שאחרי המילה timeout | ריק, להוסיף |
+| `font big` | Font Scale | גדול | ריק, להוסיף |
+| `font normal` | Font Scale | רגיל | ריק, להוסיף |
+| `notifications clear` | Clear Notifications |   | ריק, להוסיף |
+| `call answer` | Answer Call |   | מולא, לבדוק |
+| `call reject` | Call Reject |   | מולא, לבדוק |
+| `apps kill` | Kill Background Processes |   | ריק, להוסיף |
+
+**על מה כל חלק נשען:**
+
+| החלק בקובץ | המקור |
+|---|---|
+| המעטפת, שדות המאקרו, המשתנה, If, End If והתנאי "שווה ל" | מאקרו מיוצא ממרץ 2026, שדה אחרי שדה. הוא נקרא כטבלה של שדות וערכים דרך כלי הקריאה, ולא כקובץ גולמי |
+| ההערה על כל בלוק (`m_comment`) | התיאור מ-2020, וקובץ מאקרו שנוצר בפרויקט פתוח ב-2026 |
+| 12 הפעולות שמולאו | שמות המחלקות והשדות מ-ruby-macrodroid (2020). גם הערכים 0 להדלקה ו-1 לכיבוי הם משם |
+| התנאי הרגולרי של `timeout` | הוסק |
+
+שמות המחלקות נראים יציבים: `SetWifiAction` עם `m_state` מופיע כבר בפוסט מ-2014 בפורום של MacroDroid, ו-`IfConditionAction` ו-`MacroDroidVariableConstraint` זהים ב-2020 וב-2026. זו סיבה להעריך שהפעולות מ-2020 ייטענו, לא הוכחה.
+
+הקבצים נוצרים עם `gen_macro.py`, מתוך הקודים שב-`macrodroid-tools.json`.
+
+## 7. מה לא אומת
 
 - **הדרישות של רוב הפעולות ב-MacroDroid.** נקראו ארבעה דפים: רשימת הפעולות, אפליקציית העזר, מצב טיסה, והתנאי "ADB Hacked". הדפים של שאר הפעולות (נתונים ניידים, GPS, חיסכון בסוללה, ערכה כהה, Secure Settings, UI Interaction ועוד) חסומים לקריאה אוטומטית, ולא נעשה ניסיון לעקוף את החסימה.
 - **שלמות הרשימה.** היא נקראה מעותק שמור שתאריכו לא ידוע. ייתכן שחסרות בה פעולות חדשות (למשל פעולת הבהירות), ושחלק מהפעולות שבה כבר לא עובדות בגרסאות חדשות של אנדרואיד.
 - **פרק 1.2.** דף התיעוד של `Settings.System` לא נפתח מכאן. שתי העובדות על Wi-Fi ו-Bluetooth כן אומתו במקור.
 - **לחיצה על אריח דרך שירות הנגישות.** הערכה לפי הקוד; לא נכתבה ולא נוסתה.
 - **איזה מכשיר ואיזו גרסה.** ההנחה היא אנדרואיד 13, כמו שכתוב במאגר. היצרן לא ידוע לי, וזה משנה (ראו Xiaomi).
+- **קובצי המאקרו.** לא יובאו ל-MacroDroid. הטריגר חסר בהם בכוונה, ו-12 הפעולות שמולאו נשענות על תיאור מ-2020.
 - **שום מאקרו, כרטיס או פעולה לא נוסו בטלפון.**
 
 ## מקורות
@@ -196,4 +266,5 @@
 - MacroDroid wiki: דף Actions, דף Helper App, דף Airplane Mode On/Off, דף Constraint: ADB Hacked (`macrodroidforum.com/wiki`).
 - Android Developers: "Privacy changes in Android 10" (אפליקציה לא יכולה להדליק או לכבות Wi-Fi); "Behavior changes: Apps targeting Android 13" (הדלקה וכיבוי של Bluetooth תמיד נכשלים); הבדלי API 29 של `WifiManager`.
 - הקוד של העוזר: `core/DeviceSkills.java`, `ui/Actions.java`, `sys/Macro.java`, `sys/KeyService.java`, `core/Tools.java`, `res/xml/accessibility.xml`, ו-`ozer13/README.md`.
+- מבנה קובץ המאקרו: מאקרו מיוצא שמפורסם ב-`download.neko7ina.com/MacroDroid` (נערך לאחרונה במרץ 2026); ruby-macrodroid גרסאות 0.9.8 ו-0.9.20 מ-rubygems.org (רישיון MIT, אוקטובר 2020); issue מספר 121 במאגר `NguyenVuNhan/Coin-crew` ב-GitHub; הפוסט "Anatomy of the .mdr file" בפורום של MacroDroid ב-Tapatalk (2014).
 - מחקר קודם במאגר: `references/research/android-automation-interop.md`, `report-tools.md`.
