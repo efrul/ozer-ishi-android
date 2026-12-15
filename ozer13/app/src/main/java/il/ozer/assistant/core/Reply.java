@@ -36,6 +36,11 @@ public final class Reply {
     public boolean continuation;
     /** קוד חד-פעמי של בקשה למאקרו דרואיד: תשובה שתגיע איתו מצטרפת לכרטיס הזה. */
     public String waitId;
+    /**
+     * מאיפה בקוד נוצרה התשובה - עד ארבע קריאות, מהפנימית ("TimeSkills.time:40 &lt; Brain.handleInner:172").
+     * ליומן האבחון ("ייצוא יומן" בהגדרות): איזה כלל ענה. נקבע לבד, בכל תשובה.
+     */
+    public final String origin = where();
 
     public Reply(String text) {
         this.text = text;
@@ -113,6 +118,21 @@ public final class Reply {
     public Action find(String kind) {
         for (Action a : actions) if (a.kind.equals(kind)) return a;
         return null;
+    }
+
+    /** הקריאות שיצרו את התשובה, בלי Reply עצמה; נעצר ב-Brain.handle (הכניסה למוח). */
+    private static String where() {
+        StringBuilder sb = new StringBuilder();
+        int n = 0;
+        for (StackTraceElement e : new Throwable().getStackTrace()) {
+            String c = e.getClassName();
+            if (!c.startsWith("il.ozer.assistant.") || c.equals(Reply.class.getName())) continue;
+            String cls = c.substring(c.lastIndexOf('.') + 1), m = e.getMethodName();
+            if (sb.length() > 0) sb.append(" < ");
+            sb.append(cls).append('.').append(m).append(':').append(e.getLineNumber());
+            if (++n == 4 || cls.equals("Brain") && m.equals("handle")) break;
+        }
+        return sb.length() == 0 ? null : sb.toString();
     }
 
     @Override

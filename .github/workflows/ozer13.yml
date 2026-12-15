@@ -58,6 +58,10 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           bash tools/get-test-audio.sh "$RUNNER_TEMP/audio"
 
+      - name: Test corpus (MASSIVE he-IL, for CorpusEval)
+        continue-on-error: true
+        run: bash tools/get-massive.sh "$RUNNER_TEMP/massive"
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
@@ -66,6 +70,7 @@ jobs:
         env:
           ASR_DIR: ${{ github.workspace }}/ozer13/app/src/main/assets/asr
           ASR_AUDIO: ${{ runner.temp }}/audio
+          MASSIVE_DIR: ${{ runner.temp }}/massive
         run: gradle :app:testDebugUnitTest --no-daemon
 
       - name: Upload test report

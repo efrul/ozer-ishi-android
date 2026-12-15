@@ -326,12 +326,17 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
     public void onFinal(String text) {
         partial.setText("");
         String t = text == null ? "" : text.trim();
-        if (!t.isEmpty()) core.ask(t, true);
-        else notice(getString(R.string.heard_nothing));
+        if (!t.isEmpty()) {
+            core.ask(t, true);
+        } else {
+            Logs.w(this, "הקשבה: לא נשמע כלום");
+            notice(getString(R.string.heard_nothing));
+        }
     }
 
     @Override
     public void onError(String message) {
+        Logs.w(this, "הקשבה: " + message);
         notice(message);
     }
 

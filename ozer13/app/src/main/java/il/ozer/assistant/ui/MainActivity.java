@@ -158,7 +158,7 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
             listenOnResume = true;
         } else if (ACTION_ASK.equals(a)) {
             String t = i.getStringExtra(EXTRA_TEXT);
-            if (t != null && !t.trim().isEmpty()) core.ask(t, false);
+            if (t != null && !t.trim().isEmpty()) core.ask(t, false, "קיצור דרך");
         } else if (ACTION_RULE.equals(a)) {
             // מתבצע ב-onResume, כשהמסך כבר רשום כמאזין
             ruleEntry = i.getLongExtra(EXTRA_ENTRY, 0);
@@ -249,7 +249,7 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
             ruleText = null;
             core.runWaiting(ruleEntry, t, this);
         } else if (ask != null) {
-            core.ask(ask, true);
+            core.ask(ask, true, "אחרי חזרה למסך");
         } else if (listenOnResume) {
             listenOnResume = false;
             startListening();
@@ -294,7 +294,7 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
             return true;
         }
         if (id == R.id.m_help) {
-            core.ask("עזרה", false);
+            core.ask("עזרה", false, "כפתור עזרה");
             return true;
         }
         if (id == R.id.m_clear) {
@@ -453,10 +453,10 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
             String s = all[(start + i) % all.length];
             Chip ch = (Chip) inf.inflate(R.layout.chip_suggest, suggest, false);
             ch.setText(s);
-            ch.setOnClickListener(x -> core.ask(s, false));
+            ch.setOnClickListener(x -> core.ask(s, false, "הצעה"));
             suggest.addView(ch);
         }
-        more.setOnClickListener(x -> core.ask("עזרה", false));
+        more.setOnClickListener(x -> core.ask("עזרה", false, "כפתור עזרה"));
     }
 
     @Override
