@@ -45,6 +45,12 @@ class TransitSkills internal constructor(private val b: Brain) {
     private var choices: Map<String, String> = emptyMap()
     private var choicesAt = 0L
 
+    /** שאלה שנשאלה על פרט חסר ("לאן?", "מאיזו תחנה?"): התשובה הקצרה הבאה ממלאת אותו. */
+    private class Asked(val intent: String, val slots: SlotResult, val key: String, val at: Long)
+    private var asked: Asked? = null
+    private var currentIntent: String? = null
+    private var currentSlots: SlotResult? = null
+
     /** בקשה שמחכה למיקום (אחרי LOCATE), ומיקום טרי שהתקבל. */
     private var waiting: String? = null
     private var fix: DoubleArray? = null
@@ -62,24 +68,115 @@ class TransitSkills internal constructor(private val b: Brain) {
         val choice = pendingChoice(t)
         val text = choice ?: t
         val today = now().toLocalDate()
-        if (choice == null) followUp(t, today)?.let { (intent, s) -> return answer(intent, s, raw) }
+        if (choice == null && BARE.matches(t.trim()) && env.moovidosApp()) return bare()
+        if (choice == null) {
+            pendingAsk(t, today)?.let { (intent, s) -> return answer(intent, s, raw) }
+            followUp(t, today)?.let { (intent, s) -> return answer(intent, s, raw) }
+        }
         val p = Nlu.classify(text)
-        val (ti, tp) = Nlu.TRANSIT.map { it to p.prob(it) }.maxByOrNull { it.second }!!
+        var (ti, tp) = Nlu.TRANSIT.map { it to p.prob(it) }.maxByOrNull { it.second }!!
         val mass = Nlu.TRANSIT.sumOf { p.prob(it) }
-        val s = Nlu.slots(text, ti, today)
+        var s = Nlu.slots(text, ti, today)
         val words = TRANSIT_WORD.containsMatchIn(text) && !NOT_TRANSIT.containsMatchIn(text)
         val anchor = words || s.has("line") || s.has("stop_code")
         val recent = env.elapsed() - lastAt < CONTEXT_MS
-        val accept = choice != null ||
+        // המבנה של המשפט ("קו N בתחנה X", "מ-X ל-Y") - לפני המסווג, שלא מכיר את השמות
+        val parsed = if (words || recent) TransitNames.parse(text) else null
+        val refined = if (parsed != null) refine(ti, s, parsed, words || recent) else null
+        if (refined != null) {
+            ti = refined.first
+            s = refined.second
+        }
+        val accept = choice != null || refined != null ||
             (mass >= 0.5 && anchor) ||
             (recent && p.intent in Nlu.TRANSIT && p.confidence >= 0.5)
         if (!accept) return null
         // "איך מגיעים לחיפה" בלי מילת תחבורה - זה ניווט (DeviceSkills.navigate), לא שאלה למובידוס.
         // "נווט ..." - רק מסלול (ואת "נווט לחיפה במובידוס" פותח הניווט, עם האפליקציה שנאמרה)
-        if (ti == "FIND_ROUTE" && !words && choice == null) return null
+        if (ti == "FIND_ROUTE" && !words && choice == null && refined == null) return null
         if (NAV_VERB.containsMatchIn(t) && (ti != "FIND_ROUTE" || !words)) return null
         env.log("תחבורה: $ti (${"%.2f".format(Locale.ROOT, tp)}) ${s.values}")
         return answer(ti, s, raw)
+    }
+
+    /** המשבצות לפי המבנה שנמצא ({@link TransitNames}): מחליפות את של המסווג. null = אין מה לשנות. */
+    private fun refine(ti: String, s: SlotResult, p: TransitNames.Parsed, ok: Boolean): Pair<String, SlotResult>? {
+        if (!ok) return null
+        // "האם קו 18 עובר בקניון מלחה" - שאלה על הקו (via), לא זמני יציאה
+        if (ti == "LINE_INFO" && s.has("via")) return null
+        if (p.route) {
+            val r = SlotResult()
+            p.from?.let { if (it != "@HERE") r["from"] = it }
+            r["to"] = p.to!!
+            for (k in listOf("time", "date", "arrive_by", "display")) s[k]?.let { r[k] = it }
+            s.meta["time_ambiguous"]?.let { r.meta["time_ambiguous"] = it }
+            return "FIND_ROUTE" to r
+        }
+        val r = SlotResult()
+        for ((k, v) in s.values) {
+            if (k == "direction" || p.lineStop && (k == "stop" || k == "stop_code")) continue
+            r[k] = v
+        }
+        for ((k, l) in s.alts) if (r.has(k) && k != "stop") l.forEach { r.alt(k, it) }
+        r.meta.putAll(s.meta)
+        if (p.lineStop) {
+            if (p.stopCode != null) r["stop_code"] = p.stopCode!! else r["stop"] = p.stop!!
+            s["direction"]?.let { r["direction"] = it }
+            val intent = when {
+                ti == "LINE_SCHEDULE" || ti == "TRANSIT_DIAL" -> ti
+                s.has("line") || ti != "FIND_ROUTE" -> "GET_DEPARTURES"
+                else -> return null
+            }
+            return intent to r
+        }
+        if (p.direction != null && s.has("line")) {
+            r["direction"] = s["direction"] ?: p.direction!!
+            return (if (ti == "FIND_ROUTE" || ti == "NEARBY_STOPS" || ti == "SEARCH_STOP") "LINE_INFO" else ti) to r
+        }
+        return null
+    }
+
+    /** תשובה לשאלה "לאן?" / "מאיזו תחנה?" ששאלתי: "לקניון מלחה", "סילבר", "3519". */
+    private fun pendingAsk(t: String, today: LocalDate): Pair<String, SlotResult>? {
+        val a = asked ?: return null
+        asked = null
+        if (env.elapsed() - a.at > CHOICE_MS) return null
+        val v0 = t.trim().trimEnd('?', '.', '!').trim()
+        if (v0.isEmpty() || v0.split(' ').size > 6) return null
+        val p = Nlu.classify(t)
+        if (p.intent !in Nlu.TRANSIT && p.intent != "OUT_OF_SCOPE" && p.confidence >= Nlu.executeAt) return null
+        val v = v0.replaceFirst(Regex("^(אל |עד |ל|ב|מ)?(ה)?(תחנה|תחנת)\\s+"), "")
+            .replaceFirst(Regex("^(אל |עד |לכיוון )"), "")
+            .let { if (it != v0) it else it.replaceFirst(Regex("^[לבמ](?=\\S{2,})"), "") }
+            .trim()
+        if (v.isEmpty()) return null
+        val s = SlotResult()
+        for ((k, x) in a.slots.values) s[k] = x
+        s.meta.putAll(a.slots.meta)
+        when {
+            a.key == "stop" && v.matches(Regex("\\d{3,6}")) -> s["stop_code"] = v
+            a.key == "to" && v.matches(Regex("^(ה)?(בית|ביתה|בית שלי)$")) -> s["to"] = "@HOME"
+            else -> s[a.key] = v
+        }
+        return a.intent to s
+    }
+
+    /** "אוטובוס", "תחבורה ציבורית" לבד: מה אפשר לשאול. */
+    private fun bare(): Reply {
+        val r = Reply("מה לבדוק בתחבורה ציבורית?").asking().icon("navigation")
+        r.text += "\nאפשר לשאול למשל \"מתי מגיע קו 18 לתחנה קניון מלחה\", \"איך מגיעים באוטובוס לגילה\" או \"תחנות קרובות\"."
+        r.speech = "מה לבדוק? אפשר לשאול מתי מגיע קו לתחנה, איך מגיעים באוטובוס, או על תחנות קרובות."
+        r.act(Action.SAY, "האוטובוס הבא", "מתי האוטובוס הבא בתחנה הקרובה", "schedule")
+        r.act(Action.SAY, "תחנות קרובות", "תחנות קרובות", "location")
+        r.act(Action.SAY, "הביתה באוטובוס", "איך מגיעים באוטובוס הביתה", "navigation")
+        return r
+    }
+
+    private fun askFor(q: String, hint: String?, key: String): Reply {
+        val i = currentIntent
+        val sl = currentSlots
+        if (i != null && sl != null) asked = Asked(i, sl, key, env.elapsed())
+        return ask(q, hint)
     }
 
     private fun answer(intent: String, s: SlotResult, raw: String): Reply? {
@@ -107,7 +204,7 @@ class TransitSkills internal constructor(private val b: Brain) {
         val intent = lastIntent ?: return null
         val prev = lastSlots ?: return null
         if (env.elapsed() - lastAt >= CONTEXT_MS) return null
-        val m = FOLLOW_UP.find(t) ?: return null
+        val m = FOLLOW_UP.find(t) ?: return bareDirection(t, intent, prev)
         val rest = t.substring(m.range.last + 1).trim().trimEnd('?', '.', '!').trim()
         if (rest.isEmpty() || rest.split(' ').size > 4) return null
         val p = Nlu.classify(t)
@@ -117,6 +214,17 @@ class TransitSkills internal constructor(private val b: Brain) {
         val said = now.values.keys.filter { it in keys }
         if (said.isEmpty()) return null
         if (said.all { it in FREE_TEXT } && !PLACE_START.containsMatchIn(rest)) return null
+        return intent to merge(prev, now)
+    }
+
+    /** אחרי תשובה על יציאות: "לגילה" לבד = אותה שאלה, לכיוון הזה. */
+    private fun bareDirection(t: String, intent: String, prev: SlotResult): Pair<String, SlotResult>? {
+        if (intent != "GET_DEPARTURES" && intent != "LINE_SCHEDULE") return null
+        val m = BARE_DIRECTION.matchEntire(t.trim().trimEnd('?', '.', '!')) ?: return null
+        val p = Nlu.classify(t)
+        if (p.intent !in Nlu.TRANSIT && p.intent != "OUT_OF_SCOPE" && p.confidence >= Nlu.executeAt) return null
+        val now = SlotResult()
+        now["direction"] = m.groupValues[1]
         return intent to merge(prev, now)
     }
 
@@ -158,7 +266,14 @@ class TransitSkills internal constructor(private val b: Brain) {
         }
     }
 
-    private fun run(intent: String, s: SlotResult, raw: String): Reply = when (intent) {
+    private fun run(intent: String, s: SlotResult, raw: String): Reply {
+        currentIntent = intent
+        currentSlots = s
+        asked = null
+        return runIntent(intent, s, raw)
+    }
+
+    private fun runIntent(intent: String, s: SlotResult, raw: String): Reply = when (intent) {
         "GET_DEPARTURES" -> departures(s, raw)
         "FIND_ROUTE" -> route(s, raw)
         "NEARBY_STOPS" -> nearby(s, raw)
@@ -202,7 +317,7 @@ class TransitSkills internal constructor(private val b: Brain) {
         var dirNote = ""
         val dirSaid = s.candidates("direction")
         if (dirSaid.isNotEmpty()) {
-            val f = deps.filter { dep -> dirSaid.any { Moovidos.nameMatches(dep.headsign, it) } }
+            val f = deps.filter { dep -> dirSaid.any { close(dep.headsign, it) } }
             if (f.isNotEmpty()) deps = f else dirNote = "\n(לא מצאתי כיוון \"${dirSaid[0]}\" - מוצגים כל הכיוונים.)"
         }
         deps = deps.sortedBy { it.inMin }
@@ -254,7 +369,7 @@ class TransitSkills internal constructor(private val b: Brain) {
 
     private fun route(s: SlotResult, raw: String): Reply {
         val toSaid = s.candidates("to")
-        if (toSaid.isEmpty()) return ask("לאן?", "אפשר לומר למשל \"איך מגיעים באוטובוס לתחנה המרכזית\".")
+        if (toSaid.isEmpty()) return askFor("לאן?", "אפשר לומר למשל \"איך מגיעים באוטובוס לתחנה המרכזית\".", "to")
         val at = whenOf(s)
         val arriveBy = s["arrive_by"] == "true"
         val from: Moovidos.Place? = when (val f = s["from"]) {
@@ -269,13 +384,22 @@ class TransitSkills internal constructor(private val b: Brain) {
             return open(Moovidos.linkRoute(from, firstTo, at?.let { hhmm(it) }, at?.let { yyyymmdd(it) }, arriveBy),
                 "פותח במובידוס מסלול " + when (toSaid[0]) { "@HOME" -> "הביתה"; "@HERE" -> "לכאן"; else -> "אל " + toSaid[0] })
         }
-        val origin = from ?: here(raw).let { Moovidos.Place.Point(it[0], it[1], "המיקום שלי") }
+        var origin: Moovidos.Place = from ?: here(raw).let { Moovidos.Place.Point(it[0], it[1], "המיקום שלי") }
         var res: Moovidos.Result? = null
         var to = firstTo
-        for (cand in toSaid.take(2)) {
+        // מה שנאמר, ואם לא נמצא - בלי תחילית שנדבקה לשם ("לבשקד" -> "שקד")
+        val toTry = (toSaid.take(2) + listOfNotNull(toSaid[0].takeIf { !it.startsWith("@") }?.let { TransitNames.stripPrefix(it) })).distinct()
+        for (cand in toTry) {
             to = placeFromSaid(cand)
             res = query(Moovidos.route(origin, to, at?.let { hhmm(it) }, at?.let { yyyymmdd(it) }, arriveBy))
-            if (res.error != "to_not_found") break
+            if (res.error == "from_not_found" && from is Moovidos.Place.Text) {
+                val f2 = TransitNames.stripPrefix(from.text)
+                if (f2 != null) {
+                    val r2 = query(Moovidos.route(Moovidos.Place.Text(f2), to, at?.let { hhmm(it) }, at?.let { yyyymmdd(it) }, arriveBy))
+                    if (r2.error != "from_not_found") { origin = Moovidos.Place.Text(f2); res = r2 }
+                }
+            }
+            if (res!!.error != "to_not_found") break
         }
         val r0 = res!!
         if (!r0.ok) {
@@ -391,6 +515,20 @@ class TransitSkills internal constructor(private val b: Brain) {
 
     private class Pt(val name: String, val lat: Double, val lon: Double)
 
+    private fun resolvePlaceOrNull(cands: List<String>): Pt? {
+        for (c in (cands.take(2) + listOfNotNull(cands.firstOrNull()?.let { TransitNames.stripPrefix(it) })).distinct()) {
+            val r = query(Moovidos.resolve(c))
+            if (!r.ok) {
+                if (r.error == "not_found") continue
+                throw Fail(errorReply(r))
+            }
+            val places = r.data!!.optJSONArray("places").objects().filter { it.has("lat") }
+            val best = places.firstOrNull { it.optBoolean("exact") } ?: places.firstOrNull()
+            if (best != null) return Pt(best.str("name") ?: c, best.optDouble("lat"), best.optDouble("lon"))
+        }
+        return null
+    }
+
     private fun resolvePlace(cands: List<String>): Pt {
         for (c in cands.take(2)) {
             val places = data(Moovidos.resolve(c)).optJSONArray("places").objects().filter { it.has("lat") }
@@ -474,16 +612,16 @@ class TransitSkills internal constructor(private val b: Brain) {
         }
         val dirSaid = s.candidates("direction")
         if (dirSaid.isNotEmpty()) {
-            val f = routes.filter { r -> r.dirs.any { d -> dirSaid.any { Moovidos.nameMatches(d.first, it) } } }
+            val f = routes.filter { r -> r.dirs.any { d -> dirSaid.any { close(d.first, it) } } }
             if (f.isNotEmpty()) routes = f
         }
         val via = s.candidates("via").filter { !it.startsWith("@") }
         val target = via.ifEmpty { dirSaid }
-        if (target.isNotEmpty() && (via.isNotEmpty() || routes.none { r -> r.dirs.any { d -> target.any { Moovidos.nameMatches(d.first, it) } } })) {
+        if (target.isNotEmpty() && (via.isNotEmpty() || routes.none { r -> r.dirs.any { d -> target.any { close(d.first, it) } } })) {
             // "האם 71 עובר ב..." - מחפשים בתחנות של כיווני הקו (עד שני כיוונים)
             for (route in routes.take(2)) for ((head, variant) in route.dirs.take(2)) {
                 val st = data(Moovidos.lineStops(variant)).optJSONArray("stops").objects()
-                val hit = st.firstOrNull { x -> target.any { Moovidos.nameMatches(x.optString("name"), it) } }
+                val hit = st.firstOrNull { x -> target.any { close(x.optString("name"), it) } }
                 if (hit != null) {
                     val rep = Reply("קו $line לכיוון $head", "navigation", "עובר בתחנה " + hit.optString("name") + " (קוד " + hit.optString("code") + ").")
                     rep.hero = "כן"
@@ -592,7 +730,7 @@ class TransitSkills internal constructor(private val b: Brain) {
     private fun pickDirection(dirs: List<Pair<String, Long>>, said: List<String>, line: String, which: String?, stop: Stop?): Any {
         val uniq = dirs.distinctBy { it.first }
         if (said.isNotEmpty()) {
-            val hit = uniq.firstOrNull { d -> said.any { Moovidos.nameMatches(d.first, it) } }
+            val hit = uniq.firstOrNull { d -> said.any { close(d.first, it) } }
             if (hit != null) return hit
         }
         if (uniq.size == 1) return uniq[0]
@@ -651,24 +789,86 @@ class TransitSkills internal constructor(private val b: Brain) {
         val v = said.firstOrNull()
         if (v == "@CONTEXT" || (v == null && contextStop() != null)) {
             contextStop()?.let { return it }
-            if (v == "@CONTEXT") throw Fail(ask(missing ?: "איזו תחנה?", null))
+            if (v == "@CONTEXT") throw Fail(askFor(missing ?: "איזו תחנה?", null, "stop"))
         }
         if (v == null || v == "@HERE") {
-            if (v == null && missing == null) throw Fail(ask("איזו תחנה?", null))
+            if (v == null && missing == null) throw Fail(askFor("איזו תחנה?", null, "stop"))
             return nearestStop(here(raw), line)
         }
         val texts = said.filter { !it.startsWith("@") }
-        for (q in texts.take(2)) {
-            val query = if (line != null) "$line $q" else q
-            val stops = data(Moovidos.search(query, "lines", 5)).optJSONArray("stops").objects()
-            val withLine = if (line != null) stops.firstOrNull { sameLine(it.optJSONObject("line_context")?.optString("line").orEmpty(), line) } else null
-            val pick = withLine ?: stops.firstOrNull { Moovidos.nameMatches(it.optString("name"), q) } ?: stops.firstOrNull()
-            if (pick != null) return Stop(pick.optString("code"), pick.optString("name"))
-        }
+        findStop(texts, line, raw)?.let { return it }
         // לא תחנה בשם הזה: מקום (שכונה, כתובת, נקודת עניין) - והתחנה הקרובה אליו
-        val pt = resolvePlace(texts)
+        val pt = resolvePlaceOrNull(texts) ?: throw Fail(stopNotFound(texts.firstOrNull() ?: ""))
         val near = nearestStop(doubleArrayOf(pt.lat, pt.lon), line)
         return Stop(near.code, near.name, nearPlace = pt.name)
+    }
+
+    private fun stopNotFound(said: String): Reply =
+        Reply.fail("לא מצאתי תחנה בשם \"$said\".").icon("search")
+            .act(Action.VIEW, "חיפוש במובידוס", Moovidos.linkSearch(said), "search")
+
+    /**
+     * תחנה לפי שם, גם כשההכתבה שיבשה אותו: חיפוש כמו שנאמר (ובלי תחילית שנדבקה), ואם אין התאמה טובה - חיפוש לפי
+     * המילים הארוכות, וההתאמה הכי טובה לפי הצליל ({@link TransitNames#similarity}). שתי תחנות קרובות בשמות שונים -
+     * שאלה "לאיזו?". null = אין תחנה דומה מספיק.
+     */
+    private fun findStop(texts: List<String>, line: String?, raw: String): Stop? {
+        if (texts.isEmpty()) return null
+        val said = texts[0]
+        val variants = (texts.take(2) + listOfNotNull(TransitNames.restore(said, Txt.normalize(raw)), TransitNames.stripPrefix(said))).distinct()
+        val seen = LinkedHashMap<String, JSONObject>()
+        fun collect(q: String) {
+            val r = query(Moovidos.search(if (line != null) "$line $q" else q, "lines", 8))
+            if (!r.ok) {
+                if (r.error == "not_found") return
+                throw Fail(errorReply(r))
+            }
+            for (x in r.data!!.optJSONArray("stops").objects()) seen.putIfAbsent(x.optString("code"), x)
+        }
+        fun score(x: JSONObject): Double {
+            val sim = variants.maxOf { TransitNames.similarity(x.optString("name"), it) }
+            val ctx = line != null && sameLine(x.optJSONObject("line_context")?.optString("line").orEmpty(), line)
+            return sim + (if (ctx) 0.02 else 0.0)
+        }
+        for (q in variants) {
+            collect(q)
+            if (seen.values.any { score(it) >= 1.0 }) break
+        }
+        if (seen.values.none { score(it) >= MATCH_GOOD }) {
+            for (w in TransitNames.searchWords(said).take(2)) collect(w)
+        }
+        val ranked = seen.values.map { it to score(it) }.filter { it.second >= MATCH_MIN }.sortedByDescending { it.second }
+        if (ranked.isEmpty()) return null
+        val (best, bs) = ranked[0]
+        val other = ranked.firstOrNull { it.first.optString("name") != best.optString("name") }
+        if (other != null && bs < 1.0 && other.second >= bs - MATCH_MARGIN) {
+            // שתי תחנות דומות: שואלים (הבחירה שולחת את השאלה עם קוד התחנה)
+            val q = Reply("לאיזו תחנה?").asking().icon("search")
+            val two = listOf(best, other.first)
+            q.speech = "לאיזו תחנה? " + Txt.orList(two.map { it.optString("name") })
+            val map = LinkedHashMap<String, String>()
+            for (x in two) {
+                val req = replaceStop(x.optString("code"))
+                q.choice(x.optString("name"), req)
+                map[Moovidos.fold(x.optString("name"))] = req
+            }
+            choices = map
+            choicesAt = env.elapsed()
+            throw Fail(q)
+        }
+        return Stop(best.optString("code"), best.optString("name"))
+    }
+
+    /** הבקשה הנוכחית עם קוד תחנה במקום השם (לבחירה בין שתי תחנות). */
+    private fun replaceStop(code: String): String {
+        val line = currentSlots?.get("line")
+        return when (currentIntent) {
+            "TRANSIT_DIAL" -> "חייג למוקד של תחנה $code" + (if (line != null) " קו $line" else "")
+            "LINE_SCHEDULE" -> "מתי האוטובוס " + (when (currentSlots?.get("which")) { "first" -> "הראשון"; "last" -> "האחרון"; else -> "הבא" }) +
+                (if (line != null) " של קו $line" else "") + " מתחנה $code"
+            "SEARCH_STOP" -> "מה זו תחנה $code"
+            else -> if (line != null) "מתי מגיע קו $line לתחנה $code" else "מתי האוטובוס הבא בתחנה $code"
+        }
     }
 
     private fun nearestStop(at: DoubleArray, line: String?): Stop {
@@ -850,6 +1050,10 @@ class TransitSkills internal constructor(private val b: Brain) {
         else -> l.dropLast(1).joinToString(", ") + (if (l.last().firstOrNull()?.let { it in 'א'..'ת' } == true) " ו" else " ו-") + l.last()
     }
 
+    /** שם (כיוון, תחנה בקו) שמתאים למה שנאמר - גם כשההכתבה שינתה אות ("רמוט" / "רמות"). */
+    private fun close(name: String, said: String): Boolean =
+        Moovidos.nameMatches(name, said) || TransitNames.similarity(name, said) >= 0.75
+
     private fun sameLine(a: String, b: String): Boolean = a.trim().equals(b.trim(), ignoreCase = true)
 
     companion object {
@@ -857,6 +1061,11 @@ class TransitSkills internal constructor(private val b: Brain) {
         private const val CONTEXT_MS = 10 * 60 * 1000L
         private const val CHOICE_MS = 3 * 60 * 1000L
         private const val LOCATION_MAX_AGE_MS = 10 * 60 * 1000L
+
+        /** התאמה של שם תחנה לפי הצליל: מתחת ל-MIN - לא אותה תחנה; מעל GOOD - לא מחפשים לפי מילים; פער לשאלה "לאיזו?". */
+        private const val MATCH_MIN = 0.6
+        private const val MATCH_GOOD = 0.85
+        private const val MATCH_MARGIN = 0.05
 
         private val DAYS = listOf("sun", "mon", "tue", "wed", "thu", "fri", "sat")
         private val DAY_NAMES = listOf("ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת")
@@ -871,6 +1080,9 @@ class TransitSkills internal constructor(private val b: Brain) {
         val NOT_TRANSIT = Regex("תחנ(ת|ות) (ה)?(דלק|משטרה|כיבוי|כבאות|כבאים|רדיו|מד\"א|מדא|טעינה|הצלה|שאיבה|מזג|חלל|עבודה|מוניות|מונית)")
 
         /** "נווט ל..." - פותחים את המסלול במובידוס במקום לענות בשיחה. */
+        /** מילת תחבורה לבד. */
+        private val BARE = Regex("^(אוטובוס|אוטובוסים|תחבורה ציבורית|תחב\"צ|קווים|רכבת|רכבות|מסלול באוטובוס|נסיעה באוטובוס)$")
+
         private val NAV_VERB = Regex("^\\s*(נווט|תנווט|נווטי|תנווטי)(?![א-ת])")
 
         /** פתיחה של שאלת המשך: "ומה עם", "מה לגבי", "ולגבי", או ו' החיבור. */
@@ -886,11 +1098,12 @@ class TransitSkills internal constructor(private val b: Brain) {
             "NEARBY_STOPS" to setOf("place"),
             "TRANSIT_DIAL" to setOf("line", "stop", "stop_code"),
         )
+        private val BARE_DIRECTION = Regex("^(?:לכיוון |ל)(?!הדליק|כבות|התקשר|פתוח|שלוח|כתוב|הפעיל|הגביר|הנמיך)([א-ת][א-ת\\-]+(?: [א-ת][א-ת\\-]+)?)$")
         private val FREE_TEXT = setOf("stop", "to", "place", "via")
         private val PLACE_START = Regex("^(ב|ל|מ|אל |ליד |עד )")
 
         private val DIAL_VERB = Regex("^(תתקשר|התקשר|חייג|תחייג|צלצל|תצלצל|תתקשרי|התקשרי|תחייגי)\\s")
-        private val DIAL_ANCHOR = Regex("מוקד|(?<![א-ת])(ל|של |ב|מ)?תחנה \\d{3,6}(?!\\d)")
+        private val DIAL_ANCHOR = Regex("מוקד|(?<![א-ת])(ל|של |ב|מ)?תחנה \\d{3,6}(?!\\d)|(?<![א-ת])(ל|של )?קו \\S+.*(?<![א-ת])(ב|ל|מ)?(תחנה|תחנת) ")
 
         /** "חייג למוקד של תחנה 2186" - חיוג דרך מובידוס (Brain בודק את זה לפני שמשפט חיוג הולך לאנשי הקשר). */
         @JvmStatic

@@ -61,6 +61,7 @@ class FakeMoovidos(private val clock: () -> Calendar) {
         Place("place", "גילה", 31.7310, 35.1860),
         Place("place", "רמות", 31.8150, 35.1960),
         Place("place", "ספריית מוריה", 31.7920, 35.2210),
+        Place("address", "נחום מרגולין 12, ירושלים", 31.7468, 35.2008),
         Place("place", "מוזיאון שקד", 32.0460, 34.8430),
     )
 
@@ -139,7 +140,7 @@ class FakeMoovidos(private val clock: () -> Calendar) {
         val codeTok = words.firstOrNull { it.matches(Regex("\\d{4,6}")) }
         val matched = when {
             codeTok != null -> listOfNotNull(stops[codeTok])
-            text.isNotEmpty() -> stops.values.filter { Moovidos.nameMatches(it.name, text) }
+            text.isNotEmpty() -> stops.values.filter { wordsMatch(it.name, text) }
             else -> emptyList()
         }
         for (s in matched) {
@@ -154,13 +155,23 @@ class FakeMoovidos(private val clock: () -> Calendar) {
         return ok(q, JSONObject().put("lines", outLines).put("stops", outStops).put("places", JSONArray()))
     }
 
+    /**
+     * החיפוש: כל מילה שנאמרה היא תחילת מילה בשם (כך נראה החיפוש של מובידוס ביומן: שם שנקצצה
+     * ממנו האות הראשונה לא נמצא). זו הנחה מהיומן, לא מהקוד של מובידוס.
+     */
+    private fun wordsMatch(name: String, said: String): Boolean {
+        val n = Moovidos.fold(name).split(' ')
+        val s = Moovidos.fold(said).split(' ').filter { it.isNotEmpty() }
+        return s.isNotEmpty() && s.all { w -> n.any { it.startsWith(w) } }
+    }
+
     /** טקסט -> מקומות (תחנות ואז מקומות), כמו resolve: exact = שם זהה. */
     private fun resolve(text: String): List<Pair<Pair<Double, Double>, JSONObject>> {
         val out = ArrayList<Pair<Pair<Double, Double>, JSONObject>>()
         val t = text.trim()
         stops[t]?.let { s -> out.add((s.lat to s.lon) to stopJson(s).put("kind", "stop").put("exact", true)) }
         for (p in places) {
-            if (Moovidos.fold(p.name).startsWith(Moovidos.fold(t)) || Moovidos.fold(t).startsWith(Moovidos.fold(p.name))) {
+            if (Moovidos.fold(p.name).startsWith(Moovidos.fold(t)) || Moovidos.fold(t).startsWith(Moovidos.fold(p.name)) || wordsMatch(p.name, t)) {
                 out.add((p.lat to p.lon) to JSONObject().put("kind", p.kind).put("name", p.name).put("lat", p.lat).put("lon", p.lon)
                     .put("exact", Moovidos.fold(p.name) == Moovidos.fold(t)))
             }

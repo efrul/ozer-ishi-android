@@ -42,7 +42,7 @@ final class CommandSkills {
     static final Pattern CALL_VERB = Pattern.compile("^(אז )?(תתקשר|התקשר|תתקשרי|התקשרי|חייג|תחייג|תחייגי|תצלצל|צלצל)( |$)");
     static final String CALL_BY_NAME = "call_by_name";
     static final Pattern CALL_BY_NAME_OFF = Pattern.compile(
-            "^(בטל|תבטל|כבה|תכבה|הפסק|תפסיק|עצור|תעצור)( את)? (ה)?(התקשרות|חיוג|שיחה) (לפי|בשם|מ)(ה)?(שם|שמות|איש קשר|אנשי קשר)$");
+            "^(בטל|תבטל|כבה|תכבה|הפסק|תפסיק|עצור|תעצור)( את)? (ה)?(התקשרות|חיוג|שיחה|שיחות) (לפי |בשם |מ)(ה)?(שם|שמות|איש קשר|אנשי קשר)$");
     static final Pattern LIST_CMDS = Pattern.compile(
             "^(מה |הצג |תציג |תראה |הראה |תקריא |הקרא |אילו |איזה )?(לי )?(את )?(ה)?(פקודות|פקודות קוליות|פקודות מיוחדות)( שלי| שיש לי| שהגדרתי| יש לי| יש)?$");
     static final Pattern NEW_CMD = Pattern.compile(

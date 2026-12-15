@@ -25,6 +25,8 @@ class FakeEnv implements Env {
     final List<String> macros = new ArrayList<>();
     final Map<Integer, Long> scheduled = new HashMap<>();
     final List<String> log = new ArrayList<>();
+    /** מצבי צלצול שהתבקשו (0 שקט, 1 רטט, 2 רגיל). */
+    final List<Integer> ringerCalls = new ArrayList<>();
     Boolean torchOn;
     boolean macroApp;
     int volume = 50;
@@ -202,5 +204,11 @@ class FakeEnv implements Env {
     @Override
     public List<String[]> appTools() {
         return new ArrayList<>(appTools);
+    }
+
+    @Override
+    public String ringer(int mode) {
+        ringerCalls.add(mode);
+        return "לא זמין"; // כמו ברירת המחדל, רק נרשם
     }
 }

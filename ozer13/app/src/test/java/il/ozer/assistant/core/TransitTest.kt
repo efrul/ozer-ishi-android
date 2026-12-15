@@ -342,4 +342,134 @@ class TransitTest {
             assertFalse("\"$c\": $r", r.title?.contains("קו ") == true)
         }
     }
+
+    // ------------------------------------------------------------ בקשות מהסוג שנכשל ביומן של 15.12.2026 (השמות והמספרים בדויים)
+
+    private fun stopCodeAsked(code: String) = env.moovidosQueries.any { it.contains("\"type\":\"stop\"") && it.contains("\"code\":\"$code\"") }
+
+    @Test
+    fun lineAtStopByNameGivesDepartures() {
+        // היה: רשימת הקווים בשם 71 (LINE_INFO), או "לא מצאתי את 'רגולין'"
+        for (q in listOf("קו 71 בתחנה מרגולין", "קו 71 בתחנה נחום מרגולין", "מתי קו 71 עובר במרגולין", "מתי קו 71 עובר מרגולין",
+            "מתי מגיע קו 71 לתחנה נחום מרגולין")) {
+            setUp()
+            val r = say(q)
+            assertFalse("$q: $r", r.error)
+            assertTrue("$q: $r", r.title.orEmpty().contains("מרגולין"))
+            assertTrue(q, stopCodeAsked("8102"))
+        }
+    }
+
+    @Test
+    fun lineAtStopCode() {
+        for (q in listOf("קו 71 בתחנה 8102", "קו 71 8102")) {
+            setUp()
+            val r = say(q)
+            assertFalse("$q: $r", r.error)
+            assertTrue(q, stopCodeAsked("8102"))
+            assertFalse(q, queried("search"))
+        }
+    }
+
+    @Test
+    fun misheardStopNameMatchesBySound() {
+        // "דניה נשיא קפלר" - כך ההכתבה עלולה לשמוע "דניאל הנשיא קפלן"
+        for (q in listOf("קו 71 בתחנה דניה נשיא קפלר", "תבדוק את קו 71 בתחנה דניאל הנשיא קפלן", "תבדוק על קו 71 בתחנה דניאל הנשיא קפלן")) {
+            setUp()
+            val r = say(q)
+            assertFalse("$q: $r", r.error)
+            assertTrue(q, stopCodeAsked("8110"))
+        }
+    }
+
+    @Test
+    fun unknownStopSaysSo() {
+        for ((q, name) in listOf("קו 71 בתחנה ורדרדה" to "ורדרדה", "אוטובוס לתחנה שלא קיימת בכלל" to "שלא קיימת בכלל")) {
+            setUp()
+            val r = say(q)
+            assertTrue("$q: $r", r.error)
+            assertTrue("$q: $r", r.text.contains("לא מצאתי תחנה בשם \"$name\""))
+        }
+    }
+
+    @Test
+    fun routeFromTo() {
+        for (q in listOf("אוטובוס מנחום מרגולין 12 לספריית מוריה", "נסיעה באוטובוס בין נחום מרגולין 12 לספריית מוריה")) {
+            setUp()
+            val r = say(q)
+            assertFalse("$q: $r", r.error)
+            assertTrue("$q: $r", r.title.orEmpty().contains("ספריית מוריה"))
+            val route = env.moovidosQueries.first { it.contains("\"type\":\"route\"") }
+            assertTrue(route, route.contains("נחום מרגולין 12") && route.contains("ספריית מוריה"))
+        }
+    }
+
+    @Test
+    fun routeDestinationKeepsItsLetters() {
+        // היה: מוצא "וריה" (מ"מוריה") ויעד "ספריית"
+        val r = say("מסלול באוטובוס לספריית מוריה")
+        assertFalse(r.toString(), r.error)
+        val route = env.moovidosQueries.first { it.contains("\"type\":\"route\"") }
+        assertTrue(route, route.contains("ספריית מוריה") && !route.contains("\"וריה\""))
+    }
+
+    @Test
+    fun routeFromHereInContext() {
+        say("קו 71 8102")
+        val r = say("מהמיקום שלי לספריית מוריה")
+        assertFalse(r.toString(), r.error)
+        assertTrue(r.toString(), r.title.orEmpty().contains("ספריית מוריה"))
+    }
+
+    @Test
+    fun destinationWithStuckPrefix() {
+        // "לבשקד": ה-ב' נדבקה לשם
+        say("איך מגיעים באוטובוס לבשקד")
+        assertTrue(env.moovidosQueries.toString(), env.moovidosQueries.any { it.contains("\"to\":\"שקד\"") })
+    }
+
+    @Test
+    fun answerToWhereTo() {
+        val q = say("איך מגיעים באוטובוס לב")
+        assertTrue(q.toString(), q.text.startsWith("לאן?"))
+        say("לתחנה שקד")
+        assertTrue(env.moovidosQueries.toString(), env.moovidosQueries.any { it.contains("\"to\":\"שקד\"") })
+    }
+
+    @Test
+    fun dialLineAtNamedStop() {
+        // היה: חיפוש איש קשר בשם "קו 71 בתחנה מרגולין סילבר"
+        val r = say("חייג לקו 71 בתחנה מרגולין סילבר")
+        assertTrue(r.toString(), r.title.orEmpty().contains("מוקד"))
+        assertTrue(queried("dial"))
+    }
+
+    @Test
+    fun directionMisheard() {
+        // "לרמוט" - "לרמות"; "קו, שבעים ואחד"
+        val r = say("קו, שבעים ואחד לרמוט")
+        assertFalse(r.toString(), r.error)
+        assertTrue(r.text, r.text.contains("רמות") && !r.text.contains("תל אביב"))
+    }
+
+    @Test
+    fun bareTransitWordAsksWhat() {
+        for (q in listOf("אוטובוס", "תחבורה ציבורית")) {
+            val r = say(q)
+            assertFalse("$q: $r", r.error)
+            assertTrue("$q: $r", r.text.startsWith("מה לבדוק"))
+        }
+    }
+
+    @Test
+    fun bareDirectionAfterDepartures() {
+        // היה: "לגילה" אחרי "מתי האוטובוס הבא" - לא הבנתי
+        say("מתי האוטובוס הבא")
+        val r = say("לגילה")
+        assertFalse(r.toString(), r.error)
+        assertTrue(r.text, r.text.contains("לכיוון גילה") && !r.text.contains("הר חומה"))
+        say("מתי האוטובוס הבא")
+        val other = say("להדליק פנס")
+        assertFalse(other.toString(), other.text.contains("לכיוון"))
+    }
 }
