@@ -1,0 +1,489 @@
+{
+ "locked_sha256": "705c43cdc5431035707eae2c031252270930e3ad477db866e382baf0caab3454",
+ "train_rows": 3162,
+ "epochs": 12,
+ "train_seconds": 301,
+ "torch_normalized": {
+  "n": 292,
+  "accuracy": 0.9555,
+  "macro_f1": 0.9612,
+  "top2_accuracy": 0.976,
+  "oos": {
+   "n": 40,
+   "p": 0.9714,
+   "r": 0.85,
+   "executed_as_something_else": 3
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9921,
+  "in_scope_executed_accuracy": 0.976,
+  "errors": [
+   [
+    10,
+    "GET_DEPARTURES",
+    "LINE_INFO",
+    0.87
+   ],
+   [
+    27,
+    "FIND_ROUTE",
+    "GET_DEPARTURES",
+    0.686
+   ],
+   [
+    58,
+    "LINE_INFO",
+    "GET_DEPARTURES",
+    0.576
+   ],
+   [
+    181,
+    "TOGGLE_WIFI",
+    "FLASHLIGHT",
+    0.663
+   ],
+   [
+    199,
+    "SET_VOLUME",
+    "OPEN_APP",
+    0.996
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    0.832
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.875
+   ],
+   [
+    252,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.861
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.55
+   ],
+   [
+    263,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.297
+   ],
+   [
+    281,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.663
+   ],
+   [
+    283,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.615
+   ],
+   [
+    291,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.474
+   ]
+  ]
+ },
+ "torch_raw": {
+  "n": 292,
+  "accuracy": 0.9555,
+  "macro_f1": 0.9603,
+  "top2_accuracy": 0.976,
+  "oos": {
+   "n": 40,
+   "p": 0.9714,
+   "r": 0.85,
+   "executed_as_something_else": 3
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9881,
+  "in_scope_executed_accuracy": 0.9799,
+  "errors": [
+   [
+    27,
+    "FIND_ROUTE",
+    "GET_DEPARTURES",
+    0.601
+   ],
+   [
+    58,
+    "LINE_INFO",
+    "GET_DEPARTURES",
+    0.576
+   ],
+   [
+    181,
+    "TOGGLE_WIFI",
+    "BATTERY_STATUS",
+    0.582
+   ],
+   [
+    199,
+    "SET_VOLUME",
+    "OPEN_APP",
+    0.996
+   ],
+   [
+    211,
+    "FLASHLIGHT",
+    "NEARBY_STOPS",
+    0.366
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    0.832
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.875
+   ],
+   [
+    252,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.861
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.55
+   ],
+   [
+    263,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.297
+   ],
+   [
+    281,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.663
+   ],
+   [
+    283,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.615
+   ],
+   [
+    291,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.474
+   ]
+  ]
+ },
+ "onnx_fp32_normalized": {
+  "n": 292,
+  "accuracy": 0.9555,
+  "macro_f1": 0.9612,
+  "top2_accuracy": 0.976,
+  "oos": {
+   "n": 40,
+   "p": 0.9714,
+   "r": 0.85,
+   "executed_as_something_else": 3
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9921,
+  "in_scope_executed_accuracy": 0.976,
+  "errors": [
+   [
+    10,
+    "GET_DEPARTURES",
+    "LINE_INFO",
+    0.87
+   ],
+   [
+    27,
+    "FIND_ROUTE",
+    "GET_DEPARTURES",
+    0.686
+   ],
+   [
+    58,
+    "LINE_INFO",
+    "GET_DEPARTURES",
+    0.576
+   ],
+   [
+    181,
+    "TOGGLE_WIFI",
+    "FLASHLIGHT",
+    0.663
+   ],
+   [
+    199,
+    "SET_VOLUME",
+    "OPEN_APP",
+    0.996
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    0.832
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.875
+   ],
+   [
+    252,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.861
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.55
+   ],
+   [
+    263,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.297
+   ],
+   [
+    281,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.663
+   ],
+   [
+    283,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.615
+   ],
+   [
+    291,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.474
+   ]
+  ],
+  "batch1_ms_1thread": 1.31,
+  "argmax_agrees_with_torch": 1.0,
+  "max_abs_prob_diff": 0.0,
+  "file_mb": 170.5
+ },
+ "onnx_int8_normalized": {
+  "n": 292,
+  "accuracy": 0.9589,
+  "macro_f1": 0.9612,
+  "top2_accuracy": 0.9829,
+  "oos": {
+   "n": 40,
+   "p": 0.973,
+   "r": 0.9,
+   "executed_as_something_else": 4
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9881,
+  "in_scope_executed_accuracy": 0.9759,
+  "errors": [
+   [
+    9,
+    "GET_DEPARTURES",
+    "LINE_SCHEDULE",
+    0.725
+   ],
+   [
+    10,
+    "GET_DEPARTURES",
+    "LINE_INFO",
+    0.625
+   ],
+   [
+    27,
+    "FIND_ROUTE",
+    "GET_DEPARTURES",
+    0.845
+   ],
+   [
+    181,
+    "TOGGLE_WIFI",
+    "FLASHLIGHT",
+    0.481
+   ],
+   [
+    199,
+    "SET_VOLUME",
+    "OPEN_APP",
+    0.996
+   ],
+   [
+    211,
+    "FLASHLIGHT",
+    "WEATHER_QUERY",
+    0.578
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    0.965
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.832
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.653
+   ],
+   [
+    281,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.658
+   ],
+   [
+    283,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.669
+   ],
+   [
+    291,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.848
+   ]
+  ],
+  "batch1_ms_1thread": 0.89,
+  "argmax_agrees_with_torch": 0.9829,
+  "max_abs_prob_diff": 0.5409,
+  "file_mb": 42.8
+ },
+ "intent_v2_lr_normalized": {
+  "n": 292,
+  "accuracy": 0.9521,
+  "macro_f1": 0.9584,
+  "top2_accuracy": 0.9897,
+  "oos": {
+   "n": 40,
+   "p": 0.9429,
+   "r": 0.825,
+   "executed_as_something_else": 2
+  },
+  "execute_threshold": 0.56,
+  "in_scope_executed_share": 0.9603,
+  "in_scope_executed_accuracy": 0.9876,
+  "errors": [
+   [
+    56,
+    "LINE_INFO",
+    "LINE_SCHEDULE",
+    0.97
+   ],
+   [
+    84,
+    "TRANSIT_DIAL",
+    "MAKE_CALL",
+    0.552
+   ],
+   [
+    169,
+    "GET_TIME_DATE",
+    "OUT_OF_SCOPE",
+    0.66
+   ],
+   [
+    189,
+    "TOGGLE_BLUETOOTH",
+    "TOGGLE_WIFI",
+    0.911
+   ],
+   [
+    215,
+    "FLASHLIGHT",
+    "FIND_ROUTE",
+    0.756
+   ],
+   [
+    245,
+    "WEB_SEARCH",
+    "OUT_OF_SCOPE",
+    0.867
+   ],
+   [
+    250,
+    "WEB_SEARCH",
+    "WEATHER_QUERY",
+    0.529
+   ],
+   [
+    260,
+    "OUT_OF_SCOPE",
+    "LINE_INFO",
+    0.332
+   ],
+   [
+    264,
+    "OUT_OF_SCOPE",
+    "WEB_SEARCH",
+    0.254
+   ],
+   [
+    270,
+    "OUT_OF_SCOPE",
+    "GET_TIME_DATE",
+    0.202
+   ],
+   [
+    272,
+    "OUT_OF_SCOPE",
+    "OPEN_APP",
+    0.495
+   ],
+   [
+    281,
+    "OUT_OF_SCOPE",
+    "FIND_ROUTE",
+    0.727
+   ],
+   [
+    283,
+    "OUT_OF_SCOPE",
+    "SEARCH_STOP",
+    0.857
+   ],
+   [
+    291,
+    "OUT_OF_SCOPE",
+    "OPEN_APP",
+    0.249
+   ]
+  ]
+ }
+}

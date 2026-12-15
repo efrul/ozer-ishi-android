@@ -1,0 +1,14 @@
+train: 2889 sentences, 3162 rows with normalized variants; epochs 12
+  epoch 1/12 loss 0.692 26s
+  epoch 2/12 loss 0.059 50s
+  epoch 3/12 loss 0.125 75s
+  epoch 4/12 loss 0.115 100s
+  epoch 5/12 loss 0.009 125s
+  epoch 6/12 loss 0.003 150s
+  epoch 7/12 loss 0.024 175s
+  epoch 8/12 loss 0.001 200s
+  epoch 9/12 loss 0.001 224s
+  epoch 10/12 loss 0.001 250s
+  epoch 11/12 loss 0.001 276s
+  epoch 12/12 loss 0.007 301s
+tokenizer.json = the training tokenizer on 3768 texts
