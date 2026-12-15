@@ -137,8 +137,14 @@ public final class Core {
 
     /** בקשה מהמשתמש (הקלדה, הכתבה או כפתור). */
     public void ask(String text, boolean voice) {
+        ask(text, voice, null);
+    }
+
+    /** source - מאיפה הבקשה הגיעה, ליומן האבחון ({@link Diag}); null = "קול" או "הקלדה". */
+    public void ask(String text, boolean voice, String source) {
         String t = text == null ? "" : text.trim();
         if (t.isEmpty()) return;
+        String src = source != null ? source : voice ? "קול" : "הקלדה";
         stopSpeaking();
         busy++;
         state();
@@ -147,20 +153,23 @@ public final class Core {
             main.post(() -> {
                 if (!cont) add(Entry.user(nextId++, t, voice));
             });
+            Diag.Req d = Diag.begin(src, t, voice);
             Reply r = brain.handle(t);
             boolean want = brain.wantsListen();
             mode = brain.mode();
+            Diag.done(d, r, mode);
             main.post(() -> {
                 busy--;
                 apply(r, voice, want);
             });
+            Diag.record(app, d);
         });
     }
 
     /** הבקשה שוב, בלי בועת בקשה נוספת (אחרי שאושרה הרשאה). */
     public void retry(String text, boolean voice) {
         if (text == null || text.trim().isEmpty()) return;
-        run(() -> brain.handle(text.trim()), voice);
+        run(() -> brain.handle(text.trim()), voice, "שוב, אחרי הרשאה", text.trim());
     }
 
     /** כפתור "כן"/"שלח" של אישור. number - לחיוג אם האישור כבר לא בתוקף (כפתור ישן בשיחה). */
@@ -169,7 +178,7 @@ public final class Core {
             if (number != null && !number.isEmpty() && !brain.pending())
                 return new Reply("מתקשר…").icon("call").act(il.ozer.assistant.core.Action.CALL, null, number);
             return brain.confirm();
-        }, voice);
+        }, voice, "כפתור אישור", "כן");
     }
 
     /** כפתור "ביטול"/"לא" של אישור. */
@@ -180,7 +189,7 @@ public final class Core {
             Reply r = new Reply(had ? "בוטל." : "אין מה לבטל.").icon("close");
             r.speech = had ? "בוטל" : "";
             return r;
-        }, voice);
+        }, voice, "כפתור ביטול", "ביטול");
     }
 
     public void cancelPending() {
@@ -197,7 +206,7 @@ public final class Core {
 
     /** קובץ כרטיסי כלים שנפתח עם העוזר: המוח בודק ושואל אם להוסיף ({@code Brain.offerTools}). מהתהליכון הראשי. */
     public void offerTools(String fileName, String json) {
-        run(() -> brain.offerTools(fileName, json), false);
+        run(() -> brain.offerTools(fileName, json), false, "ייבוא כלים", fileName);
     }
 
     /** תשובות של כללים שפעלו בלי מסך ויש בהן פעולה שצריכה מסך: מזהה הכרטיס -> התשובה (עד הלחיצה על ההתראה). */
@@ -210,9 +219,12 @@ public final class Core {
      */
     public void automation(Rules.Rule rule, String data) {
         worker.execute(() -> {
+            Diag.Req d = Diag.begin("כלל " + rule.id, rule.action, false);
+            d.note("אירוע: " + event(data));
             Reply direct = Rules.eventReply(rule, data);
             Reply r = direct != null ? direct : (brain.mode() == null ? brain : new Brain(env)).handle(rule.action);
             mode = brain.mode();
+            Diag.done(d, r, mode);
             main.post(() -> {
                 add(Entry.user(nextId++, "כלל " + rule.id + ": " + rule.action, false));
                 boolean screen = top() != null;
@@ -226,7 +238,15 @@ public final class Core {
                 }
                 Notify.rule(app, rule, r, auto ? e.id : 0);
             });
+            Diag.record(app, d);
         });
+    }
+
+    /** האירוע שהפעיל כלל, ליומן: בלי גוף ההודעה (חבילה, אפליקציה, שולח). */
+    private static String event(String data) {
+        if (data == null || data.isEmpty()) return "-";
+        String[] p = data.split("\n", 4);
+        return p.length < 4 ? data.replace("\n", " · ") : p[0] + " · " + p[1] + " · " + p[2];
     }
 
     /** לחיצה על התראה של כלל: הפעולה שחיכתה למסך, ואם התהליך כבר התחלף - הבקשה של הכלל שוב. */
@@ -253,24 +273,28 @@ public final class Core {
 
     /** תשובה למיקום שנמצא (פעולת LOCATE). */
     public void located(double[] loc) {
-        run(() -> brain.located(loc), false);
+        run(() -> brain.located(loc), false, "מיקום", "המיקום נמצא");
     }
 
     private interface Job {
         Reply run();
     }
 
-    private void run(Job job, boolean voice) {
+    /** source ו-text - ליומן האבחון ({@link Diag}). */
+    private void run(Job job, boolean voice, String source, String text) {
         busy++;
         state();
         worker.execute(() -> {
+            Diag.Req d = Diag.begin(source, text, false);
             Reply r = job.run();
             boolean want = brain.wantsListen();
             mode = brain.mode();
+            Diag.done(d, r, mode);
             main.post(() -> {
                 busy--;
                 apply(r, voice, want);
             });
+            Diag.record(app, d);
         });
     }
 

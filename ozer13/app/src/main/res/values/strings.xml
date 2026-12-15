@@ -223,6 +223,12 @@
     <string name="set_update">עדכונים</string>
     <string name="set_update_auto">בדיקה אוטומטית</string>
     <string name="set_history">מחיקת היסטוריית השיחה</string>
+    <string name="set_log">ייצוא יומן</string>
+    <string name="set_log_sum">קובץ אחד לבירור תקלות: הבקשות, מה נשמע ומה הובן, הגדרות, הרשאות ושגיאות. כולל תוכן אישי</string>
+    <string name="set_log_making">מכין את היומן…</string>
+    <string name="set_log_failed">לא הצלחתי ליצור את היומן</string>
+    <string name="set_log_share">שליחת היומן</string>
+    <string name="set_log_subject">יומן עוזר %1$s</string>
     <string name="set_about">אודות</string>
     <string name="set_version">גרסה %1$s</string>
     <string name="set_restricted">אם האפשרות אפורה ולא ניתנת להפעלה: פרטי האפליקציה ← ⋮ (למעלה) ← ״הרשאת הגדרות מוגבלות״, ואז לחזור לכאן.</string>

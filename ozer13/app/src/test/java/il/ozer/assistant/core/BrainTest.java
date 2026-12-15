@@ -56,6 +56,17 @@ public class BrainTest {
         assertEquals("5:00", say("חזור על זה").hero);
     }
 
+    /** ליומן האבחון: כל תשובה יודעת מאיזה כלל באה (Reply.origin), עד הכניסה למוח. */
+    @Test
+    public void replyKnowsWhichRuleAnswered() {
+        Reply r = say("מה השעה");
+        assertNotNull(r.origin);
+        assertTrue(r.origin, r.origin.startsWith("TimeSkills."));
+        assertTrue(r.origin, r.origin.contains("Brain.handleInner"));
+        Reply c = say("תתקשר למשה");
+        assertTrue(c.origin, c.origin.startsWith("CommSkills."));
+    }
+
     @Test
     public void callAsksThenCalls() {
         Reply r = say("תתקשר למשה");

@@ -12,6 +12,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import il.ozer.assistant.sys.Diag;
 import il.ozer.assistant.sys.Prefs;
 
 import java.io.File;
@@ -425,8 +426,10 @@ public final class Recognizer implements Speech {
                 }
                 final String text = tk.text(z.tokens());
                 long[] st = z.stats();
-                Log.i(TAG, String.format(java.util.Locale.ROOT, "%.1fs audio, %d chunks, enc %dms, dec %dms, feat %dms",
-                        z.seconds(), st[0], st[1], st[2], st[3]));
+                String stats = String.format(java.util.Locale.ROOT, "%.1fs audio, %d chunks, enc %dms, dec %dms, feat %dms",
+                        z.seconds(), st[0], st[1], st[2], st[3]);
+                Log.i(TAG, stats);
+                Diag.heard("הכתבה מובנית", java.util.Collections.singletonList(text), null, stats);
                 main.post(() -> {
                     if (my != session || cancelled) return;
                     l.onFinal(text);
@@ -437,6 +440,7 @@ public final class Recognizer implements Speech {
             // יציאה
         } catch (Throwable t) {
             Log.w(TAG, "decode", t);
+            il.ozer.assistant.sys.Logs.w(app, "הכתבה מובנית: " + t);
             final String msg = String.valueOf(t.getMessage());
             main.post(() -> {
                 if (my != session) return;

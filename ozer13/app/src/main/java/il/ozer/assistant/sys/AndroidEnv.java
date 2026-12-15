@@ -167,6 +167,7 @@ public final class AndroidEnv implements Env {
 
     @Override
     public void log(String msg) {
+        Diag.note(msg);
         Logs.w(c, msg);
     }
 

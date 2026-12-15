@@ -122,7 +122,7 @@ public final class QuickActivity extends BaseActivity {
             showKeyboard();
         } else if (ACTION_ASK.equals(a)) {
             String t = i.getStringExtra(EXTRA_TEXT);
-            if (t != null && !t.trim().isEmpty()) core.ask(t, false);
+            if (t != null && !t.trim().isEmpty()) core.ask(t, false, "קיצור דרך");
         } else {
             // הקשבה: מהמקש, מהאריח, מהוידג׳ט, מהאוזניות ומ"עוזר ברירת המחדל" (ASSIST / VOICE_COMMAND)
             listenOnResume = true;
@@ -155,7 +155,7 @@ public final class QuickActivity extends BaseActivity {
             c.setChipIconResource(Icons.of(h.icon));
             c.setOnClickListener(v -> {
                 if (listening()) cancelListening();
-                core.ask(h.request, false);
+                core.ask(h.request, false, "צ'יפ של המסך");
             });
             contextChips.addView(c);
         }

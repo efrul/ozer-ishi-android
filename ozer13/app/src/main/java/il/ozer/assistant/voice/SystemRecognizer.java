@@ -18,6 +18,9 @@ import android.speech.SpeechRecognizer;
 
 import java.util.ArrayList;
 
+import il.ozer.assistant.sys.Diag;
+import il.ozer.assistant.sys.Logs;
+
 /** זיהוי הדיבור של המערכת (חלופה כשהמודל המובנה לא זמין, או לפי בחירה בהגדרות). רק בתהליכון הראשי. */
 public final class SystemRecognizer implements Speech {
     private final Context app;
@@ -89,15 +92,18 @@ public final class SystemRecognizer implements Speech {
                 chosen = null;
             }
         }
+        boolean onDevice = false;
         if (sr == null && Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(app)) {
             try {
                 sr = SpeechRecognizer.createOnDeviceSpeechRecognizer(app);
+                onDevice = true;
             } catch (Throwable t) {
                 sr = null;
             }
         }
         if (sr == null) sr = SpeechRecognizer.createSpeechRecognizer(app);
         final String who = name(app, chosen);   // בהודעות שגיאה: מי לא הצליח
+        final String engine = who != null ? who : onDevice ? "זיהוי על המכשיר" : "זיהוי של המערכת";   // ליומן
         final SpeechRecognizer mine = sr;
         sr.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle params) {
@@ -126,6 +132,7 @@ public final class SystemRecognizer implements Speech {
             @Override public void onError(int error) {
                 if (mine != sr) return;
                 active = false;
+                Logs.w(app, "זיהוי דיבור (" + engine + "): שגיאה " + error);
                 if (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
                     l.onFinal("");
                 } else {
@@ -143,6 +150,7 @@ public final class SystemRecognizer implements Speech {
             @Override public void onResults(Bundle results) {
                 if (mine != sr) return;
                 active = false;
+                heard(engine, results);
                 l.onFinal(first(results));
                 l.onState(State.IDLE);
                 destroy();
@@ -175,6 +183,16 @@ public final class SystemRecognizer implements Speech {
             l.onError("זיהוי הדיבור של המערכת לא זמין");
             l.onState(State.IDLE);
             destroy();
+        }
+    }
+
+    /** כל החלופות והביטחון - ליומן האבחון. */
+    private static void heard(String engine, Bundle b) {
+        try {
+            ArrayList<String> r = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+            float[] conf = b == null ? null : b.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES);
+            Diag.heard(engine, r, conf, null);
+        } catch (Throwable ignored) {
         }
     }
 

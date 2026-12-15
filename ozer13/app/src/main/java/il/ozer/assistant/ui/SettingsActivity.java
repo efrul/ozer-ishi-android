@@ -3,6 +3,8 @@ package il.ozer.assistant.ui;
 import android.Manifest;
 import android.app.NotificationManager;
 import android.app.role.RoleManager;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.ComponentName;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -34,6 +36,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
@@ -51,6 +54,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -68,6 +72,8 @@ import il.ozer.assistant.core.Places;
 import il.ozer.assistant.sys.AndroidEnv;
 import il.ozer.assistant.sys.Books;
 import il.ozer.assistant.sys.Core;
+import il.ozer.assistant.sys.Diag;
+import il.ozer.assistant.sys.Entry;
 import il.ozer.assistant.sys.KeyService;
 import il.ozer.assistant.sys.Minyanim;
 import il.ozer.assistant.sys.Night;
@@ -856,11 +862,41 @@ public final class SettingsActivity extends AppCompatActivity {
                 v -> UpdateFlow.check(this, true));
         toggle(R.drawable.ic_refresh, R.string.set_update_auto, null, Prefs.on(this, Prefs.UPDATE_AUTO, true),
                 on -> Prefs.set(this, Prefs.UPDATE_AUTO, on));
+        row(R.drawable.ic_share, R.string.set_log, sum(R.string.set_log_sum), v -> exportLog());
         row(R.drawable.ic_delete, R.string.set_history, null, v -> confirm(getString(R.string.set_history_q), () -> {
             core.clear();
+            Diag.clear(this);
             notice(getString(R.string.cleared));
         }));
         row(R.drawable.ic_info, R.string.set_about, null, v -> UpdateFlow.about(this));
+    }
+
+    /** "ייצוא יומן": קובץ טקסט אחד עם כל מה שצריך לבירור תקלה ({@link Diag#export}), ושיתוף שלו. */
+    private void exportLog() {
+        notice(getString(R.string.set_log_making));
+        List<Entry> history = core.snapshot();
+        new Thread(() -> {
+            File f = Diag.export(getApplicationContext(), history);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (f == null) {
+                    notice(getString(R.string.set_log_failed));
+                    return;
+                }
+                Uri u = FileProvider.getUriForFile(this, getPackageName() + ".files", f);
+                Intent send = new Intent(Intent.ACTION_SEND)
+                        .setType("text/plain")
+                        .putExtra(Intent.EXTRA_STREAM, u)
+                        .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.set_log_subject, BuildConfig.VERSION_NAME))
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                send.setClipData(ClipData.newRawUri(f.getName(), u));
+                try {
+                    startActivity(Intent.createChooser(send, getString(R.string.set_log_share)));
+                } catch (ActivityNotFoundException e) {
+                    notice(getString(R.string.no_app_for_action));
+                }
+            });
+        }, "log-export").start();
     }
 
     // ---------- דיאלוגים ----------

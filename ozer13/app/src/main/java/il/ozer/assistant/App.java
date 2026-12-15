@@ -15,6 +15,7 @@ import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.DynamicColorsOptions;
 
 import il.ozer.assistant.sys.Core;
+import il.ozer.assistant.sys.Diag;
 import il.ozer.assistant.sys.Notify;
 import il.ozer.assistant.sys.Prefs;
 
@@ -26,6 +27,7 @@ public final class App extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        Diag.install(this);
         hebrew();
         applyTheme(this);
         DynamicColors.applyToActivitiesIfAvailable(this, new DynamicColorsOptions.Builder()
