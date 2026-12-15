@@ -148,6 +148,14 @@ public interface Env {
         return false;
     }
 
+    /**
+     * מודל ההבנה ({@link LlmFallback}): הפלט שלו לבקשה - קריאה בכל שורה ({@link LlmCalls}) - או null כשאין מודל,
+     * הוא כבוי בהגדרות או שלא ענה בזמן.
+     */
+    default String llm(String text) {
+        return null;
+    }
+
     default void log(String msg) {
     }
 

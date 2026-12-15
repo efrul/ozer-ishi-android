@@ -754,6 +754,12 @@ public final class AndroidEnv implements Env {
         return MoovidosBridge.query(c, query);
     }
 
+    /** מודל ההבנה ({@link LlmModel}): עד שנייה וחצי (מה שהוא מוסיף לבקשה שלא הובנה); עד שהוא נטען - אין תשובה. */
+    @Override
+    public String llm(String text) {
+        return LlmModel.ask(c, text, 1500);
+    }
+
     boolean installed(String pkg) {
         try {
             c.getPackageManager().getPackageInfo(pkg, 0);

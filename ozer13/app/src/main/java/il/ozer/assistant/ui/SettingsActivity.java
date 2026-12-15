@@ -75,6 +75,7 @@ import il.ozer.assistant.sys.Core;
 import il.ozer.assistant.sys.Diag;
 import il.ozer.assistant.sys.Entry;
 import il.ozer.assistant.sys.KeyService;
+import il.ozer.assistant.sys.LlmModel;
 import il.ozer.assistant.sys.Minyanim;
 import il.ozer.assistant.sys.Night;
 import il.ozer.assistant.sys.Prefs;
@@ -107,6 +108,8 @@ public final class SettingsActivity extends AppCompatActivity {
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::zimPicked);
     private final ActivityResultLauncher<String[]> pickModel =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::modelPicked);
+    private final ActivityResultLauncher<String[]> pickLlm =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::llmPicked);
     private final ActivityResultLauncher<Intent> pickContact =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::contactPicked);
     private final ActivityResultLauncher<Intent> pickShortcut =
@@ -289,6 +292,7 @@ public final class SettingsActivity extends AppCompatActivity {
             rebuild();
         }));
         modelRow();
+        llmRow();
         String[] pauses = getResources().getStringArray(R.array.pauses);
         int pi = Recognizer.pauseIndex(this);
         row(R.drawable.ic_timer, R.string.set_pause, pauses[pi], v -> choose(getString(R.string.set_pause), pauses, pi, w -> {
@@ -323,6 +327,58 @@ public final class SettingsActivity extends AppCompatActivity {
                 explainModel();
             }
         }));
+    }
+
+    /** מודל ההבנה (לא ארוז): ייבוא מקובץ .litertlm, ואחרי שיובא - הפעלה וכיבוי, החלפה ומחיקה. */
+    private void llmRow() {
+        boolean has = LlmModel.available(this);
+        String state = sum(core.importingLlm() ? R.string.set_llm_importing : has ? R.string.set_llm_imported : R.string.set_llm_missing);
+        anchors.put("llm", row(R.drawable.ic_storage, R.string.set_llm, state, v -> {
+            if (core.importingLlm()) {
+                notice(getString(R.string.set_llm_importing));
+            } else if (has) {
+                String[] items = {getString(R.string.set_model_replace), getString(R.string.set_model_delete)};
+                choose(getString(R.string.set_llm), items, -1, w -> {
+                    if (w == 0) chooseLlmFile();
+                    else confirm(getString(R.string.set_llm_delete_q), () -> {
+                        LlmModel.delete(this);
+                        rebuild();
+                        notice(getString(R.string.set_model_deleted));
+                    });
+                });
+            } else {
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.set_llm)
+                        .setMessage(R.string.set_llm_help)
+                        .setPositiveButton(R.string.set_model_pick, (d, w) -> chooseLlmFile())
+                        .setNegativeButton(R.string.cancel, null)
+                        .show();
+            }
+        }));
+        if (has) toggle(R.drawable.ic_storage, R.string.set_llm_on, sum(R.string.set_llm_on_sum), Prefs.on(this, Prefs.LLM, true), on -> {
+            Prefs.set(this, Prefs.LLM, on);
+            if (on) LlmModel.preload(this);
+            else LlmModel.release();
+        });
+    }
+
+    private void chooseLlmFile() {
+        try {
+            pickLlm.launch(new String[]{"application/octet-stream", "*/*"});
+        } catch (Throwable t) {
+            notice(getString(R.string.no_app_for_action));
+        }
+    }
+
+    private void llmPicked(Uri uri) {
+        if (uri == null) return;
+        core.importLlm(uri, err -> {
+            if (isDestroyed()) return;
+            rebuild();
+            notice(err == null ? getString(R.string.set_llm_done) : getString(R.string.set_llm_failed, err));
+        });
+        rebuild();
+        notice(getString(R.string.set_llm_importing));
     }
 
     /** בגרסה הקלה: מה זה המודל, מאיפה מורידים אותו, ובחירת הקובץ. */

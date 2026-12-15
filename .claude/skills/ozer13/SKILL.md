@@ -47,6 +47,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | ניווט / אפליקציית מפות | `core/NavApps` + `ui/Actions.navIntent` - קודם `references/navigation.md` |
 | שאלת תחבורה / תשובה של מובידוס | `core/TransitSkills.kt` + `nlu/Moovidos.kt`, בדיקה ב-`TransitTest` (`FakeMoovidos`); ה-API - `references/navigation.md` |
 | ניסוח שהמסווג לא מבין / כוונה חדשה | נתונים ואימון ב-`ozer13/nlu` (`README.md` שם), ואז `sync_app.py`; ביצוע - `core/NluFallback.canonical` או `TransitSkills` |
+| מודל ההבנה (מודל שפה קטן של Google שכותב קריאות לפעולות; בענף `claude/ozer-llm-fallback` עד שימוזג) | `core/LlmCalls.kt` (הפורמט - זהה ל-`tools.py` של האימון), `core/LlmFallback.kt` (אחרי המסווג; שינוי במכשיר רק מוצע), `sys/LlmModel.kt` (LiteRT-LM), `Env.llm`; בדיקות `LlmCallsTest`, `LlmFallbackTest` - קודם `references/llm.md` |
 | משבצת (קו, תחנה, שעה, איש קשר) | `nlu/SlotExtractor.kt`, `nlu/Utt.kt`; אחרי שינוי - `eval_slots.py` על קובצי ה-dev ו-`NluTest` |
 | פרוטוקול MacroDroid | `sys/Macro` + `macro_help` ב-strings + README |
 | יומן האבחון ("ייצוא יומן"; בענף `claude/affectionate-meitner-x3jr8o` עד שימוזג) | מקור חדש לבקשה - `core.ask(text, voice, "<מקור>")`; פרט מהמוח - `env.log` (נצמד לבקשה); תוצאת הכתבה - `Diag.heard`; פרק בייצוא - `section(o, ...)` ב-`Diag.export` |
@@ -93,6 +94,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | `ozer13/nlu/README.md`, `ozer13/nlu/REPORT.md` | מודל ההבנה: איך מאמנים, הבדיקה הנעולה (לא לכוונן עליה), התוצאות, השגיאות והמגבלות |
 | `references/gemini.md` | עיצוב החלון המהיר, הצעות לפי מסך, אוזניות, מצב שיחה, כרטיסי פעולה |
 | `references/old-app-core.md` | כשנוגעים בהכתבה (פרמטרי fbank/מקודד/סוף דיבור), התאמת אנשי קשר, "לא הבנתי"; איך מגיעים לקוד הישן בהיסטוריה |
+| `references/llm.md` | מודל ההבנה (Gemma 3 270M מכוונן): הקוד, האימון, המדידות, הייבוא בהגדרות, ומה לא לעשות |
 | `references/research/report.md` | תכנון: אינטגרציות (Tasker/MacroDroid/Automate, API, VIS), שכבת הבנה, קול, מודל במכשיר, רישוי, מפת דרכים |
 | `references/research/perfect-report.md` | **הדוח של מחקר העומק "מה יהפוך את העוזר למושלם" (14.12.2026)**, בעברית: נמדד ב"מבחן העוזר" - הכללים מבינים 72% מהסט שלנו ו-24% מניסוחים זרים (MASSIVE); dictabert-tiny מאומן (45MB) אחרי הכללים - 83-88% ו-65-72%; מודל שפה לא נחוץ לניתוב ("ממציא" פעולות). מפת דרכים (עכשיו / בהמשך / אחר כך), מה לא לעשות ומה לא נמדד. **עדכון 15.12.2026**: נמדד שוב על 1.1 - ההצלה והמסווג מבינים יותר ומבצעים יותר טעויות (טבלה 17; הבאגים הדחופים ב-`backlog.md`). לקרוא לפני כל עבודה על ההבנה |
 | `references/research/plan-perfect.md`, `perfect-*.md` | התוכנית (כרטיס הציון) והרשימות עם המספרים והמקורות: `perfect-measurements-baseline` (המוח הקיים וסוגי הכישלון), `perfect-measurements-nlu` (כל ההשוואות, ספים, מדיניות לחיצה, אותו מדגם, הערכות לטלפון), `perfect-measurements-compound` (בקשות מורכבות: הכללים, פיצול, המודל הקטן, מודלי שפה עם כלים; §5 - 1.1, מלכודות, והשוואה למחקר של סשן אחר), `perfect-models-runtimes`, `perfect-hebrew-speech`, `perfect-users-competitors`, `perfect-dialogue-safety`, `perfect-offline-capabilities` |

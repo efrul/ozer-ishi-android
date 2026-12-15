@@ -1,0 +1,1130 @@
+[
+{
+"call": "agenda(day=\"week\")",
+"canon": "מה יש לי השבוע"
+},
+{
+"call": "agenda()",
+"canon": "מה יש לי היום"
+},
+{
+"call": "agenda(day=\"tomorrow\")",
+"canon": "מה יש לי מחר"
+},
+{
+"call": "alarm(time=\"16:45\")",
+"canon": "תעיר אותי ב-16:45"
+},
+{
+"call": "alarm(time=\"12:50\", date=\"wed\")",
+"canon": "תעיר אותי ביום רביעי ב-12:50 בצהריים"
+},
+{
+"call": "alarm(time=\"4:00\", date=\"tue\")",
+"canon": "תעיר אותי ביום שלישי ב-4:00"
+},
+{
+"call": "alarm(time=\"1:45\", date=\"thu\")",
+"canon": "תעיר אותי ביום חמישי ב-1:45"
+},
+{
+"call": "alarm(time=\"16:40\")",
+"canon": "תעיר אותי ב-16:40"
+},
+{
+"call": "alarm(time=\"6:30\")",
+"canon": "תעיר אותי ב-6:30"
+},
+{
+"call": "alarm(in=\"30m\")",
+"canon": "תעיר אותי בעוד 30 דקות"
+},
+{
+"call": "alarm(in=\"12m\")",
+"canon": "תעיר אותי בעוד 12 דקות"
+},
+{
+"call": "alarm(in=\"1m30s\")",
+"canon": "תעיר אותי בעוד 90 שניות"
+},
+{
+"call": "battery()",
+"canon": "כמה סוללה"
+},
+{
+"call": "battery_saver()",
+"canon": "הגדרות חיסכון בסוללה"
+},
+{
+"call": "bluetooth(state=\"off\")",
+"canon": "הגדרות בלוטות׳"
+},
+{
+"call": "bluetooth()",
+"canon": "הגדרות בלוטות׳"
+},
+{
+"call": "bluetooth(state=\"on\")",
+"canon": "הגדרות בלוטות׳"
+},
+{
+"call": "brightness(dir=\"set\", level=\"20\")",
+"canon": "בהירות 20 אחוז"
+},
+{
+"call": "brightness(dir=\"set\", level=\"100\")",
+"canon": "בהירות 100 אחוז"
+},
+{
+"call": "brightness(dir=\"set\", level=\"50\")",
+"canon": "בהירות 50 אחוז"
+},
+{
+"call": "brightness(dir=\"down\")",
+"canon": "תוריד את הבהירות"
+},
+{
+"call": "brightness(dir=\"up\")",
+"canon": "תעלה את הבהירות"
+},
+{
+"call": "calc(expr=\"158 אחוז מ-15\")",
+"canon": "כמה זה 158 אחוז מ-15"
+},
+{
+"call": "calc(expr=\"808 אחוז מ-93\")",
+"canon": "כמה זה 808 אחוז מ-93"
+},
+{
+"call": "calc(expr=\"844 ועוד 5\")",
+"canon": "כמה זה 844 ועוד 5"
+},
+{
+"call": "call(phone=\"0538174203\")",
+"canon": "תתקשר ל-0538174203"
+},
+{
+"call": "call(phone=\"0581589061\")",
+"canon": "תתקשר ל-0581589061"
+},
+{
+"call": "call(phone=\"0568180339\")",
+"canon": "תתקשר ל-0568180339"
+},
+{
+"call": "call(contact=\"מנחם\")",
+"canon": "תתקשר למנחם"
+},
+{
+"call": "call(contact=\"שמעון\")",
+"canon": "תתקשר לשמעון"
+},
+{
+"call": "call(contact=\"נתן\")",
+"canon": "תתקשר לנתן"
+},
+{
+"call": "camera()",
+"canon": "צלם תמונה"
+},
+{
+"call": "camera(selfie=\"yes\")",
+"canon": "צלם סלפי"
+},
+{
+"call": "daf_yomi()",
+"canon": "מה הדף היומי"
+},
+{
+"call": "daily()",
+"canon": "בוקר טוב"
+},
+{
+"call": "date(hebrew=\"yes\")",
+"canon": "מה התאריך העברי"
+},
+{
+"call": "date()",
+"canon": "מה התאריך"
+},
+{
+"call": "departures(line=\"1\", stop_code=\"42097\")",
+"canon": "מתי מגיע קו 1 לתחנה 42097"
+},
+{
+"call": "departures(stop_code=\"88416\")",
+"canon": "מתי האוטובוס הבא בתחנה 88416"
+},
+{
+"call": "departures(line=\"4\", stop=\"סילבר\")",
+"canon": "מתי מגיע קו 4 לתחנה סילבר"
+},
+{
+"call": "departures(line=\"480\", stop=\"גבעת שאול\", direction=\"קריית יובל\")",
+"canon": "מתי מגיע קו 480 לתחנה גבעת שאול"
+},
+{
+"call": "departures(line=\"11\", direction=\"הדסה עיןכרם\")",
+"canon": "מתי מגיע קו 11 לכיוון הדסה עיןכרם"
+},
+{
+"call": "departures(line=\"81\", direction=\"קריית יובל\")",
+"canon": "מתי מגיע קו 81 לכיוון קריית יובל"
+},
+{
+"call": "departures(line=\"367\", stop=\"מקור ברוך\", direction=\"קריית יובל\")",
+"canon": "מתי מגיע קו 367 לתחנה מקור ברוך"
+},
+{
+"call": "departures(line=\"400\", stop=\"הרב רפאל ברוך טולדנו\")",
+"canon": "מתי מגיע קו 400 לתחנה הרב רפאל ברוך טולדנו"
+},
+{
+"call": "departures(line=\"450\")",
+"canon": "מתי מגיע קו 450 לתחנה הקרובה"
+},
+{
+"call": "departures(line=\"97\", stop_code=\"11147\")",
+"canon": "מתי מגיע קו 97 לתחנה 11147"
+},
+{
+"call": "departures(line=\"64\", stop_code=\"4651\")",
+"canon": "מתי מגיע קו 64 לתחנה 4651"
+},
+{
+"call": "departures(stop=\"שח\"ל\")",
+"canon": "מתי האוטובוס הבא בתחנה שח"
+},
+{
+"call": "departures(line=\"2\", stop=\"גשר המיתרים\")",
+"canon": "מתי מגיע קו 2 לתחנה גשר המיתרים"
+},
+{
+"call": "departures(direction=\"מרכז העיר\")",
+"canon": "מתי האוטובוס הבא בתחנה הקרובה"
+},
+{
+"call": "departures(stop_code=\"31161\")",
+"canon": "מתי האוטובוס הבא בתחנה 31161"
+},
+{
+"call": "departures(line=\"9\", direction=\"רמת שלמה\")",
+"canon": "מתי מגיע קו 9 לכיוון רמת שלמה"
+},
+{
+"call": "departures(stop=\"גבעת הדקלים\")",
+"canon": "מתי האוטובוס הבא בתחנה גבעת הדקלים"
+},
+{
+"call": "departures(line=\"356\", stop=\"הר נוף\", direction=\"הכותל\")",
+"canon": "מתי מגיע קו 356 לתחנה הר נוף"
+},
+{
+"call": "departures(stop=\"בית וגן\")",
+"canon": "מתי האוטובוס הבא בתחנה בית וגן"
+},
+{
+"call": "departures(line=\"235\")",
+"canon": "מתי מגיע קו 235 לתחנה הקרובה"
+},
+{
+"call": "departures(line=\"83\")",
+"canon": "מתי מגיע קו 83 לתחנה הקרובה"
+},
+{
+"call": "departures(stop_code=\"62960\")",
+"canon": "מתי האוטובוס הבא בתחנה 62960"
+},
+{
+"call": "departures(direction=\"התחנה המרכזית\")",
+"canon": "מתי האוטובוס הבא בתחנה הקרובה"
+},
+{
+"call": "departures(direction=\"גילה\")",
+"canon": "מתי האוטובוס הבא בתחנה הקרובה"
+},
+{
+"call": "departures(time=\"20:00\")",
+"canon": "מתי האוטובוס הבא בתחנה הקרובה"
+},
+{
+"call": "departures(line=\"18\", stop=\"הבית\", date=\"tomorrow\")",
+"canon": "מתי מגיע קו 18 לתחנה הבית"
+},
+{
+"call": "departures(date=\"today\")",
+"canon": "מתי האוטובוס הבא בתחנה הקרובה"
+},
+{
+"call": "departures()",
+"canon": "מתי האוטובוס הבא בתחנה הקרובה"
+},
+{
+"call": "flashlight(state=\"off\")",
+"canon": "כבה את הפנס"
+},
+{
+"call": "flashlight(state=\"on\")",
+"canon": "הדלק פנס"
+},
+{
+"call": "help()",
+"canon": "עזרה"
+},
+{
+"call": "holiday(name=\"חנוכה\")",
+"canon": "כמה ימים לחנוכה"
+},
+{
+"call": "holiday(name=\"פורים\")",
+"canon": "כמה ימים לפורים"
+},
+{
+"call": "holiday(name=\"שבועות\")",
+"canon": "כמה ימים לשבועות"
+},
+{
+"call": "line_info(line=\"480\", via=\"הר נוף\")",
+"canon": "לאן נוסע קו 480"
+},
+{
+"call": "line_info(line=\"59\", operator=\"דן\")",
+"canon": "לאן נוסע קו 59 של דן"
+},
+{
+"call": "line_info(line=\"72\", operator=\"קווים\")",
+"canon": "לאן נוסע קו 72 של קווים"
+},
+{
+"call": "line_info(line=\"32\")",
+"canon": "לאן נוסע קו 32"
+},
+{
+"call": "line_info(via=\"בית חולים הדסה הר הצופים\")",
+"canon": null
+},
+{
+"call": "line_info(line=\"43\")",
+"canon": "לאן נוסע קו 43"
+},
+{
+"call": "line_info(line=\"413\", operator=\"בית שמש אקספרס\")",
+"canon": "לאן נוסע קו 413 של בית שמש אקספרס"
+},
+{
+"call": "line_info(line=\"176\")",
+"canon": "לאן נוסע קו 176"
+},
+{
+"call": "line_info(via=\"תלפיות\")",
+"canon": null
+},
+{
+"call": "line_info(via=\"תחנת הרכבת יצחק נבון\")",
+"canon": null
+},
+{
+"call": "line_info(line=\"71\", via=\"קניון הדר\")",
+"canon": "לאן נוסע קו 71"
+},
+{
+"call": "line_info(line=\"83\", via=\"ספריית מוריה\")",
+"canon": "לאן נוסע קו 83"
+},
+{
+"call": "messages()",
+"canon": "יש לי הודעות חדשות"
+},
+{
+"call": "minyan(prayer=\"ערבית\")",
+"canon": "מניין ערבית"
+},
+{
+"call": "minyan(place=\"גאולה\")",
+"canon": "מניין בגאולה"
+},
+{
+"call": "minyan(prayer=\"ערבית\", place=\"בני ברק\")",
+"canon": "מניין ערבית בבני ברק"
+},
+{
+"call": "minyan(prayer=\"שחרית\", place=\"רמות\")",
+"canon": "מניין שחרית ברמות"
+},
+{
+"call": "minyan(prayer=\"מנחה\", place=\"גבעת הדקלים\")",
+"canon": "מניין מנחה בגבעת הדקלים"
+},
+{
+"call": "minyan(prayer=\"שחרית\")",
+"canon": "מניין שחרית"
+},
+{
+"call": "minyan(prayer=\"מנחה\")",
+"canon": "מניין מנחה"
+},
+{
+"call": "minyan(place=\"בני ברק\")",
+"canon": "מניין בבני ברק"
+},
+{
+"call": "minyan()",
+"canon": "מניין"
+},
+{
+"call": "minyan(place=\"גבעת הדקלים\")",
+"canon": "מניין בגבעת הדקלים"
+},
+{
+"call": "music(action=\"stop\")",
+"canon": "עצור את המוזיקה"
+},
+{
+"call": "music(action=\"pause\")",
+"canon": "השהה"
+},
+{
+"call": "music(action=\"play\")",
+"canon": "נגן מוזיקה"
+},
+{
+"call": "my_commands()",
+"canon": "הפקודות שלי"
+},
+{
+"call": "my_rules()",
+"canon": "הכללים שלי"
+},
+{
+"call": "my_tools()",
+"canon": "הכלים שלי"
+},
+{
+"call": "navigate(to=\"שערי חסד\")",
+"canon": "נווט לשערי חסד"
+},
+{
+"call": "navigate(to=\"אשדוד\")",
+"canon": "נווט לאשדוד"
+},
+{
+"call": "navigate(to=\"בית חולים שערי צדק\", mode=\"walk\")",
+"canon": "נווט לבית חולים שערי צדק ברגל"
+},
+{
+"call": "navigate(to=\"עין כרם\")",
+"canon": "נווט לעין כרם"
+},
+{
+"call": "navigate(to=\"הספרייה הלאומית\", app=\"וייז\")",
+"canon": "נווט להספרייה הלאומית עם וייז"
+},
+{
+"call": "navigate(to=\"חיפה\", app=\"גוגל מפות\")",
+"canon": "נווט לחיפה עם גוגל מפות"
+},
+{
+"call": "navigate(to=\"נחלאות\", mode=\"walk\")",
+"canon": "נווט לנחלאות ברגל"
+},
+{
+"call": "navigate(to=\"האוניברסיטה העברית\", mode=\"walk\")",
+"canon": "נווט להאוניברסיטה העברית ברגל"
+},
+{
+"call": "navigate(to=\"צפת\", app=\"Waze\")",
+"canon": "נווט לצפת עם Waze"
+},
+{
+"call": "nearby_stops(place=\"רדיוס\")",
+"canon": "תחנות ליד רדיוס"
+},
+{
+"call": "nearby_stops(place=\"קטמון\")",
+"canon": "תחנות ליד קטמון"
+},
+{
+"call": "nearby_stops()",
+"canon": "תחנות קרובות"
+},
+{
+"call": "nearby_stops(place=\"בני ברק\")",
+"canon": "תחנות ליד בני ברק"
+},
+{
+"call": "new_command()",
+"canon": "הוסף פקודה"
+},
+{
+"call": "new_command(phrase=\"רדיו\", action=\"פתח את הרדיו\")",
+"canon": "כשאני אומר רדיו תעשה פתח את הרדיו"
+},
+{
+"call": "new_command(phrase=\"מים\", action=\"תזכיר לי בעוד שעה לשתות מים\")",
+"canon": "כשאני אומר מים תעשה תזכיר לי בעוד שעה לשתות מים"
+},
+{
+"call": "new_command(phrase=\"סבתא\", action=\"תתקשר לסבתא\")",
+"canon": "כשאני אומר סבתא תעשה תתקשר לסבתא"
+},
+{
+"call": "none()",
+"canon": null
+},
+{
+"call": "note(text=\"רעיון לשיעור על הפרשה\")",
+"canon": "רשום פתק רעיון לשיעור על הפרשה"
+},
+{
+"call": "note(text=\"לשאול את הרב על השבת\")",
+"canon": "רשום פתק לשאול את הרב על השבת"
+},
+{
+"call": "note(text=\"לקנות מתנה\")",
+"canon": "רשום פתק לקנות מתנה"
+},
+{
+"call": "notes()",
+"canon": "מה רשמתי"
+},
+{
+"call": "notifications()",
+"canon": "מה ההתראות שלי"
+},
+{
+"call": "number(contact=\"משה\")",
+"canon": "מה המספר של משה"
+},
+{
+"call": "number(contact=\"ד\"ר שפירא\")",
+"canon": "מה המספר של ד"
+},
+{
+"call": "number(contact=\"מתן\")",
+"canon": "מה המספר של מתן"
+},
+{
+"call": "open_app(app=\"פתקים\")",
+"canon": "פתח את פתקים"
+},
+{
+"call": "open_app(app=\"השעון\")",
+"canon": "פתח את השעון"
+},
+{
+"call": "open_app(app=\"הסידור\")",
+"canon": "פתח את הסידור"
+},
+{
+"call": "parasha()",
+"canon": "מה פרשת השבוע"
+},
+{
+"call": "parasha(next=\"yes\")",
+"canon": "מה פרשת השבוע הבא"
+},
+{
+"call": "read_screen()",
+"canon": "הקרא את המסך"
+},
+{
+"call": "recent_calls()",
+"canon": "מי התקשר"
+},
+{
+"call": "record()",
+"canon": "תקליט"
+},
+{
+"call": "reminder(task=\"להוציא את הכביסה ולתלות אותה\", time=\"08:15\")",
+"canon": "תזכיר לי ב-8:15 בבוקר להוציא את הכביסה ולתלות אותה"
+},
+{
+"call": "reminder(task=\"להוציא את הכביסה ולתלות אותה\", time=\"6:20\")",
+"canon": "תזכיר לי ב-6:20 להוציא את הכביסה ולתלות אותה"
+},
+{
+"call": "reminder(task=\"לקנות חלב\", time=\"8:50\")",
+"canon": "תזכיר לי ב-8:50 לקנות חלב"
+},
+{
+"call": "reminder(task=\"לכבות את המזגן\", in=\"1m\")",
+"canon": "תזכיר לי בעוד דקה לכבות את המזגן"
+},
+{
+"call": "reminder(task=\"לברך את משה\", time=\"12:45\", date=\"today\")",
+"canon": "תזכיר לי ב-12:45 בצהריים לברך את משה"
+},
+{
+"call": "reminder(task=\"לאסוף את הילדים\", in=\"1h\")",
+"canon": "תזכיר לי בעוד שעה לאסוף את הילדים"
+},
+{
+"call": "reminder(task=\"לקנות מסחטה\", time=\"22:15\", date=\"mon\")",
+"canon": "תזכיר לי ביום שני ב-22:15 לקנות מסחטה"
+},
+{
+"call": "reminder(task=\"להכין סנדוויץ'\", time=\"10:30\", date=\"day_after\")",
+"canon": "תזכיר לי מחרתיים ב-10:30 בבוקר להכין סנדוויץ'"
+},
+{
+"call": "reminder(task=\"לבדוק את הדואר\", date=\"sun\")",
+"canon": "תזכיר לי ביום ראשון לבדוק את הדואר"
+},
+{
+"call": "reminder(task=\"להתפלל מנחה\", in=\"5h\")",
+"canon": "תזכיר לי בעוד 300 דקות להתפלל מנחה"
+},
+{
+"call": "reminder(task=\"להחזיר את הספרים לספרייה\")",
+"canon": "תזכיר לי להחזיר את הספרים לספרייה"
+},
+{
+"call": "reminder(task=\"לשלוח את המסמכים\", date=\"tue\")",
+"canon": "תזכיר לי ביום שלישי לשלוח את המסמכים"
+},
+{
+"call": "reminder(task=\"לכבות את המזגן\", date=\"tue\")",
+"canon": "תזכיר לי ביום שלישי לכבות את המזגן"
+},
+{
+"call": "reminder(task=\"לילהשקות את העציצים\")",
+"canon": "תזכיר לי לילהשקות את העציצים"
+},
+{
+"call": "reminder(task=\"לאסוף כביסה\")",
+"canon": "תזכיר לי לאסוף כביסה"
+},
+{
+"call": "reminders()",
+"canon": "מה התזכורות"
+},
+{
+"call": "route(to=\"בית וגן\", time=\"10:30\")",
+"canon": "איך מגיעים באוטובוס לבית וגן"
+},
+{
+"call": "route(to=\"שטראוס 84\")",
+"canon": "איך מגיעים באוטובוס לשטראוס 84"
+},
+{
+"call": "route(to=\"בית חולים הדסה\", time=\"11:00\", arrive_by=\"yes\")",
+"canon": "איך מגיעים באוטובוס לבית חולים הדסה"
+},
+{
+"call": "route(to=\"בית הכנסת הגדול\", from=\"ז'בוטינסקי 31\")",
+"canon": "איך מגיעים באוטובוס מז'בוטינסקי 31 לבית הכנסת הגדול"
+},
+{
+"call": "route(to=\"חזון איש 64\")",
+"canon": "איך מגיעים באוטובוס לחזון איש 64"
+},
+{
+"call": "route(to=\"האוניברסיטה העברית\", time=\"14:00\", arrive_by=\"yes\")",
+"canon": "איך מגיעים באוטובוס להאוניברסיטה העברית"
+},
+{
+"call": "route(to=\"בית חולים שערי צדק\")",
+"canon": "איך מגיעים באוטובוס לבית חולים שערי צדק"
+},
+{
+"call": "route(to=\"בית הדין\", date=\"sat\")",
+"canon": "איך מגיעים באוטובוס לבית הדין"
+},
+{
+"call": "route(to=\"מודיעין עילית\", from=\"חזון איש 68\")",
+"canon": "איך מגיעים באוטובוס מחזון איש 68 למודיעין עילית"
+},
+{
+"call": "route(to=\"ישיבת חברון\", from=\"עין כרם\")",
+"canon": "איך מגיעים באוטובוס מעין כרם לישיבת חברון"
+},
+{
+"call": "route(to=\"מודיעין עילית\", time=\"4:45\")",
+"canon": "איך מגיעים באוטובוס למודיעין עילית"
+},
+{
+"call": "route(to=\"הפסגה 60\", time=\"08:30\")",
+"canon": "איך מגיעים באוטובוס להפסגה 60"
+},
+{
+"call": "route(to=\"בני ברק\", time=\"10:00\", arrive_by=\"yes\")",
+"canon": "איך מגיעים באוטובוס לבני ברק"
+},
+{
+"call": "route(to=\"@WORK\", from=\"@HOME\", time=\"8:00\")",
+"canon": "איך מגיעים באוטובוס מ@HOME לעבודה"
+},
+{
+"call": "route(to=\"הבימה\", date=\"mon\")",
+"canon": "איך מגיעים באוטובוס להבימה"
+},
+{
+"call": "route(to=\"קריית מלאכי\", from=\"ירושלים\", date=\"today\")",
+"canon": "איך מגיעים באוטובוס מירושלים לקריית מלאכי"
+},
+{
+"call": "route(to=\"נתניה\", from=\"גבעת זאב\", date=\"today\")",
+"canon": "איך מגיעים באוטובוס מגבעת זאב לנתניה"
+},
+{
+"call": "route(to=\"קריית ספר\", from=\"מודיעין עילית\", date=\"mon\")",
+"canon": "איך מגיעים באוטובוס ממודיעין עילית לקריית ספר"
+},
+{
+"call": "route(to=\"באר שבע\", date=\"tomorrow\")",
+"canon": "איך מגיעים באוטובוס לבאר שבע"
+},
+{
+"call": "route(from=\"@HERE\")",
+"canon": "איך מגיעים באוטובוס"
+},
+{
+"call": "route()",
+"canon": "איך מגיעים באוטובוס"
+},
+{
+"call": "route(from=\"@WORK\")",
+"canon": "איך מגיעים באוטובוס"
+},
+{
+"call": "schedule(line=\"7\", which=\"first\", date=\"today\")",
+"canon": "מתי האוטובוס הראשון של קו 7"
+},
+{
+"call": "schedule(line=\"18\", which=\"last\")",
+"canon": "מתי האוטובוס האחרון של קו 18"
+},
+{
+"call": "schedule(line=\"947\", which=\"all\")",
+"canon": "מתי האוטובוס האחרון של קו 947"
+},
+{
+"call": "schedule(line=\"7\", which=\"all\")",
+"canon": "מתי האוטובוס האחרון של קו 7"
+},
+{
+"call": "schedule(line=\"35\", which=\"last\", date=\"tomorrow\")",
+"canon": "מתי האוטובוס האחרון של קו 35"
+},
+{
+"call": "schedule(line=\"71\", date=\"sun\")",
+"canon": "מתי האוטובוס האחרון של קו 71"
+},
+{
+"call": "schedule(line=\"405\", which=\"first\", date=\"tomorrow\")",
+"canon": "מתי האוטובוס הראשון של קו 405"
+},
+{
+"call": "schedule(line=\"2\", which=\"all\", stop=\"הכנסת\")",
+"canon": "מתי האוטובוס האחרון של קו 2"
+},
+{
+"call": "schedule(line=\"77\", which=\"all\", stop=\"זכרון משה\")",
+"canon": "מתי האוטובוס האחרון של קו 77"
+},
+{
+"call": "schedule(which=\"last\", stop=\"תלפיות\")",
+"canon": null
+},
+{
+"call": "schedule(line=\"402\", which=\"all\", stop=\"עזריאלי\")",
+"canon": "מתי האוטובוס האחרון של קו 402"
+},
+{
+"call": "schedule(line=\"32\")",
+"canon": "מתי האוטובוס האחרון של קו 32"
+},
+{
+"call": "schedule(which=\"last\", stop=\"הר חומה\")",
+"canon": null
+},
+{
+"call": "schedule(which=\"last\", stop=\"העירייה\")",
+"canon": null
+},
+{
+"call": "schedule(line=\"480\", which=\"all\", direction=\"טל אביב\", date=\"tomorrow\")",
+"canon": "מתי האוטובוס האחרון של קו 480"
+},
+{
+"call": "schedule(line=\"5\", stop=\"איזה שעות\", date=\"fri\")",
+"canon": "מתי האוטובוס האחרון של קו 5"
+},
+{
+"call": "schedule(line=\"13\", date=\"tomorrow\")",
+"canon": "מתי האוטובוס האחרון של קו 13"
+},
+{
+"call": "schedule(line=\"18\", which=\"first\", stop=\"איזו שעה הנסיעה\", date=\"tomorrow\")",
+"canon": "מתי האוטובוס הראשון של קו 18"
+},
+{
+"call": "schedule(line=\"480\", which=\"all\", direction=\"תל אביב\", date=\"tomorrow\")",
+"canon": "מתי האוטובוס האחרון של קו 480"
+},
+{
+"call": "schedule(line=\"83\", date=\"tomorrow\")",
+"canon": "מתי האוטובוס האחרון של קו 83"
+},
+{
+"call": "schedule(line=\"1\", which=\"all\", direction=\"הר הרצל\")",
+"canon": "מתי האוטובוס האחרון של קו 1"
+},
+{
+"call": "schedule(line=\"480\")",
+"canon": "מתי האוטובוס האחרון של קו 480"
+},
+{
+"call": "search_stop(stop=\"גולדה מאיר\")",
+"canon": "חפש תחנה גולדה מאיר"
+},
+{
+"call": "search_stop(stop=\"אגריפס\")",
+"canon": "חפש תחנה אגריפס"
+},
+{
+"call": "search_stop(stop_code=\"4127\")",
+"canon": "חפש תחנה 4127"
+},
+{
+"call": "search_stop(stop=\"יחזקאל\")",
+"canon": "חפש תחנה יחזקאל"
+},
+{
+"call": "search_stop(stop_code=\"36811\")",
+"canon": "חפש תחנה 36811"
+},
+{
+"call": "search_stop(stop_code=\"65450\")",
+"canon": "חפש תחנה 65450"
+},
+{
+"call": "shopping_add(item=\"יין לקידוש ונייר טואלט\")",
+"canon": "תוסיף יין לקידוש ונייר טואלט לרשימת הקניות"
+},
+{
+"call": "shopping_add(item=\"שוקו\")",
+"canon": "תוסיף שוקו לרשימת הקניות"
+},
+{
+"call": "shopping_add(item=\"קמח ותפוחים\")",
+"canon": "תוסיף קמח ותפוחים לרשימת הקניות"
+},
+{
+"call": "shopping_list()",
+"canon": "הצג את רשימת הקניות"
+},
+{
+"call": "sms(contact=\"שמעון\", message=\"אני קונה ביצים וגבינה\")",
+"canon": "שלח הודעה לשמעון אני קונה ביצים וגבינה"
+},
+{
+"call": "sms(contact=\"דבורה\", message=\"תקנה שמן וסוכר בדרך\")",
+"canon": "שלח הודעה לדבורה תקנה שמן וסוכר בדרך"
+},
+{
+"call": "sms(contact=\"מלכה\", message=\"הילדים אכלו והלכו לישון\")",
+"canon": "שלח הודעה למלכה הילדים אכלו והלכו לישון"
+},
+{
+"call": "sms(phone=\"0544146418\", message=\"אני מחכה למטה\")",
+"canon": "שלח הודעה ל-0544146418 אני מחכה למטה"
+},
+{
+"call": "sms(phone=\"0513747735\", message=\"אני מחכה למטה\")",
+"canon": "שלח הודעה ל-0513747735 אני מחכה למטה"
+},
+{
+"call": "sms(contact=\"שלמה\")",
+"canon": "שלח הודעה לשלמה"
+},
+{
+"call": "sms(contact=\"שכן\")",
+"canon": "שלח הודעה לשכן"
+},
+{
+"call": "sms(contact=\"ארי\")",
+"canon": "שלח הודעה לארי"
+},
+{
+"call": "sms(phone=\"0570695218\", message=\"תתקשר אליי\")",
+"canon": "שלח הודעה ל-0570695218 תתקשר אליי"
+},
+{
+"call": "sound_mode(mode=\"vibrate\")",
+"canon": "מצב רטט"
+},
+{
+"call": "sound_mode(mode=\"dnd\")",
+"canon": "נא לא להפריע"
+},
+{
+"call": "sound_mode(mode=\"silent\")",
+"canon": "מצב שקט"
+},
+{
+"call": "stopwatch()",
+"canon": "הפעל סטופר"
+},
+{
+"call": "time()",
+"canon": "מה השעה"
+},
+{
+"call": "timer(duration=\"17s\")",
+"canon": "טיימר ל-17 שניות"
+},
+{
+"call": "timer(duration=\"2m30s\")",
+"canon": "טיימר ל-150 שניות"
+},
+{
+"call": "timer(duration=\"15s\")",
+"canon": "טיימר ל-15 שניות"
+},
+{
+"call": "transit_dial(line=\"37\", stop=\"התחנה המרכזית\")",
+"canon": "חייג למוקד של קו 37 בתחנה התחנה המרכזית"
+},
+{
+"call": "transit_dial(line=\"105\", stop=\"כיכר ציון\")",
+"canon": "חייג למוקד של קו 105 בתחנה כיכר ציון"
+},
+{
+"call": "transit_dial(line=\"34\", stop=\"בר אילן\")",
+"canon": "חייג למוקד של קו 34 בתחנה בר אילן"
+},
+{
+"call": "transit_dial(stop_code=\"8984\")",
+"canon": null
+},
+{
+"call": "transit_dial(stop_code=\"2296\")",
+"canon": null
+},
+{
+"call": "transit_dial(stop=\"הדסה\")",
+"canon": null
+},
+{
+"call": "transit_dial(stop=\"גאולה\")",
+"canon": null
+},
+{
+"call": "transit_dial(line=\"21\")",
+"canon": null
+},
+{
+"call": "transit_dial(line=\"71\", stop_code=\"28547\")",
+"canon": "חייג למוקד של קו 71 בתחנה 28547"
+},
+{
+"call": "transit_dial(line=\"26\", stop_code=\"19585\")",
+"canon": "חייג למוקד של קו 26 בתחנה 19585"
+},
+{
+"call": "transit_dial(stop=\"דיזנגוף סנטר\")",
+"canon": null
+},
+{
+"call": "transit_dial(line=\"3\", stop_code=\"73541\")",
+"canon": "חייג למוקד של קו 3 בתחנה 73541"
+},
+{
+"call": "transit_dial(stop_code=\"3485\")",
+"canon": null
+},
+{
+"call": "transit_dial(line=\"52\")",
+"canon": null
+},
+{
+"call": "transit_dial(line=\"250\")",
+"canon": null
+},
+{
+"call": "transit_dial(line=\"3\", stop=\"קוד\", stop_code=\"5402\")",
+"canon": "חייג למוקד של קו 3 בתחנה 5402"
+},
+{
+"call": "transit_dial(stop=\"מקד עםקוד\", stop_code=\"2892\")",
+"canon": null
+},
+{
+"call": "transit_dial()",
+"canon": null
+},
+{
+"call": "volume(dir=\"set\", level=\"50\")",
+"canon": "עוצמה 50 אחוז"
+},
+{
+"call": "volume(dir=\"set\", level=\"60\")",
+"canon": "עוצמה 60 אחוז"
+},
+{
+"call": "volume(dir=\"set\", level=\"70\")",
+"canon": "עוצמה 70 אחוז"
+},
+{
+"call": "volume(dir=\"down\")",
+"canon": "הנמך את הקול"
+},
+{
+"call": "volume(dir=\"max\")",
+"canon": "עוצמה מקסימלית"
+},
+{
+"call": "volume(dir=\"mute\")",
+"canon": "השתק"
+},
+{
+"call": "weather(place=\"באר שבע\", when=\"fri\")",
+"canon": "מזג אוויר בבאר שבע"
+},
+{
+"call": "weather(place=\"באר שבע\", when=\"today\")",
+"canon": "מזג אוויר בבאר שבע"
+},
+{
+"call": "weather(place=\"טבריה\", when=\"weekend\")",
+"canon": "מזג אוויר בטבריה"
+},
+{
+"call": "weather(place=\"ביתר עילית\")",
+"canon": "מזג אוויר בביתר עילית"
+},
+{
+"call": "weather(place=\"קריית ספר\")",
+"canon": "מזג אוויר בקריית ספר"
+},
+{
+"call": "weather(place=\"שבוע הלימודים\")",
+"canon": "מזג אוויר בשבוע הלימודים"
+},
+{
+"call": "weather(when=\"today\")",
+"canon": "מזג אוויר"
+},
+{
+"call": "weather(when=\"sat\")",
+"canon": "מזג אוויר"
+},
+{
+"call": "weather(when=\"sun\")",
+"canon": "מזג אוויר"
+},
+{
+"call": "weather()",
+"canon": "מזג אוויר"
+},
+{
+"call": "web_search(query=\"דף באתר של העירייה\")",
+"canon": "חפש באינטרנט דף באתר של העירייה"
+},
+{
+"call": "web_search(query=\"מההג ובה של הר החרמון\")",
+"canon": "חפש באינטרנט מההג ובה של הר החרמון"
+},
+{
+"call": "web_search(query=\"מקורות על הנושא\")",
+"canon": "חפש באינטרנט מקורות על הנושא"
+},
+{
+"call": "whatsapp(contact=\"הגיס\", message=\"אני מגיע בעוד עשר דקות\")",
+"canon": "שלח בוואטסאפ להגיס אני מגיע בעוד עשר דקות"
+},
+{
+"call": "whatsapp(contact=\"רבקה\", message=\"אני כבר למטה\")",
+"canon": "שלח בוואטסאפ לרבקה אני כבר למטה"
+},
+{
+"call": "whatsapp(contact=\"מרדכי\", message=\"אני בדרך ואגיע עוד רבע שעה\")",
+"canon": "שלח בוואטסאפ למרדכי אני בדרך ואגיע עוד רבע שעה"
+},
+{
+"call": "where_am_i()",
+"canon": "איפה אני"
+},
+{
+"call": "wifi(state=\"on\")",
+"canon": "הגדרות WiFi"
+},
+{
+"call": "wifi(state=\"off\")",
+"canon": "הגדרות WiFi"
+},
+{
+"call": "wifi()",
+"canon": "הגדרות WiFi"
+},
+{
+"call": "wiki(query=\"פרארי\")",
+"canon": "מה זה פרארי"
+},
+{
+"call": "wiki(query=\"ל.ג'י\")",
+"canon": "מה זה ל.ג'י"
+},
+{
+"call": "wiki(query=\"עלילה\")",
+"canon": "מה זה עלילה"
+},
+{
+"call": "zmanim()",
+"canon": "זמני היום"
+},
+{
+"call": "zmanim(which=\"candles\")",
+"canon": "מתי הדלקת נרות"
+},
+{
+"call": "zmanim(which=\"havdala\")",
+"canon": "מתי יוצאת שבת"
+},
+{
+"call": "zmanim(which=\"sunset\")",
+"canon": "מתי השקיעה"
+},
+{
+"out": "route(to=\"ספריית מוריה\", from=\"הבית\")",
+"calls": [
+"route(to=\"ספריית מוריה\", from=\"@HOME\")"
+]
+},
+{
+"out": "flashlight(state=\"on\")\nflashlight(state=\"on\")\nwifi(state=\"off\")",
+"calls": [
+"flashlight(state=\"on\")",
+"wifi(state=\"off\")"
+]
+},
+{
+"out": "none()",
+"calls": [
+"none()"
+]
+},
+{
+"out": "alarm(time=\"7:00\", date=\"tomorrow\")\nreminder(task=\"לקנות חלב\", time=\"18:00\")",
+"calls": [
+"alarm(time=\"7:00\", date=\"tomorrow\")",
+"reminder(task=\"לקנות חלב\", time=\"18:00\")"
+]
+},
+{
+"out": "departures(stop=\"כאן\", line=\"1\")",
+"calls": [
+"departures(line=\"1\", stop=\"@HERE\")"
+]
+},
+{
+"out": "garbage text",
+"calls": []
+},
+{
+"out": "sms(to=\"משה\", text=\"אני מאחר ו מגיע בעוד רבע שעה\")",
+"calls": []
+}
+]

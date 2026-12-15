@@ -112,6 +112,8 @@ dependencies {
     implementation 'com.github.luben:zstd-jni:1.5.5-6@aar'
     implementation 'io.airlift:aircompressor:0.27'
     implementation 'org.tukaani:xz:1.9'
+    // מודל ההבנה (Gemma 3 270M מכוונן, קובץ .litertlm שמייבאים בהגדרות): LiteRT-LM של Google, על המעבד
+    implementation 'com.google.ai.edge.litertlm:litertlm-android:0.20.1'
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'

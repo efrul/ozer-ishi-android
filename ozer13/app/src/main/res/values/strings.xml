@@ -162,6 +162,16 @@
     <string name="set_model_deleted">המודל נמחק</string>
     <string name="set_model_bundled_help">המודל ארוז באפליקציה, אין צורך לייבא אותו</string>
     <string name="model_importing">ייבוא מודל ההכתבה… (עד דקה)</string>
+    <string name="set_llm">מודל ההבנה</string>
+    <string name="set_llm_missing">לא מותקן · לחיצה לייבוא מקובץ</string>
+    <string name="set_llm_imported">יובא מקובץ · לחיצה להחלפה או למחיקה</string>
+    <string name="set_llm_importing">ייבוא מודל ההבנה… (עד שתי דקות)</string>
+    <string name="set_llm_help">מודל ההבנה עוזר לעוזר להבין בקשות שהוא לא מכיר, בלי אינטרנט. הוא נכנס לפעולה רק כשהעוזר לא הבין, ומה שהוא מבין עובר באותם כללים ובאותם אישורים. כדי להתקין: לבחור כאן את הקובץ ozer13-llm.litertlm (כ-300MB). המודל מבוסס על Gemma של Google, וחלים עליו תנאי השימוש של Gemma.</string>
+    <string name="set_llm_delete_q">למחוק את מודל ההבנה?</string>
+    <string name="set_llm_done">מודל ההבנה הותקן</string>
+    <string name="set_llm_failed">ייבוא מודל ההבנה נכשל: %1$s</string>
+    <string name="set_llm_on">להשתמש במודל ההבנה</string>
+    <string name="set_llm_on_sum">כשהעוזר לא הבין בקשה</string>
     <string name="model_imported">מודל ההכתבה הותקן. מעכשיו ההקשבה במכשיר, בלי אינטרנט.</string>
     <string name="model_import_failed">ייבוא מודל ההכתבה נכשל: %1$s</string>
     <string name="set_pause">המתנה בסוף דיבור</string>
