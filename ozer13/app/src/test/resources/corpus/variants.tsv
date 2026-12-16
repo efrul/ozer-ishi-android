@@ -77,8 +77,8 @@ v-alarm_set-העיר-futf-75	dev	alarm_set	תעירי אותי ב-6:30
 v-alarm_set-העיר-futf-76	test	alarm_set	תעירי אותי מחר בשש
 v-alarm_set-העיר-futpl-77	dev	alarm_set	תעירו אותי מחר בשש
 v-alarm_set-העיר-futpl-78	dev	alarm_set	תעירו אותי בעוד שעה
-v-alarm_set-העיר-inf-79	dev	alarm_set	אפשר בבקשה להעיר אותי בעוד שעה
-v-alarm_set-העיר-inf-80	dev	alarm_set	אפשר להעיר אותי בשבע בבוקר
+v-alarm_set-העיר-inf-79	test	alarm_set	אפשר להעיר אותי בעוד שעה
+v-alarm_set-העיר-inf-80	test	alarm_set	תוכלי להעיר אותי בשבע בבוקר
 v-alarm_set-כוון-impm-81	test	alarm_set	כוון שעון מעורר לשבע בבוקר
 v-alarm_set-כוון-impm-82	dev	alarm_set	כוון שעון מעורר ל-6:30
 v-alarm_set-כוון-impf-83	test	alarm_set	כווני שעון מעורר ל-6:30
@@ -233,7 +233,7 @@ v-reminder_add-הזכר-futf-231	test	reminder_add	תזכירי לי ביום ר
 v-reminder_add-הזכר-futf-232	dev	reminder_add	תזכירי לי מחר בשמונה לקחת תרופה
 v-reminder_add-הזכר-futpl-233	test	reminder_add	תזכירו לי מחר בשמונה לקחת תרופה
 v-reminder_add-הזכר-futpl-234	test	reminder_add	תזכירו לי בעוד שעה להתקשר לבנק
-v-reminder_add-הזכר-inf-235	dev	reminder_add	אני צריכה להזכיר לי בעוד שעה להתקשר לבנק
+v-reminder_add-הזכר-inf-235	dev	reminder_add	אפשר להזכיר לי בעוד שעה להתקשר לבנק
 v-reminder_add-הזכר-inf-236	dev	reminder_add	תוכלי להזכיר לי בחמש לאסוף את הילדים
 v-reminder_add-שים-impm-237	test	reminder_add	שים תזכורת למחר בשמונה לקחת תרופה
 v-reminder_add-שים-impm-238	dev	reminder_add	שים תזכורת בעוד שעה להתקשר לבנק
@@ -257,7 +257,7 @@ v-reminder_add-קבע-futf-255	test	reminder_add	תקבעי תזכורת בעו�
 v-reminder_add-קבע-futf-256	test	reminder_add	תקבעי תזכורת לחמש לאסוף את הילדים
 v-reminder_add-קבע-futpl-257	dev	reminder_add	תקבעו תזכורת לחמש לאסוף את הילדים
 v-reminder_add-קבע-futpl-258	dev	reminder_add	תקבעו לי תזכורת מחר בעשר לשלם ארנונה
-v-reminder_add-קבע-inf-259	test	reminder_add	אני צריכה לקבוע לי תזכורת מחר בעשר לשלם ארנונה
+v-reminder_add-קבע-inf-259	dev	reminder_add	אפשר לקבוע לי תזכורת מחר בעשר לשלם ארנונה
 v-reminder_add-קבע-inf-260	dev	reminder_add	תוכלי לקבוע תזכורת למחר בשמונה לקחת תרופה
 v-reminder_add-הוסף-impm-261	dev	reminder_add	הוסף תזכורת למחר בשמונה לקחת תרופה
 v-reminder_add-הוסף-impm-262	test	reminder_add	הוסף תזכורת בעוד שעה להתקשר לבנק
@@ -281,7 +281,7 @@ v-reminder_add-צור-futf-279	dev	reminder_add	תיצרי תזכורת בעוד
 v-reminder_add-צור-futf-280	dev	reminder_add	תיצרי תזכורת לחמש לאסוף את הילדים
 v-reminder_add-צור-futpl-281	dev	reminder_add	תיצרו תזכורת לחמש לאסוף את הילדים
 v-reminder_add-צור-futpl-282	dev	reminder_add	תיצרו לי תזכורת מחר בעשר לשלם ארנונה
-v-reminder_add-צור-inf-283	test	reminder_add	אני צריכה ליצור לי תזכורת מחר בעשר לשלם ארנונה
+v-reminder_add-צור-inf-283	test	reminder_add	אפשר ליצור לי תזכורת מחר בעשר לשלם ארנונה
 v-reminder_add-צור-inf-284	dev	reminder_add	תוכלי ליצור תזכורת למחר בשמונה לקחת תרופה
 v-call-התקשר-impm-285	test	call	התקשר לאמא
 v-call-התקשר-impm-286	test	call	התקשר לאבא
@@ -377,7 +377,7 @@ v-navigate-קח-futf-375	dev	navigate	תיקחי אותי לחיפה
 v-navigate-קח-futf-376	dev	navigate	תיקחי אותי לבאר שבע
 v-navigate-קח-futpl-377	dev	navigate	תיקחו אותי לבאר שבע
 v-navigate-קח-futpl-378	dev	navigate	תיקחו אותי לטבריה
-v-navigate-קח-inf-379	dev	navigate	אני צריכה לקחת אותי לטבריה
+v-navigate-קח-inf-379	dev	navigate	אפשר לקחת אותי לטבריה
 v-navigate-קח-inf-380	test	navigate	תוכלי לקחת אותי לחיפה
 v-app_open-פתח-impm-381	dev	app_open	פתח וואטסאפ
 v-app_open-פתח-impm-382	dev	app_open	פתח את יוטיוב
@@ -665,7 +665,7 @@ v-music_play-השמע-futf-663	dev	music_play	תשמיעי שירים
 v-music_play-השמע-futf-664	dev	music_play	תשמיעי קצת מוזיקה
 v-music_play-השמע-futpl-665	dev	music_play	תשמיעו קצת מוזיקה
 v-music_play-השמע-futpl-666	dev	music_play	תשמיעו לי מוזיקה
-v-music_play-השמע-inf-667	dev	music_play	אני צריכה להשמיע לי מוזיקה
+v-music_play-השמע-inf-667	dev	music_play	אפשר להשמיע לי מוזיקה
 v-music_play-השמע-inf-668	dev	music_play	תוכלי להשמיע מוזיקה
 v-music_play-שים-impm-669	dev	music_play	שים מוזיקה
 v-music_play-שים-impm-670	dev	music_play	שים שירים
@@ -689,7 +689,7 @@ v-music_play-הפעל-futf-687	test	music_play	תפעילי שירים
 v-music_play-הפעל-futf-688	test	music_play	תפעילי קצת מוזיקה
 v-music_play-הפעל-futpl-689	test	music_play	תפעילו קצת מוזיקה
 v-music_play-הפעל-futpl-690	dev	music_play	תפעילו לי מוזיקה
-v-music_play-הפעל-inf-691	dev	music_play	אני צריכה להפעיל לי מוזיקה
+v-music_play-הפעל-inf-691	dev	music_play	אפשר להפעיל לי מוזיקה
 v-music_play-הפעל-inf-692	dev	music_play	תוכלי להפעיל מוזיקה
 v-music_pause-עצור-impm-693	test	music_pause	עצור את המוזיקה
 v-music_pause-עצור-impm-694	dev	music_pause	עצור את השיר
@@ -809,7 +809,7 @@ v-alarms_show-הצג-futf-807	dev	alarms_show	תציגי לי את השעוני�
 v-alarms_show-הצג-futf-808	dev	alarms_show	תציגי את השעונים המעוררים
 v-alarms_show-הצג-futpl-809	dev	alarms_show	תציגו את השעונים המעוררים
 v-alarms_show-הצג-futpl-810	dev	alarms_show	תציגו לי את השעונים המעוררים
-v-alarms_show-הצג-inf-811	test	alarms_show	אני צריכה להציג לי את השעונים המעוררים
+v-alarms_show-הצג-inf-811	test	alarms_show	אפשר להציג לי את השעונים המעוררים
 v-alarms_show-הצג-inf-812	dev	alarms_show	תוכלי להציג את השעונים המעוררים
 v-alarms_show-הראה-impm-813	dev	alarms_show	הראה את השעונים המעוררים
 v-alarms_show-הראה-impm-814	dev	alarms_show	הראה לי את השעונים המעוררים
@@ -821,7 +821,7 @@ v-alarms_show-הראה-futf-819	dev	alarms_show	תראי לי את השעוני�
 v-alarms_show-הראה-futf-820	dev	alarms_show	תראי את השעונים המעוררים
 v-alarms_show-הראה-futpl-821	test	alarms_show	תראו את השעונים המעוררים
 v-alarms_show-הראה-futpl-822	dev	alarms_show	תראו לי את השעונים המעוררים
-v-alarms_show-הראה-inf-823	dev	alarms_show	אפשר בבקשה להראות לי את השעונים המעוררים
+v-alarms_show-הראה-inf-823	dev	alarms_show	אפשר להראות לי את השעונים המעוררים
 v-alarms_show-הראה-inf-824	dev	alarms_show	אפשר להראות את השעונים המעוררים
 v-messages_read-הקרא-impm-825	dev	messages_read	הקרא את ההודעות
 v-messages_read-הקרא-impm-826	test	messages_read	הקרא לי את ההודעות
@@ -833,7 +833,7 @@ v-messages_read-הקרא-futf-831	test	messages_read	תקריאי את ההוד�
 v-messages_read-הקרא-futf-832	dev	messages_read	תקריאי את ההודעות
 v-messages_read-הקרא-futpl-833	dev	messages_read	תקריאו את ההודעות
 v-messages_read-הקרא-futpl-834	dev	messages_read	תקריאו לי את ההודעות
-v-messages_read-הקרא-inf-835	test	messages_read	אני צריכה להקריא לי את ההודעות
+v-messages_read-הקרא-inf-835	dev	messages_read	אפשר להקריא לי את ההודעות
 v-messages_read-הקרא-inf-836	dev	messages_read	תוכלי להקריא את ההודעות החדשות
 v-messages_read-הצג-impm-837	dev	messages_read	הצג את ההודעות החדשות
 v-messages_read-הצג-impm-838	test	messages_read	הצג את ההודעה האחרונה
@@ -857,7 +857,7 @@ v-messages_read-הראה-futf-855	test	messages_read	תראי את ההודעה 
 v-messages_read-הראה-futf-856	dev	messages_read	תראי את ההודעות
 v-messages_read-הראה-futpl-857	dev	messages_read	תראו את ההודעות
 v-messages_read-הראה-futpl-858	dev	messages_read	תראו לי את ההודעות
-v-messages_read-הראה-inf-859	test	messages_read	אני צריכה להראות לי את ההודעות
+v-messages_read-הראה-inf-859	test	messages_read	אפשר להראות לי את ההודעות
 v-messages_read-הראה-inf-860	dev	messages_read	תוכלי להראות את ההודעות החדשות
 v-camera-צלם-impm-861	dev	camera	צלם תמונה
 v-camera-צלם-impm-862	test	camera	צלם לי תמונה
@@ -869,7 +869,7 @@ v-camera-צלם-futf-867	test	camera	תצלמי לי תמונה
 v-camera-צלם-futf-868	dev	camera	תצלמי תמונה
 v-camera-צלם-futpl-869	dev	camera	תצלמו תמונה
 v-camera-צלם-futpl-870	dev	camera	תצלמו לי תמונה
-v-camera-צלם-inf-871	test	camera	אפשר בבקשה לצלם לי תמונה
+v-camera-צלם-inf-871	test	camera	אפשר לצלם לי תמונה
 v-camera-צלם-inf-872	dev	camera	אפשר לצלם תמונה
 v-camera-פתח-impm-873	dev	camera	פתח את המצלמה
 v-camera-פתח-impm-874	test	camera	פתח מצלמה
@@ -1049,7 +1049,7 @@ v-battery-בדוק-futf-1047	dev	battery	תבדקי כמה סוללה יש
 v-battery-בדוק-futf-1048	dev	battery	תבדקי את הסוללה
 v-battery-בדוק-futpl-1049	dev	battery	תבדקו את הסוללה
 v-battery-בדוק-futpl-1050	dev	battery	תבדקו לי כמה סוללה נשארה
-v-battery-בדוק-inf-1051	dev	battery	אני צריכה לבדוק לי כמה סוללה נשארה
+v-battery-בדוק-inf-1051	dev	battery	אפשר לבדוק לי כמה סוללה נשארה
 v-battery-בדוק-inf-1052	dev	battery	תוכלי לבדוק כמה סוללה יש
 v-oos-הדלק-impm-1053	dev	oos	הדלק את המזגן
 v-oos-הדלק-impm-1054	dev	oos	הדלק את האור בסלון
@@ -1133,7 +1133,7 @@ v-oos-הזמן-futf-1131	dev	oos	תזמיני מונית
 v-oos-הזמן-futf-1132	dev	oos	תזמיני פיצה
 v-oos-הזמן-futpl-1133	test	oos	תזמינו פיצה
 v-oos-הזמן-futpl-1134	dev	oos	תזמינו לי שולחן במסעדה
-v-oos-הזמן-inf-1135	test	oos	אפשר בבקשה להזמין לי שולחן במסעדה
+v-oos-הזמן-inf-1135	dev	oos	אפשר להזמין לי שולחן במסעדה
 v-oos-הזמן-inf-1136	dev	oos	אפשר להזמין מונית
 v-oos-קנה-impm-1137	test	oos	קנה כרטיס לרכבת
 v-oos-קנה-impm-1138	dev	oos	קנה לי נעליים
@@ -1145,7 +1145,7 @@ v-oos-קנה-futf-1143	test	oos	תקני כרטיס לרכבת
 v-oos-קנה-futf-1144	dev	oos	תקני לי נעליים
 v-oos-קנה-futpl-1145	test	oos	תקנו לי נעליים
 v-oos-קנה-futpl-1146	test	oos	תקנו מתנה לדני
-v-oos-קנה-inf-1147	dev	oos	אני צריכה לקנות מתנה לדני
+v-oos-קנה-inf-1147	test	oos	אפשר לקנות מתנה לדני
 v-oos-קנה-inf-1148	dev	oos	תוכלי לקנות כרטיס לרכבת
 v-oos-העבר-impm-1149	test	oos	העבר מאה שקל לאבא
 v-oos-העבר-impm-1150	dev	oos	העבר כסף לחשבון של דני
@@ -1296,11 +1296,11 @@ v-reminder_add-x-plain-1294	dev	reminder_add	תזכורת למחר בשמונה 
 v-reminder_add-x-plain-1295	dev	reminder_add	אל תיתן לי לשכוח מחר בשמונה לקחת תרופה
 v-reminder_add-x-plain-1296	dev	reminder_add	שלא אשכח בחמש לאסוף את הילדים
 v-reminder_add-x-plain-1297	test	reminder_add	תזכורת בעוד שעה להתקשר לבנק
-v-music_play-x-plain-1298	test	music_play	מוזיקה
+v-music_play-x-plain-1298	test	music_play|app_open	מוזיקה
 v-music_play-x-plain-1299	dev	music_play	שירים בבקשה
 v-music_play-x-plain-1300	dev	music_play	בא לי מוזיקה
 v-music_play-x-plain-1301	dev	music_play	אני רוצה לשמוע מוזיקה
-v-music_play-x-plain-1302	test	music_play	מוזיקה בבקשה
+v-music_play-x-plain-1302	test	music_play|app_open	מוזיקה בבקשה
 v-silent-x-plain-1303	test	silent	מצב שקט
 v-silent-x-plain-1304	test	silent	שקט
 v-silent-x-plain-1305	test	silent	על שקט בבקשה
@@ -1318,3 +1318,1265 @@ v-oos-x-plain-1316	dev	oos	תדפיס את המסמך
 v-oos-x-plain-1317	dev	oos	תכבס את הכביסה
 v-oos-x-plain-1318	test	oos	תבשל ארוחת ערב
 v-oos-x-plain-1319	dev	oos	תנקה את הבית
+w-flashlight_on-הדלק-impm-1320	test	flashlight_on	הדלק לי את הפנס
+w-flashlight_on-הדלק-impm-1321	test	flashlight_on	הדלק לי פנס
+w-flashlight_on-הדלק-impf-1322	dev	flashlight_on	הדליקי לי פנס
+w-flashlight_on-הדלק-impf-1323	dev	flashlight_on	הדליקי את הפנס בבקשה
+w-flashlight_on-הדלק-futm-1324	test	flashlight_on	תדליק את הפנס בבקשה
+w-flashlight_on-הדלק-futm-1325	dev	flashlight_on	תדליק רגע את הפנס
+w-flashlight_on-הדלק-futf-1326	dev	flashlight_on	תדליקי רגע את הפנס
+w-flashlight_on-הדלק-futf-1327	test	flashlight_on	תדליקי לי את הפנס
+w-flashlight_on-הדלק-futpl-1328	dev	flashlight_on	תדליקו לי את הפנס
+w-flashlight_on-הדלק-futpl-1329	test	flashlight_on	תדליקו לי פנס
+w-flashlight_on-הדלק-inf-1330	dev	flashlight_on	בבקשה להדליק לי פנס
+w-flashlight_on-הדלק-inf-1331	test	flashlight_on	תוכל להדליק את הפנס בבקשה
+w-flashlight_on-הפעל-impm-1332	test	flashlight_on	הפעל את הפנס בבקשה
+w-flashlight_on-הפעל-impm-1333	dev	flashlight_on	הפעל רגע את הפנס
+w-flashlight_on-הפעל-impf-1334	dev	flashlight_on	הפעילי רגע את הפנס
+w-flashlight_on-הפעל-impf-1335	dev	flashlight_on	הפעילי לי את הפנס
+w-flashlight_on-הפעל-futm-1336	dev	flashlight_on	תפעיל לי את הפנס
+w-flashlight_on-הפעל-futm-1337	dev	flashlight_on	תפעיל לי פנס
+w-flashlight_on-הפעל-futf-1338	dev	flashlight_on	תפעילי לי פנס
+w-flashlight_on-הפעל-futf-1339	dev	flashlight_on	תפעילי את הפנס בבקשה
+w-flashlight_on-הפעל-futpl-1340	dev	flashlight_on	תפעילו את הפנס בבקשה
+w-flashlight_on-הפעל-futpl-1341	dev	flashlight_on	תפעילו רגע את הפנס
+w-flashlight_on-הפעל-inf-1342	test	flashlight_on	בבקשה להפעיל רגע את הפנס
+w-flashlight_on-הפעל-inf-1343	test	flashlight_on	תוכלו להפעיל לי את הפנס
+w-flashlight_on-האר-impm-1344	dev	flashlight_on	האר לי
+w-flashlight_on-האר-impm-1345	dev	flashlight_on	האר לי בבקשה
+w-flashlight_on-האר-impf-1346	test	flashlight_on	האירי לי בבקשה
+w-flashlight_on-האר-impf-1347	test	flashlight_on	האירי לי
+w-flashlight_on-האר-futm-1348	dev	flashlight_on	תאיר לי
+w-flashlight_on-האר-futm-1349	dev	flashlight_on	תאיר לי בבקשה
+w-flashlight_on-האר-futf-1350	dev	flashlight_on	תאירי לי בבקשה
+w-flashlight_on-האר-futf-1351	dev	flashlight_on	תאירי לי
+w-flashlight_on-האר-futpl-1352	dev	flashlight_on	תאירו לי
+w-flashlight_on-האר-futpl-1353	test	flashlight_on	תאירו לי בבקשה
+w-flashlight_on-האר-inf-1354	dev	flashlight_on	בבקשה להאיר לי בבקשה
+w-flashlight_on-האר-inf-1355	dev	flashlight_on	תוכלו להאיר לי
+w-flashlight_off-כבה-impm-1356	test	flashlight_off	כבה לי את הפנס
+w-flashlight_off-כבה-impm-1357	dev	flashlight_off	כבה את הפנס בבקשה
+w-flashlight_off-כבה-impf-1358	test	flashlight_off	כבי את הפנס בבקשה
+w-flashlight_off-כבה-impf-1359	dev	flashlight_off	כבי כבר את הפנס
+w-flashlight_off-כבה-futm-1360	dev	flashlight_off	תכבה כבר את הפנס
+w-flashlight_off-כבה-futm-1361	dev	flashlight_off	תכבה לי את הפנס
+w-flashlight_off-כבה-futf-1362	dev	flashlight_off	תכבי לי את הפנס
+w-flashlight_off-כבה-futf-1363	dev	flashlight_off	תכבי את הפנס בבקשה
+w-flashlight_off-כבה-futpl-1364	test	flashlight_off	תכבו את הפנס בבקשה
+w-flashlight_off-כבה-futpl-1365	dev	flashlight_off	תכבו כבר את הפנס
+w-flashlight_off-כבה-inf-1366	test	flashlight_off	בבקשה לכבות כבר את הפנס
+w-flashlight_off-כבה-inf-1367	test	flashlight_off	תוכלו לכבות לי את הפנס
+w-flashlight_off-סגור-impm-1368	test	flashlight_off	סגור לי את הפנס
+w-flashlight_off-סגור-impm-1369	dev	flashlight_off	סגור את הפנס בבקשה
+w-flashlight_off-סגור-impf-1370	dev	flashlight_off	סגרי את הפנס בבקשה
+w-flashlight_off-סגור-impf-1371	dev	flashlight_off	סגרי כבר את הפנס
+w-flashlight_off-סגור-futm-1372	test	flashlight_off	תסגור כבר את הפנס
+w-flashlight_off-סגור-futm-1373	dev	flashlight_off	תסגור לי את הפנס
+w-flashlight_off-סגור-futf-1374	test	flashlight_off	תסגרי לי את הפנס
+w-flashlight_off-סגור-futf-1375	dev	flashlight_off	תסגרי את הפנס בבקשה
+w-flashlight_off-סגור-futpl-1376	test	flashlight_off	תסגרו את הפנס בבקשה
+w-flashlight_off-סגור-futpl-1377	dev	flashlight_off	תסגרו כבר את הפנס
+w-flashlight_off-סגור-inf-1378	test	flashlight_off	אני רוצה לסגור כבר את הפנס
+w-flashlight_off-סגור-inf-1379	dev	flashlight_off	תוכלו לסגור לי את הפנס
+w-flashlight_off-הפסק-impm-1380	dev	flashlight_off	הפסק לי את הפנס
+w-flashlight_off-הפסק-impm-1381	dev	flashlight_off	הפסק את הפנס בבקשה
+w-flashlight_off-הפסק-impf-1382	dev	flashlight_off	הפסיקי את הפנס בבקשה
+w-flashlight_off-הפסק-impf-1383	test	flashlight_off	הפסיקי כבר את הפנס
+w-flashlight_off-הפסק-futm-1384	dev	flashlight_off	תפסיק כבר את הפנס
+w-flashlight_off-הפסק-futm-1385	dev	flashlight_off	תפסיק לי את הפנס
+w-flashlight_off-הפסק-futf-1386	test	flashlight_off	תפסיקי לי את הפנס
+w-flashlight_off-הפסק-futf-1387	test	flashlight_off	תפסיקי את הפנס בבקשה
+w-flashlight_off-הפסק-futpl-1388	dev	flashlight_off	תפסיקו את הפנס בבקשה
+w-flashlight_off-הפסק-futpl-1389	dev	flashlight_off	תפסיקו כבר את הפנס
+w-flashlight_off-הפסק-inf-1390	dev	flashlight_off	בבקשה להפסיק כבר את הפנס
+w-flashlight_off-הפסק-inf-1391	dev	flashlight_off	תוכלו להפסיק לי את הפנס
+w-timer-הפעל-impm-1392	dev	timer	הפעל לי טיימר לשתי דקות
+w-timer-הפעל-impm-1393	dev	timer	הפעל טיימר של חצי שעה
+w-timer-הפעל-impf-1394	dev	timer	הפעילי טיימר של חצי שעה
+w-timer-הפעל-impf-1395	dev	timer	הפעילי טיימר לשלוש דקות
+w-timer-הפעל-futm-1396	dev	timer	תפעיל טיימר לשלוש דקות
+w-timer-הפעל-futm-1397	dev	timer	תפעיל לי טיימר ל-45 דקות
+w-timer-הפעל-futf-1398	test	timer	תפעילי לי טיימר ל-45 דקות
+w-timer-הפעל-futf-1399	test	timer	תפעילי לי טיימר לשתי דקות
+w-timer-הפעל-futpl-1400	dev	timer	תפעילו לי טיימר לשתי דקות
+w-timer-הפעל-futpl-1401	dev	timer	תפעילו טיימר של חצי שעה
+w-timer-הפעל-inf-1402	dev	timer	אני רוצה להפעיל טיימר של חצי שעה
+w-timer-הפעל-inf-1403	dev	timer	תוכל להפעיל טיימר לשלוש דקות
+w-timer-שים-impm-1404	dev	timer	שים טיימר לשלוש דקות
+w-timer-שים-impm-1405	dev	timer	שים לי טיימר ל-45 דקות
+w-timer-שים-impf-1406	dev	timer	שימי לי טיימר ל-45 דקות
+w-timer-שים-impf-1407	test	timer	שימי לי טיימר לשתי דקות
+w-timer-שים-futm-1408	dev	timer	תשים לי טיימר לשתי דקות
+w-timer-שים-futm-1409	test	timer	תשים טיימר של חצי שעה
+w-timer-שים-futf-1410	test	timer	תשימי טיימר של חצי שעה
+w-timer-שים-futf-1411	dev	timer	תשימי טיימר לשלוש דקות
+w-timer-שים-futpl-1412	dev	timer	תשימו טיימר לשלוש דקות
+w-timer-שים-futpl-1413	dev	timer	תשימו לי טיימר ל-45 דקות
+w-timer-שים-inf-1414	dev	timer	בבקשה לשים לי טיימר ל-45 דקות
+w-timer-שים-inf-1415	dev	timer	תוכלו לשים לי טיימר לשתי דקות
+w-timer-כוון-impm-1416	test	timer	כוון לי טיימר לשתי דקות
+w-timer-כוון-impm-1417	test	timer	כוון טיימר של חצי שעה
+w-timer-כוון-impf-1418	dev	timer	כווני טיימר של חצי שעה
+w-timer-כוון-impf-1419	dev	timer	כווני טיימר לשלוש דקות
+w-timer-כוון-futm-1420	dev	timer	תכוון טיימר לשלוש דקות
+w-timer-כוון-futm-1421	dev	timer	תכוון לי טיימר ל-45 דקות
+w-timer-כוון-futf-1422	dev	timer	תכווני לי טיימר ל-45 דקות
+w-timer-כוון-futf-1423	test	timer	תכווני לי טיימר לשתי דקות
+w-timer-כוון-futpl-1424	test	timer	תכוונו לי טיימר לשתי דקות
+w-timer-כוון-futpl-1425	dev	timer	תכוונו טיימר של חצי שעה
+w-timer-כוון-inf-1426	dev	timer	אני רוצה לכוון טיימר של חצי שעה
+w-timer-כוון-inf-1427	test	timer	תוכל לכוון טיימר לשלוש דקות
+w-timer-עשה-futm-1428	dev	timer	תעשה טיימר לשלוש דקות
+w-timer-עשה-futm-1429	dev	timer	תעשה לי טיימר ל-45 דקות
+w-timer-עשה-futf-1430	dev	timer	תעשי לי טיימר ל-45 דקות
+w-timer-עשה-futf-1431	dev	timer	תעשי לי טיימר לשתי דקות
+w-timer-עשה-futpl-1432	dev	timer	תעשו לי טיימר לשתי דקות
+w-timer-עשה-futpl-1433	test	timer	תעשו טיימר של חצי שעה
+w-timer-עשה-inf-1434	dev	timer	אני רוצה לעשות טיימר של חצי שעה
+w-timer-עשה-inf-1435	dev	timer	תוכל לעשות טיימר לשלוש דקות
+w-alarm_set-העיר-futm-1436	dev	alarm_set	תעיר אותי מחר בשבע וחצי
+w-alarm_set-העיר-futm-1437	dev	alarm_set	תעיר אותי בחמש בבוקר
+w-alarm_set-העיר-futf-1438	dev	alarm_set	תעירי אותי בחמש בבוקר
+w-alarm_set-העיר-futf-1439	dev	alarm_set	תעירי אותי בעוד שעתיים
+w-alarm_set-העיר-futpl-1440	dev	alarm_set	תעירו אותי בעוד שעתיים
+w-alarm_set-העיר-futpl-1441	dev	alarm_set	תעירו אותי מחר ב-7:15
+w-alarm_set-העיר-inf-1442	dev	alarm_set	תוכל להעיר אותי מחר ב-7:15
+w-alarm_set-העיר-inf-1443	dev	alarm_set	בבקשה להעיר אותי מחר בשבע וחצי
+w-alarm_set-כוון-impm-1444	dev	alarm_set	כוון לי שעון מעורר לשמונה בבוקר
+w-alarm_set-כוון-impm-1445	dev	alarm_set	כוון מעורר לשש בבוקר
+w-alarm_set-כוון-impf-1446	dev	alarm_set	כווני מעורר לשש בבוקר
+w-alarm_set-כוון-impf-1447	test	alarm_set	כווני לי השכמה לשבע
+w-alarm_set-כוון-futm-1448	dev	alarm_set	תכוון לי השכמה לשבע
+w-alarm_set-כוון-futm-1449	test	alarm_set	תכוון שעון מעורר למחר בחמש וחצי
+w-alarm_set-כוון-futf-1450	dev	alarm_set	תכווני שעון מעורר למחר בחמש וחצי
+w-alarm_set-כוון-futf-1451	dev	alarm_set	תכווני לי שעון מעורר לשמונה בבוקר
+w-alarm_set-כוון-futpl-1452	dev	alarm_set	תכוונו לי שעון מעורר לשמונה בבוקר
+w-alarm_set-כוון-futpl-1453	test	alarm_set	תכוונו מעורר לשש בבוקר
+w-alarm_set-כוון-inf-1454	dev	alarm_set	בבקשה לכוון מעורר לשש בבוקר
+w-alarm_set-כוון-inf-1455	test	alarm_set	בבקשה לכוון לי השכמה לשבע
+w-alarm_set-שים-impm-1456	test	alarm_set	שים לי השכמה לשבע
+w-alarm_set-שים-impm-1457	dev	alarm_set	שים שעון מעורר למחר בחמש וחצי
+w-alarm_set-שים-impf-1458	dev	alarm_set	שימי שעון מעורר למחר בחמש וחצי
+w-alarm_set-שים-impf-1459	dev	alarm_set	שימי לי שעון מעורר לשמונה בבוקר
+w-alarm_set-שים-futm-1460	test	alarm_set	תשים לי שעון מעורר לשמונה בבוקר
+w-alarm_set-שים-futm-1461	dev	alarm_set	תשים מעורר לשש בבוקר
+w-alarm_set-שים-futf-1462	dev	alarm_set	תשימי מעורר לשש בבוקר
+w-alarm_set-שים-futf-1463	dev	alarm_set	תשימי לי השכמה לשבע
+w-alarm_set-שים-futpl-1464	dev	alarm_set	תשימו לי השכמה לשבע
+w-alarm_set-שים-futpl-1465	dev	alarm_set	תשימו שעון מעורר למחר בחמש וחצי
+w-alarm_set-שים-inf-1466	dev	alarm_set	אני רוצה לשים שעון מעורר למחר בחמש וחצי
+w-alarm_set-שים-inf-1467	dev	alarm_set	בבקשה לשים לי שעון מעורר לשמונה בבוקר
+w-alarm_set-קבע-impm-1468	test	alarm_set	קבע לי שעון מעורר לשמונה בבוקר
+w-alarm_set-קבע-impm-1469	dev	alarm_set	קבע מעורר לשש בבוקר
+w-alarm_set-קבע-impf-1470	dev	alarm_set	קבעי מעורר לשש בבוקר
+w-alarm_set-קבע-impf-1471	dev	alarm_set	קבעי לי השכמה לשבע
+w-alarm_set-קבע-futm-1472	dev	alarm_set	תקבע לי השכמה לשבע
+w-alarm_set-קבע-futm-1473	dev	alarm_set	תקבע שעון מעורר למחר בחמש וחצי
+w-alarm_set-קבע-futf-1474	dev	alarm_set	תקבעי שעון מעורר למחר בחמש וחצי
+w-alarm_set-קבע-futf-1475	dev	alarm_set	תקבעי לי שעון מעורר לשמונה בבוקר
+w-alarm_set-קבע-futpl-1476	test	alarm_set	תקבעו לי שעון מעורר לשמונה בבוקר
+w-alarm_set-קבע-futpl-1477	dev	alarm_set	תקבעו מעורר לשש בבוקר
+w-alarm_set-קבע-inf-1478	test	alarm_set	בבקשה לקבוע מעורר לשש בבוקר
+w-alarm_set-קבע-inf-1479	dev	alarm_set	בבקשה לקבוע לי השכמה לשבע
+w-alarm_set-עשה-futm-1480	dev	alarm_set	תעשה לי השכמה לשבע
+w-alarm_set-עשה-futm-1481	test	alarm_set	תעשה שעון מעורר למחר בחמש וחצי
+w-alarm_set-עשה-futf-1482	dev	alarm_set	תעשי שעון מעורר למחר בחמש וחצי
+w-alarm_set-עשה-futf-1483	dev	alarm_set	תעשי לי שעון מעורר לשמונה בבוקר
+w-alarm_set-עשה-futpl-1484	dev	alarm_set	תעשו לי שעון מעורר לשמונה בבוקר
+w-alarm_set-עשה-futpl-1485	test	alarm_set	תעשו מעורר לשש בבוקר
+w-alarm_set-עשה-inf-1486	dev	alarm_set	בבקשה לעשות מעורר לשש בבוקר
+w-alarm_set-עשה-inf-1487	dev	alarm_set	תוכלו לעשות לי השכמה לשבע
+w-reminder_add-הזכר-impm-1488	test	reminder_add	הזכר לי בערב להוציא את הזבל
+w-reminder_add-הזכר-impm-1489	dev	reminder_add	הזכר לי מחר בבוקר לשלם חשבון
+w-reminder_add-הזכר-impf-1490	dev	reminder_add	הזכירי לי מחר בבוקר לשלם חשבון
+w-reminder_add-הזכר-impf-1491	dev	reminder_add	הזכירי לי בעוד עשר דקות לכבות את התנור
+w-reminder_add-הזכר-futm-1492	dev	reminder_add	תזכיר לי בעוד עשר דקות לכבות את התנור
+w-reminder_add-הזכר-futm-1493	dev	reminder_add	תזכיר לי ביום שלישי בתשע על הפגישה
+w-reminder_add-הזכר-futf-1494	dev	reminder_add	תזכירי לי ביום שלישי בתשע על הפגישה
+w-reminder_add-הזכר-futf-1495	dev	reminder_add	תזכירי לי בערב להוציא את הזבל
+w-reminder_add-הזכר-futpl-1496	dev	reminder_add	תזכירו לי בערב להוציא את הזבל
+w-reminder_add-הזכר-futpl-1497	dev	reminder_add	תזכירו לי מחר בבוקר לשלם חשבון
+w-reminder_add-הזכר-inf-1498	test	reminder_add	בבקשה להזכיר לי מחר בבוקר לשלם חשבון
+w-reminder_add-הזכר-inf-1499	dev	reminder_add	תוכלו להזכיר לי בעוד עשר דקות לכבות את התנור
+w-reminder_add-עשה-futm-1500	dev	reminder_add	תעשה לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-עשה-futm-1501	test	reminder_add	תעשה תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-עשה-futf-1502	dev	reminder_add	תעשי תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-עשה-futf-1503	test	reminder_add	תעשי לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-עשה-futpl-1504	dev	reminder_add	תעשו לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-עשה-futpl-1505	dev	reminder_add	תעשו תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-עשה-inf-1506	dev	reminder_add	אני רוצה לעשות תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-עשה-inf-1507	dev	reminder_add	תוכל לעשות לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-רשום-impm-1508	dev	reminder_add	רשום לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-רשום-impm-1509	test	reminder_add	רשום תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-רשום-impf-1510	dev	reminder_add	רשמי תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-רשום-impf-1511	dev	reminder_add	רשמי לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-רשום-futm-1512	test	reminder_add	תרשום לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-רשום-futm-1513	dev	reminder_add	תרשום תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-רשום-futf-1514	dev	reminder_add	תרשמי תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-רשום-futf-1515	dev	reminder_add	תרשמי לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-רשום-futpl-1516	dev	reminder_add	תרשמו לי תזכורת למחר בשמונה להביא מסמכים
+w-reminder_add-רשום-futpl-1517	test	reminder_add	תרשמו תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-רשום-inf-1518	dev	reminder_add	בבקשה לרשום תזכורת בעוד חצי שעה להוציא את העוגה
+w-reminder_add-רשום-inf-1519	test	reminder_add	תוכל לרשום לי תזכורת למחר בשמונה להביא מסמכים
+w-call-התקשר-impm-1520	dev	call	התקשר לאמא בבקשה
+w-call-התקשר-impm-1521	dev	call	התקשר עכשיו לאבא
+w-call-התקשר-impf-1522	test	call	התקשרי עכשיו לאבא
+w-call-התקשר-impf-1523	dev	call	התקשרי לדני בנייד
+w-call-התקשר-futm-1524	dev	call	תתקשר לדני בנייד
+w-call-התקשר-futm-1525	dev	call	תתקשר לשרה עכשיו
+w-call-התקשר-futf-1526	dev	call	תתקשרי לשרה עכשיו
+w-call-התקשר-futf-1527	dev	call	תתקשרי לאמא בבקשה
+w-call-התקשר-futpl-1528	test	call	תתקשרו לאמא בבקשה
+w-call-התקשר-futpl-1529	dev	call	תתקשרו עכשיו לאבא
+w-call-התקשר-inf-1530	dev	call	אני רוצה להתקשר עכשיו לאבא
+w-call-התקשר-inf-1531	dev	call	תוכל להתקשר לדני בנייד
+w-call-חייג-impm-1532	dev	call	חייג לדני בנייד
+w-call-חייג-impm-1533	dev	call	חייג לשרה עכשיו
+w-call-חייג-impf-1534	dev	call	חייגי לשרה עכשיו
+w-call-חייג-impf-1535	dev	call	חייגי לאמא בבקשה
+w-call-חייג-futm-1536	dev	call	תחייג לאמא בבקשה
+w-call-חייג-futm-1537	dev	call	תחייג עכשיו לאבא
+w-call-חייג-futf-1538	dev	call	תחייגי עכשיו לאבא
+w-call-חייג-futf-1539	test	call	תחייגי לדני בנייד
+w-call-חייג-futpl-1540	test	call	תחייגו לדני בנייד
+w-call-חייג-futpl-1541	test	call	תחייגו לשרה עכשיו
+w-call-חייג-inf-1542	dev	call	בבקשה לחייג לשרה עכשיו
+w-call-חייג-inf-1543	dev	call	צריך לחייג לאמא בבקשה
+w-call-צלצל-impm-1544	test	call	צלצל לאמא בבקשה
+w-call-צלצל-impm-1545	test	call	צלצל עכשיו לאבא
+w-call-צלצל-impf-1546	test	call	צלצלי עכשיו לאבא
+w-call-צלצל-impf-1547	test	call	צלצלי לדני בנייד
+w-call-צלצל-futm-1548	dev	call	תצלצל לדני בנייד
+w-call-צלצל-futm-1549	dev	call	תצלצל לשרה עכשיו
+w-call-צלצל-futf-1550	dev	call	תצלצלי לשרה עכשיו
+w-call-צלצל-futf-1551	test	call	תצלצלי לאמא בבקשה
+w-call-צלצל-futpl-1552	test	call	תצלצלו לאמא בבקשה
+w-call-צלצל-futpl-1553	dev	call	תצלצלו עכשיו לאבא
+w-call-צלצל-inf-1554	dev	call	אני רוצה לצלצל עכשיו לאבא
+w-call-צלצל-inf-1555	dev	call	תוכל לצלצל לדני בנייד
+w-sms-שלח-impm-1556	dev	sms	שלח הודעה לדני שאני מגיע
+w-sms-שלח-impm-1557	dev	sms	שלח לאמא הודעה שהכול בסדר
+w-sms-שלח-impf-1558	dev	sms	שלחי לאמא הודעה שהכול בסדר
+w-sms-שלח-impf-1559	test	sms	שלחי לאבא שאני אאחר קצת
+w-sms-שלח-futm-1560	test	sms	תשלח לאבא שאני אאחר קצת
+w-sms-שלח-futm-1561	dev	sms	תשלח הודעה לדני שאני מגיע
+w-sms-שלח-futf-1562	dev	sms	תשלחי הודעה לדני שאני מגיע
+w-sms-שלח-futf-1563	test	sms	תשלחי לאמא הודעה שהכול בסדר
+w-sms-שלח-futpl-1564	test	sms	תשלחו לאמא הודעה שהכול בסדר
+w-sms-שלח-futpl-1565	test	sms	תשלחו לאבא שאני אאחר קצת
+w-sms-שלח-inf-1566	dev	sms	בבקשה לשלוח לאבא שאני אאחר קצת
+w-sms-שלח-inf-1567	dev	sms	צריך לשלוח הודעה לדני שאני מגיע
+w-sms-כתוב-impm-1568	test	sms	כתוב הודעה לדני שאני מגיע
+w-sms-כתוב-impm-1569	dev	sms	כתוב לאמא הודעה שהכול בסדר
+w-sms-כתוב-impf-1570	dev	sms	כתבי לאמא הודעה שהכול בסדר
+w-sms-כתוב-impf-1571	test	sms	כתבי לאבא שאני אאחר קצת
+w-sms-כתוב-futm-1572	test	sms	תכתוב לאבא שאני אאחר קצת
+w-sms-כתוב-futm-1573	dev	sms	תכתוב הודעה לדני שאני מגיע
+w-sms-כתוב-futf-1574	dev	sms	תכתבי הודעה לדני שאני מגיע
+w-sms-כתוב-futf-1575	test	sms	תכתבי לאמא הודעה שהכול בסדר
+w-sms-כתוב-futpl-1576	test	sms	תכתבו לאמא הודעה שהכול בסדר
+w-sms-כתוב-futpl-1577	dev	sms	תכתבו לאבא שאני אאחר קצת
+w-sms-כתוב-inf-1578	test	sms	אני רוצה לכתוב לאבא שאני אאחר קצת
+w-sms-כתוב-inf-1579	dev	sms	תוכל לכתוב הודעה לדני שאני מגיע
+w-navigate-נווט-impm-1580	dev	navigate	נווט אותי לטבריה
+w-navigate-נווט-impm-1581	dev	navigate	נווט אותי לבאר שבע
+w-navigate-נווט-impf-1582	dev	navigate	נווטי אותי לבאר שבע
+w-navigate-נווט-impf-1583	dev	navigate	נווטי אותי אל נתניה
+w-navigate-נווט-futm-1584	dev	navigate	תנווט אותי אל נתניה
+w-navigate-נווט-futm-1585	dev	navigate	תנווט אותי לטבריה
+w-navigate-נווט-futf-1586	dev	navigate	תנווטי אותי לטבריה
+w-navigate-נווט-futf-1587	dev	navigate	תנווטי אותי לבאר שבע
+w-navigate-נווט-futpl-1588	dev	navigate	תנווטו אותי לבאר שבע
+w-navigate-נווט-futpl-1589	test	navigate	תנווטו אותי אל נתניה
+w-navigate-נווט-inf-1590	test	navigate	תוכלו לנווט אותי אל נתניה
+w-navigate-נווט-inf-1591	dev	navigate	תוכל לנווט אותי לטבריה
+w-navigate-הובל-futm-1592	dev	navigate	תוביל אותי לטבריה
+w-navigate-הובל-futm-1593	dev	navigate	תוביל אותי לבאר שבע
+w-navigate-הובל-futf-1594	dev	navigate	תובילי אותי לבאר שבע
+w-navigate-הובל-futf-1595	dev	navigate	תובילי אותי אל נתניה
+w-navigate-הובל-futpl-1596	test	navigate	תובילו אותי אל נתניה
+w-navigate-הובל-futpl-1597	test	navigate	תובילו אותי לטבריה
+w-navigate-הובל-inf-1598	test	navigate	תוכל להוביל אותי לטבריה
+w-navigate-הובל-inf-1599	dev	navigate	בבקשה להוביל אותי לבאר שבע
+w-navigate-קח-impm-1600	test	navigate	קח אותי אל נתניה
+w-navigate-קח-impf-1601	test	navigate	קחי אותי אל נתניה
+w-navigate-קח-futm-1602	dev	navigate	תיקח אותי לבאר שבע
+w-navigate-קח-futf-1603	dev	navigate	תיקחי אותי אל נתניה
+w-navigate-קח-futpl-1604	dev	navigate	תיקחו אותי אל נתניה
+w-navigate-קח-inf-1605	dev	navigate	תוכלי לקחת אותי לטבריה
+w-navigate-קח-inf-1606	test	navigate	אפשר בבקשה לקחת אותי לבאר שבע
+w-navigate-הבא-impm-1607	dev	navigate	הבא אותי לבאר שבע
+w-navigate-הבא-impm-1608	test	navigate	הבא אותי אל נתניה
+w-navigate-הבא-impf-1609	dev	navigate	הביאי אותי אל נתניה
+w-navigate-הבא-impf-1610	test	navigate	הביאי אותי לטבריה
+w-navigate-הבא-futm-1611	dev	navigate	תביא אותי לטבריה
+w-navigate-הבא-futm-1612	dev	navigate	תביא אותי לבאר שבע
+w-navigate-הבא-futf-1613	dev	navigate	תביאי אותי לבאר שבע
+w-navigate-הבא-futf-1614	dev	navigate	תביאי אותי אל נתניה
+w-navigate-הבא-futpl-1615	dev	navigate	תביאו אותי אל נתניה
+w-navigate-הבא-futpl-1616	test	navigate	תביאו אותי לטבריה
+w-navigate-הבא-inf-1617	dev	navigate	תוכלי להביא אותי לטבריה
+w-navigate-הבא-inf-1618	dev	navigate	אפשר בבקשה להביא אותי לבאר שבע
+w-volume_up-הגבר-impm-1619	dev	volume_up	הגבר קצת את הקול
+w-volume_up-הגבר-impm-1620	dev	volume_up	הגבר את הקול קצת
+w-volume_up-הגבר-impf-1621	dev	volume_up	הגבירי את הקול קצת
+w-volume_up-הגבר-impf-1622	dev	volume_up	הגבירי לי את הווליום
+w-volume_up-הגבר-futm-1623	dev	volume_up	תגביר לי את הווליום
+w-volume_up-הגבר-futm-1624	dev	volume_up	תגביר את עוצמת השמע
+w-volume_up-הגבר-futf-1625	dev	volume_up	תגבירי את עוצמת השמע
+w-volume_up-הגבר-futf-1626	dev	volume_up	תגבירי קצת את הקול
+w-volume_up-הגבר-futpl-1627	dev	volume_up	תגבירו קצת את הקול
+w-volume_up-הגבר-futpl-1628	test	volume_up	תגבירו את הקול קצת
+w-volume_up-הגבר-inf-1629	dev	volume_up	תוכלי להגביר את הקול קצת
+w-volume_up-הגבר-inf-1630	dev	volume_up	אפשר בבקשה להגביר לי את הווליום
+w-volume_up-הרם-impm-1631	dev	volume_up	הרם לי את הווליום
+w-volume_up-הרם-impm-1632	dev	volume_up	הרם את עוצמת השמע
+w-volume_up-הרם-impf-1633	dev	volume_up	הרימי את עוצמת השמע
+w-volume_up-הרם-impf-1634	dev	volume_up	הרימי קצת את הקול
+w-volume_up-הרם-futm-1635	dev	volume_up	תרים קצת את הקול
+w-volume_up-הרם-futm-1636	dev	volume_up	תרים את הקול קצת
+w-volume_up-הרם-futf-1637	dev	volume_up	תרימי את הקול קצת
+w-volume_up-הרם-futf-1638	dev	volume_up	תרימי לי את הווליום
+w-volume_up-הרם-futpl-1639	dev	volume_up	תרימו לי את הווליום
+w-volume_up-הרם-futpl-1640	dev	volume_up	תרימו את עוצמת השמע
+w-volume_up-הרם-inf-1641	test	volume_up	אפשר להרים את עוצמת השמע
+w-volume_up-הרם-inf-1642	dev	volume_up	אני צריכה להרים קצת את הקול
+w-volume_up-העלה-impm-1643	test	volume_up	העלה קצת את הקול
+w-volume_up-העלה-impm-1644	dev	volume_up	העלה את הקול קצת
+w-volume_up-העלה-impf-1645	dev	volume_up	העלי את הקול קצת
+w-volume_up-העלה-impf-1646	dev	volume_up	העלי לי את הווליום
+w-volume_up-העלה-futm-1647	dev	volume_up	תעלה לי את הווליום
+w-volume_up-העלה-futm-1648	test	volume_up	תעלה את עוצמת השמע
+w-volume_up-העלה-futf-1649	dev	volume_up	תעלי את עוצמת השמע
+w-volume_up-העלה-futf-1650	dev	volume_up	תעלי קצת את הקול
+w-volume_up-העלה-futpl-1651	test	volume_up	תעלו קצת את הקול
+w-volume_up-העלה-futpl-1652	dev	volume_up	תעלו את הקול קצת
+w-volume_up-העלה-inf-1653	test	volume_up	תוכלי להעלות את הקול קצת
+w-volume_up-העלה-inf-1654	dev	volume_up	אפשר בבקשה להעלות לי את הווליום
+w-volume_down-הנמך-impm-1655	test	volume_down	הנמך קצת את הקול
+w-volume_down-הנמך-impm-1656	test	volume_down	הנמך את הקול קצת
+w-volume_down-הנמך-impf-1657	dev	volume_down	הנמיכי את הקול קצת
+w-volume_down-הנמך-impf-1658	dev	volume_down	הנמיכי לי את הווליום
+w-volume_down-הנמך-futm-1659	dev	volume_down	תנמיך לי את הווליום
+w-volume_down-הנמך-futm-1660	dev	volume_down	תנמיך את עוצמת השמע
+w-volume_down-הנמך-futf-1661	test	volume_down	תנמיכי את עוצמת השמע
+w-volume_down-הנמך-futf-1662	dev	volume_down	תנמיכי קצת את הקול
+w-volume_down-הנמך-futpl-1663	dev	volume_down	תנמיכו קצת את הקול
+w-volume_down-הנמך-futpl-1664	test	volume_down	תנמיכו את הקול קצת
+w-volume_down-הנמך-inf-1665	dev	volume_down	אפשר להנמיך את הקול קצת
+w-volume_down-הנמך-inf-1666	dev	volume_down	אפשר בבקשה להנמיך לי את הווליום
+w-volume_down-הורד-impm-1667	dev	volume_down	הורד לי את הווליום
+w-volume_down-הורד-impm-1668	dev	volume_down	הורד את עוצמת השמע
+w-volume_down-הורד-impf-1669	dev	volume_down	הורידי את עוצמת השמע
+w-volume_down-הורד-impf-1670	test	volume_down	הורידי קצת את הקול
+w-volume_down-הורד-futm-1671	dev	volume_down	תוריד קצת את הקול
+w-volume_down-הורד-futm-1672	dev	volume_down	תוריד את הקול קצת
+w-volume_down-הורד-futf-1673	test	volume_down	תורידי את הקול קצת
+w-volume_down-הורד-futf-1674	dev	volume_down	תורידי לי את הווליום
+w-volume_down-הורד-futpl-1675	dev	volume_down	תורידו לי את הווליום
+w-volume_down-הורד-futpl-1676	dev	volume_down	תורידו את עוצמת השמע
+w-volume_down-הורד-inf-1677	dev	volume_down	תוכלי להוריד את עוצמת השמע
+w-volume_down-הורד-inf-1678	dev	volume_down	אפשר בבקשה להוריד קצת את הקול
+w-volume_down-החלש-impm-1679	test	volume_down	החלש קצת את הקול
+w-volume_down-החלש-impm-1680	dev	volume_down	החלש את הקול קצת
+w-volume_down-החלש-impf-1681	test	volume_down	החלישי את הקול קצת
+w-volume_down-החלש-impf-1682	dev	volume_down	החלישי לי את הווליום
+w-volume_down-החלש-futm-1683	dev	volume_down	תחליש לי את הווליום
+w-volume_down-החלש-futm-1684	dev	volume_down	תחליש את עוצמת השמע
+w-volume_down-החלש-futf-1685	test	volume_down	תחלישי את עוצמת השמע
+w-volume_down-החלש-futf-1686	dev	volume_down	תחלישי קצת את הקול
+w-volume_down-החלש-futpl-1687	test	volume_down	תחלישו קצת את הקול
+w-volume_down-החלש-futpl-1688	test	volume_down	תחלישו את הקול קצת
+w-volume_down-החלש-inf-1689	test	volume_down	אפשר להחליש את הקול קצת
+w-volume_down-החלש-inf-1690	dev	volume_down	אפשר בבקשה להחליש לי את הווליום
+w-brightness-הגבר-impm-1691	test	brightness	הגבר את האור של המסך
+w-brightness-הגבר-impm-1692	dev	brightness	הגבר את בהירות הטלפון
+w-brightness-הגבר-impf-1693	test	brightness	הגבירי את בהירות הטלפון
+w-brightness-הגבר-impf-1694	dev	brightness	הגבירי קצת את הבהירות
+w-brightness-הגבר-futm-1695	dev	brightness	תגביר קצת את הבהירות
+w-brightness-הגבר-futm-1696	dev	brightness	תגביר את האור של המסך
+w-brightness-הגבר-futf-1697	dev	brightness	תגבירי את האור של המסך
+w-brightness-הגבר-futf-1698	dev	brightness	תגבירי את בהירות הטלפון
+w-brightness-הגבר-futpl-1699	dev	brightness	תגבירו את בהירות הטלפון
+w-brightness-הגבר-futpl-1700	test	brightness	תגבירו קצת את הבהירות
+w-brightness-הגבר-inf-1701	dev	brightness	תוכלי להגביר קצת את הבהירות
+w-brightness-הגבר-inf-1702	dev	brightness	אפשר בבקשה להגביר את האור של המסך
+w-brightness-העלה-impm-1703	dev	brightness	העלה את האור של המסך
+w-brightness-העלה-impm-1704	dev	brightness	העלה את בהירות הטלפון
+w-brightness-העלה-impf-1705	test	brightness	העלי את בהירות הטלפון
+w-brightness-העלה-impf-1706	test	brightness	העלי קצת את הבהירות
+w-brightness-העלה-futm-1707	dev	brightness	תעלה קצת את הבהירות
+w-brightness-העלה-futm-1708	dev	brightness	תעלה את האור של המסך
+w-brightness-העלה-futf-1709	test	brightness	תעלי את האור של המסך
+w-brightness-העלה-futf-1710	dev	brightness	תעלי את בהירות הטלפון
+w-brightness-העלה-futpl-1711	dev	brightness	תעלו את בהירות הטלפון
+w-brightness-העלה-futpl-1712	dev	brightness	תעלו קצת את הבהירות
+w-brightness-העלה-inf-1713	dev	brightness	אפשר להעלות קצת את הבהירות
+w-brightness-העלה-inf-1714	test	brightness	אני צריכה להעלות את האור של המסך
+w-brightness-הנמך-impm-1715	test	brightness	הנמך את האור של המסך
+w-brightness-הנמך-impm-1716	dev	brightness	הנמך את בהירות הטלפון
+w-brightness-הנמך-impf-1717	test	brightness	הנמיכי את בהירות הטלפון
+w-brightness-הנמך-impf-1718	dev	brightness	הנמיכי קצת את הבהירות
+w-brightness-הנמך-futm-1719	test	brightness	תנמיך קצת את הבהירות
+w-brightness-הנמך-futm-1720	test	brightness	תנמיך את האור של המסך
+w-brightness-הנמך-futf-1721	dev	brightness	תנמיכי את האור של המסך
+w-brightness-הנמך-futf-1722	test	brightness	תנמיכי את בהירות הטלפון
+w-brightness-הנמך-futpl-1723	dev	brightness	תנמיכו את בהירות הטלפון
+w-brightness-הנמך-futpl-1724	dev	brightness	תנמיכו קצת את הבהירות
+w-brightness-הנמך-inf-1725	dev	brightness	תוכלי להנמיך קצת את הבהירות
+w-brightness-הנמך-inf-1726	test	brightness	אפשר בבקשה להנמיך את האור של המסך
+w-brightness-הורד-impm-1727	dev	brightness	הורד את האור של המסך
+w-brightness-הורד-impm-1728	dev	brightness	הורד את בהירות הטלפון
+w-brightness-הורד-impf-1729	test	brightness	הורידי את בהירות הטלפון
+w-brightness-הורד-impf-1730	dev	brightness	הורידי קצת את הבהירות
+w-brightness-הורד-futm-1731	dev	brightness	תוריד קצת את הבהירות
+w-brightness-הורד-futm-1732	test	brightness	תוריד את האור של המסך
+w-brightness-הורד-futf-1733	dev	brightness	תורידי את האור של המסך
+w-brightness-הורד-futf-1734	test	brightness	תורידי את בהירות הטלפון
+w-brightness-הורד-futpl-1735	dev	brightness	תורידו את בהירות הטלפון
+w-brightness-הורד-futpl-1736	test	brightness	תורידו קצת את הבהירות
+w-brightness-הורד-inf-1737	dev	brightness	אפשר להוריד קצת את הבהירות
+w-brightness-הורד-inf-1738	test	brightness	אני צריכה להוריד את האור של המסך
+w-brightness-חזק-impm-1739	dev	brightness	חזק את האור של המסך
+w-brightness-חזק-impm-1740	dev	brightness	חזק את בהירות הטלפון
+w-brightness-חזק-impf-1741	dev	brightness	חזקי את בהירות הטלפון
+w-brightness-חזק-impf-1742	dev	brightness	חזקי קצת את הבהירות
+w-brightness-חזק-futm-1743	dev	brightness	תחזק קצת את הבהירות
+w-brightness-חזק-futm-1744	dev	brightness	תחזק את האור של המסך
+w-brightness-חזק-futf-1745	test	brightness	תחזקי את האור של המסך
+w-brightness-חזק-futf-1746	dev	brightness	תחזקי את בהירות הטלפון
+w-brightness-חזק-futpl-1747	test	brightness	תחזקו את בהירות הטלפון
+w-brightness-חזק-futpl-1748	dev	brightness	תחזקו קצת את הבהירות
+w-brightness-חזק-inf-1749	dev	brightness	תוכלי לחזק קצת את הבהירות
+w-brightness-חזק-inf-1750	dev	brightness	אפשר בבקשה לחזק את האור של המסך
+w-brightness-החלש-impm-1751	dev	brightness	החלש את האור של המסך
+w-brightness-החלש-impm-1752	test	brightness	החלש את בהירות הטלפון
+w-brightness-החלש-impf-1753	test	brightness	החלישי את בהירות הטלפון
+w-brightness-החלש-impf-1754	dev	brightness	החלישי קצת את הבהירות
+w-brightness-החלש-futm-1755	test	brightness	תחליש קצת את הבהירות
+w-brightness-החלש-futm-1756	dev	brightness	תחליש את האור של המסך
+w-brightness-החלש-futf-1757	test	brightness	תחלישי את האור של המסך
+w-brightness-החלש-futf-1758	dev	brightness	תחלישי את בהירות הטלפון
+w-brightness-החלש-futpl-1759	test	brightness	תחלישו את בהירות הטלפון
+w-brightness-החלש-futpl-1760	dev	brightness	תחלישו קצת את הבהירות
+w-brightness-החלש-inf-1761	test	brightness	אפשר להחליש קצת את הבהירות
+w-brightness-החלש-inf-1762	dev	brightness	אני צריכה להחליש את האור של המסך
+w-shop_add-הוסף-impm-1763	dev	shop_add	הוסף לי חלב לרשימת הקניות
+w-shop_add-הוסף-impm-1764	test	shop_add	הוסף גבינה וזיתים לרשימת הקניות
+w-shop_add-הוסף-impf-1765	dev	shop_add	הוסיפי גבינה וזיתים לרשימת הקניות
+w-shop_add-הוסף-impf-1766	dev	shop_add	הוסיפי סוכר לרשימה
+w-shop_add-הוסף-futm-1767	dev	shop_add	תוסיף סוכר לרשימה
+w-shop_add-הוסף-futm-1768	dev	shop_add	תוסיף לרשימת הקניות שמן
+w-shop_add-הוסף-futf-1769	dev	shop_add	תוסיפי לרשימת הקניות שמן
+w-shop_add-הוסף-futf-1770	dev	shop_add	תוסיפי לי חלב לרשימת הקניות
+w-shop_add-הוסף-futpl-1771	dev	shop_add	תוסיפו לי חלב לרשימת הקניות
+w-shop_add-הוסף-futpl-1772	test	shop_add	תוסיפו גבינה וזיתים לרשימת הקניות
+w-shop_add-הוסף-inf-1773	dev	shop_add	תוכלי להוסיף גבינה וזיתים לרשימת הקניות
+w-shop_add-הוסף-inf-1774	test	shop_add	אפשר בבקשה להוסיף סוכר לרשימה
+w-shop_add-רשום-impm-1775	test	shop_add	רשום סוכר לרשימה
+w-shop_add-רשום-impm-1776	test	shop_add	רשום לרשימת הקניות שמן
+w-shop_add-רשום-impf-1777	dev	shop_add	רשמי לרשימת הקניות שמן
+w-shop_add-רשום-impf-1778	dev	shop_add	רשמי לי חלב לרשימת הקניות
+w-shop_add-רשום-futm-1779	dev	shop_add	תרשום לי חלב לרשימת הקניות
+w-shop_add-רשום-futm-1780	dev	shop_add	תרשום גבינה וזיתים לרשימת הקניות
+w-shop_add-רשום-futf-1781	dev	shop_add	תרשמי גבינה וזיתים לרשימת הקניות
+w-shop_add-רשום-futf-1782	dev	shop_add	תרשמי סוכר לרשימה
+w-shop_add-רשום-futpl-1783	test	shop_add	תרשמו סוכר לרשימה
+w-shop_add-רשום-futpl-1784	dev	shop_add	תרשמו לרשימת הקניות שמן
+w-shop_add-רשום-inf-1785	dev	shop_add	אפשר לרשום לרשימת הקניות שמן
+w-shop_add-רשום-inf-1786	dev	shop_add	אפשר בבקשה לרשום לי חלב לרשימת הקניות
+w-shop_add-שים-impm-1787	dev	shop_add	שים לי חלב לרשימת הקניות
+w-shop_add-שים-impm-1788	test	shop_add	שים גבינה וזיתים לרשימת הקניות
+w-shop_add-שים-impf-1789	dev	shop_add	שימי גבינה וזיתים לרשימת הקניות
+w-shop_add-שים-impf-1790	dev	shop_add	שימי סוכר לרשימה
+w-shop_add-שים-futm-1791	test	shop_add	תשים סוכר לרשימה
+w-shop_add-שים-futm-1792	dev	shop_add	תשים לרשימת הקניות שמן
+w-shop_add-שים-futf-1793	dev	shop_add	תשימי לרשימת הקניות שמן
+w-shop_add-שים-futf-1794	dev	shop_add	תשימי לי חלב לרשימת הקניות
+w-shop_add-שים-futpl-1795	dev	shop_add	תשימו לי חלב לרשימת הקניות
+w-shop_add-שים-futpl-1796	dev	shop_add	תשימו גבינה וזיתים לרשימת הקניות
+w-shop_add-שים-inf-1797	dev	shop_add	תוכלי לשים גבינה וזיתים לרשימת הקניות
+w-shop_add-שים-inf-1798	test	shop_add	אפשר בבקשה לשים סוכר לרשימה
+w-shop_add-הכנס-impm-1799	test	shop_add	הכנס סוכר לרשימה
+w-shop_add-הכנס-impm-1800	dev	shop_add	הכנס לרשימת הקניות שמן
+w-shop_add-הכנס-impf-1801	test	shop_add	הכניסי לרשימת הקניות שמן
+w-shop_add-הכנס-impf-1802	dev	shop_add	הכניסי לי חלב לרשימת הקניות
+w-shop_add-הכנס-futm-1803	dev	shop_add	תכניס לי חלב לרשימת הקניות
+w-shop_add-הכנס-futm-1804	test	shop_add	תכניס גבינה וזיתים לרשימת הקניות
+w-shop_add-הכנס-futf-1805	test	shop_add	תכניסי גבינה וזיתים לרשימת הקניות
+w-shop_add-הכנס-futf-1806	dev	shop_add	תכניסי סוכר לרשימה
+w-shop_add-הכנס-futpl-1807	dev	shop_add	תכניסו סוכר לרשימה
+w-shop_add-הכנס-futpl-1808	dev	shop_add	תכניסו לרשימת הקניות שמן
+w-shop_add-הכנס-inf-1809	dev	shop_add	אפשר להכניס לרשימת הקניות שמן
+w-shop_add-הכנס-inf-1810	dev	shop_add	אפשר בבקשה להכניס לי חלב לרשימת הקניות
+w-shop_add-כתוב-impm-1811	dev	shop_add	כתוב לי חלב לרשימת הקניות
+w-shop_add-כתוב-impm-1812	dev	shop_add	כתוב גבינה וזיתים לרשימת הקניות
+w-shop_add-כתוב-impf-1813	dev	shop_add	כתבי גבינה וזיתים לרשימת הקניות
+w-shop_add-כתוב-impf-1814	dev	shop_add	כתבי סוכר לרשימה
+w-shop_add-כתוב-futm-1815	dev	shop_add	תכתוב סוכר לרשימה
+w-shop_add-כתוב-futm-1816	dev	shop_add	תכתוב לרשימת הקניות שמן
+w-shop_add-כתוב-futf-1817	dev	shop_add	תכתבי לרשימת הקניות שמן
+w-shop_add-כתוב-futf-1818	dev	shop_add	תכתבי לי חלב לרשימת הקניות
+w-shop_add-כתוב-futpl-1819	dev	shop_add	תכתבו לי חלב לרשימת הקניות
+w-shop_add-כתוב-futpl-1820	test	shop_add	תכתבו גבינה וזיתים לרשימת הקניות
+w-shop_add-כתוב-inf-1821	test	shop_add	תוכלי לכתוב גבינה וזיתים לרשימת הקניות
+w-shop_add-כתוב-inf-1822	dev	shop_add	אפשר בבקשה לכתוב סוכר לרשימה
+w-shop_show-הצג-impm-1823	dev	shop_show	הצג את רשימת הקניות
+w-shop_show-הצג-impm-1824	dev	shop_show	הצג לי את רשימת הקניות
+w-shop_show-הצג-impf-1825	test	shop_show	הציגי לי את רשימת הקניות
+w-shop_show-הצג-impf-1826	test	shop_show	הציגי לי מה ברשימת הקניות
+w-shop_show-הצג-futm-1827	dev	shop_show	תציג לי מה ברשימת הקניות
+w-shop_show-הצג-futm-1828	dev	shop_show	תציג את רשימת הקניות
+w-shop_show-הצג-futf-1829	dev	shop_show	תציגי את רשימת הקניות
+w-shop_show-הצג-futf-1830	dev	shop_show	תציגי לי את רשימת הקניות
+w-shop_show-הצג-futpl-1831	dev	shop_show	תציגו לי את רשימת הקניות
+w-shop_show-הצג-futpl-1832	test	shop_show	תציגו לי מה ברשימת הקניות
+w-shop_show-הצג-inf-1833	test	shop_show	תוכלי להציג לי מה ברשימת הקניות
+w-shop_show-הצג-inf-1834	dev	shop_show	אני צריכה להציג את רשימת הקניות
+w-shop_show-הראה-impm-1835	test	shop_show	הראה את רשימת הקניות
+w-shop_show-הראה-impm-1836	test	shop_show	הראה לי את רשימת הקניות
+w-shop_show-הראה-impf-1837	dev	shop_show	הראי לי את רשימת הקניות
+w-shop_show-הראה-impf-1838	dev	shop_show	הראי לי מה ברשימת הקניות
+w-shop_show-הראה-futm-1839	dev	shop_show	תראה לי מה ברשימת הקניות
+w-shop_show-הראה-futm-1840	test	shop_show	תראה את רשימת הקניות
+w-shop_show-הראה-futf-1841	dev	shop_show	תראי את רשימת הקניות
+w-shop_show-הראה-futf-1842	dev	shop_show	תראי לי את רשימת הקניות
+w-shop_show-הראה-futpl-1843	dev	shop_show	תראו לי את רשימת הקניות
+w-shop_show-הראה-futpl-1844	dev	shop_show	תראו לי מה ברשימת הקניות
+w-shop_show-הראה-inf-1845	dev	shop_show	תוכלי להראות לי מה ברשימת הקניות
+w-shop_show-הראה-inf-1846	dev	shop_show	אפשר בבקשה להראות את רשימת הקניות
+w-shop_show-הקרא-impm-1847	dev	shop_show	הקרא את רשימת הקניות
+w-shop_show-הקרא-impm-1848	dev	shop_show	הקרא לי את רשימת הקניות
+w-shop_show-הקרא-impf-1849	dev	shop_show	הקריאי לי את רשימת הקניות
+w-shop_show-הקרא-impf-1850	dev	shop_show	הקריאי לי מה ברשימת הקניות
+w-shop_show-הקרא-futm-1851	dev	shop_show	תקריא לי מה ברשימת הקניות
+w-shop_show-הקרא-futm-1852	test	shop_show	תקריא את רשימת הקניות
+w-shop_show-הקרא-futf-1853	dev	shop_show	תקריאי את רשימת הקניות
+w-shop_show-הקרא-futf-1854	test	shop_show	תקריאי לי את רשימת הקניות
+w-shop_show-הקרא-futpl-1855	dev	shop_show	תקריאו לי את רשימת הקניות
+w-shop_show-הקרא-futpl-1856	test	shop_show	תקריאו לי מה ברשימת הקניות
+w-shop_show-הקרא-inf-1857	dev	shop_show	תוכלי להקריא לי מה ברשימת הקניות
+w-shop_show-הקרא-inf-1858	test	shop_show	אני צריכה להקריא את רשימת הקניות
+w-shop_show-אמור-futm-1859	dev	shop_show	תגיד את רשימת הקניות
+w-shop_show-אמור-futm-1860	test	shop_show	תגיד לי את רשימת הקניות
+w-shop_show-אמור-futf-1861	dev	shop_show	תגידי לי את רשימת הקניות
+w-shop_show-אמור-futf-1862	test	shop_show	תגידי לי מה ברשימת הקניות
+w-shop_show-אמור-futpl-1863	dev	shop_show	תגידו לי מה ברשימת הקניות
+w-shop_show-אמור-futpl-1864	dev	shop_show	תגידו את רשימת הקניות
+w-shop_show-אמור-inf-1865	dev	shop_show	אפשר להגיד את רשימת הקניות
+w-shop_show-אמור-inf-1866	dev	shop_show	אפשר להגיד לי את רשימת הקניות
+w-note_add-רשום-impm-1867	dev	note_add	רשום פתק לקנות מתנה
+w-note_add-רשום-impm-1868	test	note_add	רשום לי פתק שהחניה בקומה שתיים
+w-note_add-רשום-impf-1869	dev	note_add	רשמי לי פתק שהחניה בקומה שתיים
+w-note_add-רשום-impf-1870	test	note_add	רשמי בפתק שהקוד הוא ארבע שתיים
+w-note_add-רשום-futm-1871	dev	note_add	תרשום בפתק שהקוד הוא ארבע שתיים
+w-note_add-רשום-futm-1872	dev	note_add	תרשום פתק לקנות מתנה
+w-note_add-רשום-futf-1873	dev	note_add	תרשמי פתק לקנות מתנה
+w-note_add-רשום-futf-1874	dev	note_add	תרשמי לי פתק שהחניה בקומה שתיים
+w-note_add-רשום-futpl-1875	dev	note_add	תרשמו לי פתק שהחניה בקומה שתיים
+w-note_add-רשום-futpl-1876	dev	note_add	תרשמו בפתק שהקוד הוא ארבע שתיים
+w-note_add-רשום-inf-1877	dev	note_add	תוכלי לרשום בפתק שהקוד הוא ארבע שתיים
+w-note_add-רשום-inf-1878	dev	note_add	אפשר בבקשה לרשום פתק לקנות מתנה
+w-note_add-כתוב-impm-1879	dev	note_add	כתוב פתק לקנות מתנה
+w-note_add-כתוב-impm-1880	test	note_add	כתוב לי פתק שהחניה בקומה שתיים
+w-note_add-כתוב-impf-1881	test	note_add	כתבי לי פתק שהחניה בקומה שתיים
+w-note_add-כתוב-impf-1882	dev	note_add	כתבי בפתק שהקוד הוא ארבע שתיים
+w-note_add-כתוב-futm-1883	dev	note_add	תכתוב בפתק שהקוד הוא ארבע שתיים
+w-note_add-כתוב-futm-1884	test	note_add	תכתוב פתק לקנות מתנה
+w-note_add-כתוב-futf-1885	dev	note_add	תכתבי פתק לקנות מתנה
+w-note_add-כתוב-futf-1886	dev	note_add	תכתבי לי פתק שהחניה בקומה שתיים
+w-note_add-כתוב-futpl-1887	dev	note_add	תכתבו לי פתק שהחניה בקומה שתיים
+w-note_add-כתוב-futpl-1888	dev	note_add	תכתבו בפתק שהקוד הוא ארבע שתיים
+w-note_add-כתוב-inf-1889	dev	note_add	אפשר לכתוב בפתק שהקוד הוא ארבע שתיים
+w-note_add-כתוב-inf-1890	test	note_add	אני צריכה לכתוב פתק לקנות מתנה
+w-note_add-שמור-impm-1891	test	note_add	שמור פתק לקנות מתנה
+w-note_add-שמור-impm-1892	dev	note_add	שמור לי פתק שהחניה בקומה שתיים
+w-note_add-שמור-impf-1893	dev	note_add	שמרי לי פתק שהחניה בקומה שתיים
+w-note_add-שמור-impf-1894	dev	note_add	שמרי בפתק שהקוד הוא ארבע שתיים
+w-note_add-שמור-futm-1895	dev	note_add	תשמור בפתק שהקוד הוא ארבע שתיים
+w-note_add-שמור-futm-1896	dev	note_add	תשמור פתק לקנות מתנה
+w-note_add-שמור-futf-1897	test	note_add	תשמרי פתק לקנות מתנה
+w-note_add-שמור-futf-1898	test	note_add	תשמרי לי פתק שהחניה בקומה שתיים
+w-note_add-שמור-futpl-1899	dev	note_add	תשמרו לי פתק שהחניה בקומה שתיים
+w-note_add-שמור-futpl-1900	dev	note_add	תשמרו בפתק שהקוד הוא ארבע שתיים
+w-note_add-שמור-inf-1901	dev	note_add	תוכלי לשמור בפתק שהקוד הוא ארבע שתיים
+w-note_add-שמור-inf-1902	dev	note_add	אפשר בבקשה לשמור פתק לקנות מתנה
+w-note_delete-מחק-impm-1903	dev	note_delete	מחק את הפתק האחרון
+w-note_delete-מחק-impm-1904	dev	note_delete	מחק לי את הפתק האחרון
+w-note_delete-מחק-impf-1905	test	note_delete	מחקי לי את הפתק האחרון
+w-note_delete-מחק-impf-1906	test	note_delete	מחקי את הפתק האחרון
+w-note_delete-מחק-futm-1907	dev	note_delete	תמחק את הפתק האחרון
+w-note_delete-מחק-futm-1908	test	note_delete	תמחק לי את הפתק האחרון
+w-note_delete-מחק-futf-1909	test	note_delete	תמחקי לי את הפתק האחרון
+w-note_delete-מחק-futf-1910	dev	note_delete	תמחקי את הפתק האחרון
+w-note_delete-מחק-futpl-1911	dev	note_delete	תמחקו את הפתק האחרון
+w-note_delete-מחק-futpl-1912	dev	note_delete	תמחקו לי את הפתק האחרון
+w-note_delete-מחק-inf-1913	dev	note_delete	אפשר בבקשה למחוק לי את הפתק האחרון
+w-note_delete-מחק-inf-1914	test	note_delete	אני צריכה למחוק את הפתק האחרון
+w-music_play-נגן-impm-1915	test	music_play	נגן לי שירים
+w-music_play-נגן-impm-1916	test	music_play	נגן קצת שירים
+w-music_play-נגן-impf-1917	dev	music_play	נגני קצת שירים
+w-music_play-נגן-impf-1918	dev	music_play	נגני מוזיקה בבקשה
+w-music_play-נגן-futm-1919	dev	music_play	תנגן מוזיקה בבקשה
+w-music_play-נגן-futm-1920	test	music_play	תנגן לי איזה שיר
+w-music_play-נגן-futf-1921	dev	music_play	תנגני לי איזה שיר
+w-music_play-נגן-futf-1922	dev	music_play	תנגני לי שירים
+w-music_play-נגן-futpl-1923	dev	music_play	תנגנו לי שירים
+w-music_play-נגן-futpl-1924	dev	music_play	תנגנו קצת שירים
+w-music_play-נגן-inf-1925	dev	music_play	תוכלי לנגן קצת שירים
+w-music_play-נגן-inf-1926	dev	music_play	אפשר בבקשה לנגן מוזיקה בבקשה
+w-music_play-השמע-impm-1927	dev	music_play	השמע מוזיקה בבקשה
+w-music_play-השמע-impm-1928	dev	music_play	השמע לי איזה שיר
+w-music_play-השמע-impf-1929	test	music_play	השמיעי לי איזה שיר
+w-music_play-השמע-impf-1930	dev	music_play	השמיעי לי שירים
+w-music_play-השמע-futm-1931	dev	music_play	תשמיע לי שירים
+w-music_play-השמע-futm-1932	dev	music_play	תשמיע קצת שירים
+w-music_play-השמע-futf-1933	dev	music_play	תשמיעי קצת שירים
+w-music_play-השמע-futf-1934	test	music_play	תשמיעי מוזיקה בבקשה
+w-music_play-השמע-futpl-1935	dev	music_play	תשמיעו מוזיקה בבקשה
+w-music_play-השמע-futpl-1936	dev	music_play	תשמיעו לי איזה שיר
+w-music_play-השמע-inf-1937	dev	music_play	אפשר בבקשה להשמיע לי איזה שיר
+w-music_play-השמע-inf-1938	test	music_play	אפשר להשמיע לי שירים
+w-music_play-שים-impm-1939	dev	music_play	שים לי שירים
+w-music_play-שים-impm-1940	dev	music_play	שים קצת שירים
+w-music_play-שים-impf-1941	test	music_play	שימי קצת שירים
+w-music_play-שים-impf-1942	dev	music_play	שימי מוזיקה בבקשה
+w-music_play-שים-futm-1943	test	music_play	תשים מוזיקה בבקשה
+w-music_play-שים-futm-1944	dev	music_play	תשים לי איזה שיר
+w-music_play-שים-futf-1945	dev	music_play	תשימי לי איזה שיר
+w-music_play-שים-futf-1946	dev	music_play	תשימי לי שירים
+w-music_play-שים-futpl-1947	test	music_play	תשימו לי שירים
+w-music_play-שים-futpl-1948	dev	music_play	תשימו קצת שירים
+w-music_play-שים-inf-1949	test	music_play	תוכלי לשים קצת שירים
+w-music_play-שים-inf-1950	dev	music_play	אפשר בבקשה לשים מוזיקה בבקשה
+w-music_play-הפעל-impm-1951	dev	music_play	הפעל מוזיקה בבקשה
+w-music_play-הפעל-impm-1952	dev	music_play	הפעל לי איזה שיר
+w-music_play-הפעל-impf-1953	dev	music_play	הפעילי לי איזה שיר
+w-music_play-הפעל-impf-1954	dev	music_play	הפעילי לי שירים
+w-music_play-הפעל-futm-1955	test	music_play	תפעיל לי שירים
+w-music_play-הפעל-futm-1956	dev	music_play	תפעיל קצת שירים
+w-music_play-הפעל-futf-1957	dev	music_play	תפעילי קצת שירים
+w-music_play-הפעל-futf-1958	dev	music_play	תפעילי מוזיקה בבקשה
+w-music_play-הפעל-futpl-1959	test	music_play	תפעילו מוזיקה בבקשה
+w-music_play-הפעל-futpl-1960	dev	music_play	תפעילו לי איזה שיר
+w-music_play-הפעל-inf-1961	test	music_play	אפשר בבקשה להפעיל לי איזה שיר
+w-music_play-הפעל-inf-1962	dev	music_play	אפשר להפעיל לי שירים
+w-music_pause-עצור-impm-1963	test	music_pause	עצור את המוזיקה בבקשה
+w-music_pause-עצור-impm-1964	dev	music_pause	עצור לי את המוזיקה
+w-music_pause-עצור-impf-1965	dev	music_pause	עצרי לי את המוזיקה
+w-music_pause-עצור-impf-1966	test	music_pause	עצרי רגע את השיר
+w-music_pause-עצור-futm-1967	dev	music_pause	תעצור רגע את השיר
+w-music_pause-עצור-futm-1968	dev	music_pause	תעצור את המוזיקה בבקשה
+w-music_pause-עצור-futf-1969	dev	music_pause	תעצרי את המוזיקה בבקשה
+w-music_pause-עצור-futf-1970	dev	music_pause	תעצרי לי את המוזיקה
+w-music_pause-עצור-futpl-1971	dev	music_pause	תעצרו לי את המוזיקה
+w-music_pause-עצור-futpl-1972	dev	music_pause	תעצרו רגע את השיר
+w-music_pause-עצור-inf-1973	dev	music_pause	תוכלי לעצור רגע את השיר
+w-music_pause-עצור-inf-1974	test	music_pause	אפשר בבקשה לעצור את המוזיקה בבקשה
+w-music_pause-הפסק-impm-1975	test	music_pause	הפסק את המוזיקה בבקשה
+w-music_pause-הפסק-impm-1976	dev	music_pause	הפסק לי את המוזיקה
+w-music_pause-הפסק-impf-1977	test	music_pause	הפסיקי לי את המוזיקה
+w-music_pause-הפסק-impf-1978	dev	music_pause	הפסיקי רגע את השיר
+w-music_pause-הפסק-futm-1979	dev	music_pause	תפסיק רגע את השיר
+w-music_pause-הפסק-futm-1980	dev	music_pause	תפסיק את המוזיקה בבקשה
+w-music_pause-הפסק-futf-1981	dev	music_pause	תפסיקי את המוזיקה בבקשה
+w-music_pause-הפסק-futf-1982	test	music_pause	תפסיקי לי את המוזיקה
+w-music_pause-הפסק-futpl-1983	dev	music_pause	תפסיקו לי את המוזיקה
+w-music_pause-הפסק-futpl-1984	dev	music_pause	תפסיקו רגע את השיר
+w-music_pause-הפסק-inf-1985	test	music_pause	אפשר להפסיק רגע את השיר
+w-music_pause-הפסק-inf-1986	dev	music_pause	אני צריכה להפסיק את המוזיקה בבקשה
+w-music_pause-השהה-impm-1987	dev	music_pause	השהה את המוזיקה בבקשה
+w-music_pause-השהה-impm-1988	test	music_pause	השהה לי את המוזיקה
+w-music_pause-השהה-impf-1989	dev	music_pause	השהי לי את המוזיקה
+w-music_pause-השהה-impf-1990	dev	music_pause	השהי רגע את השיר
+w-music_pause-השהה-futm-1991	dev	music_pause	תשהה רגע את השיר
+w-music_pause-השהה-futm-1992	dev	music_pause	תשהה את המוזיקה בבקשה
+w-music_pause-השהה-futf-1993	test	music_pause	תשהי את המוזיקה בבקשה
+w-music_pause-השהה-futf-1994	dev	music_pause	תשהי לי את המוזיקה
+w-music_pause-השהה-futpl-1995	test	music_pause	תשהו לי את המוזיקה
+w-music_pause-השהה-futpl-1996	dev	music_pause	תשהו רגע את השיר
+w-music_pause-השהה-inf-1997	dev	music_pause	תוכלי להשהות רגע את השיר
+w-music_pause-השהה-inf-1998	dev	music_pause	אפשר בבקשה להשהות את המוזיקה בבקשה
+w-music_pause-כבה-impm-1999	dev	music_pause	כבה את המוזיקה בבקשה
+w-music_pause-כבה-impm-2000	test	music_pause	כבה לי את המוזיקה
+w-music_pause-כבה-impf-2001	dev	music_pause	כבי לי את המוזיקה
+w-music_pause-כבה-impf-2002	dev	music_pause	כבי רגע את השיר
+w-music_pause-כבה-futm-2003	dev	music_pause	תכבה רגע את השיר
+w-music_pause-כבה-futm-2004	test	music_pause	תכבה את המוזיקה בבקשה
+w-music_pause-כבה-futf-2005	dev	music_pause	תכבי את המוזיקה בבקשה
+w-music_pause-כבה-futf-2006	test	music_pause	תכבי לי את המוזיקה
+w-music_pause-כבה-futpl-2007	dev	music_pause	תכבו לי את המוזיקה
+w-music_pause-כבה-futpl-2008	test	music_pause	תכבו רגע את השיר
+w-music_pause-כבה-inf-2009	test	music_pause	אפשר לכבות רגע את השיר
+w-music_pause-כבה-inf-2010	dev	music_pause	אני צריכה לכבות את המוזיקה בבקשה
+w-music_next-העבר-impm-2011	test	music_next	העבר שיר
+w-music_next-העבר-impm-2012	test	music_next	העבר לשיר הבא
+w-music_next-העבר-impf-2013	dev	music_next	העבירי לשיר הבא
+w-music_next-העבר-impf-2014	dev	music_next	העבירי את השיר
+w-music_next-העבר-futm-2015	dev	music_next	תעביר את השיר
+w-music_next-העבר-futm-2016	test	music_next	תעביר שיר
+w-music_next-העבר-futf-2017	dev	music_next	תעבירי שיר
+w-music_next-העבר-futf-2018	dev	music_next	תעבירי לשיר הבא
+w-music_next-העבר-futpl-2019	test	music_next	תעבירו לשיר הבא
+w-music_next-העבר-futpl-2020	dev	music_next	תעבירו את השיר
+w-music_next-העבר-inf-2021	test	music_next	תוכלי להעביר את השיר
+w-music_next-העבר-inf-2022	dev	music_next	אפשר בבקשה להעביר שיר
+w-music_next-דלג-impm-2023	dev	music_next	דלג שיר
+w-music_next-דלג-impm-2024	dev	music_next	דלג לשיר הבא
+w-music_next-דלג-impf-2025	dev	music_next	דלגי לשיר הבא
+w-music_next-דלג-impf-2026	dev	music_next	דלגי את השיר
+w-music_next-דלג-futm-2027	dev	music_next	תדלג את השיר
+w-music_next-דלג-futm-2028	test	music_next	תדלג שיר
+w-music_next-דלג-futf-2029	dev	music_next	תדלגי שיר
+w-music_next-דלג-futf-2030	dev	music_next	תדלגי לשיר הבא
+w-music_next-דלג-futpl-2031	test	music_next	תדלגו לשיר הבא
+w-music_next-דלג-futpl-2032	dev	music_next	תדלגו את השיר
+w-music_next-דלג-inf-2033	dev	music_next	אפשר לדלג את השיר
+w-music_next-דלג-inf-2034	dev	music_next	אני צריכה לדלג שיר
+w-music_next-החלף-impm-2035	dev	music_next	החלף שיר
+w-music_next-החלף-impm-2036	dev	music_next	החלף לשיר הבא
+w-music_next-החלף-impf-2037	dev	music_next	החליפי לשיר הבא
+w-music_next-החלף-impf-2038	dev	music_next	החליפי את השיר
+w-music_next-החלף-futm-2039	dev	music_next	תחליף את השיר
+w-music_next-החלף-futm-2040	test	music_next	תחליף שיר
+w-music_next-החלף-futf-2041	dev	music_next	תחליפי שיר
+w-music_next-החלף-futf-2042	dev	music_next	תחליפי לשיר הבא
+w-music_next-החלף-futpl-2043	dev	music_next	תחליפו לשיר הבא
+w-music_next-החלף-futpl-2044	dev	music_next	תחליפו את השיר
+w-music_next-החלף-inf-2045	test	music_next	תוכלי להחליף את השיר
+w-music_next-החלף-inf-2046	dev	music_next	אפשר בבקשה להחליף שיר
+w-wifi-הדלק-impm-2047	test	wifi	הדלק לי את הוויפי
+w-wifi-הדלק-impm-2048	test	wifi	הדלק את הוויי פיי
+w-wifi-הדלק-impf-2049	test	wifi	הדליקי את הוויי פיי
+w-wifi-הדלק-impf-2050	test	wifi	הדליקי wifi
+w-wifi-הדלק-futm-2051	dev	wifi	תדליק wifi
+w-wifi-הדלק-futm-2052	test	wifi	תדליק לי את הוויפי
+w-wifi-הדלק-futf-2053	dev	wifi	תדליקי לי את הוויפי
+w-wifi-הדלק-futf-2054	dev	wifi	תדליקי את הוויי פיי
+w-wifi-הדלק-futpl-2055	dev	wifi	תדליקו את הוויי פיי
+w-wifi-הדלק-futpl-2056	test	wifi	תדליקו wifi
+w-wifi-הדלק-inf-2057	dev	wifi	אפשר להדליק wifi
+w-wifi-הדלק-inf-2058	test	wifi	אפשר להדליק לי את הוויפי
+w-wifi-הפעל-impm-2059	dev	wifi	הפעל לי את הוויפי
+w-wifi-הפעל-impm-2060	dev	wifi	הפעל את הוויי פיי
+w-wifi-הפעל-impf-2061	dev	wifi	הפעילי את הוויי פיי
+w-wifi-הפעל-impf-2062	test	wifi	הפעילי wifi
+w-wifi-הפעל-futm-2063	dev	wifi	תפעיל wifi
+w-wifi-הפעל-futm-2064	dev	wifi	תפעיל לי את הוויפי
+w-wifi-הפעל-futf-2065	test	wifi	תפעילי לי את הוויפי
+w-wifi-הפעל-futf-2066	test	wifi	תפעילי את הוויי פיי
+w-wifi-הפעל-futpl-2067	dev	wifi	תפעילו את הוויי פיי
+w-wifi-הפעל-futpl-2068	test	wifi	תפעילו wifi
+w-wifi-הפעל-inf-2069	test	wifi	תוכלי להפעיל wifi
+w-wifi-הפעל-inf-2070	test	wifi	אפשר להפעיל לי את הוויפי
+w-wifi-כבה-impm-2071	test	wifi	כבה לי את הוויפי
+w-wifi-כבה-impm-2072	dev	wifi	כבה את הוויי פיי
+w-wifi-כבה-impf-2073	test	wifi	כבי את הוויי פיי
+w-wifi-כבה-impf-2074	dev	wifi	כבי wifi
+w-wifi-כבה-futm-2075	dev	wifi	תכבה wifi
+w-wifi-כבה-futm-2076	dev	wifi	תכבה לי את הוויפי
+w-wifi-כבה-futf-2077	dev	wifi	תכבי לי את הוויפי
+w-wifi-כבה-futf-2078	dev	wifi	תכבי את הוויי פיי
+w-wifi-כבה-futpl-2079	test	wifi	תכבו את הוויי פיי
+w-wifi-כבה-futpl-2080	dev	wifi	תכבו wifi
+w-wifi-כבה-inf-2081	test	wifi	אפשר לכבות wifi
+w-wifi-כבה-inf-2082	dev	wifi	אפשר לכבות לי את הוויפי
+w-wifi-סגור-impm-2083	dev	wifi	סגור לי את הוויפי
+w-wifi-סגור-impm-2084	test	wifi	סגור את הוויי פיי
+w-wifi-סגור-impf-2085	dev	wifi	סגרי את הוויי פיי
+w-wifi-סגור-impf-2086	dev	wifi	סגרי wifi
+w-wifi-סגור-futm-2087	dev	wifi	תסגור wifi
+w-wifi-סגור-futm-2088	dev	wifi	תסגור לי את הוויפי
+w-wifi-סגור-futf-2089	test	wifi	תסגרי לי את הוויפי
+w-wifi-סגור-futf-2090	dev	wifi	תסגרי את הוויי פיי
+w-wifi-סגור-futpl-2091	dev	wifi	תסגרו את הוויי פיי
+w-wifi-סגור-futpl-2092	dev	wifi	תסגרו wifi
+w-wifi-סגור-inf-2093	test	wifi	תוכלי לסגור wifi
+w-wifi-סגור-inf-2094	dev	wifi	אפשר לסגור לי את הוויפי
+w-wifi-נתק-impm-2095	dev	wifi	נתק לי את הוויפי
+w-wifi-נתק-impm-2096	dev	wifi	נתק את הוויי פיי
+w-wifi-נתק-impf-2097	dev	wifi	נתקי את הוויי פיי
+w-wifi-נתק-impf-2098	test	wifi	נתקי wifi
+w-wifi-נתק-futm-2099	dev	wifi	תנתק wifi
+w-wifi-נתק-futm-2100	dev	wifi	תנתק לי את הוויפי
+w-wifi-נתק-futf-2101	dev	wifi	תנתקי לי את הוויפי
+w-wifi-נתק-futf-2102	test	wifi	תנתקי את הוויי פיי
+w-wifi-נתק-futpl-2103	dev	wifi	תנתקו את הוויי פיי
+w-wifi-נתק-futpl-2104	test	wifi	תנתקו wifi
+w-wifi-נתק-inf-2105	test	wifi	אפשר לנתק wifi
+w-wifi-נתק-inf-2106	dev	wifi	אפשר לנתק לי את הוויפי
+w-bluetooth-הדלק-impm-2107	test	bluetooth	הדלק לי את הבלוטוס
+w-bluetooth-הדלק-impm-2108	dev	bluetooth	הדלק את הבלוטות'
+w-bluetooth-הדלק-impf-2109	dev	bluetooth	הדליקי את הבלוטות'
+w-bluetooth-הדלק-impf-2110	dev	bluetooth	הדליקי bluetooth
+w-bluetooth-הדלק-futm-2111	test	bluetooth	תדליק bluetooth
+w-bluetooth-הדלק-futm-2112	dev	bluetooth	תדליק לי את הבלוטוס
+w-bluetooth-הדלק-futf-2113	dev	bluetooth	תדליקי לי את הבלוטוס
+w-bluetooth-הדלק-futf-2114	test	bluetooth	תדליקי את הבלוטות'
+w-bluetooth-הדלק-futpl-2115	dev	bluetooth	תדליקו את הבלוטות'
+w-bluetooth-הדלק-futpl-2116	test	bluetooth	תדליקו bluetooth
+w-bluetooth-הדלק-inf-2117	dev	bluetooth	תוכלי להדליק bluetooth
+w-bluetooth-הדלק-inf-2118	dev	bluetooth	אפשר להדליק לי את הבלוטוס
+w-bluetooth-הפעל-impm-2119	dev	bluetooth	הפעל לי את הבלוטוס
+w-bluetooth-הפעל-impm-2120	dev	bluetooth	הפעל את הבלוטות'
+w-bluetooth-הפעל-impf-2121	test	bluetooth	הפעילי את הבלוטות'
+w-bluetooth-הפעל-impf-2122	dev	bluetooth	הפעילי bluetooth
+w-bluetooth-הפעל-futm-2123	dev	bluetooth	תפעיל bluetooth
+w-bluetooth-הפעל-futm-2124	dev	bluetooth	תפעיל לי את הבלוטוס
+w-bluetooth-הפעל-futf-2125	dev	bluetooth	תפעילי לי את הבלוטוס
+w-bluetooth-הפעל-futf-2126	dev	bluetooth	תפעילי את הבלוטות'
+w-bluetooth-הפעל-futpl-2127	dev	bluetooth	תפעילו את הבלוטות'
+w-bluetooth-הפעל-futpl-2128	dev	bluetooth	תפעילו bluetooth
+w-bluetooth-הפעל-inf-2129	dev	bluetooth	אפשר להפעיל bluetooth
+w-bluetooth-הפעל-inf-2130	dev	bluetooth	אפשר להפעיל לי את הבלוטוס
+w-bluetooth-כבה-impm-2131	test	bluetooth	כבה לי את הבלוטוס
+w-bluetooth-כבה-impm-2132	test	bluetooth	כבה את הבלוטות'
+w-bluetooth-כבה-impf-2133	test	bluetooth	כבי את הבלוטות'
+w-bluetooth-כבה-impf-2134	test	bluetooth	כבי bluetooth
+w-bluetooth-כבה-futm-2135	dev	bluetooth	תכבה bluetooth
+w-bluetooth-כבה-futm-2136	test	bluetooth	תכבה לי את הבלוטוס
+w-bluetooth-כבה-futf-2137	test	bluetooth	תכבי לי את הבלוטוס
+w-bluetooth-כבה-futf-2138	test	bluetooth	תכבי את הבלוטות'
+w-bluetooth-כבה-futpl-2139	dev	bluetooth	תכבו את הבלוטות'
+w-bluetooth-כבה-futpl-2140	dev	bluetooth	תכבו bluetooth
+w-bluetooth-כבה-inf-2141	dev	bluetooth	תוכלי לכבות bluetooth
+w-bluetooth-כבה-inf-2142	dev	bluetooth	אפשר לכבות לי את הבלוטוס
+w-bluetooth-סגור-impm-2143	dev	bluetooth	סגור לי את הבלוטוס
+w-bluetooth-סגור-impm-2144	dev	bluetooth	סגור את הבלוטות'
+w-bluetooth-סגור-impf-2145	dev	bluetooth	סגרי את הבלוטות'
+w-bluetooth-סגור-impf-2146	test	bluetooth	סגרי bluetooth
+w-bluetooth-סגור-futm-2147	dev	bluetooth	תסגור bluetooth
+w-bluetooth-סגור-futm-2148	dev	bluetooth	תסגור לי את הבלוטוס
+w-bluetooth-סגור-futf-2149	test	bluetooth	תסגרי לי את הבלוטוס
+w-bluetooth-סגור-futf-2150	dev	bluetooth	תסגרי את הבלוטות'
+w-bluetooth-סגור-futpl-2151	dev	bluetooth	תסגרו את הבלוטות'
+w-bluetooth-סגור-futpl-2152	dev	bluetooth	תסגרו bluetooth
+w-bluetooth-סגור-inf-2153	dev	bluetooth	אפשר לסגור bluetooth
+w-bluetooth-סגור-inf-2154	dev	bluetooth	אפשר לסגור לי את הבלוטוס
+w-selfie-צלם-impm-2155	dev	selfie	צלם סלפי
+w-selfie-צלם-impm-2156	dev	selfie	צלם אותי
+w-selfie-צלם-impf-2157	test	selfie	צלמי אותי
+w-selfie-צלם-impf-2158	dev	selfie	צלמי לי סלפי
+w-selfie-צלם-futm-2159	test	selfie	תצלם לי סלפי
+w-selfie-צלם-futm-2160	dev	selfie	תצלם סלפי
+w-selfie-צלם-futf-2161	test	selfie	תצלמי סלפי
+w-selfie-צלם-futf-2162	dev	selfie	תצלמי אותי
+w-selfie-צלם-futpl-2163	dev	selfie	תצלמו אותי
+w-selfie-צלם-futpl-2164	dev	selfie	תצלמו לי סלפי
+w-selfie-צלם-inf-2165	test	selfie	אפשר בבקשה לצלם לי סלפי
+w-selfie-צלם-inf-2166	test	selfie	אפשר בבקשה לצלם סלפי
+w-record-הקלט-impm-2167	dev	record	הקלט אותי
+w-record-הקלט-impm-2168	dev	record	הקלט הקלטה
+w-record-הקלט-impf-2169	dev	record	הקליטי הקלטה
+w-record-הקלט-impf-2170	dev	record	הקליטי לי הקלטה קולית
+w-record-הקלט-futm-2171	dev	record	תקליט לי הקלטה קולית
+w-record-הקלט-futm-2172	dev	record	תקליט אותי
+w-record-הקלט-futf-2173	dev	record	תקליטי אותי
+w-record-הקלט-futf-2174	dev	record	תקליטי הקלטה
+w-record-הקלט-futpl-2175	dev	record	תקליטו הקלטה
+w-record-הקלט-futpl-2176	test	record	תקליטו לי הקלטה קולית
+w-record-הקלט-inf-2177	dev	record	אפשר בבקשה להקליט לי הקלטה קולית
+w-record-הקלט-inf-2178	dev	record	אפשר להקליט אותי
+w-silent-השתק-impm-2179	test	silent	השתק את הטלפון בבקשה
+w-silent-השתק-impm-2180	dev	silent	השתק את הנייד
+w-silent-השתק-impf-2181	dev	silent	השתיקי את הנייד
+w-silent-השתק-impf-2182	dev	silent	השתיקי את הטלפון למצב שקט
+w-silent-השתק-futm-2183	dev	silent	תשתיק את הטלפון למצב שקט
+w-silent-השתק-futm-2184	dev	silent	תשתיק את הטלפון בבקשה
+w-silent-השתק-futf-2185	dev	silent	תשתיקי את הטלפון בבקשה
+w-silent-השתק-futf-2186	dev	silent	תשתיקי את הנייד
+w-silent-השתק-futpl-2187	dev	silent	תשתיקו את הנייד
+w-silent-השתק-futpl-2188	dev	silent	תשתיקו את הטלפון למצב שקט
+w-silent-השתק-inf-2189	dev	silent	תוכלי להשתיק את הטלפון למצב שקט
+w-silent-השתק-inf-2190	dev	silent	אפשר בבקשה להשתיק את הטלפון בבקשה
+w-silent-העבר-impm-2191	dev	silent	העבר את הטלפון למצב שקט
+w-silent-העבר-impm-2192	dev	silent	העבר את הנייד על שקט
+w-silent-העבר-impf-2193	dev	silent	העבירי את הנייד על שקט
+w-silent-העבר-impf-2194	dev	silent	העבירי את המכשיר למצב שקט
+w-silent-העבר-futm-2195	dev	silent	תעביר את המכשיר למצב שקט
+w-silent-העבר-futm-2196	dev	silent	תעביר את הטלפון למצב שקט
+w-silent-העבר-futf-2197	dev	silent	תעבירי את הטלפון למצב שקט
+w-silent-העבר-futf-2198	test	silent	תעבירי את הנייד על שקט
+w-silent-העבר-futpl-2199	dev	silent	תעבירו את הנייד על שקט
+w-silent-העבר-futpl-2200	dev	silent	תעבירו את המכשיר למצב שקט
+w-silent-העבר-inf-2201	dev	silent	אפשר להעביר את המכשיר למצב שקט
+w-silent-העבר-inf-2202	test	silent	אני צריכה להעביר את הטלפון למצב שקט
+w-silent-שים-impm-2203	dev	silent	שים את הטלפון למצב שקט
+w-silent-שים-impm-2204	dev	silent	שים את הנייד על שקט
+w-silent-שים-impf-2205	dev	silent	שימי את הנייד על שקט
+w-silent-שים-impf-2206	dev	silent	שימי את המכשיר למצב שקט
+w-silent-שים-futm-2207	dev	silent	תשים את המכשיר למצב שקט
+w-silent-שים-futm-2208	dev	silent	תשים את הטלפון למצב שקט
+w-silent-שים-futf-2209	dev	silent	תשימי את הטלפון למצב שקט
+w-silent-שים-futf-2210	test	silent	תשימי את הנייד על שקט
+w-silent-שים-futpl-2211	test	silent	תשימו את הנייד על שקט
+w-silent-שים-futpl-2212	dev	silent	תשימו את המכשיר למצב שקט
+w-silent-שים-inf-2213	dev	silent	תוכלי לשים את המכשיר למצב שקט
+w-silent-שים-inf-2214	dev	silent	אפשר בבקשה לשים את הטלפון למצב שקט
+w-vibrate-העבר-impm-2215	dev	vibrate	העבר לרטט
+w-vibrate-העבר-impm-2216	test	vibrate	העבר את הטלפון על רטט
+w-vibrate-העבר-impf-2217	dev	vibrate	העבירי את הטלפון על רטט
+w-vibrate-העבר-impf-2218	dev	vibrate	העבירי למצב רטט
+w-vibrate-העבר-futm-2219	dev	vibrate	תעביר למצב רטט
+w-vibrate-העבר-futm-2220	dev	vibrate	תעביר לרטט
+w-vibrate-העבר-futf-2221	dev	vibrate	תעבירי לרטט
+w-vibrate-העבר-futf-2222	test	vibrate	תעבירי את הטלפון על רטט
+w-vibrate-העבר-futpl-2223	dev	vibrate	תעבירו את הטלפון על רטט
+w-vibrate-העבר-futpl-2224	test	vibrate	תעבירו למצב רטט
+w-vibrate-העבר-inf-2225	dev	vibrate	אפשר להעביר למצב רטט
+w-vibrate-העבר-inf-2226	dev	vibrate	אני צריכה להעביר לרטט
+w-vibrate-שים-impm-2227	test	vibrate	שים לרטט
+w-vibrate-שים-impm-2228	test	vibrate	שים את הטלפון על רטט
+w-vibrate-שים-impf-2229	dev	vibrate	שימי את הטלפון על רטט
+w-vibrate-שים-impf-2230	test	vibrate	שימי למצב רטט
+w-vibrate-שים-futm-2231	dev	vibrate	תשים למצב רטט
+w-vibrate-שים-futm-2232	dev	vibrate	תשים לרטט
+w-vibrate-שים-futf-2233	dev	vibrate	תשימי לרטט
+w-vibrate-שים-futf-2234	dev	vibrate	תשימי את הטלפון על רטט
+w-vibrate-שים-futpl-2235	dev	vibrate	תשימו את הטלפון על רטט
+w-vibrate-שים-futpl-2236	test	vibrate	תשימו למצב רטט
+w-vibrate-שים-inf-2237	dev	vibrate	תוכלי לשים למצב רטט
+w-vibrate-שים-inf-2238	dev	vibrate	אפשר בבקשה לשים לרטט
+w-app_open-פתח-impm-2239	dev	app_open	פתח לי את וואטסאפ
+w-app_open-פתח-impm-2240	test	app_open	פתח את האפליקציה של יוטיוב
+w-app_open-פתח-impf-2241	dev	app_open	פתחי את האפליקציה של יוטיוב
+w-app_open-פתח-impf-2242	test	app_open	פתחי בבקשה את טלגרם
+w-app_open-פתח-futm-2243	dev	app_open	תפתח בבקשה את טלגרם
+w-app_open-פתח-futm-2244	dev	app_open	תפתח לי את וואטסאפ
+w-app_open-פתח-futf-2245	dev	app_open	תפתחי לי את וואטסאפ
+w-app_open-פתח-futf-2246	dev	app_open	תפתחי את האפליקציה של יוטיוב
+w-app_open-פתח-futpl-2247	test	app_open	תפתחו את האפליקציה של יוטיוב
+w-app_open-פתח-futpl-2248	dev	app_open	תפתחו בבקשה את טלגרם
+w-app_open-פתח-inf-2249	dev	app_open	אפשר לפתוח בבקשה את טלגרם
+w-app_open-פתח-inf-2250	dev	app_open	אפשר לפתוח לי את וואטסאפ
+w-app_open-הפעל-impm-2251	test	app_open	הפעל לי את וואטסאפ
+w-app_open-הפעל-impm-2252	dev	app_open	הפעל את האפליקציה של יוטיוב
+w-app_open-הפעל-impf-2253	test	app_open	הפעילי את האפליקציה של יוטיוב
+w-app_open-הפעל-impf-2254	dev	app_open	הפעילי בבקשה את טלגרם
+w-app_open-הפעל-futm-2255	dev	app_open	תפעיל בבקשה את טלגרם
+w-app_open-הפעל-futm-2256	dev	app_open	תפעיל לי את וואטסאפ
+w-app_open-הפעל-futf-2257	dev	app_open	תפעילי לי את וואטסאפ
+w-app_open-הפעל-futf-2258	dev	app_open	תפעילי את האפליקציה של יוטיוב
+w-app_open-הפעל-futpl-2259	dev	app_open	תפעילו את האפליקציה של יוטיוב
+w-app_open-הפעל-futpl-2260	dev	app_open	תפעילו בבקשה את טלגרם
+w-app_open-הפעל-inf-2261	dev	app_open	תוכלי להפעיל בבקשה את טלגרם
+w-app_open-הפעל-inf-2262	dev	app_open	אפשר להפעיל לי את וואטסאפ
+w-app_open-היכנס-impm-2263	test	app_open	היכנס לי את וואטסאפ
+w-app_open-היכנס-impm-2264	dev	app_open	היכנס את האפליקציה של יוטיוב
+w-app_open-היכנס-impf-2265	dev	app_open	היכנסי את האפליקציה של יוטיוב
+w-app_open-היכנס-impf-2266	dev	app_open	היכנסי בבקשה את טלגרם
+w-app_open-היכנס-futm-2267	dev	app_open	תיכנס בבקשה את טלגרם
+w-app_open-היכנס-futm-2268	test	app_open	תיכנס לי את וואטסאפ
+w-app_open-היכנס-futf-2269	dev	app_open	תיכנסי לי את וואטסאפ
+w-app_open-היכנס-futf-2270	test	app_open	תיכנסי את האפליקציה של יוטיוב
+w-app_open-היכנס-futpl-2271	dev	app_open	תיכנסו את האפליקציה של יוטיוב
+w-app_open-היכנס-futpl-2272	dev	app_open	תיכנסו בבקשה את טלגרם
+w-app_open-היכנס-inf-2273	test	app_open	אפשר להיכנס בבקשה את טלגרם
+w-app_open-היכנס-inf-2274	dev	app_open	אפשר להיכנס לי את וואטסאפ
+w-contact_number-אמור-futm-2275	dev	contact_number	תגיד לי את המספר של דני
+w-contact_number-אמור-futm-2276	dev	contact_number	תגיד את הטלפון של שרה
+w-contact_number-אמור-futf-2277	dev	contact_number	תגידי את הטלפון של שרה
+w-contact_number-אמור-futf-2278	test	contact_number	תגידי לי מה המספר של אמא
+w-contact_number-אמור-futpl-2279	dev	contact_number	תגידו לי מה המספר של אמא
+w-contact_number-אמור-futpl-2280	test	contact_number	תגידו לי את המספר של דני
+w-contact_number-אמור-inf-2281	dev	contact_number	אפשר להגיד לי את המספר של דני
+w-contact_number-אמור-inf-2282	dev	contact_number	תוכלי להגיד את הטלפון של שרה
+w-contact_number-מצא-impm-2283	test	contact_number	מצא את הטלפון של שרה
+w-contact_number-מצא-impm-2284	dev	contact_number	מצא לי מה המספר של אמא
+w-contact_number-מצא-impf-2285	test	contact_number	מצאי לי מה המספר של אמא
+w-contact_number-מצא-impf-2286	dev	contact_number	מצאי לי את המספר של דני
+w-contact_number-מצא-futm-2287	dev	contact_number	תמצא לי את המספר של דני
+w-contact_number-מצא-futm-2288	dev	contact_number	תמצא את הטלפון של שרה
+w-contact_number-מצא-futf-2289	test	contact_number	תמצאי את הטלפון של שרה
+w-contact_number-מצא-futf-2290	dev	contact_number	תמצאי לי מה המספר של אמא
+w-contact_number-מצא-futpl-2291	dev	contact_number	תמצאו לי מה המספר של אמא
+w-contact_number-מצא-futpl-2292	test	contact_number	תמצאו לי את המספר של דני
+w-contact_number-מצא-inf-2293	test	contact_number	אפשר למצוא לי את המספר של דני
+w-contact_number-מצא-inf-2294	dev	contact_number	תוכלי למצוא את הטלפון של שרה
+w-contact_number-הראה-impm-2295	dev	contact_number	הראה את הטלפון של שרה
+w-contact_number-הראה-impm-2296	dev	contact_number	הראה לי מה המספר של אמא
+w-contact_number-הראה-impf-2297	test	contact_number	הראי לי מה המספר של אמא
+w-contact_number-הראה-impf-2298	dev	contact_number	הראי לי את המספר של דני
+w-contact_number-הראה-futm-2299	dev	contact_number	תראה לי את המספר של דני
+w-contact_number-הראה-futm-2300	dev	contact_number	תראה את הטלפון של שרה
+w-contact_number-הראה-futf-2301	test	contact_number	תראי את הטלפון של שרה
+w-contact_number-הראה-futf-2302	dev	contact_number	תראי לי מה המספר של אמא
+w-contact_number-הראה-futpl-2303	test	contact_number	תראו לי מה המספר של אמא
+w-contact_number-הראה-futpl-2304	dev	contact_number	תראו לי את המספר של דני
+w-contact_number-הראה-inf-2305	test	contact_number	אפשר להראות לי את המספר של דני
+w-contact_number-הראה-inf-2306	test	contact_number	תוכלי להראות את הטלפון של שרה
+w-contact_number-הבא-impm-2307	dev	contact_number	הבא את הטלפון של שרה
+w-contact_number-הבא-impm-2308	dev	contact_number	הבא לי מה המספר של אמא
+w-contact_number-הבא-impf-2309	dev	contact_number	הביאי לי מה המספר של אמא
+w-contact_number-הבא-impf-2310	dev	contact_number	הביאי לי את המספר של דני
+w-contact_number-הבא-futm-2311	test	contact_number	תביא לי את המספר של דני
+w-contact_number-הבא-futm-2312	test	contact_number	תביא את הטלפון של שרה
+w-contact_number-הבא-futf-2313	test	contact_number	תביאי את הטלפון של שרה
+w-contact_number-הבא-futf-2314	dev	contact_number	תביאי לי מה המספר של אמא
+w-contact_number-הבא-futpl-2315	dev	contact_number	תביאו לי מה המספר של אמא
+w-contact_number-הבא-futpl-2316	dev	contact_number	תביאו לי את המספר של דני
+w-contact_number-הבא-inf-2317	dev	contact_number	אפשר להביא לי את המספר של דני
+w-contact_number-הבא-inf-2318	dev	contact_number	תוכלי להביא את הטלפון של שרה
+w-battery-אמור-futm-2319	dev	battery	תגיד לי כמה סוללה יש
+w-battery-אמור-futm-2320	dev	battery	תגיד כמה סוללה נשארה לי
+w-battery-אמור-futf-2321	dev	battery	תגידי כמה סוללה נשארה לי
+w-battery-אמור-futf-2322	test	battery	תגידי לי את מצב הסוללה
+w-battery-אמור-futpl-2323	test	battery	תגידו לי את מצב הסוללה
+w-battery-אמור-futpl-2324	dev	battery	תגידו לי כמה סוללה יש
+w-battery-אמור-inf-2325	dev	battery	תוכלי להגיד לי כמה סוללה יש
+w-battery-אמור-inf-2326	dev	battery	אפשר בבקשה להגיד כמה סוללה נשארה לי
+w-battery-בדוק-impm-2327	dev	battery	בדוק כמה סוללה נשארה לי
+w-battery-בדוק-impm-2328	dev	battery	בדוק לי את מצב הסוללה
+w-battery-בדוק-impf-2329	dev	battery	בדקי לי את מצב הסוללה
+w-battery-בדוק-impf-2330	dev	battery	בדקי לי כמה סוללה יש
+w-battery-בדוק-futm-2331	dev	battery	תבדוק לי כמה סוללה יש
+w-battery-בדוק-futm-2332	test	battery	תבדוק כמה סוללה נשארה לי
+w-battery-בדוק-futf-2333	dev	battery	תבדקי כמה סוללה נשארה לי
+w-battery-בדוק-futf-2334	dev	battery	תבדקי לי את מצב הסוללה
+w-battery-בדוק-futpl-2335	test	battery	תבדקו לי את מצב הסוללה
+w-battery-בדוק-futpl-2336	dev	battery	תבדקו לי כמה סוללה יש
+w-battery-בדוק-inf-2337	dev	battery	תוכלי לבדוק לי כמה סוללה יש
+w-battery-בדוק-inf-2338	dev	battery	אפשר בבקשה לבדוק כמה סוללה נשארה לי
+w-battery-הראה-impm-2339	dev	battery	הראה כמה סוללה נשארה לי
+w-battery-הראה-impm-2340	dev	battery	הראה לי את מצב הסוללה
+w-battery-הראה-impf-2341	dev	battery	הראי לי את מצב הסוללה
+w-battery-הראה-impf-2342	test	battery	הראי לי כמה סוללה יש
+w-battery-הראה-futm-2343	test	battery	תראה לי כמה סוללה יש
+w-battery-הראה-futm-2344	dev	battery	תראה כמה סוללה נשארה לי
+w-battery-הראה-futf-2345	dev	battery	תראי כמה סוללה נשארה לי
+w-battery-הראה-futf-2346	test	battery	תראי לי את מצב הסוללה
+w-battery-הראה-futpl-2347	test	battery	תראו לי את מצב הסוללה
+w-battery-הראה-futpl-2348	dev	battery	תראו לי כמה סוללה יש
+w-battery-הראה-inf-2349	test	battery	תוכלי להראות לי כמה סוללה יש
+w-battery-הראה-inf-2350	dev	battery	אפשר בבקשה להראות כמה סוללה נשארה לי
+w-time-אמור-futm-2351	dev	time	תגיד לי מה השעה
+w-time-אמור-futm-2352	dev	time	תגיד מה השעה עכשיו
+w-time-אמור-futf-2353	dev	time	תגידי מה השעה עכשיו
+w-time-אמור-futf-2354	test	time	תגידי לי בבקשה את השעה
+w-time-אמור-futpl-2355	test	time	תגידו לי בבקשה את השעה
+w-time-אמור-futpl-2356	dev	time	תגידו לי מה השעה
+w-time-אמור-inf-2357	test	time	אפשר בבקשה להגיד לי מה השעה
+w-time-אמור-inf-2358	dev	time	אפשר בבקשה להגיד מה השעה עכשיו
+w-oos-הדלק-impm-2359	test	oos	הדלק את הטלוויזיה
+w-oos-הדלק-impm-2360	dev	oos	הדלק את המחשב
+w-oos-הדלק-impf-2361	dev	oos	הדליקי את המחשב
+w-oos-הדלק-futm-2362	dev	oos	תדליק את התנור בבקשה
+w-oos-הדלק-futf-2363	dev	oos	תדליקי את התנור בבקשה
+w-oos-הדלק-futf-2364	test	oos	תדליקי את הטלוויזיה
+w-oos-הדלק-futpl-2365	dev	oos	תדליקו את הטלוויזיה
+w-oos-הדלק-futpl-2366	dev	oos	תדליקו את המחשב
+w-oos-הדלק-inf-2367	test	oos	אפשר בבקשה להדליק את המחשב
+w-oos-כבה-impm-2368	test	oos	כבה את הדוד
+w-oos-כבה-impm-2369	dev	oos	כבה את התנור בבקשה
+w-oos-כבה-impf-2370	dev	oos	כבי את התנור בבקשה
+w-oos-כבה-impf-2371	test	oos	כבי את הטלוויזיה
+w-oos-כבה-futm-2372	test	oos	תכבה את המחשב
+w-oos-כבה-futf-2373	dev	oos	תכבי את המחשב
+w-oos-כבה-futf-2374	test	oos	תכבי את הדוד
+w-oos-כבה-futpl-2375	dev	oos	תכבו את הדוד
+w-oos-כבה-futpl-2376	test	oos	תכבו את התנור בבקשה
+w-oos-כבה-inf-2377	dev	oos	אפשר לכבות את התנור בבקשה
+w-oos-כבה-inf-2378	dev	oos	אני צריכה לכבות את הטלוויזיה
+w-oos-שלח-impm-2379	dev	oos	שלח מייל לדני
+w-oos-שלח-impm-2380	test	oos	שלח פקס למשרד
+w-oos-שלח-impf-2381	dev	oos	שלחי פקס למשרד
+w-oos-שלח-impf-2382	dev	oos	שלחי חבילה לאמא
+w-oos-שלח-futm-2383	test	oos	תשלח חבילה לאמא
+w-oos-שלח-futm-2384	dev	oos	תשלח מייל לדני
+w-oos-שלח-futf-2385	dev	oos	תשלחי מייל לדני
+w-oos-שלח-futf-2386	dev	oos	תשלחי פקס למשרד
+w-oos-שלח-futpl-2387	dev	oos	תשלחו פקס למשרד
+w-oos-שלח-futpl-2388	dev	oos	תשלחו חבילה לאמא
+w-oos-שלח-inf-2389	dev	oos	תוכלי לשלוח חבילה לאמא
+w-oos-שלח-inf-2390	dev	oos	אפשר בבקשה לשלוח מייל לדני
+w-oos-הזמן-impm-2391	dev	oos	הזמן כרטיסים לסרט
+w-oos-הזמן-impm-2392	dev	oos	הזמן לי מקום במלון
+w-oos-הזמן-impf-2393	test	oos	הזמיני לי מקום במלון
+w-oos-הזמן-impf-2394	dev	oos	הזמיני כרטיסים לסרט
+w-oos-הזמן-futm-2395	dev	oos	תזמין כרטיסים לסרט
+w-oos-הזמן-futm-2396	test	oos	תזמין לי מקום במלון
+w-oos-הזמן-futf-2397	test	oos	תזמיני לי מקום במלון
+w-oos-הזמן-futf-2398	test	oos	תזמיני כרטיסים לסרט
+w-oos-הזמן-futpl-2399	dev	oos	תזמינו כרטיסים לסרט
+w-oos-הזמן-futpl-2400	test	oos	תזמינו לי מקום במלון
+w-oos-הזמן-inf-2401	dev	oos	אפשר להזמין לי מקום במלון
+w-oos-הזמן-inf-2402	dev	oos	אני צריכה להזמין כרטיסים לסרט
+w-oos-בדוק-impm-2403	dev	oos	בדוק את הלחץ בגלגלים
+w-oos-בדוק-impm-2404	dev	oos	בדוק אם הדלת נעולה
+w-oos-בדוק-impf-2405	test	oos	בדקי אם הדלת נעולה
+w-oos-בדוק-impf-2406	dev	oos	בדקי את הלחץ בגלגלים
+w-oos-בדוק-futm-2407	dev	oos	תבדוק את הלחץ בגלגלים
+w-oos-בדוק-futm-2408	test	oos	תבדוק אם הדלת נעולה
+w-oos-בדוק-futf-2409	dev	oos	תבדקי אם הדלת נעולה
+w-oos-בדוק-futf-2410	dev	oos	תבדקי את הלחץ בגלגלים
+w-oos-בדוק-futpl-2411	test	oos	תבדקו את הלחץ בגלגלים
+w-oos-בדוק-futpl-2412	dev	oos	תבדקו אם הדלת נעולה
+w-oos-בדוק-inf-2413	test	oos	תוכלי לבדוק אם הדלת נעולה
+w-oos-בדוק-inf-2414	dev	oos	אפשר בבקשה לבדוק את הלחץ בגלגלים
+w-oos-קח-impm-2415	test	oos	קח את הכלב לטיול
+w-oos-קח-impm-2416	dev	oos	קח את הזבל למטה
+w-oos-קח-impf-2417	dev	oos	קחי את הזבל למטה
+w-oos-קח-impf-2418	test	oos	קחי את הכלב לטיול
+w-oos-קח-futm-2419	dev	oos	תיקח את הכלב לטיול
+w-oos-קח-futm-2420	dev	oos	תיקח את הזבל למטה
+w-oos-קח-futf-2421	dev	oos	תיקחי את הזבל למטה
+w-oos-קח-futf-2422	test	oos	תיקחי את הכלב לטיול
+w-oos-קח-futpl-2423	dev	oos	תיקחו את הכלב לטיול
+w-oos-קח-futpl-2424	test	oos	תיקחו את הזבל למטה
+w-oos-קח-inf-2425	dev	oos	אפשר לקחת את הזבל למטה
+w-oos-קח-inf-2426	dev	oos	אני צריכה לקחת את הכלב לטיול
+w-oos-פתח-impm-2427	dev	oos	פתח את השער
+w-oos-פתח-impm-2428	dev	oos	פתח את תא המטען
+w-oos-פתח-impf-2429	dev	oos	פתחי את תא המטען
+w-oos-פתח-impf-2430	test	oos	פתחי את הברז
+w-oos-פתח-futm-2431	test	oos	תפתח את הברז
+w-oos-פתח-futm-2432	test	oos	תפתח את השער
+w-oos-פתח-futf-2433	dev	oos	תפתחי את השער
+w-oos-פתח-futf-2434	dev	oos	תפתחי את תא המטען
+w-oos-פתח-futpl-2435	dev	oos	תפתחו את תא המטען
+w-oos-פתח-futpl-2436	dev	oos	תפתחו את הברז
+w-oos-פתח-inf-2437	test	oos	תוכלי לפתוח את הברז
+w-oos-פתח-inf-2438	dev	oos	אפשר בבקשה לפתוח את השער
+w-oos-סגור-impm-2439	test	oos	סגור את השער
+w-oos-סגור-impm-2440	dev	oos	סגור את תא המטען
+w-oos-סגור-impf-2441	dev	oos	סגרי את תא המטען
+w-oos-סגור-impf-2442	test	oos	סגרי את הברז
+w-oos-סגור-futm-2443	dev	oos	תסגור את הברז
+w-oos-סגור-futm-2444	dev	oos	תסגור את השער
+w-oos-סגור-futf-2445	dev	oos	תסגרי את השער
+w-oos-סגור-futf-2446	dev	oos	תסגרי את תא המטען
+w-oos-סגור-futpl-2447	dev	oos	תסגרו את תא המטען
+w-oos-סגור-futpl-2448	test	oos	תסגרו את הברז
+w-oos-סגור-inf-2449	dev	oos	אפשר לסגור את הברז
+w-oos-סגור-inf-2450	test	oos	אני צריכה לסגור את השער
+w-oos-הכן-impm-2451	test	oos	הכן לי קפה
+w-oos-הכן-impm-2452	test	oos	הכן ארוחת בוקר
+w-oos-הכן-impf-2453	dev	oos	הכיני ארוחת בוקר
+w-oos-הכן-impf-2454	dev	oos	הכיני לי קפה
+w-oos-הכן-futm-2455	test	oos	תכין לי קפה
+w-oos-הכן-futm-2456	test	oos	תכין ארוחת בוקר
+w-oos-הכן-futf-2457	dev	oos	תכיני ארוחת בוקר
+w-oos-הכן-futf-2458	dev	oos	תכיני לי קפה
+w-oos-הכן-futpl-2459	test	oos	תכינו לי קפה
+w-oos-הכן-futpl-2460	test	oos	תכינו ארוחת בוקר
+w-oos-הכן-inf-2461	dev	oos	תוכלי להכין ארוחת בוקר
+w-oos-הכן-inf-2462	dev	oos	תוכלי להכין לי קפה
+w-oos-סדר-impm-2463	dev	oos	סדר את החדר
+w-oos-סדר-impm-2464	dev	oos	סדר לי את הארון
+w-oos-סדר-impf-2465	dev	oos	סדרי לי את הארון
+w-oos-סדר-impf-2466	test	oos	סדרי את החדר
+w-oos-סדר-futm-2467	dev	oos	תסדר את החדר
+w-oos-סדר-futm-2468	dev	oos	תסדר לי את הארון
+w-oos-סדר-futf-2469	test	oos	תסדרי לי את הארון
+w-oos-סדר-futf-2470	dev	oos	תסדרי את החדר
+w-oos-סדר-futpl-2471	dev	oos	תסדרו את החדר
+w-oos-סדר-futpl-2472	dev	oos	תסדרו לי את הארון
+w-oos-סדר-inf-2473	test	oos	אפשר לסדר לי את הארון
+w-oos-סדר-inf-2474	dev	oos	אני צריכה לסדר את החדר
+w-oos-השקה-impm-2475	dev	oos	השקה את העציצים
+w-oos-השקה-impm-2476	test	oos	השקה את הגינה
+w-oos-השקה-impf-2477	dev	oos	השקי את הגינה
+w-oos-השקה-impf-2478	dev	oos	השקי את העציצים
+w-oos-השקה-futm-2479	dev	oos	תשקה את העציצים
+w-oos-השקה-futm-2480	test	oos	תשקה את הגינה
+w-oos-השקה-futf-2481	dev	oos	תשקי את הגינה
+w-oos-השקה-futf-2482	dev	oos	תשקי את העציצים
+w-oos-השקה-futpl-2483	test	oos	תשקו את העציצים
+w-oos-השקה-futpl-2484	dev	oos	תשקו את הגינה
+w-oos-השקה-inf-2485	dev	oos	תוכלי להשקות את הגינה
+w-oos-השקה-inf-2486	test	oos	אפשר בבקשה להשקות את העציצים
+w-oos-הורד-impm-2487	dev	oos	הורד את התריס
+w-oos-הורד-impm-2488	test	oos	הורד את המדף
+w-oos-הורד-impf-2489	dev	oos	הורידי את המדף
+w-oos-הורד-impf-2490	dev	oos	הורידי את הטמפרטורה במזגן
+w-oos-הורד-futm-2491	test	oos	תוריד את הטמפרטורה במזגן
+w-oos-הורד-futm-2492	test	oos	תוריד את התריס
+w-oos-הורד-futf-2493	dev	oos	תורידי את התריס
+w-oos-הורד-futf-2494	dev	oos	תורידי את המדף
+w-oos-הורד-futpl-2495	dev	oos	תורידו את המדף
+w-oos-הורד-futpl-2496	dev	oos	תורידו את הטמפרטורה במזגן
+w-oos-הורד-inf-2497	dev	oos	אפשר להוריד את הטמפרטורה במזגן
+w-oos-הורד-inf-2498	dev	oos	אני צריכה להוריד את התריס
+w-oos-העלה-impm-2499	test	oos	העלה את התריס
+w-oos-העלה-impm-2500	test	oos	העלה את המדף
+w-oos-העלה-impf-2501	dev	oos	העלי את המדף
+w-oos-העלה-impf-2502	test	oos	העלי את הטמפרטורה במזגן
+w-oos-העלה-futm-2503	dev	oos	תעלה את הטמפרטורה במזגן
+w-oos-העלה-futm-2504	test	oos	תעלה את התריס
+w-oos-העלה-futf-2505	dev	oos	תעלי את התריס
+w-oos-העלה-futf-2506	dev	oos	תעלי את המדף
+w-oos-העלה-futpl-2507	dev	oos	תעלו את המדף
+w-oos-העלה-futpl-2508	dev	oos	תעלו את הטמפרטורה במזגן
+w-oos-העלה-inf-2509	dev	oos	תוכלי להעלות את הטמפרטורה במזגן
+w-oos-העלה-inf-2510	test	oos	אפשר בבקשה להעלות את התריס
+w-oos-החלף-impm-2511	test	oos	החלף את הנורה
+w-oos-החלף-impm-2512	dev	oos	החלף ערוץ בטלוויזיה
+w-oos-החלף-impf-2513	test	oos	החליפי ערוץ בטלוויזיה
+w-oos-החלף-impf-2514	dev	oos	החליפי את הנורה
+w-oos-החלף-futm-2515	test	oos	תחליף את הנורה
+w-oos-החלף-futm-2516	test	oos	תחליף ערוץ בטלוויזיה
+w-oos-החלף-futf-2517	dev	oos	תחליפי ערוץ בטלוויזיה
+w-oos-החלף-futf-2518	test	oos	תחליפי את הנורה
+w-oos-החלף-futpl-2519	test	oos	תחליפו את הנורה
+w-oos-החלף-futpl-2520	dev	oos	תחליפו ערוץ בטלוויזיה
+w-oos-החלף-inf-2521	dev	oos	אפשר להחליף ערוץ בטלוויזיה
+w-oos-החלף-inf-2522	dev	oos	אני צריכה להחליף את הנורה
+w-flashlight_on-x-plain-2523	dev	flashlight_on	תן לי אור
+w-flashlight_on-x-plain-2524	dev	flashlight_on	אפשר פנס
+w-flashlight_on-x-plain-2525	dev	flashlight_on	חשוך פה תדליק פנס
+w-flashlight_on-x-plain-2526	dev	flashlight_on	פנס עכשיו
+w-flashlight_off-x-plain-2527	dev	flashlight_off	מספיק עם הפנס
+w-flashlight_off-x-plain-2528	dev	flashlight_off	אפשר לכבות את הפנס
+w-flashlight_off-x-plain-2529	dev	flashlight_off	די עם הפנס
+w-battery-x-plain-2530	dev	battery	כמה אחוז נשאר לי
+w-battery-x-plain-2531	dev	battery	הסוללה עומדת להיגמר?
+w-battery-x-plain-2532	dev	battery	מה הסוללה
+w-battery-x-plain-2533	dev	battery	כמה סוללה יש לי בטלפון
+w-time-x-plain-2534	dev	time	מה השעה בבקשה
+w-time-x-plain-2535	dev	time	מה השעה אצלי
+w-time-x-plain-2536	dev	time	השעה בבקשה
+w-time-x-plain-2537	dev	time	כמה השעה עכשיו
+w-date-x-plain-2538	dev	date	איזה יום היום בשבוע
+w-date-x-plain-2539	dev	date	מה התאריך של היום
+w-date-x-plain-2540	dev	date	איזה תאריך יש היום
+w-timer-x-plain-2541	dev	timer	שתי דקות טיימר
+w-timer-x-plain-2542	dev	timer	טיימר לחצי שעה בבקשה
+w-timer-x-plain-2543	dev	timer	תתחיל לספור עשר דקות
+w-alarm_set-x-plain-2544	dev	alarm_set	שעון מעורר לשמונה
+w-alarm_set-x-plain-2545	test	alarm_set	אני רוצה לקום מחר בחמש וחצי
+w-alarm_set-x-plain-2546	dev	alarm_set	השכמה לשבע ורבע
+w-music_next-x-plain-2547	dev	music_next	שיר הבא
+w-music_next-x-plain-2548	test	music_next	תעבור לשיר הבא
+w-music_next-x-plain-2549	dev	music_next	הבא בתור
+w-music_next-x-plain-2550	dev	music_next	שיר אחר בבקשה
+w-music_pause-x-plain-2551	dev	music_pause	תעצור רגע את המוזיקה
+w-music_pause-x-plain-2552	dev	music_pause	די עם המוזיקה
+w-music_pause-x-plain-2553	dev	music_pause	פאוז
+w-volume_up-x-plain-2554	dev	volume_up	יותר חזק
+w-volume_up-x-plain-2555	dev	volume_up	חזק יותר בבקשה
+w-volume_up-x-plain-2556	dev	volume_up	אני לא שומעת
+w-volume_up-x-plain-2557	dev	volume_up	קצת יותר חזק
+w-volume_down-x-plain-2558	test	volume_down	יותר חלש
+w-volume_down-x-plain-2559	test	volume_down	חלש יותר בבקשה
+w-volume_down-x-plain-2560	dev	volume_down	זה חזק מדי
+w-volume_down-x-plain-2561	dev	volume_down	קצת יותר בשקט
+w-shop_show-x-plain-2562	test	shop_show	מה יש ברשימת הקניות
+w-shop_show-x-plain-2563	dev	shop_show	מה צריך לקנות
+w-shop_show-x-plain-2564	test	shop_show	מה חסר ברשימת הקניות
+w-shop_add-x-plain-2565	dev	shop_add	נגמר החלב
+w-shop_add-x-plain-2566	test	shop_add	אני צריכה לקנות ביצים
+w-shop_add-x-plain-2567	dev	shop_add	צריך לקנות לחם
+w-silent-x-plain-2568	test	silent	שקט בבקשה
+w-silent-x-plain-2569	test	silent	מצב שקט בבקשה
+w-silent-x-plain-2570	test	silent	תעבור לשקט
+w-call-x-plain-2571	dev	call	שיחה לדני
+w-call-x-plain-2572	dev	call	אני צריכה לדבר עם אמא
+w-call-x-plain-2573	test	call	תחייג בבקשה לאבא
+w-where_am_i-x-plain-2574	dev	where_am_i	איפה אני עכשיו
+w-where_am_i-x-plain-2575	dev	where_am_i	מה הכתובת שלי
+w-where_am_i-x-plain-2576	dev	where_am_i	איפה אני נמצאת עכשיו
+w-oos-x-plain-2577	dev	oos	תזמין לי אוטובוס פרטי
+w-oos-x-plain-2578	dev	oos	כמה עולה דולר
+w-oos-x-plain-2579	test	oos	תעשה לי קפה
+w-oos-x-plain-2580	dev	oos	תסדר לי את הבית
+w-oos-x-plain-2581	test	oos	תחנה את האוטו

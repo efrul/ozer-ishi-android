@@ -72,7 +72,8 @@ class NluFallback internal constructor(private val b: Brain) {
     internal fun opposite(t: String, intent: String): Boolean {
         if (NEGATION.containsMatchIn(t)) return true
         if (intent in CREATES && UNDO_VERB.containsMatchIn(t)) return true
-        if (intent == "SEND_SMS" && EMAIL.containsMatchIn(t)) return true
+        if (intent == "SEND_SMS" && (EMAIL.containsMatchIn(t) || PARCEL.containsMatchIn(t))) return true
+        if (intent == "SET_VOLUME" && DeviceSkills.notSound(t)) return true
         return false
     }
 
@@ -212,6 +213,8 @@ class NluFallback internal constructor(private val b: Brain) {
         private val LOST = Regex("(^| )(כל (יום|שבוע|חודש|בוקר|ערב|לילה|שעה|שעתיים|כמה)|לפני (ה?שבת|ה?חג|ה?שקיעה|ה?זריחה|הדלקת נרות|צאת))( |$)")
         private val SUM = Regex("(^| )$NUM (ועוד|פלוס|פחות|מינוס|כפול|חלקי) $NUM( |$)")
         private val EMAIL = Regex("(^| )(ב|ל|ה)?(מייל|אימייל|אי מייל|דוא\"ל|דואל|מיילים)( |$)")
+        /** "תשלח חבילה לאמא", "שלח פקס למשרד": שולחים דבר שהוא לא הודעה, והעוזר לא שולח דברים כאלה. */
+        private val PARCEL = Regex("^(שלח|תשלח|שלחי|תשלחי|תשלחו|לשלוח)( לי)? (ה)?(חבילה|חבילות|פקס|מכתב|מכתבים|גלויה|פרחים|זר|משלוח|מתנה|דואר)( |$)")
         private val WHEN = mapOf(
             "now" to "עכשיו", "today" to "היום", "tonight" to "הלילה", "tomorrow" to "מחר", "weekend" to "בסוף השבוע",
             "sun" to "ביום ראשון", "mon" to "ביום שני", "tue" to "ביום שלישי", "wed" to "ביום רביעי", "thu" to "ביום חמישי",

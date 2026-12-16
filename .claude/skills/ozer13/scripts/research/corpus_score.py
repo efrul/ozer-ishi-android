@@ -368,6 +368,30 @@ def main():
                f"- תורות: {n}; נכון {pct(turns['right'], n)}; לא הבנתי {pct(turns['nu'], n)}; שגוי {pct(turns['wrong'], n)}; פעולה שגויה {pct(turns['acted'] + turns['propose'], n)}",
                f"- תרחישים שעברו מתחילה ועד סוף: {sum(all(v) for v in scen.values())}/{len(scen)}"]
 
+    # מאגר ההטיות
+    vpath = os.path.join(d, "out-variants.tsv")
+    if os.path.exists(vpath):
+        vrows = load(vpath)
+        md += ["", "## מאגר ההטיות (corpus/variants.tsv)", "",
+               "אותה בקשה בכל ההטיות של הפועל ובמילים נרדפות. גל v שימש לתיקון הכללים; גל w נכתב אחריו ונמדד פעם אחת "
+               "לפני שנגעו בו. בבקשות oos \"לא הבנתי\" נספרת כאן כנכון.", "",
+               "| חלק | בקשות | נכון | לא הבנתי | תשובה שגויה | הוצעה פעולה שגויה | בוצעה פעולה שגויה |",
+               "|---|---|---|---|---|---|---|"]
+        groups = collections.OrderedDict((k, collections.Counter()) for k in ("all", "גל v", "גל w"))
+        for r in vrows:
+            p = predict(r)
+            o = outcome(r, p, r["expect"])
+            if o == "nu" and r["expect"] == "oos":
+                o = "right"
+            form = r["id"].split("-")[-2] if r["id"].count("-") >= 3 else "?"
+            for g in ("all", "גל " + r["id"][:1], "צורה " + form):
+                groups.setdefault(g, collections.Counter())[o] += 1
+            record("variants", r, p, o, r["expect"])
+        for g, c in groups.items():
+            n = sum(c.values())
+            if n:
+                md.append(f"| {g} | {n} | {table(c, n)} |")
+
     # MASSIVE
     mpath = os.path.join(d, "out-massive.tsv")
     if os.path.exists(mpath):

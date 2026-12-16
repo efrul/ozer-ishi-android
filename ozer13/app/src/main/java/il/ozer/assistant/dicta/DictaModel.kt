@@ -10,7 +10,7 @@ import java.nio.LongBuffer
 /**
  * המודל הזעיר: DictaBERT-tiny מכוונן לכוונות של העוזר (ONNX int8, 45MB; ozer13/nlu/dictabert-tiny-massive). מקבל את
  * הטקסט שהמוח מעביר למסווג (Txt.normalize של הבקשה) ומחזיר הסתברות לכל אחת מ-22 הכוונות, באותו סדר כמו המסווג הקטן.
- * כאן רק החישוב (JVM טהור + ONNX Runtime, נבדק ב-DictaModelTest); הטעינה מתוך ה-APK וההגדרה - ב-sys/TinyModel.
+ * כאן רק החישוב (JVM טהור + ONNX Runtime, נבדק ב-DictaModelTest); הטעינה מהקובץ שיובא וההגדרה - ב-sys/TinyModel.
  * קלט: input_ids ו-attention_mask (int64, [1, n]), פלט: probs ([1, 22], אחרי softmax).
  */
 class DictaModel(
@@ -99,7 +99,7 @@ class DictaModel(
             )
         }
 
-        /** מסשן שכבר נפתח (באנדרואיד: ממופה לזיכרון מתוך ה-APK). */
+        /** מסשן שכבר נפתח (באנדרואיד: מהקובץ שיובא, ממופה לזיכרון). */
         fun open(env: OrtEnvironment, session: OrtSession, vocab: InputStream, labelsJson: String): DictaModel =
             DictaModel(env, session, DictaTokenizer.load(vocab, MAX_LEN), labels(labelsJson))
     }

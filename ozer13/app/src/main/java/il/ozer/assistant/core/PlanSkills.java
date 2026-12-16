@@ -563,12 +563,14 @@ final class PlanSkills {
             r.ask = true;
             return r;
         }
-        String verbs = "^(תוסיף|הוסף|תוסיפי|הוסיפי|תכניס|הכנס|תרשום|רשום|תרשמי|שים|תשים)( את)?";
+        String verbs = "^(תוסיף|הוסף|תוסיפי|הוסיפי|תכניס|הכנס|תרשום|רשום|תרשמי|תכתוב|כתוב|שים|תשים)( לי)?( את)?";
         String what = null;
-        if ((m = Pattern.compile(verbs + "\\s+(.+?)\\s+(אל |ל-|ל)" + LIST + "$").matcher(s)).find()) what = m.group(3);
-        else if ((m = Pattern.compile(verbs + "\\s+(אל |ל-|ל)" + LIST + "\\s+(.+)$").matcher(s)).find()) what = m.group(5);
+        if ((m = Pattern.compile(verbs + "\\s+(.+?)\\s+(אל |ל-|ל|ב)" + LIST + "( שלי)?$").matcher(s)).find()) what = m.group(4);
+        else if ((m = Pattern.compile(verbs + "\\s+(אל |ל-|ל|ב)" + LIST + "( שלי)?\\s+(.+)$").matcher(s)).find()) what = m.group(7);
         // "תוסיף לחם לקניות" - גם בלי המילה "רשימה", אבל רק עם פועל הוספה ("תרשום ללכת לקניות" הוא פתק)
-        else if ((m = Pattern.compile("^(תוסיף|הוסף|תוסיפי|הוסיפי|תכניס|הכנס|שים|תשים)( את)?\\s+(.+?)\\s+(אל |ל-|ל)(ה)?קניות$").matcher(s)).find()) what = m.group(3);
+        //  ו"תרשום ביצים לקניות" הוא הוספה כשאין שם פועל ("ללכת", "לצאת") אחרי הפועל
+        else if ((m = Pattern.compile("^(תוסיף|הוסף|תוסיפי|הוסיפי|תכניס|הכנס|שים|תשים)( לי)?( את)?\\s+(.+?)\\s+(אל |ל-|ל|ב)(ה)?קניות$").matcher(s)).find()) what = m.group(4);
+        else if ((m = Pattern.compile("^(תרשום|רשום|תכתוב|כתוב)( לי)?( את)?\\s+((?!ל[א-ת]{3,} )(?!ש)(?!פתק)\\S+( \\S+)?)\\s+(ל|ב)(ה)?קניות$").matcher(s)).find()) what = m.group(4);
         if (what != null) {
             List<String> added = Notes.addShopping(env, Notes.split(what));
             int n = Notes.shopping(env).size();

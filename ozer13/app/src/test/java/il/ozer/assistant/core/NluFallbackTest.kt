@@ -135,6 +135,12 @@ class NluFallbackTest {
         assertFalse(nlu.opposite("תעיר אותי בשבע", "SET_ALARM"))
         val r = say("אל תעיר אותי מחר בבוקר")
         assertEquals(null, r.find(Action.ALARM))
+        // עוצמה של משהו שאינו קול, ודבר ששולחים והוא לא הודעה: המסווג בטוח, אבל זו לא הבקשה שהוא מכיר
+        assertTrue(nlu.opposite("תנמיך את האש", "SET_VOLUME"))
+        assertFalse(nlu.opposite("תנמיך את המוזיקה", "SET_VOLUME"))
+        assertTrue(nlu.opposite("תשלח חבילה לאמא", "SEND_SMS"))
+        assertTrue(nlu.opposite("שלח פקס למשרד", "SEND_SMS"))
+        assertFalse(nlu.opposite("תשלח הודעה לאמא", "SEND_SMS"))
     }
 
     /** "תנמיך/תגביר" בלי כיוון ברור - לא מנחשים עוצמה. */

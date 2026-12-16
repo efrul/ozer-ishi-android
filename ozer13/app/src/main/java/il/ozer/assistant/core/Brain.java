@@ -305,6 +305,9 @@ public final class Brain {
         if (!phrased.equals(t)) {
             t = phrased;
             raw = phrased;
+        } else {
+            // כללים שקוראים את הטקסט כמו שנאמר (רשימת קניות, פתק) - שיראו גם הם "תוסיף" ולא "הוסיפי"/"תוכלו להוסיף"
+            raw = Txt.requestForm(raw);
         }
         if (curText == null) curText = t;
         // "אל תדליק פנס", "לא להתקשר לאמא": בקשה שלא לעשות - לא עושים (הכללים מחפשים את הפועל ולא רואים את ה"אל")
@@ -766,10 +769,11 @@ public final class Brain {
             return null;
         }
         // תרגיל חשבון מלא ("1200 חלקי 3", "כמה זה 18 כפול 7") - לפני התחבורה, שרואה במספר לבד מספר קו
-        String expr = t.replaceFirst("^(" + CALC_ASK + ")\\s+", "");
+        String expr = calcExpr(t);
         if (expr.matches(".*\\d.*|.*(כפול|חלקי|ועוד|פחות|בחזקת|שורש|אחוז|פלוס|מינוס|לחלק|חילוק).*") && Calc.isMath(expr)) return know.calc(expr);
         // תחבורה ציבורית (מובידוס): לפני הכללים הרחבים של תאריכים וניווט; המסווג מחליט, ורק עם עוגן במשפט
-        if ((r = transit.handle(t, raw)) != null) return r;
+        // "תחנה את האוטו" הוא פועל (להחנות), לא תחנת אוטובוס
+        if (!t.matches("^(תחנה|תחני|תחנו|החנה|להחנות) (לי )?את .*") && (r = transit.handle(t, raw)) != null) return r;
         if ((r = moreTools(t)) != null) return r;
         if ((r = device.controls(t, raw)) != null) return r;
         // לוח עברי: עומר, ראש חודש, חגים
@@ -778,8 +782,8 @@ public final class Brain {
         if (t.contains("ראש חודש")) return time.roshChodesh();
         if (hol != null && t.matches(".*(מתי|כמה ימים|כמה זמן|עוד כמה|באיזה תאריך|באיזה יום|תאריך|יחול|חל).*")) return time.holiday(hol);
         if ((r = time.zmanim(t)) != null) return r;
-        if ((m = Pattern.compile("^(" + CALC_ASK + ")\\s+(.+)$").matcher(t)).find()) {
-            Reply c = know.calc(m.group(2));
+        if (!calcExpr(t).equals(t)) {
+            Reply c = know.calc(calcExpr(t));
             if (c != null) return c;
         }
         if (t.matches("^[\\d(\\-].*")) {
@@ -787,6 +791,12 @@ public final class Brain {
             if (c != null) return c;
         }
         return null;
+    }
+
+    /** התרגיל בלי המילים שמסביב: "תחשב כמה זה 100 חלקי 5" ו"15 כפול 4 כמה זה" -> התרגיל לבד. */
+    private static String calcExpr(String t) {
+        return t.replaceFirst("^(" + CALC_ASK + ")\\s+", "").replaceFirst("^(כמה זה יוצא|כמה זה|כמה יוצא|כמה)\\s+(?=.*\\d)", "")
+                .replaceFirst("(?<=\\d)\\s+(כמה זה|זה כמה|כמה יוצא|כמה זה יוצא|שווה כמה)$", "");
     }
 
     private static final String CALC_ASK = "כמה זה יוצא|כמה זה|כמה יוצא|כמה הם|כמה|תחשב לי|תחשב|חשב לי|חשב|תחשבי|חשבי|מה התוצאה של|מה זה|מה יוצא|מה";
