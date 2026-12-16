@@ -1,0 +1,60 @@
+diff --git a/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt b/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
+index e65f67c..2b55f44 100644
+--- a/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
++++ b/ozer13/app/src/main/java/il/ozer/assistant/nlu/Nlu.kt
+@@ -26,20 +26,52 @@ object Nlu {
+     private val extractor = SlotExtractor()
+ 
+     /** סף לביצוע בלי לשאול (נקבע באימון: דיוק 97% ומעלה בתחזיות out-of-fold). */
+-    val executeAt: Double get() = model.header.optJSONObject("thresholds")?.optDouble("execute", 0.56) ?: 0.56
++    val executeAt: Double get() = System.getProperty("nlu.execute")?.toDoubleOrNull()
++        ?: model.header.optJSONObject("thresholds")?.optDouble("execute", 0.56) ?: 0.56
+ 
+     /** מתחת לזה - לא להציע בכלל. */
+     val askAt: Double get() = model.header.optJSONObject("thresholds")?.optDouble("ask", 0.2) ?: 0.2
+ 
+-    fun classify(text: String): Prediction = model.predict(text)
++    fun classify(text: String): Prediction = predict(text)
+ 
+     fun slots(text: String, intent: String, today: LocalDate): SlotResult = extractor.extract(text, intent, today)
+ 
+     /** סיווג וחילוץ משבצות לכוונה המובילה. */
+     fun parse(text: String, today: LocalDate): Parse {
+-        val p = model.predict(text)
++        val p = predict(text)
+         return Parse(text, p, extractor.extract(text, p.intent, today))
+     }
++
++    // ---- מדידה בלבד (hook_nlu.py, מקומי) ----
++    private val overrideFile: String? = System.getProperty("nlu.override")?.takeIf { it.isNotEmpty() }
++    private val missFile: String? = System.getProperty("nlu.misses")?.takeIf { it.isNotEmpty() }
++    private val override: Map<String, DoubleArray> by lazy {
++        val m = HashMap<String, DoubleArray>()
++        overrideFile?.let { f ->
++            java.io.File(f).takeIf { it.exists() }?.forEachLine(Charsets.UTF_8) { line ->
++                val parts = line.split('\t')
++                if (parts.size > 1) m[parts[0]] = DoubleArray(parts.size - 1) { parts[it + 1].toDouble() }
++            }
++        }
++        m
++    }
++    private val missed = HashSet<String>()
++
++    private fun predict(text: String): Prediction {
++        val base = model.predict(text)
++        if (overrideFile == null && missFile == null) return base
++        // MEASUREMENT ONLY: -Dnlu.after=<t>: the classifier first; the other model only where the classifier would not act, above t
++        val afterAt = System.getProperty("nlu.after")?.toDoubleOrNull()
++        if (afterAt != null && base.intent != "OUT_OF_SCOPE" && base.confidence >= 0.56) return base
++        val p = override[text]
++        if (p == null) {
++            if (missFile != null && missed.add(text)) java.io.File(missFile).appendText(text.replace('\n', ' ') + "\n", Charsets.UTF_8)
++            return base
++        }
++        val q = Prediction(base.labels, p, base.normalized)
++        if (afterAt != null && q.confidence < afterAt) return base
++        return q
++    }
+ }
+ 
+ class Parse(val text: String, val prediction: Prediction, val slots: SlotResult) {

@@ -1,6 +1,6 @@
 # מדידה: המוח הקיים (כללים) על "מבחן העוזר" - שלב 0
 
-נמדד ב-14.12.2026 בריצת CI ‏49370756115 (commit ‏919768b בענף `claude/affectionate-meitner-x3jr8o`), בדיקת JVM ‏`CorpusEval`. הניקוד: `.claude/skills/ozer13/scripts/research/corpus_score.py`, המיפוי של MASSIVE: `corpus_labels.py`. זו מדידה שלנו, לא מקור חיצוני.
+נמדד ב-14.12.2026 בריצת CI ‏49370756115 (commit ‏9eda0de בענף `claude/affectionate-meitner-x3jr8o`), בדיקת JVM ‏`CorpusEval`. הניקוד: `.claude/skills/ozer13/scripts/research/corpus_score.py`, המיפוי של MASSIVE: `corpus_labels.py`. זו מדידה שלנו, לא מקור חיצוני.
 
 ## איך נמדד
 - **הסטים**:
