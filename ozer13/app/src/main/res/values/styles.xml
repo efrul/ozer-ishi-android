@@ -139,6 +139,24 @@
         <item name="android:maxLines">4</item>
     </style>
 
+    <!-- מספר קו בשורה של כרטיס (מסלול, יציאות, קווים) -->
+    <style name="Ozer.LineBadge" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/line_badge_bg</item>
+        <item name="android:minWidth">30dp</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textDirection">anyRtl</item>
+    </style>
+
     <!-- שורה ברשימת ההגדרות -->
     <style name="Ozer.SettingRow" parent="">
         <item name="android:layout_width">match_parent</item>

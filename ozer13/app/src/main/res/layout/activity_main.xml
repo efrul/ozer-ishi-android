@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- מסך השיחה: פס עליון, רצף הכרטיסים, לוח ההקשבה ושורת הבקשה בתחתית. קצה לקצה - השוליים נקבעים בקוד. -->
+<!-- מסך השיחה: פס עליון, רצף הכרטיסים ושורת הבקשה בתחתית (גם ההקשבה בתוכה). קצה לקצה - השוליים נקבעים בקוד. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
@@ -8,11 +8,18 @@
     android:background="?attr/colorSurface"
     android:orientation="vertical">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <!-- הפס העליון נמשך מתחת לשורת המצב, ומקבל גוון כשהשיחה נגללת מתחתיו (Material 3) -->
+    <FrameLayout
+        android:id="@+id/appbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:title="@string/app_name" />
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/app_name" />
+    </FrameLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -42,8 +49,6 @@
             android:visibility="gone"
             app:srcCompat="@drawable/ic_down" />
     </FrameLayout>
-
-    <include layout="@layout/view_listen" />
 
     <include layout="@layout/view_dock" />
 </LinearLayout>

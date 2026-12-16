@@ -203,6 +203,12 @@ public final class QuickActivity extends BaseActivity {
     }
 
     @Override
+    void listenShown(boolean on) {
+        // "אפשר לדבר, או להקיש כאן" - בזמן הקשבה הגלולה כבר מראה את זה
+        hint.setVisibility(on ? View.GONE : View.VISIBLE);
+    }
+
+    @Override
     public void onHistory(int index, boolean added) {
         rebuild();
     }

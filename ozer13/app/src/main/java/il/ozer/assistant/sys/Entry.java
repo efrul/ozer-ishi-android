@@ -9,6 +9,7 @@ import java.util.List;
 
 import il.ozer.assistant.core.Action;
 import il.ozer.assistant.core.Reply;
+import il.ozer.assistant.core.Row;
 
 /** פריט בשיחה: בקשה של המשתמש או תשובה (כרטיס). נשמר ב-history.json. */
 public final class Entry {
@@ -24,6 +25,9 @@ public final class Entry {
     /** כפתורים (רק פעולות עם תווית) ובחירות. */
     public final List<Action> actions = new ArrayList<>();
     public final List<Action> choices = new ArrayList<>();
+    /** פרטים מסודרים (מסלול, יציאות, תחנות), ומה שמוצג מתחתם במקום הטקסט. */
+    public final List<Row> rows = new ArrayList<>();
+    public String foot;
     /** קוד ההמתנה לתשובה ממאקרו דרואיד. */
     public String waitId;
 
@@ -52,6 +56,8 @@ public final class Entry {
         e.waitId = r.waitId;
         for (Action a : r.actions) if (!a.auto()) e.actions.add(a);
         e.choices.addAll(r.choices);
+        e.rows.addAll(r.rows);
+        e.foot = r.foot;
         return e;
     }
 
@@ -68,6 +74,11 @@ public final class Entry {
         for (Action a : r.actions) if (!a.auto()) actions.add(a);
         choices.clear();
         choices.addAll(r.choices);
+        if (!r.rows.isEmpty()) {
+            rows.clear();
+            rows.addAll(r.rows);
+            foot = r.foot;
+        }
     }
 
     public boolean isUser() {
@@ -96,6 +107,8 @@ public final class Entry {
         if (voice) o.put("v", true);
         if (!actions.isEmpty()) o.put("a", actions(actions));
         if (!choices.isEmpty()) o.put("c", actions(choices));
+        if (!rows.isEmpty()) o.put("r", rows(rows));
+        put(o, "f", foot);
         return o;
     }
 
@@ -115,6 +128,34 @@ public final class Entry {
         return a;
     }
 
+    private static JSONArray rows(List<Row> l) throws JSONException {
+        JSONArray a = new JSONArray();
+        for (Row x : l) {
+            JSONObject o = new JSONObject().put("k", x.kind);
+            put(o, "b", x.badge);
+            put(o, "ti", x.title);
+            put(o, "su", x.sub);
+            put(o, "t", x.time);
+            put(o, "t2", x.time2);
+            if (!x.tags.isEmpty()) o.put("g", new JSONArray(x.tags));
+            a.put(o);
+        }
+        return a;
+    }
+
+    private static void readRows(JSONArray a, List<Row> out) {
+        if (a == null) return;
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            if (o == null) continue;
+            Row x = new Row(o.optString("k"), str(o, "ti")).badge(str(o, "b")).sub(str(o, "su"))
+                    .time(str(o, "t")).time2(str(o, "t2"));
+            JSONArray g = o.optJSONArray("g");
+            if (g != null) for (int j = 0; j < g.length(); j++) x.tags.add(g.optString(j));
+            out.add(x);
+        }
+    }
+
     static Entry fromJson(JSONObject o) {
         Entry e = new Entry();
         e.id = o.optLong("id");
@@ -130,6 +171,8 @@ public final class Entry {
         e.voice = o.optBoolean("v");
         read(o.optJSONArray("a"), e.actions);
         read(o.optJSONArray("c"), e.choices);
+        readRows(o.optJSONArray("r"), e.rows);
+        e.foot = str(o, "f");
         return e;
     }
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- תשובה: כרטיס עם סמל, כותרת, ערך בולט, טקסט, בחירות ופעולות -->
+<!-- תשובה: כרטיס עם סמל, כותרת, ערך בולט, שורות מסודרות, טקסט, בחירות ופעולות -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card"
@@ -72,6 +72,16 @@
                 android:contentDescription="@string/more_options"
                 app:icon="@drawable/ic_more" />
         </LinearLayout>
+
+        <!-- פרטים מסודרים (מסלול, יציאות, תחנות) - כשיש, הטקסט שמתחת הוא רק סיכום -->
+        <LinearLayout
+            android:id="@+id/rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/body"

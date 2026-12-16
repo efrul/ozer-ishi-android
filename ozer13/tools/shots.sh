@@ -207,6 +207,38 @@ adb shell "run-as $PKG sh -c 'cat files/shared/ozer-log-*.txt'" > "$OUT/ozer-log
 adb shell run-as "$PKG" cat files/trace.jsonl > "$OUT/trace.jsonl" 2>/dev/null || true
 echo "ozer-log.txt: $(wc -c < "$OUT/ozer-log.txt") bytes, trace.jsonl: $(wc -l < "$OUT/trace.jsonl") lines"
 
+# החלון המהיר בהקשבה, במסך קטן: שורה אחת לבקשה (הגלולה עצמה מראה את ההקשבה)
+size_small
+adb shell am start -W -a il.ozer.assistant.QUICK_LISTEN -n "$QUICK" >/dev/null
+shot 25-quick-listen-small 3
+adb shell input keyevent KEYCODE_BACK
+size_normal
+
+# כרטיסי תחבורה: באמולטור אין מובידוס, ולכן נכתבת לעוזר היסטוריה לדוגמה (tools/shots-demo, שמות תחנות מהבדיקות)
+# עם השורות המסודרות - מסלול, יציאות, תחנות קרובות - והאפליקציה נפתחת מחדש וטוענת אותה
+DEMO="$(dirname "$0")/shots-demo"
+seed() {
+  adb shell am force-stop "$PKG"
+  adb push "$DEMO/$1.json" /data/local/tmp/ozer-history.json >/dev/null
+  adb shell "F=/data/data/$PKG/files/history.json; cp /data/local/tmp/ozer-history.json \$F && chown \$(stat -c %u:%g /data/data/$PKG) \$F && chmod 600 \$F; restorecon \$F 2>/dev/null; true"
+  adb shell am start -W -n "$MAIN" >/dev/null
+}
+seed route
+shot 26-transit-route 4
+size_small
+seed route
+shot 27-transit-route-small 4
+size_normal
+adb shell cmd uimode night yes
+seed route
+shot 28-transit-route-dark 4
+adb shell cmd uimode night no
+seed deps
+shot 29-transit-departures 4
+seed near
+shot 30-transit-nearby 4
+adb shell input keyevent KEYCODE_HOME
+
 # קריסות ויומן האפליקציה
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null || true
 adb logcat -d -s AndroidRuntime:E Ozer:I > "$OUT/logcat.txt" 2>/dev/null || true

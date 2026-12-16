@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- שורה בציר הזמן של מסלול: שעה, ציר (קו רציף לנסיעה, מנוקד להליכה) עם סמל, ואז הקו, הכיוון והתחנות -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/time"
+        android:layout_width="@dimen/row_time_width"
+        android:layout_height="wrap_content"
+        android:paddingTop="3dp"
+        android:textAlignment="viewEnd"
+        android:textAppearance="?attr/textAppearanceLabelLarge"
+        android:textColor="?attr/colorOnSurface"
+        android:textDirection="ltr" />
+
+    <FrameLayout
+        android:layout_width="28dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="6dp"
+        android:importantForAccessibility="noHideDescendants">
+
+        <il.ozer.assistant.ui.RailView
+            android:id="@+id/rail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/node"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|center_horizontal"
+            android:background="@drawable/rail_node_bg"
+            android:padding="4dp" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="24dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/badge"
+                style="@style/Ozer.LineBadge"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAlignment="viewStart"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textColor="?attr/colorOnSurface"
+                android:textDirection="anyRtl" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:lineSpacingExtra="2dp"
+            android:textAlignment="viewStart"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textDirection="anyRtl" />
+    </LinearLayout>
+</LinearLayout>
