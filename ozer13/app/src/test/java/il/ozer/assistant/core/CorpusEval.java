@@ -18,6 +18,10 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.TimeZone;
 
+import il.ozer.assistant.dicta.TinyTesting;
+import il.ozer.assistant.nlu.Nlu;
+
+import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
@@ -32,9 +36,21 @@ public class CorpusEval {
     private static final File OUT = new File("build/reports/tests/testDebugUnitTest/corpus");
     private static final String HEADER = "src\tid\tpart\texpect\tturn\ttext\tnorm\ttitle\ticon\thero\terr\task\treply\tactions\tchoices\tfx\tmicros\tvia";
 
+    /**
+     * המבחן מודד את העוזר כמו שהוא בטלפון: עם המודל הזעיר במקום המסווג הקטן (sys/TinyModel, ברירת המחדל).
+     * להשוואה: -Dnlu.scorer=off - המסווג הקטן בלבד; -Dnlu.transit=tiny - בלי החלוקה בתחבורה
+     * (המודל הזעיר בוחר גם איזו שאלת תחבורה; ראו Nlu.transitSplit).
+     */
     @BeforeClass
     public static void israel() {
         TimeZone.setDefault(TimeZone.getTimeZone("Asia/Jerusalem"));
+        if (!"off".equals(System.getProperty("nlu.scorer"))) TinyTesting.install();
+        if ("tiny".equals(System.getProperty("nlu.transit"))) Nlu.setTransitSplit(false);
+    }
+
+    @AfterClass
+    public static void smallClassifierAgain() {
+        TinyTesting.reset();
     }
 
     /** טלפון מדומה של משתמש רגיל: אנשי קשר, אפליקציות, שיחות, הודעות, התראות ויומן - כדי שכל בקשה תוכל להתבצע. */

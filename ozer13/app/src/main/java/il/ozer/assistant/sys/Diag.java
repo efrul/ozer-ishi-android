@@ -206,6 +206,8 @@ public final class Diag {
             if (t.isEmpty()) return null;
             Parse p = Nlu.INSTANCE.parse(t, LocalDate.now());
             StringBuilder sb = new StringBuilder(p.toString());
+            // מי חישב: המודל הזעיר (tiny) או המסווג הקטן (lr)
+            sb.insert(0, p.getPrediction().getSource() + ": ");
             List<Pair<String, Double>> top = p.getPrediction().top(3);
             for (int i = 1; i < top.size(); i++) {
                 sb.append(i == 1 ? " · אחריה: " : ", ").append(top.get(i).getFirst())
@@ -313,6 +315,7 @@ public final class Diag {
         PackageInfo pi = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
         o.kv("חבילה", c.getPackageName() + " · הותקנה " + stamp(pi.firstInstallTime) + " · עודכנה " + stamp(pi.lastUpdateTime));
         o.kv("מודל ההכתבה המובנה", Recognizer.imported(c) ? "מיובא מקובץ" : Recognizer.bundled(c) ? "ארוז (גרסה מלאה)" : "אין (גרסה קלה)");
+        o.kv("המודל הזעיר (כוונות)", TinyModel.status(c));
         o.kv("אנדרואיד", Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ", עדכון אבטחה " + Build.VERSION.SECURITY_PATCH + ")");
         o.kv("מכשיר", Build.MANUFACTURER + " " + Build.MODEL + " (" + Build.DEVICE + ", " + String.join("/", Build.SUPPORTED_ABIS) + ")");
         o.kv("שפה ואזור זמן", Locale.getDefault().toLanguageTag() + " · " + TimeZone.getDefault().getID());

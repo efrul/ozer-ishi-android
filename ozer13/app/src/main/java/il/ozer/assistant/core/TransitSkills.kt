@@ -74,7 +74,9 @@ class TransitSkills internal constructor(private val b: Brain) {
             followUp(t, today)?.let { (intent, s) -> return answer(intent, s, raw) }
         }
         val p = Nlu.classify(text)
-        var (ti, tp) = Nlu.TRANSIT.map { it to p.prob(it) }.maxByOrNull { it.second }!!
+        // האם זו שאלת תחבורה (mass) - לפי המודל שבשימוש; איזו - לפי המסווג הקטן (Nlu.transitSplit)
+        val pt = Nlu.classifyTransitIntent(text)
+        var (ti, tp) = Nlu.TRANSIT.map { it to pt.prob(it) }.maxByOrNull { it.second }!!
         val mass = Nlu.TRANSIT.sumOf { p.prob(it) }
         var s = Nlu.slots(text, ti, today)
         val words = TRANSIT_WORD.containsMatchIn(text) && !NOT_TRANSIT.containsMatchIn(text)

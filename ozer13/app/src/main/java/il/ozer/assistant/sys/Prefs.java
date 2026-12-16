@@ -36,6 +36,7 @@ public final class Prefs {
     public static final String SPEAK = "speak";            // always / voice / never
     public static final String RATE = "rate";
     public static final String LLM = "llm";              // מודל ההבנה פעיל (כשיובא)
+    public static final String TINY = "tiny";            // המודל הזעיר במקום המסווג הקטן (כשהוא ארוז)
 
     public static SharedPreferences sp(Context c) {
         return c.getApplicationContext().getSharedPreferences("ozer", Context.MODE_PRIVATE);

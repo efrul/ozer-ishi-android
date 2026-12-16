@@ -84,6 +84,10 @@ jobs:
   apk:
     needs: test
     runs-on: ubuntu-24.04
+    env:
+      TRIAL: ${{ github.ref == 'refs/heads/claude/ozer-combined' && github.event_name == 'push' && contains(github.event.head_commit.message, '[trial]') }}
+      # גרסת הניסיון עם המודל הזעיר (ענף claude/ozer-tiny-trial, [trial] בהודעת ה-commit)
+      TINY_TRIAL: ${{ github.ref == 'refs/heads/claude/ozer-tiny-trial' && github.event_name == 'push' && contains(github.event.head_commit.message, '[trial]') }}
     defaults:
       run:
         working-directory: ozer13
@@ -115,6 +119,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           N=$(gh api "repos/${{ github.repository }}/git/matching-refs/tags/ozer13-v1." -q '.[].ref' | grep -cE '^refs/tags/ozer13-v1\.[0-9]+$' || true)
+          # גרסת ניסיון (ענף claude/ozer-combined עם [trial]): 1.<האחרונה>.1, כדי שהגרסה הבאה מ-main תוצע כעדכון
+          if [ "$TRIAL" = "true" ]; then N="$((N - 1)).1"; fi
+          # גרסת הניסיון עם המודל הזעיר: 1.<האחרונה>.2 - מעל הניסיון המאוחד, ומתחת לגרסה הבאה מ-main
+          if [ "$TINY_TRIAL" = "true" ]; then N="$((N - 1)).2"; fi
           echo "VERSION=1.$N" >> "$GITHUB_ENV"
           echo "Version: v1.$N (versionCode ${{ github.run_number }})"
 
@@ -156,6 +164,15 @@ jobs:
           unzip -l "ozer13-v$VERSION-lite.apk" > "$RUNNER_TEMP/lite.txt"
           grep 'assets/asr/encoder.int8.onnx' "$RUNNER_TEMP/full.txt"
           if grep 'assets/asr/' "$RUNNER_TEMP/lite.txt"; then echo "the lite APK contains the model"; exit 1; fi
+          # המודל הזעיר (זיהוי כוונות) ורישיונו - בשתי הגרסאות
+          for f in full lite; do
+            grep 'assets/nlu/model.int8.onnx' "$RUNNER_TEMP/$f.txt"
+            grep 'assets/nlu/vocab.txt' "$RUNNER_TEMP/$f.txt"
+            grep 'assets/nlu/labels.json' "$RUNNER_TEMP/$f.txt"
+            grep 'assets/nlu/MODEL-LICENSE.txt' "$RUNNER_TEMP/$f.txt"
+          done
+          # לא דחוס (נטען ב-mmap ישר מה-APK): השיטה Stored
+          unzip -v "ozer13-v$VERSION-full.apk" 'assets/nlu/model.int8.onnx' | grep -w Stored
           FULL_B=$(stat -c %s "ozer13-v$VERSION-full.apk"); LITE_B=$(stat -c %s "ozer13-v$VERSION-lite.apk")
           echo "full $FULL_B bytes, lite $LITE_B bytes"
           if [ $((FULL_B - LITE_B)) -lt 50000000 ]; then echo "the lite APK is not smaller by the model (70MB)"; exit 1; fi
@@ -210,6 +227,91 @@ jobs:
             --notes "$NOTES" \
             --latest
           gh release upload "ozer13-v$VERSION" "$LITE" "$MODEL"
+
+      # גרסת ניסיון בלבד (ענף claude/ozer-combined, [trial] בהודעת ה-commit, באישור המשתמש 15.12.2026):
+      # prerelease עם תגית שלא מתחילה ב-ozer13-v - המעדכן בוחר רק תגיות ozer13-v שאינן prerelease, ו-latest לא משתנה.
+      # קובץ מודל ההבנה (Gemma, 292MB) מועלה לאותו Release בנפרד, לא מהמאגר.
+      - name: Publish trial pre-release
+        if: env.TRIAL == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ozer13-trial-combined-${{ github.run_number }}"
+          FULL="ozer13-trial-combined-full.apk"; LITE="ozer13-trial-combined-lite.apk"; MODEL=ozer13-asr-model.zip
+          cp "ozer13-v$VERSION-full.apk" "$FULL"
+          cp "ozer13-v$VERSION-lite.apk" "$LITE"
+          NOTES="גרסת ניסיון - לא לשימוש כללי, ולא מוצעת כעדכון מתוך האפליקציה.
+          כוללת את גרסה 1.2, ייצוא היומן מההגדרות, תיקוני הכללים והכלים, וקוד מודל ההבנה (Gemma 3 270M מכוונן). הקרדיט ליאיר דניאל ותנאיו: NOTICE.md במאגר.
+
+          שתי גרסאות - להתקין אחת: $FULL (עם מודל ההכתבה) או $LITE (בלי; את $MODEL מייבאים בהגדרות > מודל ההכתבה).
+          להוריד את ozer13-llm.litertlm, ובעוזר: הגדרות > מודל ההבנה > לבחור את הקובץ (עד שתי דקות).
+          המודל נכנס לפעולה רק כשהעוזר לא הבין בקשה; שינויים בטלפון רק מוצעים ככרטיס.
+
+          לא נבדק בטלפון.
+
+          מודל ההבנה מבוסס על Gemma של Google, וחלים עליו תנאי השימוש של Gemma (Gemma Terms of Use).
+          מודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.
+          מבוסס על \"עוזר אישי\" של יאיר דניאל (YairDaniel11/ozer-ishi-android)."
+          NOTES=$(printf '%s\n' "$NOTES" | sed 's/^ *//')
+          NOTES="$NOTES
+
+          נבנה מ-${{ github.sha }}."
+          # כבר יש גרסת ניסיון: מחליפים בה את ה-APK ואת ההערות (קובץ המודל שהועלה אליה נשאר)
+          OLD=$(gh api "repos/${{ github.repository }}/releases?per_page=30" -q '[.[] | select(.prerelease and (.tag_name | startswith("ozer13-trial-combined-")))][0].tag_name // empty')
+          if [ -n "$OLD" ]; then
+            gh release upload "$OLD" "$FULL" "$LITE" "$MODEL" --clobber
+            gh release edit "$OLD" --notes "$NOTES" --prerelease --latest=false
+            echo "updated $OLD"
+          else
+            gh release create "$TAG" "$FULL" \
+              --target "${{ github.sha }}" \
+              --title "עוזר - גרסת ניסיון מאוחדת עם מודל ההבנה" \
+              --notes "$NOTES" \
+              --prerelease --latest=false
+            gh release upload "$TAG" "$LITE" "$MODEL"
+          fi
+
+      # גרסת ניסיון עם המודל הזעיר (ענף claude/ozer-tiny-trial, [trial] בהודעת ה-commit; המשתמש ביקש ב-15.12.2026):
+      # prerelease עם תגית שלא מתחילה ב-ozer13-v, נפרדת מהניסיון המאוחד - המעדכן לא מציע אותה, ו-latest לא משתנה.
+      - name: Publish tiny-model trial pre-release
+        if: env.TINY_TRIAL == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mb() { echo $(( ($(stat -c %s "$1") + 524288) / 1048576 )); }
+          TAG="ozer13-trial-tiny-${{ github.run_number }}"
+          FULL="ozer13-trial-tiny-full.apk"; LITE="ozer13-trial-tiny-lite.apk"; MODEL=ozer13-asr-model.zip
+          cp "ozer13-v$VERSION-full.apk" "$FULL"
+          cp "ozer13-v$VERSION-lite.apk" "$LITE"
+          NOTES="גרסת ניסיון (v$VERSION) - לא לשימוש כללי, ולא מוצעת כעדכון מתוך האפליקציה.
+          הגרסה המאוחדת (1.2, ייצוא היומן, תיקוני הכללים והכלים, קוד מודל ההבנה), ובתוכה המודל הזעיר: DictaBERT-tiny שכוונן לכוונות של העוזר מזהה את כוונת הבקשה במקום המסווג הקטן. הוא ארוז באפליקציה (45MB), רץ במכשיר בלי אינטרנט, ואפשר לכבות אותו: הגדרות > המודל הזעיר (ניסיון).
+
+          שתי גרסאות - להתקין אחת: $FULL ($(mb "$FULL")MB, עם מודל ההכתבה) או $LITE ($(mb "$LITE")MB, בלי; את $MODEL מייבאים בהגדרות > מודל ההכתבה). המודל הזעיר בשתיהן.
+          קוד מודל ההבנה (Gemma) נשאר כמו בגרסה המאוחדת, אבל קובץ המודל שלו לא ארוז ולא מצורף כאן: מי שיש לו את ozer13-llm.litertlm מייבא אותו בהגדרות > מודל ההבנה, ובלי הקובץ החלק הזה פשוט לא פועל.
+
+          נבדק בבדיקות אוטומטיות במחשב בלבד. לא נבדק בטלפון.
+
+          המודל הזעיר מבוסס על DictaBERT-tiny של Dicta (Shaltiel Shmidman, Avi Shmidman, Moshe Koppel; dicta-il/dictabert-tiny), ברישיון CC BY 4.0, עם שינויים (כוונון וכימות). אומן בחלקו על MASSIVE 1.1 בעברית של Amazon (FitzGerald et al., 2022; מבוסס על SLURP, Bastianelli et al., 2020), ברישיון CC BY 4.0. הפירוט: ozer13/nlu/dictabert-tiny-massive/MODEL-LICENSE.txt במאגר ובתוך ה-APK.
+          מודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.
+          מבוסס על \"עוזר אישי\" של יאיר דניאל (YairDaniel11/ozer-ishi-android); הקרדיט והתנאים שלו: NOTICE.md במאגר."
+          NOTES=$(printf '%s\n' "$NOTES" | sed 's/^ *//')
+          NOTES="$NOTES
+
+          נבנה מ-${{ github.sha }}."
+          # כבר יש גרסת ניסיון כזאת: מחליפים בה את הקבצים ואת ההערות
+          OLD=$(gh api "repos/${{ github.repository }}/releases?per_page=30" -q '[.[] | select(.prerelease and (.tag_name | startswith("ozer13-trial-tiny-")))][0].tag_name // empty')
+          if [ -n "$OLD" ]; then
+            gh release upload "$OLD" "$FULL" "$LITE" "$MODEL" --clobber
+            gh release edit "$OLD" --notes "$NOTES" --prerelease --latest=false
+            echo "updated $OLD"
+          else
+            gh release create "$TAG" "$FULL" \
+              --target "${{ github.sha }}" \
+              --title "עוזר - גרסת ניסיון עם המודל הזעיר" \
+              --notes "$NOTES" \
+              --prerelease --latest=false
+            gh release upload "$TAG" "$LITE" "$MODEL"
+          fi
 
   # צילומי מסך באמולטור (בקשה ידנית, או [shots] בהודעת ה-commit): מסך קטן ומסך רגיל, בהיר וכהה
   shots:

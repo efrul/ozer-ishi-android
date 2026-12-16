@@ -4,7 +4,7 @@ import java.time.LocalDate
 
 /**
  * שכבת ההבנה הסטטיסטית: מסווג כוונות קטן (רגרסיה לוגיסטית על n-גרמים של תווים, 245KB, בלי ONNX) וחילוץ משבצות
- * בכללים לפי הכוונה. רצה אחרי הכללים של המוח, לא במקומם: מנתבת שאלות תחבורה ל-TransitSkills, ומציעה ניסוח מובן
+ * בכללים לפי הכוונה. כשמותקן [scorer] (המודל הזעיר) - ההסתברויות שלו באות במקום אלה של המסווג הקטן. רצה אחרי הכללים של המוח, לא במקומם: מנתבת שאלות תחבורה ל-TransitSkills, ומציעה ניסוח מובן
  * כשאף כלל לא תפס. המודל נטען פעם אחת מהמשאבים (il/ozer/assistant/nlu/intent_v2.bin), בפעם הראשונה שצריך אותו.
  *
  * האימון, הנתונים, הבדיקות והדוח - ב-ozer13/nlu (README.md, REPORT.md). קובץ המודל הוא הפלט של
@@ -31,13 +31,46 @@ object Nlu {
     /** מתחת לזה - לא להציע בכלל. */
     val askAt: Double get() = model.header.optJSONObject("thresholds")?.optDouble("ask", 0.2) ?: 0.2
 
-    fun classify(text: String): Prediction = model.predict(text)
+    /**
+     * מודל אחר שמחשב את ההסתברויות במקום המסווג הקטן (אותן כוונות, באותו סדר): המודל הזעיר, DictaBERT-tiny מכוונן
+     * (il.ozer.assistant.dicta, מותקן מ-sys/TinyModel). null, תשובה ריקה, אורך אחר או שגיאה = המסווג הקטן, כמו תמיד.
+     * כאן רק הממשק: החבילה הזאת מתקמפלת גם ב-ozer13/nlu/cli, בלי ONNX.
+     */
+    interface Scorer {
+        val name: String
+
+        /** הסתברות לכל כוונה, בסדר של [IntentModel.labels]; null = לא זמין עכשיו. */
+        fun probs(text: String): DoubleArray?
+    }
+
+    @Volatile @JvmStatic var scorer: Scorer? = null
+
+    /**
+     * חלוקה בכישורי התחבורה (TransitSkills): [scorer] מחליט אם זו שאלת תחבורה (סכום ההסתברויות על כוונות התחבורה),
+     * והמסווג הקטן בוחר איזו שאלת תחבורה. כך נמדד הכי טוב (15.12.2026): כל השיפור של המודל נשמר (פחות תשובות תחבורה
+     * לבקשות שאינן תחבורה), וקוד התחבורה, שנבנה סביב המסווג הקטן, ממשיך לבחור כמו היום. כבוי = [scorer] גם בוחר.
+     * הפרטים ב-references/tiny.md של הסקיל.
+     */
+    @Volatile @JvmStatic var transitSplit: Boolean = true
+
+    fun classify(text: String): Prediction = predict(text)
+
+    /** איזו שאלת תחבורה: המסווג הקטן כשיש חלוקה ([transitSplit]), אחרת כמו [classify]. */
+    fun classifyTransitIntent(text: String): Prediction = if (transitSplit) model.predict(text) else predict(text)
+
+    private fun predict(text: String): Prediction {
+        val base = model.predict(text)
+        val s = scorer ?: return base
+        val p = try { s.probs(text) } catch (e: Throwable) { null }
+        if (p == null || p.size != base.labels.size) return base
+        return Prediction(base.labels, p, base.normalized, s.name)
+    }
 
     fun slots(text: String, intent: String, today: LocalDate): SlotResult = extractor.extract(text, intent, today)
 
     /** סיווג וחילוץ משבצות לכוונה המובילה. */
     fun parse(text: String, today: LocalDate): Parse {
-        val p = model.predict(text)
+        val p = predict(text)
         return Parse(text, p, extractor.extract(text, p.intent, today))
     }
 }
