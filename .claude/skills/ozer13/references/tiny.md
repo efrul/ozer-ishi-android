@@ -33,9 +33,17 @@
 
 ## בדיקות
 - `DictaTokenizerTest` (כל `tokenizer_tests.jsonl` + מקרי קצה), `DictaModelTest` (התוויות; אותן הסתברויות כמו Python ב-42 משפטים,
-  `src/test/resources/.../dicta/reference.tsv`; ניסוחים משלנו; נפילה בטוחה למסווג הקטן; מטמון), `TinyBrainTest` (שאלות תחבורה נשלחות למובידוס באותה שאילתה כמו היום; כל הבקשות של
+  `src/test/resources/.../dicta/reference.tsv` ו-`reference-avx2.tsv`; ניסוחים משלנו; נפילה בטוחה למסווג הקטן; מטמון), `TinyBrainTest` (שאלות תחבורה נשלחות למובידוס באותה שאילתה כמו היום; כל הבקשות של
   `Examples` עונות כמו עם המסווג הקטן; בקשות בלי כישור לא מפעילות כלום; מודל שבור). `TinyTesting.reset()` ב-`@AfterClass` -
   `Nlu.scorer` הוא משתנה גלובלי, ובדיקה ששוכחת לאפס אותו משנה בדיקות אחרות.
+- **`sameProbabilitiesAsPython` נכשלה ב-CI לפי המעבד של המכונה** (16.12.2026): אותו משפט תחבורה אחד, 0.869 במקום
+  0.768, פעם בענף הניסיון ופעם בענף 1.4 - ובריצות אחרות עברה. הסיבה: ב-x86 עם AVX2 ובלי VNNI הכפל של int8 ב-ONNX
+  Runtime רווי באמצע, ושתי בקשות קצרות מתוך 41 זזות ביותר מ-0.05 (עד 0.23; אותה כוונה מנצחת). עם VNNI או עם SSE בלבד
+  התוצאה זהה ל-`reference.tsv`. **איך משחזרים בלי CI**: `apt-get install qemu-user`, ואז
+  `qemu-x86_64 -cpu Haswell python3 ...` (או `java -Xint ... JUnitCore il.ozer.assistant.dicta.DictaModelTest` מתוך
+  `ozer13/app`) - יצא בדיוק המספר של ה-CI. **התיקון**: `reference-avx2.tsv` (אותו חישוב תחת `-cpu Haswell`), ושורה עוברת
+  כשהיא במרחק 0.05 מאחד משני הקבצים, וכל השורות מאותו קובץ. לא להרחיב את הסטייה המותרת ולא לדלג על הבדיקה.
+  **לא נבדק**: מה מחשב מעבד ARM של טלפון (אין כאן); המדידות על המאגרים נעשו על מעבד עם VNNI.
 - `coretest.sh` מהדר גם את `dicta` ומוריד את `onnxruntime-1.22.0.jar` (JVM). **לא לערוך את `coretest.sh` בזמן שהוא רץ** -
   bash קורא את הקובץ תוך כדי ריצה ונופל ב"unexpected EOF"; לריצות ארוכות - עותק פרטי. שתי ריצות במקביל - `CORETEST_CACHE` נפרד.
 - `CorpusEval` מתקין את המודל כברירת מחדל; `-Dnlu.scorer=off` = המסווג הקטן.

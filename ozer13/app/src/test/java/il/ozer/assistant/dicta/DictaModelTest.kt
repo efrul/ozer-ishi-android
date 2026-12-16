@@ -30,26 +30,41 @@ class DictaModelTest {
      * reference.tsv: שורה לכל שורה של tokenizer_tests.jsonl, 22 הסתברויות (onnxruntime 1.22.0 ב-Python, אותם מזהים, חוט
      * אחד כמו באפליקציה). בקשות ארוכות מאוד (יותר מ-32 מזהים) לא מושוות: שם התשובה של מודל ה-int8 תלויה במעבד ובמספר
      * החוטים (נמדד: 21 מ-4,000 משפטים ארוכים זזו ביותר מ-0.01 בין חוט אחד לארבעה), ובקשות אמיתיות קצרות מזה.
+     *
+     * reference-avx2.tsv: אותו חישוב בדיוק על מעבד x86 עם AVX2 ובלי VNNI (onnxruntime 1.29.0 ב-Python תחת qemu-user
+     * `-cpu Haswell`). שם הכפל של int8 רווי באמצע (vpmaddubsw), ושתי בקשות קצרות זזות ביותר מ-0.05 (עד 0.23) - אותה כוונה
+     * מנצחת. חלק ממכונות ה-CI הן כאלה, ולכן שורה עוברת כשהיא קרובה (0.05) לאחד משני הקבצים - לא סטייה רחבה יותר.
      */
     @Test
     fun sameProbabilitiesAsPython() {
         val texts = File(TinyTesting.DIR, "tokenizer_tests.jsonl").readLines(Charsets.UTF_8).filter { it.isNotBlank() }
             .map { JSONObject(it).getString("text") }
-        val ref = javaClass.getResourceAsStream("reference.tsv")!!.bufferedReader().readLines().filter { it.isNotBlank() }
-            .map { l -> l.split('\t').map { it.toDouble() } }
-        assertEquals(texts.size, ref.size)
+        val refs = listOf("reference.tsv", "reference-avx2.tsv").map { name ->
+            javaClass.getResourceAsStream(name)!!.bufferedReader().readLines().filter { it.isNotBlank() }
+                .map { l -> l.split('\t').map { it.toDouble() } }
+        }
+        for (ref in refs) assertEquals(texts.size, ref.size)
         val tok = DictaTokenizer.load(File(TinyTesting.DIR, DictaModel.VOCAB), DictaModel.MAX_LEN)
         var compared = 0
+        val kinds = HashSet<Int>()
         for ((i, t) in texts.withIndex()) {
             val p = model.probs(t)
             assertEquals(1.0, p.sum(), 1e-3)
             if (tok.encode(t).size > 32) continue
             compared++
-            // מודל int8: מעבדים שונים מעגלים קצת אחרת, ולכן לא שוויון מדויק
-            for (k in p.indices) assertTrue("$t [${model.labels[k]}]: ${p[k]} מול ${ref[i][k]}", abs(p[k] - ref[i][k]) < 0.05)
+            // מודל int8: מעבדים שונים מעגלים קצת אחרת, ולכן לא שוויון מדויק - אבל קרוב לאחד משני החישובים הידועים
+            val far = refs.map { ref -> p.indices.maxOf { abs(p[it] - ref[i][it]) } }
+            val kind = far.indices.minByOrNull { far[it] }!!
+            assertTrue("$t: המרחק מכל אחד מקובצי ההשוואה $far, הגבוהה ${p.max()}", far[kind] < 0.05)
+            if (far.max() >= 0.05) kinds.add(kind)
+            val ref = refs[kind]
             val want = ref[i].indices.maxByOrNull { ref[i][it] }!!
             if (ref[i][want] > 0.7) assertEquals(t, model.labels[want], model.labels[p.indices.maxByOrNull { p[it] }!!])
+            // בשני החישובים אותה כוונה מנצחת
+            assertEquals(t, refs[0][i].indices.maxByOrNull { refs[0][i][it] }, p.indices.maxByOrNull { p[it] })
         }
+        // מעבד אחד = חישוב אחד: לא ייתכן ששורה אחת מתאימה רק לקובץ הראשון ואחרת רק לשני
+        assertTrue("שורות שונות מתאימות לחישובים שונים: $kinds", kinds.size <= 1)
         assertTrue("מעט מדי שורות להשוואה: $compared", compared >= 35)
     }
 
