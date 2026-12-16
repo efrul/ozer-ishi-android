@@ -292,6 +292,14 @@ public class CorpusEval {
         System.out.println("מבחן העוזר - הסט שלנו: " + single("ozer", tsv(in), 0, 1, 2, 3) + " בקשות");
     }
 
+    /** מאגר ההטיות (variants_gen.py): אותה בקשה בכל ההטיות של הפועל ובמילים נרדפות. */
+    @Test
+    public void variants() throws IOException {
+        InputStream in = CorpusEval.class.getResourceAsStream("/corpus/variants.tsv");
+        if (in == null) throw new IOException("corpus/variants.tsv חסר");
+        System.out.println("מבחן העוזר - מאגר ההטיות: " + single("variants", tsv(in), 0, 1, 2, 3) + " בקשות");
+    }
+
     @Test
     public void dialogs() throws IOException {
         InputStream in = CorpusEval.class.getResourceAsStream("/corpus/dialogs.tsv");

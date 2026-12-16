@@ -94,8 +94,12 @@ public final class Tools {
     /** כל הכרטיסים בקובץ אחד. errors מקבל הודעות על כרטיסים שנדחו (שאר הכרטיסים נטענים). */
     public static List<Tool> parse(String source, boolean app, String json, List<String> errors) {
         List<Tool> out = new ArrayList<>();
-        if (json == null || json.length() > MAX_CHARS) {
-            errors.add("הקובץ ריק או גדול מדי");
+        if (json == null || json.trim().isEmpty()) {
+            errors.add("הקובץ ריק, או שלא הצלחתי לקרוא אותו");
+            return out;
+        }
+        if (json.length() > MAX_CHARS) {
+            errors.add("הקובץ גדול מדי בשביל קובץ כלים - כנראה זה קובץ אחר (למשל גיבוי או יומן)");
             return out;
         }
         Object root;

@@ -315,7 +315,11 @@ public final class Diag {
         PackageInfo pi = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
         o.kv("חבילה", c.getPackageName() + " · הותקנה " + stamp(pi.firstInstallTime) + " · עודכנה " + stamp(pi.lastUpdateTime));
         o.kv("מודל ההכתבה המובנה", Recognizer.imported(c) ? "מיובא מקובץ" : Recognizer.bundled(c) ? "ארוז (גרסה מלאה)" : "אין (גרסה קלה)");
-        o.kv("המודל הזעיר (כוונות)", TinyModel.status(c));
+        o.kv("מודל דיקטה (כוונות)", TinyModel.status(c));
+        o.kv("מודל Gemma", !LlmModel.available(c) ? "לא יובא" : LlmModel.enabled(c) ? "יובא ונבחר" : "יובא, לא נבחר בהגדרות");
+        o.kv("סדר ההבנה", Prefs.on(c, Prefs.ORDER, false) ? "ישר מודל" : "קודם כללים, ואז מודל");
+        il.ozer.assistant.core.ToolBook tb = il.ozer.assistant.core.ToolBook.current();
+        o.kv("קובץ הכלים", tb.name + ", גרסה " + tb.version + (il.ozer.assistant.core.ToolBook.imported() ? " (יובא מקובץ)" : " (מובנה)"));
         o.kv("אנדרואיד", Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ", עדכון אבטחה " + Build.VERSION.SECURITY_PATCH + ")");
         o.kv("מכשיר", Build.MANUFACTURER + " " + Build.MODEL + " (" + Build.DEVICE + ", " + String.join("/", Build.SUPPORTED_ABIS) + ")");
         o.kv("שפה ואזור זמן", Locale.getDefault().toLanguageTag() + " · " + TimeZone.getDefault().getID());

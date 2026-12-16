@@ -20,21 +20,28 @@ class NluFallback internal constructor(private val b: Brain) {
      */
     @JvmField var offered: String? = null
 
-    /** בקשה שהמסווג בטוח בה, בניסוח שהכללים מכירים - או null. */
-    fun handle(raw: String, t: String): Reply? {
+    /** בתוך הרצה חוזרת של בקשה שהמסווג ניסח. */
+    fun busy(): Boolean = depth > 0
+
+    /**
+     * בקשה שהמסווג בטוח בה, בניסוח שהכללים מכירים - או null. first = לפני הכללים (ההגדרה "ישר מודל"): שם לא
+     * מציעים חיפוש באינטרנט על כל משפט שהמסווג לא מכיר - קודם שהכללים ינסו.
+     */
+    @JvmOverloads
+    fun handle(raw: String, t: String, first: Boolean = false): Reply? {
         offered = null
         if (depth > 0 || t.isBlank()) return null
         val p = Nlu.parse(t, today())
         if (p.intent == "OUT_OF_SCOPE" || p.intent in Nlu.TRANSIT || p.confidence < Nlu.executeAt) return null
         when (p.intent) {
-            "WEATHER_QUERY" -> return weather(p.slots)
-            "WEB_SEARCH" -> return p.slots["query"]?.let { webSearch(it) }
+            "WEATHER_QUERY" -> return if (first) null else weather(p.slots)
+            "WEB_SEARCH" -> return if (first) null else p.slots["query"]?.let { webSearch(it) }
         }
         if (opposite(t, p.intent)) return null
         val canon = canonical(p.intent, p.slots) ?: return null
         val ct = Txt.normalize(canon)
         if (ct == t) return null
-        if (p.confidence < sureAt(p.intent)) {
+        if (p.confidence < sureAt(p.intent) || shaky(t, p.intent, ct)) {
             offered = canon
             return null
         }
@@ -43,7 +50,7 @@ class NluFallback internal constructor(private val b: Brain) {
         try {
             val r = b.handleInner(canon, ct) ?: return null
             if (notUnderstood(r)) return null
-            b.via = "nlu:" + p.intent + ":" + String.format(Locale.ROOT, "%.2f", p.confidence)
+            b.via = (if (first) "first:" else "") + "nlu:" + p.intent + ":" + String.format(Locale.ROOT, "%.2f", p.confidence)
             return r
         } finally {
             depth--
@@ -54,14 +61,9 @@ class NluFallback internal constructor(private val b: Brain) {
      * הביטחון שממנו המסווג מבצע בעצמו. שיחה והודעה - מהסף הרגיל, כי הכללים שואלים "להתקשר ל…?" לפני הביצוע.
      * שאלה שרק עונים עליה (שעה, סוללה) - מ-0.9. פעולה שמשנה משהו בלי לשאול (שעון מעורר, טיימר, תזכורת,
      * עוצמה, פתיחת אפליקציה) - רק מ-0.95. פנס - אף פעם: "תדליק את האור בסלון" נשמע למסווג כמו פנס.
-     * מתחת לסף - הצעה בכפתור.
+     * מתחת לסף - הצעה בכפתור. המספרים עצמם בקובץ הכלים ([ToolBook], sure).
      */
-    internal fun sureAt(intent: String): Double = when (intent) {
-        "MAKE_CALL", "SEND_SMS" -> Nlu.executeAt
-        "GET_TIME_DATE", "BATTERY_STATUS" -> 0.9
-        "FLASHLIGHT" -> 2.0
-        else -> 0.95
-    }
+    internal fun sureAt(intent: String): Double = ToolBook.current().sureAt(intent)
 
     /**
      * בקשה שהפועל שלה הפוך ממה שהמסווג זיהה: "אל תעיר אותי", "תמחק את התזכורת", "תכבה את הטיימר". המסווג
@@ -73,6 +75,14 @@ class NluFallback internal constructor(private val b: Brain) {
         if (intent == "SEND_SMS" && EMAIL.containsMatchIn(t)) return true
         return false
     }
+
+    /**
+     * משפט שהמסווג בטוח בו אבל השעה שבו לא באמת שעה: "אחד ועוד אחד תעיר" הוא חשבון עם מילה של שעון מעורר.
+     * שם לא קובעים שעון, טיימר או תזכורת לבד - רק מציעים בכפתור. כך גם כשבבקשה יש "כל יום שישי" או "שעה לפני
+     * שבת" והניסוח של המסווג איבד אותם: תזכורת חד-פעמית במקום קבועה היא לא מה שביקשו.
+     */
+    internal fun shaky(t: String, intent: String, canon: String = ""): Boolean =
+        intent in CLOCK && (SUM.containsMatchIn(t) || (LOST.containsMatchIn(t) && !LOST.containsMatchIn(canon)))
 
     /** עד שתי הצעות ל"לא הבנתי": הניסוח המובן של הכוונות הסבירות (גם מתחת לסף הביצוע). */
     fun suggestions(t: String): MutableList<String> {
@@ -196,6 +206,11 @@ class NluFallback internal constructor(private val b: Brain) {
             "^(?:בבקשה |אפשר |אני רוצה |אני צריך |אני צריכה )?(?:מחק|תמחק|תמחוק|למחוק|בטל|תבטל|לבטל|הסר|תסיר|להסיר|כבה|תכבה|לכבות|תפסיק|הפסק|" +
                 "להפסיק|תעצור|עצור|לעצור|תסגור|סגור|לסגור|תנתק|נתק|לנתק|תשתיק|השתק)( |$)"
         )
+        private val CLOCK = setOf("SET_ALARM", "SET_TIMER", "SET_REMINDER")
+        private const val NUM = "(?:\\d+|אחד|אחת|שתיים|שתים|שניים|שלוש|שלושה|ארבע|ארבעה|חמש|חמישה|שש|שישה|שבע|שבעה|שמונה|" +
+            "תשע|תשעה|עשר|עשרה|עשרים|שלושים|ארבעים|חמישים|מאה)"
+        private val LOST = Regex("(^| )(כל (יום|שבוע|חודש|בוקר|ערב|לילה|שעה|שעתיים|כמה)|לפני (ה?שבת|ה?חג|ה?שקיעה|ה?זריחה|הדלקת נרות|צאת))( |$)")
+        private val SUM = Regex("(^| )$NUM (ועוד|פלוס|פחות|מינוס|כפול|חלקי) $NUM( |$)")
         private val EMAIL = Regex("(^| )(ב|ל|ה)?(מייל|אימייל|אי מייל|דוא\"ל|דואל|מיילים)( |$)")
         private val WHEN = mapOf(
             "now" to "עכשיו", "today" to "היום", "tonight" to "הלילה", "tomorrow" to "מחר", "weekend" to "בסוף השבוע",

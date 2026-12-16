@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- מודלי ההבנה (דיקטה, Gemma), הסדר מול הכללים וקובץ הכלים של העוזר - השורות שבהגדרות. -->
+<resources>
+    <string name="set_understand">מודל ההבנה</string>
+    <string-array name="understand_models">
+        <item>בלי מודל</item>
+        <item>דיקטה (קטן ומהיר)</item>
+        <item>Gemma (גדול, מבין יותר)</item>
+        <item>שניהם: דיקטה ואז Gemma</item>
+    </string-array>
+    <string name="set_dicta">קובץ מודל דיקטה</string>
+    <string name="set_dicta_importing">ייבוא מודל דיקטה… (עד דקה)</string>
+    <string name="set_dicta_help">דיקטה הוא מודל הבנה קטן ומהיר: הוא מזהה את כוונת הבקשה גם בניסוח שהעוזר לא מכיר. הוא לא ארוז באפליקציה. כדי להתקין: להוריד מדף הגרסאות את הקובץ ozer13-dicta-model.zip (כ-40MB) ולבחור אותו כאן, או לפתוח אותו מההורדות עם העוזר.</string>
+    <string name="set_dicta_delete_q">למחוק את קובץ מודל דיקטה?</string>
+    <string name="set_dicta_done">מודל דיקטה הותקן ונבחר</string>
+    <string name="set_dicta_failed">ייבוא מודל דיקטה נכשל: %1$s</string>
+    <string name="set_order">סדר ההבנה</string>
+    <string-array name="understand_orders">
+        <item>קודם כללים, ואז מודל</item>
+        <item>ישר מודל</item>
+    </string-array>
+    <string name="set_order_none">%1$s · אין מודל פעיל</string>
+    <string name="set_order_first_note">מעכשיו המודל מנסה להבין לפני הכללים. האישורים לפני שיחה, הודעה ושינוי במכשיר נשארים.</string>
+    <string name="set_tools">כלי העוזר</string>
+    <string name="set_tools_builtin">%1$s · גרסה %2$d · מובנים באפליקציה</string>
+    <string name="set_tools_imported">%1$s · גרסה %2$d · יובאו מקובץ</string>
+    <string name="set_tools_import">ייבוא קובץ כלים</string>
+    <string name="set_tools_reset">חזרה לכלים המובנים</string>
+    <string name="set_tools_about">מה זה?</string>
+    <string name="set_tools_help">קובץ הכלים מתאר מה מודלי ההבנה יכולים לבקש מהעוזר, ואיך כל בקשה כזאת מבוצעת. הוא נפרד מהאפליקציה: אפשר לעדכן אותו בלי להתקין גרסה חדשה. הקובץ המובנה נמצא בדף הגרסאות בשם ozer13-tools.json. אפשר לערוך אותו ולייבא כאן, או לפתוח אותו עם העוזר. לפני כל החלפה העוזר מראה מה ישתנה ושואל. הקובץ לא מריץ קוד ולא מוריד כלום, ושום עדכון לא נכנס לבד.</string>
+    <string name="set_tools_reset_q">לחזור לכלים המובנים באפליקציה? הקובץ שיובא יימחק.</string>
+    <string name="set_tools_reset_done">חזרנו לכלים המובנים</string>
+    <string name="set_tools_bad">קובץ הכלים לא תקין</string>
+    <string name="set_tools_replace_q">להחליף את כלי העוזר?</string>
+    <string name="set_tools_replace_yes">להחליף</string>
+    <string name="set_tools_replaced">כלי העוזר הוחלפו</string>
+</resources>

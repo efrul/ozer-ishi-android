@@ -472,4 +472,46 @@ class TransitTest {
         val other = say("להדליק פנס")
         assertFalse(other.toString(), other.text.contains("לכיוון"))
     }
+
+    // ------------------------------------------------------------ מספר של קו ושם של תחנה, בלי המילה "קו"
+
+    @Test
+    fun bareLineNumberAtStop() {
+        // היה: "לא הבנתי" - אין במשפט מילה של תחבורה
+        val r = say("305 בכיכר התמר")
+        assertFalse(r.toString(), r.error)
+        assertTrue(r.title, r.title.contains("קו 305"))
+        assertTrue(queried("stop"))
+    }
+
+    @Test
+    fun numberWithTimeOrDateIsNotALine() {
+        for (q in listOf("5 בצהריים", "3 בלילה", "305 בבוקר")) {
+            val before = env.moovidosQueries.size
+            brain.handle(q)
+            assertEquals(q, before, env.moovidosQueries.size)
+        }
+        // שם שאין תחנה כזאת, בלי שאלת תחבורה לפני כן - לא תחבורה
+        val r = say("305 בפלורנטין")
+        assertFalse(r.toString(), r.title.contains("קו 305"))
+    }
+
+    @Test
+    fun dialTheLineOfABusLine() {
+        // היה: חיפוש איש קשר בשם "קו 305"
+        val r = say("תחייג לקו 305")
+        assertFalse(r.toString(), r.error)
+        assertTrue(r.toString(), r.ask && has(r, Action.CONFIRM))
+        assertTrue(r.title, r.title.contains("מוקד הקווים"))
+        // איש קשר רגיל - כרגיל
+        val c = say("תחייג למשה")
+        assertFalse(c.title, c.title.contains("מוקד"))
+    }
+
+    @Test
+    fun cityThenStreetInARoute() {
+        // היה: היעד "ירושלים לרחוב ..." - העיר והרחוב התהפכו
+        say("איך מגיעים באוטובוס לירושלים לרחוב הגפן")
+        assertTrue(env.moovidosQueries.toString(), env.moovidosQueries.any { it.contains("רחוב הגפן ירושלים") })
+    }
 }

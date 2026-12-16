@@ -15,6 +15,8 @@ public final class People {
         public final String name;
         public final List<String> numbers = new ArrayList<>();
         public int score;
+        /** ההתאמה נשענת על מילה שרק דומה לשם (שגיאת אות), לא על מילה מהשם: לא מחייגים בלי לשאול. */
+        public boolean loose;
 
         Person(String n) {
             name = n;
@@ -35,6 +37,7 @@ public final class People {
             if (p == null) {
                 p = new Person(c.name);
                 p.score = s;
+                p.loose = loose(norm(c.name), q);
                 byName.put(c.name, p);
             }
             for (String num : c.numbers) {
@@ -75,6 +78,18 @@ public final class People {
         }
         int s = 40 + exact * 10 + fuzzy * 4 - Math.max(0, nw.length - qw.length) * 3;
         return Math.max(1, Math.min(99, s));
+    }
+
+    /** האם יש בשאילתה מילה שמתאימה לשם רק בדמיון (שגיאת אות אחת) ולא כמילה או כתחילית שלו. */
+    static boolean loose(String name, String q) {
+        if (name.equals(q)) return false;
+        String[] nw = name.split(" ");
+        for (String a : q.split(" ")) {
+            boolean firm = false;
+            for (String b : nw) if (b.equals(a) || (b.startsWith(a) && a.length() >= 2)) firm = true;
+            if (!firm) return true;
+        }
+        return false;
     }
 
     // ---------- כינויים (בהגדרות: שורה לכל כינוי, "כינוי\tשם") ----------

@@ -422,7 +422,7 @@ final class DeviceSkills {
 
     // ---------- ניווט ומפות ----------
 
-    private static final Pattern NAV = Pattern.compile("^(נווט|תנווט|נווטי|תנווטי|ניווט|פתח ניווט|תפתח ניווט|התחל ניווט|תתחיל ניווט|תן לי ניווט"
+    private static final Pattern NAV = Pattern.compile("^(נווט|תנווט|נווטי|תנווטי|ניווט|פתח ניווט|תפתח ניווט|התחל ניווט|תתחיל ניווט|הפעל ניווט|תפעיל ניווט|תפעילי ניווט|תן לי ניווט"
             + "|קח אותי|תיקח אותי|איך מגיעים|איך אני מגיע|איך אני מגיעה|איך להגיע|הוראות הגעה|הוראות נסיעה"
             + "|מסלול|מסלול נסיעה|תן לי מסלול|הראה לי מסלול|תראה לי מסלול|הראה מסלול|תראה מסלול)(?= |$)\\s*(.*)$");
     /** מילת היחס לפני שם אפליקציה: "עם וייז", "במוביט", "באפליקציית OsmAnd". */
@@ -434,9 +434,15 @@ final class DeviceSkills {
     private static final String HERE_WORDS = "המיקום שלי|המיקום הנוכחי|מיקומי|המקום שלי|המקום הנוכחי|כאן|פה|איפה שאני|איפה שאני נמצא|איפה שאני נמצאת";
     /** "לירושלים", ואחריו אולי "מהמיקום שלי" / "מהבית" (מוצא אחר אחרי היעד לא נתפס - "לרחוב מנחם בגין"). */
     private static final Pattern NAV_TO = Pattern.compile("^(?:(?:אל|עד)\\s+|ל-?\\s*)(.+?)(?:\\s+(?:מן |מ-?)(" + HERE_WORDS + "|הבית))?$");
+    private static final String NAV_DAY = "(?:מחר|מחרתיים|היום|הערב|הלילה)(?: ב(?:בוקר|צהריים|צהרים|ערב|לילה))?";
+    private static final Pattern NAV_WHEN_START = Pattern.compile("^" + NAV_DAY + " (?=\\S)");
+    private static final Pattern NAV_WHEN_END = Pattern.compile(" " + NAV_DAY + "(?: (?:ב|עד |לפני )(?:שעה )?-?(?:\\d{1,2}(?::\\d\\d)?"
+            + "|אחת|שתיים|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עשר|אחת עשרה|שתים עשרה)(?: וחצי| ורבע)?(?: ב(?:בוקר|צהריים|צהרים|ערב|לילה))?)?$");
+    /** "לחיפה לרחוב הנשיא": עיר ואחריה הרחוב שבה. */
+    private static final Pattern NAV_CITY_STREET = Pattern.compile("^(.+?) ל(רחוב .+)$");
     private static final String HOME_WORDS = "^(הבית|בית|הביתה|הבית שלי|בית שלי)$";
     /** פועל שאחריו מותר יעד גם בלי ל': "ניווט ירושלים", "תנווט הכותל". */
-    private static final String NAV_STRONG = "^(נווט|תנווט|נווטי|תנווטי|ניווט|פתח ניווט|תפתח ניווט|התחל ניווט|תתחיל ניווט|תן לי ניווט|הוראות הגעה|הוראות נסיעה)$";
+    private static final String NAV_STRONG = "^(נווט|תנווט|נווטי|תנווטי|ניווט|פתח ניווט|תפתח ניווט|התחל ניווט|תתחיל ניווט|הפעל ניווט|תפעיל ניווט|תפעילי ניווט|תן לי ניווט|הוראות הגעה|הוראות נסיעה)$";
     /** לפני שם אפליקציה שמשמש כפועל: "תפתח וייז לחיפה", "תעשה וייז הביתה". */
     private static final String APP_VERB = "^(?:פתח|תפתח|פתחי|תפתחי|תעשה|עשה|תעשי|הפעל|תפעיל|הפעילי|תפעילי)(?: לי)?(?: את)?(?: אפליקציית| האפליקציה)? ";
 
@@ -464,6 +470,8 @@ final class DeviceSkills {
         }
         List<Env.App> apps = env.navApps();
         rest = rest.replaceAll("(^| )(בבקשה|עכשיו|מיד|אותי|אותנו)(?= |$)", " ").trim().replaceFirst("^לי ", "");
+        // "איך מגיעים מחר לחיפה", "לחיפה מחר בשמונה": היום והשעה הם לא חלק מהמוצא או מהיעד (ו"מחר" הוא לא "מ-חר")
+        rest = NAV_WHEN_END.matcher(NAV_WHEN_START.matcher(rest).replaceFirst("")).replaceFirst("").trim();
         // שם אפליקציה, בכל מקום במשפט - רק אם זה באמת שם של אפליקציית ניווט ("לקניון בחולון" נשאר יעד)
         Matcher v = NAV_VIA.matcher(rest);
         search:
@@ -489,7 +497,7 @@ final class DeviceSkills {
         }
         if (rest.isEmpty()) {
             // "נווט עם וייז", "פתח ניווט" - בלי יעד: פותחים את האפליקציה
-            if (named == null && !verb.matches("(פתח|תפתח|התחל|תתחיל) ניווט")) return null;
+            if (named == null && !verb.matches("(פתח|תפתח|התחל|תתחיל|הפעל|תפעיל|תפעילי) ניווט")) return null;
             Env.App a = named != null ? NavApps.installed(named, apps) : NavApps.choose(apps, null, env.pref(NavApps.PREF, ""), mode, false, false, false);
             if (a == null) {
                 return named == null ? null : Reply.fail(NavApps.label(named, apps) + " לא מותקנת במכשיר.").icon("navigation");
@@ -513,6 +521,8 @@ final class DeviceSkills {
             return null;
         }
         if (from.matches("^(" + HERE_WORDS + ")$")) from = "";
+        Matcher cs = NAV_CITY_STREET.matcher(to);
+        if (cs.find() && Places.coords(cs.group(1)) != null) to = cs.group(2) + " " + cs.group(1);
         if (to.isEmpty() || to.matches("^(" + HERE_WORDS + ")$")) return null;
         String home = env.pref("home_address", "").trim();
         boolean toHome = to.matches(HOME_WORDS), fromHome = from.matches(HOME_WORDS);

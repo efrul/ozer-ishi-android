@@ -293,6 +293,17 @@ final class PlanSkills {
         ZmanSpec z = zmanIn(rest);
         if (z != null) return remindZman(z, now);
         HebNum.When w = when(rest, now, false);
+        // "תזכיר לי בשבע לקנות...": שעה בתחילת התזכורת היא שעה גם בלי "בבוקר"/"בערב"
+        if (w == null && HOUR_FIRST.matcher(rest.trim()).find()) w = when(rest.trim(), now, true);
+        boolean soon = false;
+        Matcher sn = SOON.matcher(rest);
+        if (w == null && sn.find()) {
+            // "עוד מעט": לא נאמר בדיוק מתי - עשר דקות, ואומרים את זה
+            Calendar c = (Calendar) now.clone();
+            c.add(Calendar.MINUTE, 10);
+            w = new HebNum.When(c, (rest.substring(0, sn.start()) + " " + rest.substring(sn.end())).replaceAll("\\s+", " ").trim());
+            soon = true;
+        }
         if (w == null) {
             b.expect(("תזכיר לי %s " + rest.trim()).trim(), "time");
             return new Reply("מתי להזכיר? למשל: \"תזכיר לי בעוד עשר דקות לכבות את הגז\" או \"תזכיר לי מחר בשמונה בבוקר להתקשר לאבא\".")
@@ -300,11 +311,14 @@ final class PlanSkills {
         }
         String what = reminderText(w.rest);
         Reminders.Item it = Reminders.add(env, w.at.getTimeInMillis(), what, "");
-        Reply r = new Reply("אזכיר " + it.when(now), "alarm", it.text);
+        Reply r = new Reply("אזכיר " + it.when(now), "alarm", it.text + (soon ? "\nלא נאמר בדיוק מתי - קבעתי בעוד 10 דקות." : ""));
         r.speech = "בסדר, אזכיר לך " + it.when(now) + ": " + it.text;
         r.act(Action.SAY, "התזכורות שלי", "מה התזכורות");
         return r;
     }
+
+    private static final Pattern HOUR_FIRST = Pattern.compile("^ב(אחת עשרה|שתים עשרה|אחת|שתיים|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עשר)( |$)");
+    private static final Pattern SOON = Pattern.compile("(^| )(בעוד מעט|עוד מעט|עוד קצת|בעוד קצת|עוד רגע|תכף|תיכף)(?= |$)");
 
     Reply remindZman(ZmanSpec z, Calendar now) {
         Calendar day = (Calendar) now.clone();

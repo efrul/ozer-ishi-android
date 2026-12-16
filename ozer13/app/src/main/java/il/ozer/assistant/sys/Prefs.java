@@ -35,8 +35,9 @@ public final class Prefs {
     // הבינה
     public static final String SPEAK = "speak";            // always / voice / never
     public static final String RATE = "rate";
-    public static final String LLM = "llm";              // מודל ההבנה פעיל (כשיובא)
-    public static final String TINY = "tiny";            // המודל הזעיר במקום המסווג הקטן (כשהוא ארוז)
+    public static final String LLM = "llm";              // מודל Gemma נבחר (פעיל כשהקובץ שלו יובא)
+    public static final String TINY = "tiny";            // מודל דיקטה נבחר (פעיל כשהקובץ שלו יובא)
+    public static final String ORDER = "model_first";    // 0 קודם כללים ואז מודל, 1 ישר מודל (Brain.MODEL_FIRST)
 
     public static SharedPreferences sp(Context c) {
         return c.getApplicationContext().getSharedPreferences("ozer", Context.MODE_PRIVATE);

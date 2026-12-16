@@ -50,6 +50,8 @@ public final class Brain {
     /** כלי שמחכה לאישור (התשובה המוכנה), קובץ כלים לייבוא, וקובץ כלים למחיקה. */
     java.util.function.Supplier<Reply> pendingTool;
     String pendingImportName, pendingImportJson, pendingRemoveTool;
+    /** קובץ הכלים של העוזר ({@link ToolBook}) שמחכה לאישור ההחלפה. */
+    String pendingBookJson;
     /** כלל אוטומציה שמחכה לאישור שמירה / מספר כלל למחיקה (0 = אין). */
     Rules.Rule pendingRule;
     int pendingRemoveRule;
@@ -111,6 +113,7 @@ public final class Brain {
 
     public Brain(Env env) {
         this.env = env;
+        ToolBook.load(env); // קובץ הכלים: זה שיובא (אם תקין ולא ישן), אחרת המובנה
         time = new TimeSkills(this);
         comm = new CommSkills(this);
         plan = new PlanSkills(this);
@@ -165,6 +168,8 @@ public final class Brain {
         }
         learnChoice(t, modal);
         curText = null;
+        firstDone = false;
+        llm.newTurn();
         try {
             r = handleInner(raw, t);
         } catch (RuntimeException e) {
@@ -198,7 +203,49 @@ public final class Brain {
             + "|שלח|תשלח|תזכיר|הזכר|עדכן|תעדכן|נקה|תנקה|תזמין|הזמן|תעביר|העבר|תקדים|הקדם|תרשום|רשום|תכתוב|כתוב|שים|תשים|אל )( .*)?$";
     private static final String AGENDA_ASK = "^(מה|מתי|איזה|אילו|איזו|יש|האם|כמה|תראה|הראה|הצג|תציג|תקריא|הקרא|תגיד|פתח|תפתח|תבדוק|בדוק)( .*)?$";
 
+    /** המפתח של ההגדרה "קודם כללים ואז מודל" (0, ברירת המחדל) או "ישר מודל" (1). */
+    public static final String MODEL_FIRST = "model_first";
+    /** בבקשה הזאת (או בחלק הזה של בקשה כפולה) המודל כבר ניסה לפני הכללים. */
+    private boolean firstDone;
+
+    /**
+     * "ישר מודל": מודל ההבנה שנבחר (דיקטה ו/או Gemma) מקבל את הבקשה לפני הכללים המובנים, ומה שהוא הבין רץ דרך
+     * הכללים בניסוח שהם מכירים - כך שהאישורים ("להתקשר ל…?"), הספים וההצעה-בכפתור לפעולות שמשנות משהו נשארים.
+     * לא כאן: מצב חירום, הפקודות והכלים של המשתמש, תשובה לשאלה שהעוזר שאל (כולם לפני), "אל ת…", בקשה כפולה
+     * (מתפצלת קודם, וכל חלק מגיע לכאן לבד) והרצה חוזרת של ניסוח מתוקן. כשהמודל לא מבין - ממשיכים לכללים כרגיל.
+     */
+    private Reply modelFirst(String raw, String t) {
+        if (firstDone || rescueDepth > 0 || nlu.busy() || llm.busy()) return null;
+        if (!"1".equals(env.pref(MODEL_FIRST, "0"))) return null;
+        if (DONT.matcher(t).find()) return null;
+        if (compoundDepth == 0 && Compound.split(raw).size() > 1) return null;
+        firstDone = true;
+        if (il.ozer.assistant.nlu.Nlu.getScorer() != null) {
+            Reply r = nlu.handle(raw, t, true);
+            nlu.offered = null;
+            if (r != null) return r;
+        }
+        Reply r = llm.handle(raw, t);
+        if (r != null) via = "first:llm";
+        return r;
+    }
+
     /** סדר הכללים. פקודה שהיא בקשה לעוזר רצה דרך כאן שוב. */
+    private static final Pattern PASTE_VERB = Pattern.compile("^(רשום|תרשום|תרשמי|רשמי|פתק|תכתוב|כתוב|שמור|תשמור|שלח|תשלח|שלחי|תשלחי|הודעה|תזכיר|תזכירי|הזכר|"
+            + "הוסף|תוסיף|תוסיפי|תרגם|תרגמי|הכתבה|חפש|תחפש)( |$)");
+
+    /** שלוש שורות ומעלה שלא נפתחות בבקשה לרשום, לשלוח או להזכיר: שואלים מה לעשות בטקסט, עם כפתור לשמירה כפתק. */
+    private Reply pasted(String raw) {
+        if (raw == null || raw.indexOf('\n') < 0) return null;
+        List<String> lines = new ArrayList<>();
+        for (String l : raw.split("\n")) if (!l.trim().isEmpty()) lines.add(l.trim());
+        if (lines.size() < 3 || PASTE_VERB.matcher(Txt.normalize(lines.get(0))).find()) return null;
+        String one = String.join(" / ", lines);
+        if (one.length() > 500) one = one.substring(0, 500);
+        return new Reply("טקסט שהודבק", "note", "זה נראה כמו טקסט של כמה שורות שהודבק, ולא בקשה. אפשר לשמור אותו כפתק, או לכתוב מה לעשות.")
+                .act(Action.SAY, "לשמור כפתק", "רשום פתק " + one, "note");
+    }
+
     Reply handleInner(String raw, String t) {
         if (t.isEmpty()) return new Reply("לא שמעתי כלום. אפשר לנסות שוב.");
         if (listItems != null) return plan.listStep(raw, t);
@@ -228,9 +275,13 @@ public final class Brain {
         if (EMERGENCY.matcher(t).matches()) return comm.emergency();
         Reply mine = cmds.commands(t);
         if (mine != null) return mine;
+        // טקסט של כמה שורות שהודבק (למשל תשובה שהועתקה) - לא בקשה: לא מנחשים ממנו תזכורת או שיחה
+        if (rescueDepth == 0 && compoundDepth == 0 && (mine = pasted(raw)) != null) return mine;
         // כלים מקובץ שהמשתמש ייבא ואישר - כמו הפקודות שלו, לפני הכללים המובנים
         if ((mine = tools.manage(t)) != null) return mine;
         if ((mine = tools.handle(raw, t, false)) != null) return mine;
+        // ההגדרה "ישר מודל": מודל ההבנה שנבחר מנסה לפני הכללים המובנים
+        if ((mine = modelFirst(raw, t)) != null) return mine;
         // כללי אוטומציה ("כש...", "חצי שעה אחרי ש...") - לפני התזכורות, כי הפעולה עצמה יכולה להיות "תזכיר לי..."
         // "תדליק פנס ותזכיר לי בעוד עשר דקות לכבות אותו": ה"בעוד" שייך רק לחלק השני - לא לדחות את הכול
         if (compoundDepth == 0 && rescueDepth == 0 && t.contains("בעוד ")) {
@@ -247,6 +298,9 @@ public final class Brain {
             if (both != null) return both;
         }
         // ניסוחים נפוצים שהכללים לא מכירים (לשון נקבה, "תחבר אותי ל...", "מה קורה עם השעה") - לניסוח שהם מכירים
+        // לפי מה שנאמר ממש: הנרמול כבר הופך "אתה יכול להתקשר" ל"תתקשר"
+        Reply can = canDo(raw.replaceAll("[?!.,]", " ").replaceAll("\\s+", " ").trim());
+        if (can != null) return can;
         String phrased = Phrasing.rewrite(t, this);
         if (!phrased.equals(t)) {
             t = phrased;
@@ -267,7 +321,7 @@ public final class Brain {
             expect("שלח הודעה ל%s", "name");
             return new Reply("למי לשלוח? למשל: \"שלח הודעה לאבא שאני מאחר\".").asking().icon("sms");
         }
-        if (t.matches("^(פתח|תפתח|הפעל|תפעיל)( לי)?( אפליקציה| את האפליקציה)?$")) {
+        if (t.matches("^(פתח|תפתח|הפעל|תפעיל)( לי)?( אפליקציה| את האפליקציה| אפליקציות| את אפליקציות| את האפליקציות)?$")) {
             expect("פתח את %s", "name");
             return new Reply("מה לפתוח? למשל: \"פתח את המצלמה\".").asking().icon("apps");
         }
@@ -305,8 +359,9 @@ public final class Brain {
         if ((m = Pattern.compile("^(תזכיר לי|הזכר לי|תזכורת|תזכירי לי|תעשה לי תזכורת|קבע תזכורת|תקבע תזכורת)\\s*(.*)$").matcher(t)).find()) {
             return plan.remind(m.group(2));
         }
-        if ((m = Pattern.compile("^(מחק|בטל|תמחק|תבטל|הסר|תסיר|מחקי|בטלי)( את)? (ה)?תזכורת( מספר)?\\s+(.+)$").matcher(t)).find()) {
-            return plan.deleteReminder(m.group(5));
+        if ((m = Pattern.compile("^(מחק|בטל|תמחק|תמחוק|תבטל|הסר|תסיר|מחקי|בטלי|תמחקי|תבטלי)( לי)?( את)? (ה)?תזכורת(?:( מספר)?\\s+(.+))?$").matcher(t)).find()) {
+            // בלי לומר איזו: אם יש אחת - היא; אם יש כמה - שואלים איזו
+            return plan.deleteReminder(m.group(6) == null ? "" : m.group(6));
         }
         if (t.matches(".*תזכורות.*") && !t.contains("מחק") && !t.contains("בטל") && !t.contains("נקה")) return plan.listReminders();
         if (t.matches("^(מחק|בטל|תמחק|תבטל|נקה|תנקה) (את )?(כל )?(ה)?תזכורות$")) {
@@ -347,6 +402,8 @@ public final class Brain {
         if (near != null) return near;
         // בתוך הרצה חוזרת של בקשה מתוקנת: לא לנחש ערך ולא לענות "לא הבנתי" - שהגרסה הבאה תנסה
         if (rescueDepth > 0) return null;
+        Reply appt = appointment(t);
+        if (appt != null) return appt;
         Reply saved = rescue(t);
         if (saved != null) return saved;
         // המסווג: כוונה ברורה בניסוח שהכללים לא מכירים -> אותה בקשה בניסוח שהם מכירים
@@ -394,6 +451,7 @@ public final class Brain {
             String f = lastFailed;
             List<String> fc = lastFailedChoices;
             long fa = lastFailedAt;
+            firstDone = false; // כל חלק הוא בקשה בפני עצמה גם ל"ישר מודל"
             Reply r = handleInner(p, Txt.normalize(p));
             if (r == null || r.error && "לא הבנתי".equals(r.title) || "התכוונת ל…?".equals(r.title)) {
                 lastFailed = f;
@@ -404,6 +462,12 @@ public final class Brain {
                 continue;
             }
             done.add(r);
+            // "תדליק פנס ואז תכבה אותו": החלק הבא יכול להתייחס למה שנעשה בחלק הזה
+            if (!r.error) {
+                ctxText = Txt.normalize(p);
+                ctxIcon = r.icon == null ? "" : r.icon;
+                ctxAt = env.elapsed();
+            }
             if (r.ask || hasPending() || expectTemplate != null) {
                 if (i + 1 < parts.size()) rest = new ArrayList<>(parts.subList(i + 1, parts.size()));
                 break;
@@ -521,6 +585,60 @@ public final class Brain {
         return r;
     }
 
+    private static final String CAN_HEAD = "^(?:האם )?(?:אתה יכול|את יכולה|אתה יודע|את יודעת|אתה מסוגל|את מסוגלת|אפשר|ניתן|יש אפשרות|העוזר יכול|העוזר יודע) ";
+    /** שאלה כללית על יכולת, בלי פרטים שאפשר לבצע: {מה נשאל, התשובה, דוגמה לכפתור}. */
+    private static final String[][] CAN = {
+            {"(?:לפתוח|להפעיל) (?:אפליקציות|אפליקציה|יישומים|יישומונים)", "כן. אומרים \"פתח את\" ואת שם האפליקציה.", "פתח את המצלמה"},
+            {"(?:להתקשר|לחייג|להתקשר לאנשים|לחייג לאנשים|לעשות שיחות|לבצע שיחות)", "כן. אומרים למי להתקשר.", "תתקשר לאמא"},
+            {"(?:לשלוח|לכתוב) (?:הודעות|הודעה|סמס|מסרונים|הודעות טקסט)", "כן. אומרים למי ומה לכתוב.", "שלח הודעה לאבא שאני בדרך"},
+            {"(?:להזכיר(?: לי)?(?: דברים)?|לקבוע תזכורות|לקבוע תזכורת|לעשות תזכורות)", "כן. אומרים מתי ומה להזכיר.", "תזכיר לי בעוד עשר דקות לכבות את הגז"},
+            {"(?:להעיר(?: אותי)?|לקבוע שעון מעורר|לכוון שעון מעורר)", "כן. אומרים מתי להעיר.", "תעיר אותי מחר בשבע"},
+            {"(?:לנווט|לפתוח ניווט)", "כן. אומרים לאן, והעוזר פותח את אפליקציית הניווט.", "נווט הביתה"},
+    };
+
+    /** "אתה יכול לפתוח אפליקציות?": עונים על השאלה עם דוגמה, במקום לנסות לפתוח אפליקציה בשם "אפליקציות". */
+    Reply canDo(String t) {
+        if (!t.matches(CAN_HEAD + ".*") && !t.matches("^(איזה|אילו|איזו) אפליקציות (אתה יכול|את יכולה|אפשר) לפתוח$")) return null;
+        for (String[] c : CAN) {
+            if (!t.matches(CAN_HEAD + c[0] + "$") && !(c == CAN[0] && !t.matches(CAN_HEAD + ".*"))) continue;
+            Reply r = new Reply(c[1] + " למשל: \"" + c[2] + "\".").icon("help");
+            r.act(Action.SAY, c[2], c[2]).act(Action.SAY, "עזרה", "עזרה", "help");
+            return r;
+        }
+        return null;
+    }
+
+    private static final Pattern APPT = Pattern.compile(
+            "^(?:יש לי|יש לנו|קבעתי|קבעו לי|נקבע לי) ((?:תור|פגישה|בדיקה|ראיון|טיפול|אירוע|חתונה|שיעור|מבחן|טיסה)(?: .+)?)$");
+    private static final String PART_OF_DAY = "(?: ב(?:בוקר|צהריים|צהרים|ערב|לילה))?";
+    private static final Pattern APPT_WHEN = Pattern.compile(
+            " ((?:מחר|מחרתיים|היום|הערב|הלילה|בשבת|בשבוע הבא|ביום (?:ראשון|שני|שלישי|רביעי|חמישי|שישי))" + PART_OF_DAY
+                    + "(?: (?:בשעה |ב-?)\\S+(?: וחצי| ורבע)?" + PART_OF_DAY + ")?"
+                    + "|(?:בשעה |ב-?)(?:\\d\\S*|אחת|שתיים|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עשר|אחת עשרה|שתים עשרה)(?: וחצי| ורבע)?" + PART_OF_DAY + ")$");
+
+    /**
+     * "יש לי תור לרופא מחר בעשר": לא בקשה, אבל כנראה כדאי להזכיר. מציעים תזכורת בכפתור ("כן" מפעיל אותה) ולא
+     * קובעים כלום לבד; בלי יום או שעה - התזכורת תשאל "מתי להזכיר?".
+     */
+    Reply appointment(String t) {
+        Matcher m = APPT.matcher(t);
+        if (!m.find() || Learned.get(env, t) != null) return null;
+        String what = m.group(1), when = "";
+        Matcher w = APPT_WHEN.matcher(what);
+        if (w.find()) {
+            when = w.group(1) + " ";
+            what = what.substring(0, w.start());
+        }
+        String say = "תזכיר לי " + when + what;
+        lastFailed = t;
+        lastFailedChoices = new ArrayList<>(java.util.Collections.singletonList(say));
+        lastFailedAt = env.elapsed();
+        Reply r = new Reply("תזכורת?", "alarm", "להזכיר על " + what + (when.isEmpty() ? "" : " " + when.trim()) + "?");
+        r.speech = "להזכיר על " + what + "?";
+        r.act(Action.SAY, "כן, להזכיר", say, "alarm");
+        return r;
+    }
+
     /**
      * בקשה שאף כלל לא הבין: (1) ניסוח שהמשתמש כבר בחר לו הצעה, (2) גרסאות עם תיקון של שגיאות הקלדה
      * והכתבה ({@link Fix}) - כל גרסה רצה שוב דרך הכללים, והראשונה שהובנה זוכה, (3) דמיון גבוה מאוד
@@ -620,6 +738,11 @@ public final class Brain {
         // ביטול שעון מעורר: אנדרואיד לא נותן לאפליקציה אחרת לבטל שעון - פותחים את הרשימה, ושם מכבים
         if (ALARM_OFF.matcher(t).matches()) {
             return new Reply("שעונים מעוררים", "alarm", "העוזר לא יכול לבטל שעון מעורר בעצמו. פותח את רשימת השעונים המעוררים - שם אפשר לכבות אותו.")
+                    .act(Action.SHOW_ALARMS, null, null);
+        }
+        // גם טיימר רץ באפליקציית השעון, ורק שם אפשר לעצור אותו
+        if (t.matches("^(בטל|תבטל|מחק|תמחק|כבה|תכבה|הסר|תסיר|תפסיק|הפסק|תעצור|עצור)( לי)? (את )?(כל )?(ה)?(טיימר|טיימרים)$")) {
+            return new Reply("טיימר", "timer", "העוזר לא יכול לעצור טיימר בעצמו. פותח את אפליקציית השעון - שם אפשר לעצור אותו.")
                     .act(Action.SHOW_ALARMS, null, null);
         }
         if (t.matches("^(אילו|איזה|מה ה|הצג|תציג|תראה|הראה)( לי)?( את)? ?(ה)?(שעונים המעוררים|שעונים מעוררים|התראות השעון|השעונים)( שלי)?$")) {
@@ -817,9 +940,22 @@ public final class Brain {
         } else if (t.matches("^(הדלק|תדליק|הפעל|תפעיל) (אותו|אותה)( שוב)?$") && icon.equals("flashlight")) {
             next = "הדלק פנס";
         }
+        // "תמחק" / "בטל" לבד, מיד אחרי תזכורת שנקבעה (היא) או אחרי רשימת התזכורות (אחת - היא; כמה - שואלים איזו)
+        else if (icon.equals("alarm") && t.matches("^(מחק|תמחק|תמחוק|בטל|תבטל|מחקי|תמחקי|בטלי|תבטלי)$")
+                && prev.matches("^(תזכיר|הזכר|תזכורת|תזכירי).*|.*תזכורות.*")) {
+            next = prev.contains("תזכורות") ? "מחק תזכורת" : "מחק תזכורת האחרונה";
+        }
+        // "תמחק את 2" / "מחק הכל" אחרי רשימת התזכורות
+        else if (icon.equals("alarm") && prev.contains("תזכורות")
+                && (m = Pattern.compile("^(?:מחק|תמחק|תמחוק|בטל|תבטל|הסר|תסיר)(?: את)?(?: מספר)? (\\d{1,2}|אחת|אחד|שתיים|שניים|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עשר|הראשונה|האחרונה)$").matcher(t)).find()) {
+            next = "מחק תזכורת " + m.group(1);
+        } else if (icon.equals("alarm") && prev.contains("תזכורות")
+                && t.matches("^(מחק|תמחק|תמחוק|בטל|תבטל|נקה|תנקה)( את)? (הכל|הכול|כולן|כולם|כל הרשימה)$")) {
+            next = "מחק את כל התזכורות";
+        }
         // "ומחר?" / "ובשבוע הבא?" אחרי שאלה - אותה שאלה ליום אחר
         else if ((m = Pattern.compile("^ו?-?(?:מה )?(?:עם |לגבי |ב|ל)?(מחר|מחרתיים|היום|אתמול|שבוע הבא|השבוע|יום (?:ראשון|שני|שלישי|רביעי|חמישי|שישי)|שבת)$").matcher(t)).find()
-                && prev.matches("^(מה|מתי|איזה|איזו|אילו|כמה|יש|האם|באיזו|באיזה) .*")) {
+                && prev.matches("^(מה|מתי|איזה|איזו|אילו|כמה|יש|האם|באיזו|באיזה|זמני) .*")) {
             String day = m.group(1);
             if (day.equals("שבוע הבא")) day = "בשבוע הבא";
             else if (day.startsWith("יום ")) day = "ב" + day;
@@ -916,6 +1052,7 @@ public final class Brain {
                 return new Reply("כל התזכורות נמחקו.").icon("alarm");
             }
             if (pendingImportJson != null) return tools.confirmImport(pendingImportName, pendingImportJson);
+            if (pendingBookJson != null) return tools.confirmBook(pendingBookJson);
             if (pendingRemoveTool != null) return tools.confirmRemove(pendingRemoveTool);
             if (pendingRule != null) return rules.confirm(pendingRule);
             if (pendingRemoveRule != 0) return rules.confirmRemove(pendingRemoveRule);
@@ -941,7 +1078,7 @@ public final class Brain {
         pendingClearNotes = pendingClearReminders = false;
         pendingDeleteCmd = null;
         pendingTool = null;
-        pendingImportName = pendingImportJson = pendingRemoveTool = null;
+        pendingImportName = pendingImportJson = pendingRemoveTool = pendingBookJson = null;
         pendingRule = null;
         pendingRemoveRule = 0;
         namingId = 0;
@@ -954,7 +1091,7 @@ public final class Brain {
 
     boolean hasPending() {
         return pendingCall != null || pendingSmsNumber != null || pendingNotifKey != null || pendingClearNotes
-                || pendingClearReminders || pendingDeleteCmd != null || pendingTool != null || pendingImportJson != null
+                || pendingClearReminders || pendingDeleteCmd != null || pendingTool != null || pendingImportJson != null || pendingBookJson != null
                 || pendingRemoveTool != null || pendingRule != null || pendingRemoveRule != 0;
     }
 
@@ -1087,7 +1224,8 @@ public final class Brain {
         for (String s : Suggest.closest(t, 3, cmdNames)) if (!out.contains(s)) out.add(s);
         String fixed = Fix.correct(t, names);
         if (fixed != null) for (String s : Suggest.closest(fixed, 3, cmdNames)) if (!out.contains(s)) out.add(s);
-        for (Sim.Hit h : hits) if (h.score >= 0.35 && h.skill.tap != null && !out.contains(h.skill.tap)) out.add(h.skill.tap);
+        // דמיון בינוני: מתחת ל-0.45 ההצעות כבר לא קשורות לבקשה ("איזה שיר" -> "מה הדף היומי")
+        for (Sim.Hit h : hits) if (h.score >= 0.45 && h.skill.tap != null && !out.contains(h.skill.tap)) out.add(h.skill.tap);
         return out.size() > 3 ? new ArrayList<>(out.subList(0, 3)) : out;
     }
 

@@ -164,9 +164,13 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
             ruleEntry = i.getLongExtra(EXTRA_ENTRY, 0);
             ruleText = i.getStringExtra(EXTRA_TEXT);
         } else if (Intent.ACTION_VIEW.equals(a) || Intent.ACTION_SEND.equals(a)) {
-            // קובץ שנפתח או שותף עם העוזר: zip = מודל ההכתבה (לגרסה הקלה), אחרת כרטיסי כלים (JSON)
+            // קובץ שנפתח או שותף עם העוזר: zip = מודל ההכתבה (לגרסה הקלה) או מודל דיקטה, אחרת JSON - כרטיסי כלים
+            // או קובץ הכלים של העוזר (המוח מבחין ושואל לפני שמשהו נשמר)
             Uri u = Intent.ACTION_SEND.equals(a) ? IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri.class) : i.getData();
-            if (u != null && isZip(i.getType(), u)) importModel(u);
+            if (u != null && isZip(i.getType(), u)) core.zipIsDicta(u, dicta -> {
+                if (dicta) importDicta(u);
+                else importModel(u);
+            });
             else if (u != null) importTools(u);
         }
         // לא לחזור על אותה פעולה אחרי סיבוב מסך
@@ -191,6 +195,13 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         core.post(new Reply(getString(R.string.model_importing)).icon("mic"));
         core.importModel(u, err -> core.post(err == null ? new Reply(getString(R.string.model_imported)).icon("mic")
                 : Reply.fail(getString(R.string.model_import_failed, err)).icon("mic")));
+    }
+
+    /** מודל דיקטה מקובץ zip: נבדק ונטען לניסיון לפני שהוא מחליף משהו, ובסוף - כרטיס עם התוצאה. */
+    private void importDicta(Uri u) {
+        core.post(new Reply(getString(R.string.set_dicta_importing)).icon("settings"));
+        core.importTiny(u, err -> core.post(err == null ? new Reply(getString(R.string.set_dicta_done)).icon("settings")
+                : Reply.fail(getString(R.string.set_dicta_failed, err)).icon("settings")));
     }
 
     /** קריאה ברקע (עד {@link Tools#MAX_CHARS} תווים), ואז המוח בודק את הכרטיסים ושואל אם להוסיף - שום דבר לא נשמר בלי אישור. */

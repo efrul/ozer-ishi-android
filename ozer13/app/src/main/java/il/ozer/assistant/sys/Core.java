@@ -97,7 +97,7 @@ public final class Core {
         app = c;
         env = new AndroidEnv(c);
         brain = new Brain(env);
-        TinyModel.install(c);   // המודל הזעיר במקום המסווג הקטן, אם ארוז ופעיל
+        TinyModel.install(c);   // מודל דיקטה במקום המסווג הקטן, אם יובא ונבחר
         load();
         Macro.listen(c, this::macroReply);
         RuleRunner.listen(c);
@@ -538,6 +538,55 @@ public final class Core {
 
     public boolean importingLlm() {
         return importingLlm;
+    }
+
+    private boolean importingTiny;
+
+    /** ייבוא מודל דיקטה מקובץ zip - ברקע. then מקבל null כשהצליח, אחרת הסבר; בתהליכון הראשי. */
+    public void importTiny(Uri uri, Consumer<String> then) {
+        if (importingTiny) {
+            then.accept("ייבוא קודם עוד לא הסתיים");
+            return;
+        }
+        importingTiny = true;
+        new Thread(() -> {
+            String err;
+            try (InputStream in = app.getContentResolver().openInputStream(uri)) {
+                err = in == null ? "לא הצלחתי לפתוח את הקובץ" : TinyModel.importFile(app, in);
+            } catch (Throwable e) {
+                err = "לא הצלחתי לקרוא את הקובץ (" + e.getMessage() + ")";
+            }
+            String result = err;
+            main.post(() -> {
+                importingTiny = false;
+                if (result == null) TinyModel.preload();
+                then.accept(result);
+            });
+        }, "tiny-import").start();
+    }
+
+    public boolean importingTiny() {
+        return importingTiny;
+    }
+
+    /** zip שנפתח עם העוזר: מודל דיקטה (true) או מודל ההכתבה - לפי הקבצים שבתוכו. ברקע; התשובה בתהליכון הראשי. */
+    public void zipIsDicta(Uri uri, Consumer<Boolean> then) {
+        new Thread(() -> {
+            boolean dicta = false;
+            try (InputStream in = app.getContentResolver().openInputStream(uri)) {
+                dicta = in != null && il.ozer.assistant.dicta.DictaFiles.looksLike(in);
+            } catch (Throwable e) {
+                // לא נקרא - שהייבוא הרגיל יסביר
+            }
+            boolean result = dicta;
+            main.post(() -> then.accept(result));
+        }, "zip-kind").start();
+    }
+
+    /** החלפת קובץ הכלים של העוזר (אחרי אישור בהגדרות), או חזרה לכלים המובנים (book = null). */
+    public void setToolBook(il.ozer.assistant.core.ToolBook book) {
+        if (book == null) il.ozer.assistant.core.ToolBook.reset(env);
+        else il.ozer.assistant.core.ToolBook.install(env, book);
     }
 
     /** שחרור המודל מהזיכרון (גם באמצע הקשבה), לפני שמחליפים או מוחקים אותו. */

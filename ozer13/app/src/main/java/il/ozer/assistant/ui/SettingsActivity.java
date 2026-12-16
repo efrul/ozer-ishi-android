@@ -69,6 +69,7 @@ import il.ozer.assistant.core.Commands;
 import il.ozer.assistant.core.Env;
 import il.ozer.assistant.core.NavApps;
 import il.ozer.assistant.core.Places;
+import il.ozer.assistant.core.ToolBook;
 import il.ozer.assistant.sys.AndroidEnv;
 import il.ozer.assistant.sys.Books;
 import il.ozer.assistant.sys.Core;
@@ -111,6 +112,10 @@ public final class SettingsActivity extends AppCompatActivity {
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::modelPicked);
     private final ActivityResultLauncher<String[]> pickLlm =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::llmPicked);
+    private final ActivityResultLauncher<String[]> pickDicta =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::dictaPicked);
+    private final ActivityResultLauncher<String[]> pickTools =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::toolsPicked);
     private final ActivityResultLauncher<Intent> pickContact =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::contactPicked);
     private final ActivityResultLauncher<Intent> pickShortcut =
@@ -293,8 +298,7 @@ public final class SettingsActivity extends AppCompatActivity {
             rebuild();
         }));
         modelRow();
-        tinyRow();
-        llmRow();
+        understandRows();
         String[] pauses = getResources().getStringArray(R.array.pauses);
         int pi = Recognizer.pauseIndex(this);
         row(R.drawable.ic_timer, R.string.set_pause, pauses[pi], v -> choose(getString(R.string.set_pause), pauses, pi, w -> {
@@ -331,19 +335,99 @@ public final class SettingsActivity extends AppCompatActivity {
         }));
     }
 
-    /** המודל הזעיר (ארוז בגרסת הניסיון): הפעלה וכיבוי. כבוי = המסווג הקטן, כמו בגרסה הרגילה. */
-    private void tinyRow() {
-        if (!TinyModel.bundled(this)) return;
-        anchors.put("tiny", toggle(R.drawable.ic_storage, R.string.set_tiny_on, sum(R.string.set_tiny_on_sum), Prefs.on(this, Prefs.TINY, true), on -> {
-            Prefs.set(this, Prefs.TINY, on);
-            TinyModel.install(this);
-            if (on) TinyModel.preload();
+    /**
+     * מודלי ההבנה - דיקטה ו-Gemma, שניהם קבצים נפרדים שמייבאים (לא ארוזים): איזה מהם בשימוש, הקובץ של כל אחד, הסדר
+     * מול הכללים ("קודם כללים ואז מודל" או "ישר מודל"), וקובץ הכלים של העוזר.
+     */
+    private void understandRows() {
+        boolean tinyHas = TinyModel.available(this), llmHas = LlmModel.available(this);
+        boolean tinyOn = tinyHas && Prefs.on(this, Prefs.TINY, true), llmOn = llmHas && Prefs.on(this, Prefs.LLM, true);
+        // הסדר במערך: בלי מודל, דיקטה, Gemma, שניהם - סיבית 1 לדיקטה וסיבית 2 ל-Gemma
+        String[] models = getResources().getStringArray(R.array.understand_models);
+        int mi = (tinyOn ? 1 : 0) + (llmOn ? 2 : 0);
+        anchors.put("understand", row(R.drawable.ic_tune, R.string.set_understand, models[mi],
+                v -> choose(getString(R.string.set_understand), models, mi, w -> {
+                    boolean wantTiny = (w & 1) != 0, wantLlm = (w & 2) != 0;
+                    Prefs.set(this, Prefs.TINY, wantTiny);
+                    Prefs.set(this, Prefs.LLM, wantLlm);
+                    TinyModel.install(this);
+                    if (wantTiny) TinyModel.preload();
+                    if (wantLlm) LlmModel.preload(this);
+                    else LlmModel.release();
+                    rebuild();
+                    // מודל שנבחר והקובץ שלו עוד לא יובא: ההסבר והייבוא (אחרי הייבוא הוא נכנס לשימוש)
+                    if (wantTiny && !tinyHas) explainDicta();
+                    else if (wantLlm && !llmHas) explainLlm();
+                })));
+        dictaRow(tinyHas);
+        llmRow(llmHas);
+        String[] orders = getResources().getStringArray(R.array.understand_orders);
+        int oi = Prefs.on(this, Prefs.ORDER, false) ? 1 : 0;
+        row(R.drawable.ic_tune, R.string.set_order, tinyOn || llmOn ? orders[oi] : getString(R.string.set_order_none, orders[oi]),
+                v -> choose(getString(R.string.set_order), orders, oi, w -> {
+                    Prefs.set(this, Prefs.ORDER, w == 1);
+                    rebuild();
+                    if (w == 1) notice(getString(R.string.set_order_first_note));
+                }));
+        toolsRow();
+    }
+
+    /** קובץ מודל דיקטה (zip מדף הגרסאות): ייבוא, החלפה ומחיקה. */
+    private void dictaRow(boolean has) {
+        String state = sum(core.importingTiny() ? R.string.set_dicta_importing : has ? R.string.set_llm_imported : R.string.set_llm_missing);
+        anchors.put("tiny", row(R.drawable.ic_storage, R.string.set_dicta, state, v -> {
+            if (core.importingTiny()) {
+                notice(getString(R.string.set_dicta_importing));
+            } else if (has) {
+                String[] items = {getString(R.string.set_model_replace), getString(R.string.set_model_delete)};
+                choose(getString(R.string.set_dicta), items, -1, w -> {
+                    if (w == 0) chooseDictaFile();
+                    else confirm(getString(R.string.set_dicta_delete_q), () -> {
+                        TinyModel.delete(this);
+                        rebuild();
+                        notice(getString(R.string.set_model_deleted));
+                    });
+                });
+            } else {
+                explainDicta();
+            }
         }));
     }
 
-    /** מודל ההבנה (לא ארוז): ייבוא מקובץ .litertlm, ואחרי שיובא - הפעלה וכיבוי, החלפה ומחיקה. */
-    private void llmRow() {
-        boolean has = LlmModel.available(this);
+    private void explainDicta() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.set_dicta)
+                .setMessage(R.string.set_dicta_help)
+                .setPositiveButton(R.string.set_model_pick, (d, w) -> chooseDictaFile())
+                .setNeutralButton(R.string.set_model_page, (d, w) -> {
+                    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/" + BuildConfig.UPDATE_REPO + "/releases/latest"));
+                    if (!Actions.tryStart(this, i)) notice(getString(R.string.no_app_for_action));
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void chooseDictaFile() {
+        try {
+            pickDicta.launch(new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"});
+        } catch (Throwable t) {
+            notice(getString(R.string.no_app_for_action));
+        }
+    }
+
+    private void dictaPicked(Uri uri) {
+        if (uri == null) return;
+        core.importTiny(uri, err -> {
+            if (isDestroyed()) return;
+            rebuild();
+            notice(err == null ? getString(R.string.set_dicta_done) : getString(R.string.set_dicta_failed, err));
+        });
+        rebuild();
+        notice(getString(R.string.set_dicta_importing));
+    }
+
+    /** קובץ מודל Gemma (.litertlm, לא ארוז): ייבוא, החלפה ומחיקה. */
+    private void llmRow(boolean has) {
         String state = sum(core.importingLlm() ? R.string.set_llm_importing : has ? R.string.set_llm_imported : R.string.set_llm_missing);
         anchors.put("llm", row(R.drawable.ic_storage, R.string.set_llm, state, v -> {
             if (core.importingLlm()) {
@@ -359,19 +443,91 @@ public final class SettingsActivity extends AppCompatActivity {
                     });
                 });
             } else {
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.set_llm)
-                        .setMessage(R.string.set_llm_help)
-                        .setPositiveButton(R.string.set_model_pick, (d, w) -> chooseLlmFile())
-                        .setNegativeButton(R.string.cancel, null)
-                        .show();
+                explainLlm();
             }
         }));
-        if (has) toggle(R.drawable.ic_storage, R.string.set_llm_on, sum(R.string.set_llm_on_sum), Prefs.on(this, Prefs.LLM, true), on -> {
-            Prefs.set(this, Prefs.LLM, on);
-            if (on) LlmModel.preload(this);
-            else LlmModel.release();
-        });
+    }
+
+    private void explainLlm() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.set_llm)
+                .setMessage(R.string.set_llm_help)
+                .setPositiveButton(R.string.set_model_pick, (d, w) -> chooseLlmFile())
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    /** קובץ הכלים של העוזר ({@link ToolBook}): מה בשימוש, ייבוא קובץ מעודכן (באישור) וחזרה לכלים המובנים. */
+    private void toolsRow() {
+        ToolBook book = ToolBook.current();
+        boolean imported = ToolBook.imported();
+        String state = getString(imported ? R.string.set_tools_imported : R.string.set_tools_builtin, book.name, book.version);
+        anchors.put("tools", row(R.drawable.ic_wand, R.string.set_tools, state, v -> {
+            String[] items = imported
+                    ? new String[]{getString(R.string.set_tools_import), getString(R.string.set_tools_reset), getString(R.string.set_tools_about)}
+                    : new String[]{getString(R.string.set_tools_import), getString(R.string.set_tools_about)};
+            choose(getString(R.string.set_tools), items, -1, w -> {
+                if (w == 0) {
+                    try {
+                        pickTools.launch(new String[]{"application/json", "text/plain", "application/octet-stream"});
+                    } catch (Throwable t) {
+                        notice(getString(R.string.no_app_for_action));
+                    }
+                } else if (w == items.length - 1) {
+                    new MaterialAlertDialogBuilder(this).setTitle(R.string.set_tools).setMessage(R.string.set_tools_help)
+                            .setPositiveButton(R.string.ok, null).show();
+                } else {
+                    confirm(getString(R.string.set_tools_reset_q), () -> {
+                        core.setToolBook(null);
+                        rebuild();
+                        notice(getString(R.string.set_tools_reset_done));
+                    });
+                }
+            });
+        }));
+    }
+
+    /** קובץ כלים שנבחר: קריאה ברקע, בדיקה, ושאלה עם מה שישתנה - שום דבר לא מוחלף בלי אישור. */
+    private void toolsPicked(Uri uri) {
+        if (uri == null) return;
+        new Thread(() -> {
+            String json = null;
+            try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                if (in != null) {
+                    java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream();
+                    byte[] b = new byte[8192];
+                    int n;
+                    while ((n = in.read(b)) > 0 && buf.size() <= ToolBook.MAX_CHARS * 3) buf.write(b, 0, n);
+                    if (buf.size() <= ToolBook.MAX_CHARS * 3) json = new String(buf.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+                }
+            } catch (Exception ignored) {
+                // json נשאר null
+            }
+            String text = json;
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                ToolBook book;
+                try {
+                    if (text == null) throw new IllegalArgumentException(getString(R.string.tools_file_unreadable));
+                    book = ToolBook.candidate(text);
+                } catch (RuntimeException e) {
+                    new MaterialAlertDialogBuilder(this).setTitle(R.string.set_tools_bad)
+                            .setMessage(e instanceof IllegalArgumentException ? e.getMessage() : String.valueOf(e))
+                            .setPositiveButton(R.string.ok, null).show();
+                    return;
+                }
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.set_tools_replace_q)
+                        .setMessage(book.summary(ToolBook.current()))
+                        .setPositiveButton(R.string.set_tools_replace_yes, (d, w) -> {
+                            core.setToolBook(book);
+                            rebuild();
+                            notice(getString(R.string.set_tools_replaced));
+                        })
+                        .setNegativeButton(R.string.cancel, null)
+                        .show();
+            });
+        }, "tools-book-import").start();
     }
 
     private void chooseLlmFile() {

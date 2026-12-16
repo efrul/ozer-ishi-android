@@ -4,32 +4,40 @@ package il.ozer.assistant.core
  * מודל ההבנה (Gemma 3 270M שכוונן על הפעולות של העוזר; קובץ .litertlm שמייבאים בהגדרות): כשאף כלל לא הבין,
  * המודל כותב את הבקשה כקריאות ([LlmCalls]) - וכל קריאה רצה שוב דרך הכללים בניסוח שהם מכירים, כמו ב-[NluFallback].
  * תחבורה עוברת ישר ל-[TransitSkills] עם המשבצות של המודל. כמה קריאות ("מה השעה וכמה סוללה") רצות לפי הסדר,
- * ונעצרות בתשובה ששואלת (אישור, "למי?"). מה שמשנה משהו במכשיר ([OFFER]) רק מוצע בכפתור. שליחה וחיוג עוברים
+ * ונעצרות בתשובה ששואלת (אישור, "למי?"). מה שמשנה משהו במכשיר (ask בקובץ הכלים, [ToolBook]) רק מוצע בכפתור. שליחה וחיוג עוברים
  * באישור של הכללים. `none()`, פלט לא תקין או שאין מודל -> null, וממשיכים כרגיל.
  * הפלט מגיע מ-[Env.llm] (באנדרואיד: LiteRT-LM, עם מגבלת זמן; בבדיקות: FakeEnv).
  */
 class LlmFallback internal constructor(private val b: Brain) {
-    companion object {
-        /** קריאות שמהמודל הן רק הצעה, לא ביצוע: משנות מצב במכשיר, קובעות משהו לעתיד או פותחות אפליקציה אחרת
-         *  (במבחן העוזר של המחקר - בלי זה המודל מוסיף פעולות שגויות; `references/llm.md`). */
-        val OFFER = setOf(
-            "volume", "sound_mode", "brightness", "flashlight", "wifi", "bluetooth", "music", "alarm", "timer",
-            "stopwatch", "reminder", "note", "shopping_add", "record", "new_command", "open_app", "navigate", "camera",
-        )
-    }
-
     private var depth = 0
+    private var askedRaw: String? = null
+    private var askedOut: String? = null
+
+    /** בתוך הרצה חוזרת של בקשה שהמודל ניסח. */
+    fun busy(): Boolean = depth > 0
+
+    /** בקשה חדשה מהמשתמש: שוכחים את הפלט ששמרנו (באותה בקשה לא שואלים את המודל פעמיים על אותו משפט). */
+    fun newTurn() {
+        askedRaw = null
+        askedOut = null
+    }
 
     fun handle(raw: String, t: String): Reply? {
         if (depth > 0 || t.isBlank()) return null
-        val out = b.env.llm(raw) ?: return null
+        // במצב "ישר מודל" המודל נשאל לפני הכללים, ואם הם לא הבינו - שוב בסוף: אותו משפט, אותו פלט
+        if (raw != askedRaw) {
+            askedOut = b.env.llm(raw)
+            askedRaw = raw
+        }
+        val out = askedOut ?: return null
         val calls = LlmCalls.parseAll(out)?.let { LlmCalls.normalize(it) }?.filter { it.name != "none" }
         if (calls.isNullOrEmpty()) {
             if (calls == null) b.env.log("מודל ההבנה: פלט לא תקין ל\"$t\"")
             return null
         }
         b.env.log("מודל ההבנה: \"$t\" -> " + calls.joinToString("; "))
-        if (calls.any { it.name in OFFER }) return offer(t, calls)
+        val book = ToolBook.current()
+        if (calls.any { book.tools[it.name]?.ask == true }) return offer(t, calls)
         val replies = ArrayList<Reply>()
         depth++
         try {
@@ -49,15 +57,16 @@ class LlmFallback internal constructor(private val b: Brain) {
     }
 
     private fun run(c: LlmCalls.Call, raw: String): Reply? {
-        LlmCalls.TRANSIT[c.name]?.let { intent ->
+        val tool = ToolBook.current().tools[c.name] ?: return null
+        tool.transit?.let { intent ->
             return b.transit.fromModel(intent, LlmCalls.slots(c), raw)
         }
-        when (c.name) {
+        when (tool.web) {
             "weather" -> {
-                val q = LlmCalls.canonical(c)!!
+                val q = LlmCalls.canonical(c) ?: return null
                 return Reply.fail("אין לעוזר מקור למזג האוויר בלי אינטרנט.").icon("sun").act(Action.WEB, "חיפוש בדפדפן", q, "search")
             }
-            "web_search" -> {
+            "search" -> {
                 val q = c["query"] ?: return null
                 return Reply("חיפוש באינטרנט", "search", q).act(Action.WEB, "חפש בדפדפן", q, "search")
             }

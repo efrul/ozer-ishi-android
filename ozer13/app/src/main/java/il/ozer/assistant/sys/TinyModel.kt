@@ -3,21 +3,25 @@ package il.ozer.assistant.sys
 import ai.onnxruntime.OrtEnvironment
 import android.content.Context
 import android.util.Log
+import il.ozer.assistant.dicta.DictaFiles
 import il.ozer.assistant.dicta.DictaModel
 import il.ozer.assistant.nlu.Nlu
+import java.io.File
 import java.io.FileInputStream
+import java.io.InputStream
 import java.nio.channels.FileChannel
 import java.util.Locale
 
 /**
- * המודל הזעיר בטלפון: DictaBERT-tiny מכוונן לכוונות של העוזר ([DictaModel]), ארוז ב-APK (assets/nlu, 45MB, לא דחוס -
- * ממופה לזיכרון ישר מה-APK כמו מודל ההכתבה). כשהוא פעיל, ההסתברויות שלו באות במקום אלה של המסווג הקטן ([Nlu.scorer]):
- * אותן כוונות, אותם ספים, אותם כללים לפניו ואחריו. נטען ברקע כשהמסך נפתח, ואם בקשה מגיעה קודם - בבקשה עצמה (פעם
- * אחת). אם הטעינה או החישוב נכשלים, או שכיבו אותו בהגדרות - המסווג הקטן, כמו לפני כן. משתחרר כשהזיכרון נמוך.
+ * מודל דיקטה בטלפון: DictaBERT-tiny מכוונן לכוונות של העוזר ([DictaModel]). לא ארוז באפליקציה - מיובא בהגדרות מקובץ
+ * zip (ozer13-dicta-model.zip, 45MB) אל files/tiny, וממופה משם לזיכרון, כמו מודל ההכתבה שיובא. כשהוא נבחר בהגדרות,
+ * ההסתברויות שלו באות במקום אלה של המסווג הקטן ([Nlu.scorer]): אותן כוונות, אותם ספים, אותם כללים. נטען ברקע כשהמסך
+ * נפתח, ואם בקשה מגיעה קודם - בבקשה עצמה (פעם אחת). אם הטעינה או החישוב נכשלים, או שהוא לא נבחר - המסווג הקטן, כמו
+ * בלי מודל. משתחרר כשהזיכרון נמוך.
  */
 object TinyModel : Nlu.Scorer {
     private const val TAG = "TinyModel"
-    private const val DIR = "nlu/"
+    private const val DIR = "tiny"
 
     override val name = "tiny"
 
@@ -27,19 +31,17 @@ object TinyModel : Nlu.Scorer {
     @Volatile private var loadMs = -1L
     private val lock = Any()
 
-    /** האם המודל ארוז בגרסה הזאת. */
-    @JvmStatic
-    fun bundled(c: Context): Boolean = try {
-        c.assets.openFd(DIR + DictaModel.MODEL).use { it.length > 1_000_000 }
-    } catch (e: Exception) {
-        false
-    }
+    private fun dir(c: Context) = File(c.filesDir, DIR)
 
-    /** האם המודל פעיל: ארוז, ולא כובה בהגדרות. */
+    /** האם יובא מודל מקובץ. */
     @JvmStatic
-    fun enabled(c: Context) = Prefs.on(c, Prefs.TINY, true) && bundled(c)
+    fun available(c: Context): Boolean = DictaFiles.complete(dir(c))
 
-    /** מחבר את המודל למסווג (או מנתק, לפי ההגדרה). נקרא כשהעוזר עולה וכשההגדרה משתנה. */
+    /** האם המודל פעיל: יובא, ונבחר בהגדרות. */
+    @JvmStatic
+    fun enabled(c: Context) = Prefs.on(c, Prefs.TINY, true) && available(c)
+
+    /** מחבר את המודל למסווג (או מנתק, לפי ההגדרה). נקרא כשהעוזר עולה, כשההגדרה משתנה ואחרי ייבוא או מחיקה. */
     @JvmStatic
     fun install(c: Context) {
         val a = c.applicationContext
@@ -60,7 +62,7 @@ object TinyModel : Nlu.Scorer {
         Thread({ loaded() }, "tiny-load").start()
     }
 
-    /** שחרור מהזיכרון (זיכרון נמוך או כיבוי). הטעינה הבאה - בבקשה הבאה. */
+    /** שחרור מהזיכרון (זיכרון נמוך, כיבוי, החלפה או מחיקה). הטעינה הבאה - בבקשה הבאה. */
     @JvmStatic
     fun release() {
         synchronized(lock) {
@@ -73,6 +75,22 @@ object TinyModel : Nlu.Scorer {
         }
     }
 
+    /** פותח את המודל מתיקייה: קובץ ה-onnx ממופה לזיכרון (בלי עותק נוסף), והתוויות נבדקות מול המסווג הקטן. */
+    private fun open(d: File): DictaModel {
+        val env = OrtEnvironment.getEnvironment()
+        val session = FileInputStream(File(d, DictaModel.MODEL)).use { fis ->
+            val ch = fis.channel
+            DictaModel.options().use { env.createSession(ch.map(FileChannel.MapMode.READ_ONLY, 0, ch.size()), it) }
+        }
+        val labels = File(d, DictaModel.LABELS).readText(Charsets.UTF_8)
+        val m = FileInputStream(File(d, DictaModel.VOCAB)).use { DictaModel.open(env, session, it, labels) }
+        if (m.labels != Nlu.model.labels) {
+            m.close()
+            throw IllegalStateException("labels differ from the small classifier")
+        }
+        return m
+    }
+
     private fun loaded(): DictaModel? {
         model?.let { return it }
         if (failed != null) return null
@@ -82,29 +100,17 @@ object TinyModel : Nlu.Scorer {
             if (failed != null) return null
             val t0 = System.currentTimeMillis()
             return try {
-                val env = OrtEnvironment.getEnvironment()
-                val session = c.assets.openFd(DIR + DictaModel.MODEL).use { afd ->
-                    FileInputStream(afd.fileDescriptor).use { fis ->
-                        val mb = fis.channel.map(FileChannel.MapMode.READ_ONLY, afd.startOffset, afd.declaredLength)
-                        DictaModel.options().use { env.createSession(mb, it) }
-                    }
-                }
-                val labels = c.assets.open(DIR + DictaModel.LABELS).use { it.readBytes().toString(Charsets.UTF_8) }
-                val m = c.assets.open(DIR + DictaModel.VOCAB).use { DictaModel.open(env, session, it, labels) }
-                if (m.labels != Nlu.model.labels) {
-                    m.close()
-                    throw IllegalStateException("labels differ from the small classifier")
-                }
+                val m = open(dir(c))
                 loadMs = System.currentTimeMillis() - t0
-                Log.i(TAG, "model loaded from apk in " + loadMs + "ms")
+                Log.i(TAG, "model loaded in " + loadMs + "ms")
                 model = m
                 m
             } catch (t: Throwable) {
-                // לא מנסים שוב בכל בקשה; ניסיון חדש - כשהעוזר עולה שוב או כשמפעילים מחדש בהגדרות
+                // לא מנסים שוב בכל בקשה; ניסיון חדש - כשהעוזר עולה שוב, כשבוחרים אותו מחדש בהגדרות או אחרי ייבוא
                 failed = t.javaClass.simpleName + ": " + t.message
                 Log.w(TAG, "load failed", t)
                 try {
-                    Logs.w(c, "המודל הזעיר לא נטען: $failed")
+                    Logs.w(c, "מודל דיקטה לא נטען: $failed")
                 } catch (ignored: Throwable) {
                 }
                 null
@@ -123,14 +129,63 @@ object TinyModel : Nlu.Scorer {
         }
     }
 
+    /**
+     * ייבוא מקובץ zip: חילוץ לתיקייה זמנית, טעינת ניסיון ובקשת ניסיון, ורק אז החלפת המודל הקודם - כך שקובץ לא תקין
+     * לא פוגע במה שכבר עובד. ברקע בלבד. null = הצליח (והמודל נבחר); אחרת - הסבר למשתמש.
+     */
+    @JvmStatic
+    @Synchronized
+    fun importFile(c: Context, zip: InputStream): String? {
+        val base = c.filesDir
+        val tmp = File(base, "$DIR-new")
+        val old = File(base, "$DIR-old")
+        val d = dir(c)
+        DictaFiles.delete(tmp)
+        DictaFiles.delete(old)
+        if (base.usableSpace < (120L shl 20)) return "אין מספיק מקום פנוי במכשיר (צריך כ-120MB)"
+        var err: String?
+        try {
+            err = DictaFiles.extract(zip, tmp)
+            if (err == null) open(tmp).use { it.probs("מה השעה") }
+        } catch (t: Throwable) {
+            Log.w(TAG, "import failed", t)
+            err = "הקובץ פגום או שהוא לא מודל דיקטה (" + (t.message ?: t.toString()) + ")"
+        }
+        if (err == null) {
+            release()
+            if (d.exists() && !d.renameTo(old)) err = "לא הצלחתי להחליף את המודל הקודם"
+        }
+        if (err == null && !tmp.renameTo(d)) {
+            old.renameTo(d)
+            err = "לא הצלחתי לשמור את המודל"
+        }
+        DictaFiles.delete(tmp)
+        DictaFiles.delete(old)
+        if (err == null) {
+            Prefs.set(c, Prefs.TINY, true)   // מי שייבא את המודל רוצה בו
+            install(c)
+        }
+        return err
+    }
+
+    /** מחיקת המודל שיובא; המסווג הקטן חוזר למקומו. */
+    @JvmStatic
+    @Synchronized
+    fun delete(c: Context) {
+        Nlu.scorer = null
+        release()
+        DictaFiles.delete(dir(c))
+        install(c)
+    }
+
     /** שורה ליומן האבחון: המצב, זמן הטעינה וזמן החישוב. */
     @JvmStatic
     fun status(c: Context): String {
-        if (!bundled(c)) return "לא ארוז בגרסה הזאת"
-        if (!Prefs.on(c, Prefs.TINY, true)) return "ארוז, כבוי בהגדרות"
-        failed?.let { return "ארוז, הטעינה נכשלה ($it) - המסווג הקטן במקומו" }
-        val m = model ?: return "ארוז ופעיל, לא טעון כרגע"
+        if (!available(c)) return "לא יובא"
+        if (!Prefs.on(c, Prefs.TINY, true)) return "יובא, לא נבחר בהגדרות"
+        failed?.let { return "יובא, הטעינה נכשלה ($it) - המסווג הקטן במקומו" }
+        val m = model ?: return "יובא ופעיל, לא טעון כרגע"
         val avg = if (m.runs > 0) String.format(Locale.ROOT, "%.1f", m.totalMs.toDouble() / m.runs) else "-"
-        return "ארוז, פעיל וטעון (טעינה " + loadMs + " מ\"ש; " + m.runs + " חישובים, ממוצע " + avg + " מ\"ש, אחרון " + m.lastMs + " מ\"ש)"
+        return "יובא, פעיל וטעון (טעינה " + loadMs + " מ\"ש; " + m.runs + " חישובים, ממוצע " + avg + " מ\"ש, אחרון " + m.lastMs + " מ\"ש)"
     }
 }

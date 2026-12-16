@@ -88,7 +88,8 @@ public final class Suggest {
             for (String b : k) {
                 if (a.equals(b)) best = 1;
                 else if (a.length() >= 3 && b.length() >= 3 && (a.startsWith(b) || b.startsWith(a))) best = Math.max(best, 0.7);
-                else if (a.length() >= 3 && Txt.editDistance(a, b) <= 1) best = Math.max(best, 0.6);
+                // שגיאת אות אחת - רק במילים של 4 אותיות ומעלה: בשלוש אותיות כמעט כל מילה "דומה" ("טוס" ו"טוב", "למה" ו"כמה")
+                else if (a.length() >= 4 && b.length() >= 4 && Txt.editDistance(a, b) <= 1) best = Math.max(best, 0.6);
             }
             sum += best;
         }

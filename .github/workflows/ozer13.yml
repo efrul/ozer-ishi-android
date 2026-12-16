@@ -164,15 +164,16 @@ jobs:
           unzip -l "ozer13-v$VERSION-lite.apk" > "$RUNNER_TEMP/lite.txt"
           grep 'assets/asr/encoder.int8.onnx' "$RUNNER_TEMP/full.txt"
           if grep 'assets/asr/' "$RUNNER_TEMP/lite.txt"; then echo "the lite APK contains the model"; exit 1; fi
-          # המודל הזעיר (זיהוי כוונות) ורישיונו - בשתי הגרסאות
+          # מודל דיקטה (זיהוי כוונות) לא ארוז באף גרסה: קובץ נפרד שמייבאים בהגדרות, עם הרישיון שלו בפנים
           for f in full lite; do
-            grep 'assets/nlu/model.int8.onnx' "$RUNNER_TEMP/$f.txt"
-            grep 'assets/nlu/vocab.txt' "$RUNNER_TEMP/$f.txt"
-            grep 'assets/nlu/labels.json' "$RUNNER_TEMP/$f.txt"
-            grep 'assets/nlu/MODEL-LICENSE.txt' "$RUNNER_TEMP/$f.txt"
+            if grep 'assets/nlu/' "$RUNNER_TEMP/$f.txt"; then echo "the $f APK contains the Dicta model"; exit 1; fi
           done
-          # לא דחוס (נטען ב-mmap ישר מה-APK): השיטה Stored
-          unzip -v "ozer13-v$VERSION-full.apk" 'assets/nlu/model.int8.onnx' | grep -w Stored
+          D=nlu/dictabert-tiny-massive
+          rm -f ozer13-dicta-model.zip
+          zip -j -X ozer13-dicta-model.zip "$D/model.int8.onnx" "$D/vocab.txt" "$D/labels.json" "$D/MODEL-LICENSE.txt"
+          unzip -l ozer13-dicta-model.zip
+          # קובץ הכלים המובנה, כמו שהוא במאגר: אפשר לערוך אותו ולייבא בהגדרות > כלי העוזר
+          cp app/src/main/resources/il/ozer/assistant/core/ozer-tools.json ozer13-tools.json
           FULL_B=$(stat -c %s "ozer13-v$VERSION-full.apk"); LITE_B=$(stat -c %s "ozer13-v$VERSION-lite.apk")
           echo "full $FULL_B bytes, lite $LITE_B bytes"
           if [ $((FULL_B - LITE_B)) -lt 50000000 ]; then echo "the lite APK is not smaller by the model (70MB)"; exit 1; fi
@@ -200,6 +201,15 @@ jobs:
           path: ozer13/ozer13-asr-model.zip
           retention-days: 14
 
+      - name: Upload Dicta model zip and tools file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ozer13-dicta-model
+          path: |
+            ozer13/ozer13-dicta-model.zip
+            ozer13/ozer13-tools.json
+          retention-days: 14
+
       # רק מ-main, ומסומן כ-latest: זו האפליקציה של המאגר. המעדכן של האפליקציה הישנה קורא את
       # releases/latest של YairDaniel11/ozer-ishi-android (Updater.java שלה), לא של המאגר הזה,
       # והמעדכן של העוזר מחפש את התגית החדשה ביותר שמתחילה ב-ozer13-v, ובוחר מלאה או קלה כמו המותקנת.
@@ -211,6 +221,7 @@ jobs:
         run: |
           mb() { echo $(( ($(stat -c %s "$1") + 524288) / 1048576 )); }
           FULL="ozer13-v$VERSION-full.apk"; LITE="ozer13-v$VERSION-lite.apk"; MODEL=ozer13-asr-model.zip
+          DICTA=ozer13-dicta-model.zip; TOOLS=ozer13-tools.json
           NOTES="עוזר - עוזר קולי בעברית, אופליין, מותאם לאנדרואיד 13 (עובד מאנדרואיד 8); arm64-v8a, armeabi-v7a, x86_64.
 
           שתי גרסאות - להתקין אחת מהן:
@@ -218,7 +229,13 @@ jobs:
           • $LITE ($(mb "$LITE")MB) - הקלה, בלי המודל: ההקשבה משתמשת בזיהוי הדיבור של המערכת. את המודל אפשר להוסיף בכל שלב - להוריד את $MODEL ($(mb "$MODEL")MB) ולפתוח אותו עם העוזר, או בעוזר: הגדרות > מודל ההכתבה.
           עדכון מתוך האפליקציה מוריד את אותה גרסה שמותקנת (מלאה או קלה).
 
+          מודלי ההבנה (לא חובה, לא ארוזים באפליקציה): בהגדרות > מודל ההבנה בוחרים דיקטה, Gemma, שניהם או בלי מודל, ואם קודם הכללים ואז המודל או ישר המודל.
+          • $DICTA ($(mb "$DICTA")MB) - מודל דיקטה: מזהה את כוונת הבקשה. מייבאים בהגדרות > קובץ מודל דיקטה.
+          • מודל Gemma (קובץ ‎.litertlm, כ-292MB) לא מצורף לגרסה הזאת; מי שיש לו את הקובץ מייבא אותו בהגדרות > קובץ מודל Gemma.
+          • $TOOLS - קובץ הכלים של העוזר (מה כל פעולה של המודל מפעילה, ומה רק מוצע בכפתור). הוא כבר בתוך האפליקציה; אפשר לערוך אותו ולייבא בהגדרות > כלי העוזר, בלי גרסה חדשה.
+
           מודל ההכתבה: ivrit-ai/zipformer2-66m-streaming-he, ברישיון CC-BY-4.0.
+          מודל דיקטה מבוסס על DictaBERT-tiny של Dicta (Shaltiel Shmidman, Avi Shmidman, Moshe Koppel; dicta-il/dictabert-tiny), ברישיון CC BY 4.0, עם שינויים (כוונון וכימות); הכוונון נעזר במאגר MASSIVE (Amazon, CC BY 4.0). הפרטים המלאים ב-MODEL-LICENSE.txt שבתוך הקובץ.
           מבוסס על \"עוזר אישי\" של יאיר דניאל (YairDaniel11/ozer-ishi-android)."
           NOTES=$(printf '%s\n' "$NOTES" | sed 's/^ *//')
           gh release create "ozer13-v$VERSION" "$FULL" \
@@ -226,7 +243,7 @@ jobs:
             --title "עוזר לאנדרואיד 13 - v$VERSION" \
             --notes "$NOTES" \
             --latest
-          gh release upload "ozer13-v$VERSION" "$LITE" "$MODEL"
+          gh release upload "ozer13-v$VERSION" "$LITE" "$MODEL" "$DICTA" "$TOOLS"
 
       # גרסת ניסיון בלבד (ענף claude/ozer-combined, [trial] בהודעת ה-commit, באישור המשתמש 15.12.2026):
       # prerelease עם תגית שלא מתחילה ב-ozer13-v - המעדכן בוחר רק תגיות ozer13-v שאינן prerelease, ו-latest לא משתנה.

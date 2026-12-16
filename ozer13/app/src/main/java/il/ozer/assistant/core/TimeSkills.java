@@ -140,14 +140,34 @@ final class TimeSkills {
             {"חצות", "7"}, {"מנחה גדולה", "8"}, {"מנחה קטנה", "9"}, {"פלג המנחה", "10"}, {"פלג", "10"},
             {"השקיעה", "11"}, {"שקיעה", "11"}, {"שקיעת החמה", "11"}, {"שקיעת השמש", "11"}, {"השמש שוקעת", "11"}, {"צאת הכוכבים", "12"}, {"רבנו תם", "13"}, {"רבינו תם", "13"}};
 
+    private static final Pattern ZMAN_DAY = Pattern.compile("(?:^| )(?:ב|ל|של )?(?:יום (ראשון|שני|שלישי|רביעי|חמישי|שישי)|(שבת))(?: הקרוב| הקרובה| הבא| הבאה)?(?= |$)");
+    private static final String[] WEEKDAYS = {"ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"};
+
+    /** היום שעליו שואלים: {כמה ימים מהיום, איך קוראים לו}. "מחר", "מחרתיים", "ביום שלישי", "בשבת"; בלי יום - היום. */
+    private Object[] zmanDay(String t) {
+        if (t.matches(".*(^| )מחרתיים( |$).*")) return new Object[]{2, "מחרתיים"};
+        if (t.contains("מחר")) return new Object[]{1, "מחר"};
+        Matcher m = ZMAN_DAY.matcher(t);
+        if (m.find()) {
+            String name = m.group(1) != null ? m.group(1) : "שבת";
+            int want = java.util.Arrays.asList(WEEKDAYS).indexOf(name) + 1;   // Calendar.SUNDAY = 1
+            int off = (want - env.now().get(Calendar.DAY_OF_WEEK) + 7) % 7;
+            if (off > 0) return new Object[]{off, name.equals("שבת") ? "בשבת" : "ביום " + name};
+        }
+        return new Object[]{0, "היום"};
+    }
+
     Reply zmanim(String t) {
-        boolean tomorrow = t.contains("מחר");
         if (t.matches(".*(הדלקת נרות|כניסת שבת|כניסת השבת|נכנסת שבת|נכנסת השבת|מתי שבת).*")) return shabbat(true);
         if (t.matches(".*(יציאת שבת|יציאת השבת|מוצאי שבת|צאת שבת|צאת השבת|יוצאת שבת|יוצאת השבת|מוצ\"ש).*")) return shabbat(false);
+        Object[] zd = zmanDay(t);
+        int off = (Integer) zd[0];
+        String when = (String) zd[1];
+        boolean today = off == 0;
         Calendar day = env.now();
-        if (tomorrow) day.add(Calendar.DAY_OF_MONTH, 1);
-        if (t.matches(".*(זמני היום|זמני תפילה|זמני התפילה|זמנים להיום|זמני מחר|כל הזמנים|לוח זמנים|זמני הלכה).*")) {
-            return zmanimList(day, tomorrow);
+        day.add(Calendar.DAY_OF_MONTH, off);
+        if (t.matches(".*(זמני היום|זמני תפילה|זמני התפילה|זמנים להיום|זמני מחר|זמני מחרתיים|זמני ב?שבת|זמני ב?יום \\S+|כל הזמנים|לוח זמנים|זמני הלכה).*")) {
+            return zmanimList(day, when);
         }
         int idx = -1, len = 0;
         for (String[] kw : ZMAN_WORDS) {
@@ -162,32 +182,33 @@ final class TimeSkills {
         Zmanim.City c = city();
         int[] z = Zmanim.of(day, c);
         if (z == null) return Reply.fail("לא ניתן לחשב את הזמנים למיקום הזה.");
-        String when = tomorrow ? "מחר" : "היום";
         StringBuilder sb = new StringBuilder(Zmanim.NAMES[idx]).append(" ").append(when).append(" · ").append(c.name);
         if (idx == Zmanim.SHMA) sb.append("\n").append(Zmanim.NAMES[Zmanim.SHMA_MGA]).append(": ").append(Zmanim.hm(z[Zmanim.SHMA_MGA]));
         if (idx == Zmanim.TFILA) sb.append("\n").append(Zmanim.NAMES[Zmanim.TFILA_MGA]).append(": ").append(Zmanim.hm(z[Zmanim.TFILA_MGA]));
         if (idx == Zmanim.TZEIT) sb.append("\n").append(Zmanim.NAMES[Zmanim.TZEIT_RT]).append(": ").append(Zmanim.hm(z[Zmanim.TZEIT_RT]));
         if (idx == Zmanim.ALOT) sb.append("\n").append(Zmanim.NAMES[Zmanim.ALOT72]).append(": ").append(Zmanim.hm(z[Zmanim.ALOT72]));
-        if (!tomorrow && z[idx] > minutesNow(day)) sb.append("\n").append(Txt.inMinutes(z[idx] - minutesNow(day)));
+        if (today && z[idx] > minutesNow(day)) sb.append("\n").append(Txt.inMinutes(z[idx] - minutesNow(day)));
         Reply r = new Reply(Zmanim.NAMES[idx].replaceAll(" *\\(.*\\)", ""), "sun", sb.toString());
         r.hero = Zmanim.hm(z[idx]);
         r.speech = Zmanim.NAMES[idx].replaceAll("\\(.*\\)", "") + " " + when + " ב" + Zmanim.hm(z[idx]);
-        r.act(Action.SAY, "כל זמני " + when, tomorrow ? "זמני מחר" : "זמני היום");
+        if (off <= 1) r.act(Action.SAY, "כל זמני " + when, off == 1 ? "זמני מחר" : "זמני היום");
         return r;
     }
 
-    Reply zmanimList(Calendar day, boolean tomorrow) {
+    Reply zmanimList(Calendar day, String when) {
+        boolean today = when.equals("היום");
         Zmanim.City c = city();
         int[] z = Zmanim.of(day, c);
         if (z == null) return Reply.fail("לא ניתן לחשב את הזמנים למיקום הזה.");
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < z.length; i++) sb.append(Zmanim.NAMES[i]).append(": ").append(Zmanim.hm(z[i])).append("\n");
         sb.append("\nחישוב אסטרונומי בגובה פני הים - לא תחליף ללוח מוסמך.");
-        Reply r = new Reply("זמני " + (tomorrow ? "מחר" : "היום") + " - " + c.name, "sun", sb.toString());
-        r.speech = "זמני " + (tomorrow ? "מחר" : "היום") + " ב" + c.name + ": הנץ " + Zmanim.hm(z[Zmanim.NETZ])
+        String head = when.startsWith("ב") ? "הזמנים " + when : "זמני " + when;
+        Reply r = new Reply(head + " - " + c.name, "sun", sb.toString());
+        r.speech = head + " ב" + c.name + ": הנץ " + Zmanim.hm(z[Zmanim.NETZ])
                 + ", סוף זמן קריאת שמע לפי הגר\"א " + Zmanim.hm(z[Zmanim.SHMA])
                 + ", שקיעה " + Zmanim.hm(z[Zmanim.SHKIA]) + ", צאת הכוכבים " + Zmanim.hm(z[Zmanim.TZEIT]);
-        if (!tomorrow) r.act(Action.SAY, "זמני מחר", "זמני מחר");
+        if (today) r.act(Action.SAY, "זמני מחר", "זמני מחר");
         r.act(Action.OUR_SETTINGS, "שינוי עיר", "city", "location");
         return r;
     }
@@ -441,6 +462,21 @@ final class TimeSkills {
 
     // ---------- מניינים (דרך האפליקציה "מניינים קרובים") ----------
 
+    /** עיר מהרשימה שנאמרה אחרי ב' ("מניין בחיפה", "מנחה בבני ברק") - או null. */
+    private static String namedCity(String t) {
+        String[] w = t.split(" ");
+        for (int i = 0; i < w.length; i++) {
+            if (w[i].length() < 3 || w[i].charAt(0) != 'ב') continue;
+            String one = w[i].substring(1);
+            for (int n = Math.min(3, w.length - i); n >= 1; n--) {
+                StringBuilder sb = new StringBuilder(one);
+                for (int k = 1; k < n; k++) sb.append(' ').append(w[i + k]);
+                if (Places.coords(sb.toString()) != null) return sb.toString();
+            }
+        }
+        return null;
+    }
+
     Reply minyan(String t) {
         boolean word = t.matches(".*(?<![א-ת])(ה|ב|ל|מ)?(מניין|מנין|מניינים|מנינים|מנייני)(?![א-ת]).*");
         boolean prayerQ = t.matches("^(מתי|איפה|יש|מה|באיזה שעה|באיזו שעה).*(?<![א-ת])(ה)?(שחרית|מנחה|ערבית|מעריב)(?![א-ת]).*")
@@ -460,6 +496,15 @@ final class TimeSkills {
             if (t.matches(".*(?<![א-ת])(ו)?(ה|ב|ל|מ|מה|בה|לה)?" + Pattern.quote(l) + "(?![א-ת]).*")) {
                 if (chosen == null || l.length() > Txt.normalize(chosen.label).length()) chosen = p;
             }
+        }
+        // "מניין בחיפה" כשחיפה היא לא אחד מהאזורים שהוגדרו באפליקציה: לא עונים על האזור הפעיל כאילו זו חיפה
+        String other = chosen == null ? namedCity(t) : null;
+        if (other != null) {
+            Reply no = Reply.fail("\"מניינים קרובים\" מראה רק את האזורים שהוגדרו בה, ו" + other
+                    + " לא אחד מהם. אפשר להוסיף את האזור באפליקציה ואז לשאול שוב.").icon("home");
+            no.act(Action.MINYAN, "פתח את מניינים קרובים", "", "open");
+            for (Env.Place p : places) if (p.label != null && !p.label.isEmpty()) no.act(Action.SAY, p.label, "מה המניין הקרוב " + p.label);
+            return no;
         }
         String prayer = null;
         if (t.contains("שחרית")) prayer = "shacharit";

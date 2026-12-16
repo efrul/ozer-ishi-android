@@ -143,4 +143,17 @@ class NluFallbackTest {
         val nlu = NluFallback(brain)
         assertEquals(null, nlu.canonical("SET_VOLUME", il.ozer.assistant.nlu.SlotResult()))
     }
+
+    /** משפט חשבון עם מילה של שעון, ובקשה קבועה שהניסוח איבד את ה"כל": לא קובעים לבד, רק מציעים. */
+    @Test
+    fun clockIntentIsOnlyOfferedWhenTheSentenceIsShaky() {
+        val nlu = NluFallback(brain)
+        assertTrue(nlu.shaky("שלוש ועוד ארבע תעיר", "SET_ALARM"))
+        assertTrue(nlu.shaky("5 כפול 6 טיימר", "SET_TIMER"))
+        assertFalse(nlu.shaky("תעיר אותי בשלוש", "SET_ALARM"))
+        assertFalse(nlu.shaky("שלוש ועוד ארבע", "GET_TIME_DATE"))
+        assertTrue(nlu.shaky("כל יום חמישי תזכיר לי להשקות", "SET_REMINDER", "תזכיר לי ביום חמישי להשקות"))
+        assertFalse(nlu.shaky("כל יום חמישי תזכיר לי להשקות", "SET_REMINDER", "תזכיר לי כל יום חמישי להשקות"))
+        assertTrue(nlu.shaky("שעה לפני שבת תזכיר לי להשקות", "SET_REMINDER", "תזכיר לי להשקות"))
+    }
 }

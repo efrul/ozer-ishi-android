@@ -107,8 +107,8 @@ final class CommSkills {
         if (tie(list)) return choose(list, "למי להתקשר?", "תתקשר ל");
         People.Person p = list.get(0);
         remember(p);
-        if ("1".equals(env.pref("auto_call", "0"))) {
-            // לפי ההגדרות: התאמה אחת ברורה -> חיוג מיד, בלי שאלת אישור
+        if ("1".equals(env.pref("auto_call", "0")) && !p.loose) {
+            // לפי ההגדרות: התאמה אחת ברורה -> חיוג מיד, בלי שאלת אישור. שם שרק דומה למה שנאמר - שואלים.
             return new Reply("מתקשר ל" + p.name, "call", p.numbers.get(0)).act(Action.CALL, null, p.numbers.get(0));
         }
         return askCall(p.name, p.numbers.get(0));

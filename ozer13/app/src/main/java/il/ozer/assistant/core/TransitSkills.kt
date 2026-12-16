@@ -66,7 +66,7 @@ class TransitSkills internal constructor(private val b: Brain) {
     /** תשובה לבקשת תחבורה, או null אם זו לא בקשת תחבורה (וממשיכים לכללים הבאים). */
     fun handle(t: String, raw: String): Reply? {
         val choice = pendingChoice(t)
-        val text = choice ?: t
+        val text = choice ?: lineAtStop(t) ?: t
         val today = now().toLocalDate()
         if (choice == null && BARE.matches(t.trim()) && env.moovidosApp()) return bare()
         if (choice == null) {
@@ -99,6 +99,23 @@ class TransitSkills internal constructor(private val b: Brain) {
         if (NAV_VERB.containsMatchIn(t) && (ti != "FIND_ROUTE" || !words)) return null
         env.log("תחבורה: $ti (${"%.2f".format(Locale.ROOT, tp)}) ${s.values}")
         return answer(ti, s, raw)
+    }
+
+    /**
+     * "74 בגן הפעמון" - מספר של קו ושם של תחנה, בלי המילה "קו": מחזיר "קו 74 בגן הפעמון". רק אחרי שאלת תחבורה,
+     * או כשבמובידוס יש תחנה בשם הזה - "5 בצהריים" ו"20 באוקטובר" הם לא תחנות.
+     */
+    private fun lineAtStop(t: String): String? {
+        val m = LINE_AT.matchEntire(t.trim().trimEnd('?', '.', '!')) ?: return null
+        val line = m.groupValues[1]
+        val place = m.groupValues[2]
+        if (NOT_STOP.containsMatchIn(place) || TRANSIT_WORD.containsMatchIn(t) || !env.moovidosApp()) return null
+        val recent = lastAt > 0 && env.elapsed() - lastAt < CONTEXT_MS
+        if (!recent) {
+            val found = try { findStop(listOf(place), line, t) } catch (e: Fail) { null }
+            if (found == null) return null
+        }
+        return "קו $line ב$place"
     }
 
     /** המשבצות לפי המבנה שנמצא ({@link TransitNames}): מחליפות את של המסווג. null = אין מה לשנות. */
@@ -370,7 +387,10 @@ class TransitSkills internal constructor(private val b: Brain) {
     // ================================================================== מסלול
 
     private fun route(s: SlotResult, raw: String): Reply {
-        val toSaid = s.candidates("to")
+        // "לחיפה לרחוב הנשיא" - עיר ואחריה הרחוב שבה: היעד הוא "רחוב הנשיא חיפה"
+        val toSaid = s.candidates("to").map { c ->
+            CITY_STREET.matchEntire(c)?.takeIf { Places.coords(it.groupValues[1]) != null }?.let { it.groupValues[2] + " " + it.groupValues[1] } ?: c
+        }
         if (toSaid.isEmpty()) return askFor("לאן?", "אפשר לומר למשל \"איך מגיעים באוטובוס לתחנה המרכזית\".", "to")
         val at = whenOf(s)
         val arriveBy = s["arrive_by"] == "true"
@@ -1110,8 +1130,14 @@ class TransitSkills internal constructor(private val b: Brain) {
         private val FREE_TEXT = setOf("stop", "to", "place", "via")
         private val PLACE_START = Regex("^(ב|ל|מ|אל |ליד |עד )")
 
+        private val CITY_STREET = Regex("^(.+?) ל(רחוב .+)$")
+        private val LINE_AT = Regex("^(\\d{1,3}[א-ת]?) ב([א-ת][א-ת\"\'\\- ]{2,})$")
+        private val NOT_STOP = Regex("^(ה)?(בוקר|צהריים|צהרים|ערב|לילה|ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר|" +
+            "תשרי|חשוון|חשון|כסלו|טבת|שבט|אדר|ניסן|אייר|סיוון|סיון|תמוז|אב|אלול|חודש|שבוע|שנה|יום|עוד|ערך|אחוז|אחוזים|שקל|שקלים|דקות|שעות|" +
+            "בית|עבודה|קול|רמקול)( |$)")
         private val DIAL_VERB = Regex("^(תתקשר|התקשר|חייג|תחייג|צלצל|תצלצל|תתקשרי|התקשרי|תחייגי)\\s")
-        private val DIAL_ANCHOR = Regex("מוקד|(?<![א-ת])(ל|של |ב|מ)?תחנה \\d{3,6}(?!\\d)|(?<![א-ת])(ל|של )?קו \\S+.*(?<![א-ת])(ב|ל|מ)?(תחנה|תחנת) ")
+        private val DIAL_ANCHOR = Regex("מוקד|(?<![א-ת])(ל|של |ב|מ)?תחנה \\d{3,6}(?!\\d)|(?<![א-ת])(ל|של )?קו \\S+.*(?<![א-ת])(ב|ל|מ)?(תחנה|תחנת) |" +
+            "(?<![א-ת])(ל|של )?(כל )?ה?קווים(?![א-ת])|(?<![א-ת])ל(קו|אוטובוס) \\d{1,3}[א-ת]?(?![\\dא-ת])")
 
         /** "חייג למוקד של תחנה 2186" - חיוג דרך מובידוס (Brain בודק את זה לפני שמשפט חיוג הולך לאנשי הקשר). */
         @JvmStatic

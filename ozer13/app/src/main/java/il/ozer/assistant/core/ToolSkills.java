@@ -239,11 +239,13 @@ final class ToolSkills {
 
     /** קובץ כלים שנפתח עם העוזר: בדיקה, ואז שאלה אם להוסיף (שום דבר לא נשמר בלי אישור). */
     Reply offer(String name, String json) {
+        if (ToolBook.looksLike(json)) return offerBook(json);
         String file = name == null || name.trim().isEmpty() ? "tools.json" : name.trim().replaceAll("[\\\\/\\t\\n\\r]", "_");
         List<String> errors = new ArrayList<>();
         List<Tools.Tool> tools = Tools.parse("file:" + file, false, json, errors);
         if (tools.isEmpty()) {
-            return Reply.fail("לא נמצאו כלים תקינים בקובץ " + file + ".\n" + Txt.join(errors, "\n")).icon("commands");
+            return Reply.fail("הקובץ " + file + " הוא לא קובץ כלים שהעוזר יודע לקרוא, ולכן שום דבר לא השתנה.\n" + Txt.join(errors, "\n")
+                    + "\nקובץ כלים הוא קובץ JSON עם שם, ניסוחים ופעולה לכל כלי - יש דוגמה במדריך של העוזר.").icon("commands");
         }
         StringBuilder sb = new StringBuilder();
         for (Tools.Tool t : tools) {
@@ -258,6 +260,35 @@ final class ToolSkills {
         r.text = question + "\n" + sb.toString().trim();
         r.speech = question;
         return r;
+    }
+
+    /** קובץ הכלים של העוזר עצמו ({@link ToolBook}, לא כרטיסי כלים): בדיקה, מה ישתנה, ושאלה אם להחליף. */
+    Reply offerBook(String json) {
+        ToolBook book;
+        try {
+            book = ToolBook.candidate(json);
+        } catch (IllegalArgumentException e) {
+            return Reply.fail("קובץ הכלים של העוזר לא תקין: " + e.getMessage() + ".\nהכלים שבשימוש לא השתנו.").icon("commands");
+        }
+        b.pendingBookJson = json;
+        String question = "להחליף את כלי העוזר בקובץ הזה?";
+        Reply r = Brain.confirmCard(question, "כן, להחליף");
+        r.text = question + "\n" + book.summary(ToolBook.current());
+        r.speech = question;
+        return r;
+    }
+
+    Reply confirmBook(String json) {
+        ToolBook book;
+        try {
+            book = ToolBook.candidate(json);
+        } catch (IllegalArgumentException e) {
+            return Reply.fail("קובץ הכלים לא תקין: " + e.getMessage()).icon("commands");
+        }
+        ToolBook.install(env, book);
+        env.log("קובץ הכלים הוחלף: " + book.name + ", גרסה " + book.version);
+        return new Reply("הוחלף", "commands", "כלי העוזר עכשיו: \"" + book.name + "\", גרסה " + book.version
+                + ". אפשר לחזור לכלים המובנים בהגדרות > כלי העוזר.");
     }
 
     /** מה הכלי יעשה, במילים פשוטות (לפני אישור הייבוא). */
