@@ -61,9 +61,10 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
     Core core;
     EditText input;
     MaterialButton send, mic;
-    View dock, listenPanel, listenCancel;
+    /** listenPanel - מה שמוצג בגלולה של שורת הבקשה בזמן הקשבה (במקום שדה הכתיבה). */
+    View dock, inputBox, listenPanel, listenCancel;
     LevelView level;
-    TextView listenState, partial;
+    TextView partial;
     boolean resumed;
     /** ממתינים לתוצאה ממסך אחר (מצלמה) - החלון המהיר לא נסגר בינתיים. */
     boolean awaitingResult;
@@ -154,9 +155,9 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
         input = findViewById(R.id.input);
         send = findViewById(R.id.send);
         mic = findViewById(R.id.mic);
+        inputBox = findViewById(R.id.input_box);
         listenPanel = findViewById(R.id.listen);
         level = findViewById(R.id.level);
-        listenState = findViewById(R.id.listen_state);
         partial = findViewById(R.id.partial);
         listenCancel = findViewById(R.id.listen_cancel);
 
@@ -197,7 +198,15 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
         });
         send.setOnClickListener(v -> submitTyped());
         mic.setOnClickListener(v -> micClicked());
-        listenCancel.setOnClickListener(v -> cancelListening());
+        // מעבר מדיבור להקלדה: הכפתור בגלולה, או נגיעה במה שנשמע
+        listenCancel.setOnClickListener(v -> typeInstead());
+        listenPanel.setOnClickListener(v -> typeInstead());
+    }
+
+    /** הפסקת ההקשבה (מה שנשמע לא נשלח) ופתיחת המקלדת באותה שורה. */
+    void typeInstead() {
+        cancelListening();
+        showKeyboard();
     }
 
     void submitTyped() {
@@ -250,9 +259,10 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
         if (s.listening()) return;
         speech = s;
         listening = true;
+        hideKeyboard();
         partial.setText("");
         showListen(true);
-        listenState.setText(R.string.state_listening);
+        partial.setHint(R.string.state_listening);
         String mode = core.mode();
         boolean longForm = mode != null && mode.contains("הכתבה");
         s.start(this, Prefs.on(this, Prefs.BEEP, true), longForm);
@@ -271,12 +281,21 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
         return listening;
     }
 
+    /** הגלולה של שורת הבקשה עוברת בין הקלדה להקשבה - שורה אחת, בלי לוח נפרד. */
     private void showListen(boolean on) {
         int v = on ? View.VISIBLE : View.GONE;
         if (listenPanel.getVisibility() == v) return;
         View root = findViewById(R.id.root);
         if (root instanceof ViewGroup) TransitionManager.beginDelayedTransition((ViewGroup) root);
         listenPanel.setVisibility(v);
+        input.setVisibility(on ? View.GONE : View.VISIBLE);
+        send.setVisibility(!on && !input.getText().toString().trim().isEmpty() ? View.VISIBLE : View.GONE);
+        inputBox.setBackgroundResource(on ? R.drawable.dock_listen_bg : R.drawable.dock_bg);
+        listenShown(on);
+    }
+
+    /** ההקשבה התחילה או נגמרה (החלון המהיר מסתיר בזמנה את ההסבר, שהגלולה כבר אומרת). */
+    void listenShown(boolean on) {
     }
 
     void refreshMic() {
@@ -291,16 +310,16 @@ abstract class BaseActivity extends AppCompatActivity implements Core.Listener, 
         switch (s) {
             case LOADING:
                 showListen(true);
-                listenState.setText(R.string.state_loading);
+                partial.setHint(R.string.state_loading);
                 level.setActive(false, true);
                 break;
             case LISTENING:
                 showListen(true);
-                listenState.setText(R.string.state_listening);
+                partial.setHint(R.string.state_listening);
                 level.setActive(true, false);
                 break;
             case PROCESSING:
-                listenState.setText(R.string.state_thinking);
+                partial.setHint(R.string.state_thinking);
                 level.setActive(false, true);
                 break;
             default:

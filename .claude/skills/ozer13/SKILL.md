@@ -50,6 +50,7 @@ description: Knowledge base and working method for "עוזר" (ozer13/, package 
 | שאלת תחבורה / תשובה של מובידוס | `core/TransitSkills.kt` + `nlu/Moovidos.kt`, בדיקה ב-`TransitTest` (`FakeMoovidos`); ה-API - `references/navigation.md` |
 | ניסוח שהמסווג לא מבין / כוונה חדשה | נתונים ואימון ב-`ozer13/nlu` (`README.md` שם), ואז `sync_app.py`; ביצוע - `core/NluFallback.canonical` או `TransitSkills` |
 | משבצת (קו, תחנה, שעה, איש קשר) | `nlu/SlotExtractor.kt`, `nlu/Utt.kt`; אחרי שינוי - `eval_slots.py` על קובצי ה-dev ו-`NluTest` |
+| פרטים רבים בתשובה (מסלול, יציאות, תחנות, רשימה) | `Row` ב-`Reply.rows` (+ `foot` לסיכום) - לא פסקה עם "·"; `text` נשאר מלא להעתקה ולמאקרו. התצוגה: `ui/ReplyBinder.bindRows`, `row_timeline`/`row_list`; צילום - היסטוריה לדוגמה ב-`ozer13/tools/shots-demo` |
 | פרוטוקול MacroDroid | `sys/Macro` + `macro_help` ב-strings + README |
 | יומן האבחון ("ייצוא יומן"; בענף `claude/affectionate-meitner-x3jr8o` עד שימוזג) | מקור חדש לבקשה - `core.ask(text, voice, "<מקור>")`; פרט מהמוח - `env.log` (נצמד לבקשה); תוצאת הכתבה - `Diag.heard`; פרק בייצוא - `section(o, ...)` ב-`Diag.export` |
 | כללי אוטומציה (טריגר חדש, פעולה מהאירוע) | `core/Rules` (פענוח, `matches`, `eventReply`), `core/RuleSkills`, ובאנדרואיד `sys/RuleRunner` (מקור האירוע) + `Core.automation`; `RulesTest`, README "כללים". טריגר חדש = קבוע + תבנית ב-`Rules.trigger` + `when()` + מקור אירוע |

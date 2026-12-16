@@ -23,6 +23,10 @@ public final class Reply {
     public final List<Action> actions = new ArrayList<>();
     /** רשימת בחירה (למשל כמה אנשי קשר דומים) - כל בחירה שולחת בקשה. */
     public final List<Action> choices = new ArrayList<>();
+    /** פרטים מסודרים (מסלול, יציאות, תחנות). כשיש שורות, הכרטיס מציג אותן ואת {@link #foot} במקום {@link #text}. */
+    public final List<Row> rows = new ArrayList<>();
+    /** הטקסט שמתחת לשורות (סיכום, הערה); null = בלי. */
+    public String foot;
     public boolean error;
     /** העוזר שאל שאלה ומחכה לתשובה (כן/לא, מתי, למי) - המיקרופון יכול להיפתח לבד. */
     public boolean ask;
@@ -90,6 +94,11 @@ public final class Reply {
         return this;
     }
 
+    public Reply row(Row r) {
+        rows.add(r);
+        return this;
+    }
+
     public Reply choice(String label, String request) {
         choices.add(new Action(Action.SAY, label, request));
         return this;
@@ -119,6 +128,7 @@ public final class Reply {
     public String toString() {
         return (title != null ? "[" + title + "] " : "") + (hero != null ? "{" + hero + "} " : "") + text
                 + (actions.isEmpty() ? "" : " " + actions)
-                + (choices.isEmpty() ? "" : " choices=" + choices);
+                + (choices.isEmpty() ? "" : " choices=" + choices)
+                + (rows.isEmpty() ? "" : " rows=" + rows);
     }
 }

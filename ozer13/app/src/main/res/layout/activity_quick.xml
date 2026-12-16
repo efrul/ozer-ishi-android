@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- החלון המהיר מעל כל אפליקציה: כרטיס צף בתחתית (שוליים מכל הצדדים) עם התשובה האחרונה,
-     לוח ההקשבה ושורת הבקשה; מעליו הצעות לפי המסך שמאחור. לחיצה מחוץ לכרטיס סוגרת. -->
+<!-- החלון המהיר מעל כל אפליקציה: כרטיס צף בתחתית (שוליים מכל הצדדים) עם התשובה האחרונה
+     ושורת הבקשה (גם ההקשבה בתוכה); מעליו הצעות לפי המסך שמאחור. לחיצה מחוץ לכרטיס סוגרת. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
@@ -130,8 +130,6 @@
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
             </il.ozer.assistant.ui.MaxScroll>
-
-            <include layout="@layout/view_listen" />
 
             <include layout="@layout/view_dock" />
         </LinearLayout>

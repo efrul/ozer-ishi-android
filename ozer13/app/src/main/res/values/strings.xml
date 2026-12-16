@@ -41,7 +41,7 @@
     <string name="greet_night">לילה טוב</string>
     <string name="welcome_try">אפשר לבקש למשל</string>
     <string name="welcome_more">עוד רעיונות</string>
-    <string name="listening_hint">אפשר לדבר…</string>
+    <string name="type_instead">הקלדה במקום דיבור</string>
     <string name="heard_nothing">לא נשמע דיבור</string>
     <string name="copy">העתקה</string>
     <string name="copied">הועתק</string>

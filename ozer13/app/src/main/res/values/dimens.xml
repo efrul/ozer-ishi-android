@@ -16,5 +16,7 @@
     <dimen name="quick_margin">8dp</dimen>
     <dimen name="quick_max_width">460dp</dimen>
     <dimen name="focus_ring">3dp</dimen>
+    <!-- עמודת השעה בציר הזמן של מסלול -->
+    <dimen name="row_time_width">38dp</dimen>
     <dimen name="topbar_title">18sp</dimen>
 </resources>

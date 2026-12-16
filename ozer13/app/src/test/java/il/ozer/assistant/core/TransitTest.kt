@@ -195,6 +195,39 @@ class TransitTest {
         assertTrue(r.text, r.text.contains("סילבר"))
     }
 
+    /** הכרטיסים מקבלים שורות מסודרות (קו, כיוון, תחנות, שעות) - והטקסט המלא נשאר להעתקה ולמאקרו. */
+    @Test
+    fun cardsShowOrganizedRows() {
+        val dep = say("מתי האוטובוס הבא בתחנה 2186")
+        assertTrue(dep.rows.toString(), dep.rows.isNotEmpty() && dep.rows.all { it.kind == Row.DEPARTURE && it.time != null })
+        assertEquals("71", dep.rows[0].badge)
+        assertEquals("לכיוון גילה", dep.rows[0].title)
+        assertEquals("בעוד 10 דק׳", dep.rows[0].time2)
+        assertTrue(dep.text, dep.text.contains("71 לכיוון גילה"))
+
+        val route = say("נסיעה באוטובוס בין נחום מרגולין 12 לספריית מוריה")
+        assertFalse(route.toString(), route.error)
+        val ride = route.rows.first()
+        assertEquals(Row.RIDE, ride.kind)
+        assertEquals("71", ride.badge)
+        assertTrue(ride.sub, ride.sub.contains("עלייה: ") && ride.sub.contains("ירידה: "))
+        val end = route.rows.last()
+        assertEquals(Row.END, end.kind)
+        assertEquals("ספריית מוריה", end.title)
+        assertEquals(route.hero.substringAfter("– "), end.time)
+        assertTrue(route.foot, route.foot.contains("בלי החלפות") && route.foot.contains("עוד יציאות"))
+        assertTrue(route.rows.all { it.timeline() })
+
+        val near = say("מה התחנה הקרובה")
+        assertTrue(near.rows.toString(), near.rows.size >= 2 && near.rows.all { it.kind == Row.STOP && it.time != null })
+        assertTrue(near.rows[0].tags.toString(), near.rows[0].tags.contains("71"))
+
+        val line = say("לאן נוסע קו 74")
+        assertEquals(1, line.rows.size)
+        assertEquals("74", line.rows[0].badge)
+        assertTrue(line.rows[0].title, line.rows[0].title.contains("↔"))
+    }
+
     @Test
     fun nearbyNeedsLocationPermission() {
         env.denied.add(Env.LOCATION)

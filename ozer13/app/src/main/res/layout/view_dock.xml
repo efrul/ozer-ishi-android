@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- שורת הבקשה: שדה הקלדה בתוך "גלולה", ולידו כפתור המיקרופון הגדול (גם יעד ברור למקשים). -->
+<!-- שורת הבקשה: "גלולה" אחת ולידה כפתור המיקרופון הגדול (גם יעד ברור למקשים).
+     בהקלדה - שדה הכתיבה וכפתור השליחה; בזמן הקשבה אותה גלולה מציגה את עוצמת הקול ואת מה שנשמע,
+     וכפתור המקלדת עובר להקלדה. אין שורה נפרדת להקשבה. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/dock"
@@ -42,6 +44,51 @@
             android:visibility="gone"
             app:icon="@drawable/ic_send"
             app:iconTint="?attr/colorPrimary" />
+
+        <!-- בזמן הקשבה: עוצמה, מה שנשמע (או המצב, כרמז), ומעבר להקלדה -->
+        <LinearLayout
+            android:id="@+id/listen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/input_min_height"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <il.ozer.assistant.ui.LevelView
+                android:id="@+id/level"
+                android:layout_width="34dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="16dp"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/partial"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:accessibilityLiveRegion="polite"
+                android:hint="@string/state_listening"
+                android:maxLines="4"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:textAlignment="viewStart"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorPrimary"
+                android:textDirection="anyRtl" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/listen_cancel"
+                style="@style/Widget.Ozer.IconButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@string/type_instead"
+                app:icon="@drawable/ic_keyboard" />
+        </LinearLayout>
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButton

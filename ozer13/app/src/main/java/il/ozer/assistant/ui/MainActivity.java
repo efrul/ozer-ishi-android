@@ -60,6 +60,9 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
     public static final String ACTION_RULE = "il.ozer.assistant.RULE", EXTRA_ENTRY = "entry";
 
     private MaterialToolbar toolbar;
+    private View appbar;
+    private boolean lifted;
+    private android.animation.ValueAnimator liftAnim;
     private RecyclerView list;
     private LinearLayoutManager lm;
     private ChatAdapter adapter;
@@ -84,6 +87,7 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         super.onCreate(b);
         setContentView(R.layout.activity_main);
         toolbar = findViewById(R.id.toolbar);
+        appbar = findViewById(R.id.appbar);
         setSupportActionBar(toolbar);
 
         list = findViewById(R.id.list);
@@ -99,6 +103,7 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
             @Override
             public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
                 updateDown();
+                updateLift();
             }
         });
 
@@ -114,7 +119,9 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, wi) -> {
             Insets bars = wi.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             Insets ime = wi.getInsets(WindowInsetsCompat.Type.ime());
-            v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+            // הפס העליון מתחיל מתחת לשורת המצב, כדי שהגוון שלו יכסה גם אותה
+            v.setPadding(bars.left, 0, bars.right, Math.max(bars.bottom, ime.bottom));
+            appbar.setPadding(0, bars.top, 0, 0);
             return WindowInsetsCompat.CONSUMED;
         });
         // מסך רחב (טאבלט, מסך מתקפל): התוכן לא נמתח מקצה לקצה
@@ -127,8 +134,6 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
             list.setPaddingRelative(pad + side, list.getPaddingTop(), pad + side, list.getPaddingBottom());
             int dp = getResources().getDimensionPixelSize(R.dimen.dock_pad);
             dock.setPaddingRelative(dp + side, dock.getPaddingTop(), dp + side, dock.getPaddingBottom());
-            View lp = listenPanel;
-            lp.setPaddingRelative(side, lp.getPaddingTop(), side, lp.getPaddingBottom());
         });
     }
 
@@ -363,6 +368,7 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         updateStack();
         if (index >= 0 && index == size - 1) reveal(index, !added);
         updateDown();
+        list.post(this::updateLift);
     }
 
     @Override
@@ -394,6 +400,21 @@ public final class MainActivity extends BaseActivity implements ChatAdapter.Host
         // שיחה ריקה - מסך הפתיחה בראש; אחרת - התשובות צמודות לשורת הבקשה
         boolean fromEnd = !adapter.empty();
         if (lm.getStackFromEnd() != fromEnd) lm.setStackFromEnd(fromEnd);
+    }
+
+    /** כשיש תוכן מתחת לפס העליון - הוא מקבל גוון של משטח מורם, כמו פס עליון של Material 3. */
+    private void updateLift() {
+        boolean want = list.canScrollVertically(-1);
+        if (want == lifted) return;
+        lifted = want;
+        int from = appbar.getBackground() instanceof android.graphics.drawable.ColorDrawable
+                ? ((android.graphics.drawable.ColorDrawable) appbar.getBackground()).getColor() : 0;
+        int to = want ? androidx.core.content.ContextCompat.getColor(this, R.color.topbar_lifted) : 0;
+        if (liftAnim != null) liftAnim.cancel();
+        liftAnim = android.animation.ValueAnimator.ofArgb(from, to);
+        liftAnim.setDuration(150);
+        liftAnim.addUpdateListener(a -> appbar.setBackgroundColor((int) a.getAnimatedValue()));
+        liftAnim.start();
     }
 
     private void updateDown() {

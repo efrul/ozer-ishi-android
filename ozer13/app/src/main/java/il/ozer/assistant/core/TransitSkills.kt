@@ -336,6 +336,9 @@ class TransitSkills internal constructor(private val b: Brain) {
                 .append(" · ").append(whenText(x.inMin, x.time, ref))
         }
         sb.append(dirNote)
+        val rows = shown.map { x ->
+            Row(Row.DEPARTURE, "לכיוון " + x.headsign).badge(x.line).time(clock(x.time)).time2(soon(x.inMin, ref))
+        }
         val spoken = ArrayList<String>()
         if (line != null) {
             for ((_, g) in groups.entries.take(2)) {
@@ -349,10 +352,13 @@ class TransitSkills internal constructor(private val b: Brain) {
         }
         val title = (if (line != null) "קו $line · " else "") + name
         val r = Reply(title, "schedule", sb.toString())
+        r.rows.addAll(rows)
+        r.foot = dirNote.trim().ifEmpty { null }
         r.hero = heroOf(deps[0].inMin, deps[0].time, ref)
         r.speech = where + ": " + andList(spoken) + "."
         if (s.has("realtime")) {
             r.text += "\nהזמנים לפי לוח הזמנים המתוכנן: במובידוס אין זמן אמת."
+            r.foot = listOfNotNull(r.foot, "הזמנים לפי לוח הזמנים המתוכנן: במובידוס אין זמן אמת.").joinToString("\n")
             r.speech += " הזמנים לפי הלוח המתוכנן, אין זמן אמת. אפשר לחייג למוקד הקווים של התחנה."
             r.act(Action.SAY, "חיוג למוקד", "חייג למוקד של תחנה $code" + (if (line != null) " קו $line" else ""), "call")
         }
@@ -427,6 +433,8 @@ class TransitSkills internal constructor(private val b: Brain) {
         val walk = j.optInt("walk_minutes", 0)
         val sb = StringBuilder()
         val rides = ArrayList<String>()
+        // ציר הזמן בכרטיס: קטע לכל נסיעה והליכה, ובסוף היעד
+        val rows = ArrayList<Row>()
         for (leg in j.optJSONArray("legs").objects()) {
             if (sb.isNotEmpty()) sb.append('\n')
             if (leg.optString("type") == "ride") {
@@ -438,18 +446,34 @@ class TransitSkills internal constructor(private val b: Brain) {
                 if (lt.isNotEmpty()) sb.append(" עד ").append(lt)
                 sb.append(" (").append(clock(leg.optString("arrival"))).append(")")
                 rides.add("קו " + leg.optString("line") + (if (lf.isNotEmpty()) " מהתחנה $lf" else ""))
+                val legArr = leg.str("arrival")?.let { clock(it) }
+                val sub = listOfNotNull(
+                    lf.ifEmpty { null }?.let { "עלייה: $it" },
+                    lt.ifEmpty { null }?.let { "ירידה: $it" + (if (legArr != null) " · $legArr" else "") })
+                rows.add(Row(Row.RIDE, "לכיוון " + leg.optString("headsign")).badge(leg.optString("line"))
+                    .time(leg.str("departure")?.let { clock(it) }).sub(sub.joinToString("\n").ifEmpty { null }))
             } else {
                 val m = leg.optInt("minutes", leg.optInt("duration_minutes", 0))
                 sb.append("הליכה").append(if (m > 0) " " + Txt.minutesText(m) else "")
+                // שם היעד והמרחק - רק אם מובידוס שלחה אותם
+                val to = leg.optJSONObject("to")?.str("name")
+                val dist = leg.optInt("distance_m", 0)
+                rows.add(Row(Row.WALK, "הליכה" + (if (m > 0) " " + Txt.minutesText(m) else ""))
+                    .time(leg.str("departure")?.let { clock(it) })
+                    .sub(listOfNotNull(to?.let { "עד $it" }, if (dist > 0) meters(dist) else null).joinToString(" · ").ifEmpty { null }))
             }
         }
+        if (rows.isNotEmpty()) rows.add(Row(Row.END, toName).time(arr))
         val summary = ArrayList<String>()
         if (dur > 0) summary.add(Txt.minutesText(dur))
         summary.add(if (transfers == 0) "בלי החלפות" else if (transfers == 1) "החלפה אחת" else "$transfers החלפות")
         if (walk > 0) summary.add(Txt.minutesText(walk) + " הליכה")
         sb.append('\n').append(summary.joinToString(" · "))
-        if (journeys.size > 1) sb.append("\nעוד יציאות: ").append(journeys.drop(1).take(3).joinToString(", ") { clock(it.optString("departure")) })
+        val more = if (journeys.size > 1) "עוד יציאות: " + journeys.drop(1).take(3).joinToString(", ") { clock(it.optString("departure")) } else null
+        if (more != null) sb.append('\n').append(more)
         val r = Reply("מסלול אל $toName", "navigation", sb.toString())
+        r.rows.addAll(rows)
+        r.foot = listOfNotNull(summary.joinToString(" · "), more).joinToString("\n")
         r.hero = "$dep – $arr"
         r.speech = "יציאה ב-$dep" + (if (rides.isNotEmpty()) " ב" + rides.joinToString(", ואחר כך ") else "") +
             ", והגעה ב-$arr" + (if (dur > 0) ", " + Txt.minutesText(dur) + " בסך הכול." else ".")
@@ -490,16 +514,20 @@ class TransitSkills internal constructor(private val b: Brain) {
         // שתי תחנות באותו שם (משני צדי הכביש) - עם הקוד, כדי שיהיה ברור מה כל אחת
         val twins = stops.groupingBy { it.optString("name") }.eachCount().filterValues { it > 1 }.keys
         val sb = StringBuilder()
+        val rows = ArrayList<Row>()
         for (x in stops) {
             if (sb.isNotEmpty()) sb.append('\n')
             sb.append(x.optString("name"))
             if (x.optString("name") in twins) sb.append(" (").append(x.optString("code")).append(")")
             sb.append(" · ").append(meters(x.optInt("distance_m"))).append(" · קווים ")
                 .append(x.optJSONArray("lines").strings().joinToString(", "))
+            rows.add(Row(Row.STOP, x.optString("name")).sub("קוד " + x.optString("code"))
+                .time(meters(x.optInt("distance_m"))).tags(x.optJSONArray("lines").strings()))
         }
         val first = stops[0]
         remember(Stop(first.optString("code"), first.optString("name"), nearMe = name == null), null)
         val r = Reply(if (name != null) "תחנות ליד $name" else "תחנות קרובות", "location", sb.toString())
+        r.rows.addAll(rows)
         r.hero = meters(first.optInt("distance_m"))
         val lines = first.optJSONArray("lines").strings()
         r.speech = (if (name != null) "ליד $name, התחנה הקרובה: " else "התחנה הקרובה: ") + first.optString("name") + ", " +
@@ -552,6 +580,7 @@ class TransitSkills internal constructor(private val b: Brain) {
             val lines = d.optJSONArray("lines").objects().map { it.optString("line") }.distinct()
             remember(Stop(code, name), null)
             val rep = Reply("תחנה $code", "search", name + (if (lines.isNotEmpty()) "\nקווים: " + lines.joinToString(", ") else ""))
+            rep.row(Row(Row.STOP, name).sub("קוד $code").tags(lines))
             rep.speech = "תחנה $code היא $name." + (if (lines.isNotEmpty()) " עוברים בה קווים " + andList(lines.take(8)) + "." else "")
             rep.act(Action.SAY, "יציאות מהתחנה", "מתי האוטובוס הבא בתחנה $code", "schedule")
             rep.act(Action.VIEW, "פתח במובידוס", Moovidos.linkStop(code), "open")
@@ -568,15 +597,18 @@ class TransitSkills internal constructor(private val b: Brain) {
             val stops = data(Moovidos.search(q, "lines", 6)).optJSONArray("stops").objects()
             if (stops.isEmpty()) continue
             val sb = StringBuilder()
+            val rows = ArrayList<Row>()
             for (x in stops) {
                 if (sb.isNotEmpty()) sb.append('\n')
                 sb.append(x.optString("name")).append(" · קוד ").append(x.optString("code"))
                 val l = x.optJSONArray("lines").strings()
                 if (l.isNotEmpty()) sb.append(" · קווים ").append(l.joinToString(", "))
+                rows.add(Row(Row.STOP, x.optString("name")).sub("קוד " + x.optString("code")).tags(l))
             }
             val first = stops[0]
             remember(Stop(first.optString("code"), first.optString("name")), null)
             val rep = Reply(if (stops.size == 1) "תחנה " + first.optString("code") else "תחנות: $q", "search", sb.toString())
+            rep.rows.addAll(rows)
             rep.speech = if (stops.size == 1) "מצאתי את התחנה ${first.optString("name")}, קוד ${speakCode(first.optString("code"))}."
             else "מצאתי ${stops.size} תחנות. הראשונה: ${first.optString("name")}, קוד ${speakCode(first.optString("code"))}."
             for (x in stops.take(3)) rep.act(Action.SAY, "יציאות מ" + x.optString("name"), "מתי האוטובוס הבא בתחנה " + x.optString("code"), "schedule")
@@ -646,6 +678,10 @@ class TransitSkills internal constructor(private val b: Brain) {
         if (routes.size > 4) sb.append("\nועוד ").append(routes.size - 4)
         val first = routes[0]
         val rep = Reply(if (routes.size == 1) "קו $line" else "${routes.size} קווים בשם $line", "navigation", sb.toString())
+        for (r in routes.take(4)) {
+            rep.row(Row(Row.ITEM, r.dirs.map { it.first }.distinct().joinToString(" ↔ ")).badge(r.line).sub(r.agency.ifEmpty { null }))
+        }
+        if (routes.size > 4) rep.foot = "ועוד " + (routes.size - 4)
         val heads = first.dirs.map { it.first }.distinct()
         rep.speech = (if (routes.size > 1) "יש ${routes.size} קווים בשם $line. " else "") +
             "קו $line" + (if (first.agency.isNotEmpty()) " של ${first.agency}" else "") +
@@ -717,6 +753,8 @@ class TransitSkills internal constructor(private val b: Brain) {
                 val next = if (date == serviceDay(nowT)) times.firstOrNull { minutesOf(it) >= serviceMinutes(nowT) } else null
                 r = Reply(title, "schedule", "$day$at: ${times.size} נסיעות, מ-${clock(times.first())} עד ${clock(times.last())}\n" +
                     times.joinToString("  ") { clock(it) })
+                r.row(Row(Row.ITEM, "${times.size} נסיעות $day$at").sub("מ-${clock(times.first())} עד ${clock(times.last())}")
+                    .tags(times.map { clock(it) }))
                 r.hero = clock(next ?: times.first())
                 r.speech = "קו $line לכיוון $head$at $day: ${times.size} נסיעות, הראשונה ב-${clock(times.first())} והאחרונה ב-${clock(times.last())}." +
                     (if (next != null) " הבאה ב-${clock(next)}." else "")
@@ -1032,6 +1070,14 @@ class TransitSkills internal constructor(private val b: Brain) {
         if (inMin in 0..59) return if (inMin == 0) "עכשיו" else Txt.inMinutes(inMin)
         val at = ref.plusMinutes(inMin.toLong())
         return (if (at.toLocalDate() != ref.toLocalDate()) "מחר " else "") + "ב-" + clock(time)
+    }
+
+    /** מתחת לשעת היציאה ברשימה: "בעוד 4 דק׳", "עכשיו", "מחר" - או כלום כשהשעה עצמה מספיקה. */
+    private fun soon(inMin: Int, ref: LocalDateTime): String? = when {
+        inMin == 0 -> "עכשיו"
+        inMin in 1..59 -> "בעוד $inMin דק׳"
+        ref.plusMinutes(inMin.toLong()).toLocalDate() != ref.toLocalDate() -> "מחר"
+        else -> null
     }
 
     private fun heroOf(inMin: Int, time: String, ref: LocalDateTime): String =

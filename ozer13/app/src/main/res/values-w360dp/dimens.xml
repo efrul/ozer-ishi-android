@@ -4,4 +4,5 @@
     <dimen name="card_pad">14dp</dimen>
     <dimen name="bubble_side_gap">56dp</dimen>
     <dimen name="quick_margin">12dp</dimen>
+    <dimen name="row_time_width">42dp</dimen>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- שורת הבקשה בזמן הקשבה: אותה גלולה, עם מסגרת בצבע הראשי (מצב פעיל) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/colorSurfaceContainerHigh" />
+    <stroke android:width="2dp" android:color="?attr/colorPrimary" />
+    <corners android:radius="28dp" />
+</shape>
