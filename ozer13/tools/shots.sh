@@ -207,6 +207,35 @@ adb shell "run-as $PKG sh -c 'cat files/shared/ozer-log-*.txt'" > "$OUT/ozer-log
 adb shell run-as "$PKG" cat files/trace.jsonl > "$OUT/trace.jsonl" 2>/dev/null || true
 echo "ozer-log.txt: $(wc -c < "$OUT/ozer-log.txt") bytes, trace.jsonl: $(wc -l < "$OUT/trace.jsonl") lines"
 
+# שורות ההבנה של 1.4 (מודל ההבנה, סדר ההבנה, כלי העוזר): נפתחות ומצולמות, והטקסטים שעל המסך נכתבים ליומן הריצה -
+# כך רואים גם בלי להוריד את הצילומים שהשורות קיימות באנדרואיד ושהבחירה נפתחת
+texts() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb shell cat /sdcard/ui.xml | tr '>' '\n' | sed -n 's/.* text="\([^"]\{1,\}\)".*/\1/p' | tr '\n' '|' | cut -c1-1500
+  echo
+}
+adb shell am start -W -n "$PKG/.ui.SettingsActivity" --es section understand >/dev/null
+shot 31-settings-understand 3
+echo "settings texts: $(texts)"
+n=32
+for row in "מודל ההבנה" "סדר ההבנה" "כלי העוזר"; do
+  found=no
+  for _ in 1 2 3 4 5 6; do
+    if tap_text "$row" >/dev/null; then found=yes; break; fi
+    swipe_up
+    sleep 1
+  done
+  echo "settings row '$row': $found"
+  if [ "$found" = yes ]; then
+    shot "$n-settings-understand-row" 2
+    echo "dialog texts: $(texts)"
+    adb shell input keyevent KEYCODE_BACK
+    sleep 1
+  fi
+  n=$((n + 1))
+done
+adb shell input keyevent KEYCODE_BACK
+
 # החלון המהיר בהקשבה, במסך קטן: שורה אחת לבקשה (הגלולה עצמה מראה את ההקשבה)
 size_small
 adb shell am start -W -a il.ozer.assistant.QUICK_LISTEN -n "$QUICK" >/dev/null
